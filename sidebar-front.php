@@ -5,7 +5,7 @@
  * If no active widgets in either sidebar, they will be hidden completely.
  *
  * @package WordPress
- * @subpackage BuddyBoss
+ * @subpackage Buddy_Classic
  * @since BuddyBoss 3.0
  */
 

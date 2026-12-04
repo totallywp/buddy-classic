@@ -1,30 +1,30 @@
 <?php
 /**
- * buddyboss_slides is a custom post type for a responsive slideshow
+ * buddy_classic_slides is a custom post type for a responsive slideshow
  *
  * @package WordPress
- * @subpackage BuddyBoss
+ * @subpackage Buddy_Classic
  * @since 3.1
  * @credits  Full Width Slider 2.0 by Eighty Clouds
  */
 
-// Registers the new "buddyboss_slides" custom post type
+// Registers the new "buddy_classic_slides" custom post type
 
-function buddyboss_slides_posttype() {
+function buddy_classic_slides_posttype() {
 	register_post_type(
-		'buddyboss_slides',
+		'buddy_classic_slides',
 		array(
 			'labels'               => array(
-				'name'               => __( 'Slides', 'buddyboss' ),
-				'singular_name'      => __( 'Slide', 'buddyboss' ),
-				'add_new'            => __( 'Add New', 'buddyboss' ),
-				'add_new_item'       => __( 'Add New Slide', 'buddyboss' ),
-				'edit_item'          => __( 'Edit Slide', 'buddyboss' ),
-				'new_item'           => __( 'Add New Slide', 'buddyboss' ),
-				'view_item'          => __( 'View Slide', 'buddyboss' ),
-				'search_items'       => __( 'Search Slides', 'buddyboss' ),
-				'not_found'          => __( 'No Slides found', 'buddyboss' ),
-				'not_found_in_trash' => __( 'No Slides found in trash', 'buddyboss' ),
+				'name'               => __( 'Slides', 'buddy-classic' ),
+				'singular_name'      => __( 'Slide', 'buddy-classic' ),
+				'add_new'            => __( 'Add New', 'buddy-classic' ),
+				'add_new_item'       => __( 'Add New Slide', 'buddy-classic' ),
+				'edit_item'          => __( 'Edit Slide', 'buddy-classic' ),
+				'new_item'           => __( 'Add New Slide', 'buddy-classic' ),
+				'view_item'          => __( 'View Slide', 'buddy-classic' ),
+				'search_items'       => __( 'Search Slides', 'buddy-classic' ),
+				'not_found'          => __( 'No Slides found', 'buddy-classic' ),
+				'not_found_in_trash' => __( 'No Slides found in trash', 'buddy-classic' ),
 			),
 			'public'               => false,
 			'publicly_queryable'   => false,
@@ -33,24 +33,24 @@ function buddyboss_slides_posttype() {
 			'capability_type'      => 'post',
 			'rewrite'              => array( 'slug' => 'bb-slides' ), // Permalinks format
 			'menu_position'        => 7,
-			'register_meta_box_cb' => 'add_slides_metaboxes',
+			'register_meta_box_cb' => 'buddy_classic_add_slides_metaboxes',
 			'has_archive'          => false,
 		)
 	);
 }
-add_action( 'init', 'buddyboss_slides_posttype' );
+add_action( 'init', 'buddy_classic_slides_posttype' );
 
 
 // Add the Slides Meta Boxes
-function add_slides_metaboxes() {
-	add_meta_box( 'buddyboss_slides_subtitle', 'Secondary Text', 'buddyboss_slides_subtitle', 'buddyboss_slides', 'normal', 'high' );
-	add_meta_box( 'buddyboss_slides_learnmore', '"Learn More" button', 'buddyboss_slides_learnmore', 'buddyboss_slides', 'normal', 'high' );
-	add_meta_box( 'buddyboss_slides_image', 'Slide Dimensions', 'buddyboss_slides_image', 'buddyboss_slides', 'side', 'default' );
+function buddy_classic_add_slides_metaboxes() {
+	add_meta_box( 'buddy_classic_slides_subtitle', 'Secondary Text', 'buddy_classic_slides_subtitle', 'buddy_classic_slides', 'normal', 'high' );
+	add_meta_box( 'buddy_classic_slides_learnmore', '"Learn More" button', 'buddy_classic_slides_learnmore', 'buddy_classic_slides', 'normal', 'high' );
+	add_meta_box( 'buddy_classic_slides_image', 'Slide Dimensions', 'buddy_classic_slides_image', 'buddy_classic_slides', 'side', 'default' );
 }
 
 
 // The Secondary Text Metabox
-function buddyboss_slides_subtitle() {
+function buddy_classic_slides_subtitle() {
 	global $post;
 	// Noncename needed to verify where the data originated
 	echo '<input type="hidden" name="eventmeta_noncename" id="eventmeta_noncename" value="' .
@@ -64,7 +64,7 @@ function buddyboss_slides_subtitle() {
 
 
 // The Learn More Metabox
-function buddyboss_slides_learnmore() {
+function buddy_classic_slides_learnmore() {
 	global $post;
 	// Noncename needed to verify where the data originated
 	echo '<input type="hidden" name="eventmeta_noncename" id="eventmeta_noncename" value="' .
@@ -83,7 +83,7 @@ function buddyboss_slides_learnmore() {
 
 
 // The Image Upload Instructions Metabox
-function buddyboss_slides_image() {
+function buddy_classic_slides_image() {
 	// Echo out the content
 		echo '<p>Make sure to upload your image into the "<strong>Featured Image</strong>" box at the correct minimum dimensions.</p>
                 <ul>
@@ -120,7 +120,7 @@ function buddyboss_slides_image() {
 
 
 // Save the Metabox Data
-function buddyboss_save_events_meta( $post_id, $post ) {
+function buddy_classic_save_events_meta( $post_id, $post ) {
 	// verify this came from the our screen and with proper authorization,
 	// because save_post can be triggered at other times
 	if ( ! wp_verify_nonce( $_POST['eventmeta_noncename'], plugin_basename( __FILE__ ) ) ) {
@@ -151,35 +151,35 @@ function buddyboss_save_events_meta( $post_id, $post ) {
 		}
 	}
 }
-add_action( 'save_post', 'buddyboss_save_events_meta', 1, 2 ); // save the custom fields
+add_action( 'save_post', 'buddy_classic_save_events_meta', 1, 2 ); // save the custom fields
 
 
 // Add thumbnail size just for this custom post type
-add_image_size( 'buddyboss_slides', 1040, 400, true );
+add_image_size( 'buddy_classic_slides', 1040, 400, true );
 
 
 // Hides the 'view' button in the post update message
 // CSS hack to fix this bug: http://core.trac.wordpress.org/ticket/17609
-function buddyboss_hide_view_button() {
+function buddy_classic_hide_view_button() {
 
 	$current_screen = get_current_screen();
-	if ( $current_screen->post_type === 'buddyboss_slides' ) {
+	if ( $current_screen->post_type === 'buddy_classic_slides' ) {
 		echo '<style type="text/css">div.updated a{display:none;}</style>';
 	}
 	return;
 }
-add_action( 'admin_head', 'buddyboss_hide_view_button' );
+add_action( 'admin_head', 'buddy_classic_hide_view_button' );
 
 
 // Sets "photos" dashicon for this custom post type
-function buddyboss_slides_dashicon() {
+function buddy_classic_slides_dashicon() {
 	echo '<style type="text/css">
-                #adminmenu #menu-posts-buddyboss_slides div.wp-menu-image:before {
+                #adminmenu #menu-posts-buddy_classic_slides div.wp-menu-image:before {
                     content: "\f161";
                 }
             </style>';
 }
-add_action( 'admin_head', 'buddyboss_slides_dashicon' );
+add_action( 'admin_head', 'buddy_classic_slides_dashicon' );
 
 
 /**
@@ -187,10 +187,10 @@ add_action( 'admin_head', 'buddyboss_slides_dashicon' );
  */
 // Adds styles for the image slider.
 if ( ! is_admin() ) { // no loading in the dashboard
-	wp_enqueue_style( 'buddyboss-slides-main', get_template_directory_uri() . '/inc/slides/css/slides.css', false, '3.1.2', 'all' );
+	wp_enqueue_style( 'buddy_classic_slides_main', get_template_directory_uri() . '/inc/slides/css/slides.css', false, '3.1.2', 'all' );
 }
 
 // Adds JavaScript for the image slider.
 if ( ! is_admin() ) { // no loading in the dashboard
-	wp_enqueue_script( 'buddyboss-slides-fwslider', get_template_directory_uri() . '/inc/slides/js/fwslider.min.js', array( 'jquery' ), '1.0', true );
+	wp_enqueue_script( 'buddy_classic_slides_fwslider', get_template_directory_uri() . '/inc/slides/js/fwslider.min.js', array( 'jquery' ), '1.0', true );
 }

@@ -1,7 +1,7 @@
 <?php
 /**
  * @package WordPress
- * @subpackage BuddyBoss
+ * @subpackage Buddy_Classic
  * @since BuddyBoss 3.1
  */
 
@@ -24,11 +24,11 @@
  *
  * @since  BuddyBoss 3.1
  */
-function buddyboss_customizer_live_preview() {
+function buddy_classic_customizer_live_preview() {
 	// load script in Preview only
-	wp_enqueue_script( 'buddyboss-theme-customizer', get_template_directory_uri() . '/inc/customizer/js/customizer.js', array( 'jquery', 'customize-preview' ), '3.1.1.0', true );
+	wp_enqueue_script( 'buddy_classic_theme_customizer', get_template_directory_uri() . '/inc/customizer/js/customizer.js', array( 'jquery', 'customize-preview' ), '3.1.1.0', true );
 }
-add_action( 'customize_preview_init', 'buddyboss_customizer_live_preview' );
+add_action( 'customize_preview_init', 'buddy_classic_customizer_live_preview' );
 
 /*************************************************************
  * 2 - CUSTOMIZER OPTIONS
@@ -39,7 +39,7 @@ add_action( 'customize_preview_init', 'buddyboss_customizer_live_preview' );
  *
  * @since  BuddyBoss 3.1
  */
-function buddyboss_customize_register( $wp_customize ) {
+function buddy_classic_customize_register( $wp_customize ) {
 
 	/****************************** LOGO */
 
@@ -51,24 +51,24 @@ function buddyboss_customize_register( $wp_customize ) {
 	 */
 
 	$wp_customize->add_section(
-		'buddyboss_logo_section',
+		'buddy_classic_logo_section',
 		array(
-			'title'       => __( 'Logo', 'buddyboss' ),
+			'title'       => __( 'Logo', 'buddy-classic' ),
 			'priority'    => 30,
 			'description' => 'Upload logo in place of site title and tagline.',
 		)
 	);
 
 		// Logo Upload
-		$wp_customize->add_setting( 'buddyboss_logo' )->transport = 'postMessage';
+		$wp_customize->add_setting( 'buddy_classic_logo' )->transport = 'postMessage';
 		$wp_customize->add_control(
 			new WP_Customize_Image_Control(
 				$wp_customize,
-				'buddyboss_logo',
+				'buddy_classic_logo',
 				array(
-					'label'    => __( 'Logo', 'buddyboss' ),
-					'section'  => 'buddyboss_logo_section',
-					'settings' => 'buddyboss_logo',
+					'label'    => __( 'Logo', 'buddy-classic' ),
+					'section'  => 'buddy_classic_logo_section',
+					'settings' => 'buddy_classic_logo',
 				)
 			)
 		);
@@ -82,9 +82,9 @@ function buddyboss_customize_register( $wp_customize ) {
 	 */
 
 	$wp_customize->add_section(
-		'buddyboss_adminbar_section',
+		'buddy_classic_adminbar_section',
 		array(
-			'title'       => __( 'WordPress Toolbar', 'buddyboss' ),
+			'title'       => __( 'WordPress Toolbar', 'buddy-classic' ),
 			'priority'    => 40,
 			'description' => __( 'Dock a full-width Toolbar to the top of the page, or float it to the right.' ),
 		)
@@ -92,17 +92,17 @@ function buddyboss_customize_register( $wp_customize ) {
 
 		// Toolbar layout
 		$wp_customize->add_setting(
-			'boss_adminbar_layout',
+			'buddy_classic_adminbar_layout',
 			array(
 				'default'           => 'fixed',
-				'sanitize_callback' => 'buddyboss_sanitize_adminbar_dropdown',
+				'sanitize_callback' => 'buddy_classic_sanitize_adminbar_dropdown',
 			)
 		);
 		$wp_customize->add_control(
-			'boss_adminbar_layout',
+			'buddy_classic_adminbar_layout',
 			array(
-				'label'    => __( 'Toolbar Layout', 'buddyboss' ),
-				'section'  => 'buddyboss_adminbar_section',
+				'label'    => __( 'Toolbar Layout', 'buddy-classic' ),
+				'section'  => 'buddy_classic_adminbar_section',
 				'priority' => 1,
 				'type'     => 'select',
 				'choices'  => array(
@@ -121,9 +121,9 @@ function buddyboss_customize_register( $wp_customize ) {
 	 */
 
 	$wp_customize->add_section(
-		'boss_colors_layout_section',
+		'buddy_classic_colors_layout_section',
 		array(
-			'title'       => __( 'Colors &rarr; Layout', 'buddyboss' ),
+			'title'       => __( 'Colors &rarr; Layout', 'buddy-classic' ),
 			'priority'    => 50,
 			'description' => __( 'Select your color scheme. To preview in mobile, just collapse the width of this browser window.' ),
 		)
@@ -131,7 +131,7 @@ function buddyboss_customize_register( $wp_customize ) {
 
 		// Toolbar Background Color
 		$wp_customize->add_setting(
-			'boss_adminbar_bg_color',
+			'buddy_classic_adminbar_bg_color',
 			array(
 				'default'           => '#555',
 				'transport'         => 'postMessage',
@@ -143,11 +143,11 @@ function buddyboss_customize_register( $wp_customize ) {
 		$wp_customize->add_control(
 			new WP_Customize_Color_Control(
 				$wp_customize,
-				'boss_adminbar_bg_color',
+				'buddy_classic_adminbar_bg_color',
 				array(
-					'label'    => __( 'WordPress Toolbar', 'buddyboss' ),
-					'section'  => 'boss_colors_layout_section',
-					'settings' => 'boss_adminbar_bg_color',
+					'label'    => __( 'WordPress Toolbar', 'buddy-classic' ),
+					'section'  => 'buddy_classic_colors_layout_section',
+					'settings' => 'buddy_classic_adminbar_bg_color',
 					'priority' => 1,
 				)
 			)
@@ -155,7 +155,7 @@ function buddyboss_customize_register( $wp_customize ) {
 
 		// Header Background Color
 		$wp_customize->add_setting(
-			'boss_header_bg_color',
+			'buddy_classic_header_bg_color',
 			array(
 				'default'           => '#fff',
 				'transport'         => 'postMessage',
@@ -167,11 +167,11 @@ function buddyboss_customize_register( $wp_customize ) {
 		$wp_customize->add_control(
 			new WP_Customize_Color_Control(
 				$wp_customize,
-				'boss_header_bg_color',
+				'buddy_classic_header_bg_color',
 				array(
-					'label'    => __( 'Header', 'buddyboss' ),
-					'section'  => 'boss_colors_layout_section',
-					'settings' => 'boss_header_bg_color',
+					'label'    => __( 'Header', 'buddy-classic' ),
+					'section'  => 'buddy_classic_colors_layout_section',
+					'settings' => 'buddy_classic_header_bg_color',
 					'priority' => 2,
 				)
 			)
@@ -179,7 +179,7 @@ function buddyboss_customize_register( $wp_customize ) {
 
 		// Navigation Color
 		$wp_customize->add_setting(
-			'boss_navigation_color',
+			'buddy_classic_navigation_color',
 			array(
 				'default'           => '#1db4da',
 				'transport'         => 'postMessage',
@@ -191,11 +191,11 @@ function buddyboss_customize_register( $wp_customize ) {
 		$wp_customize->add_control(
 			new WP_Customize_Color_Control(
 				$wp_customize,
-				'boss_navigation_color',
+				'buddy_classic_navigation_color',
 				array(
-					'label'    => __( 'Navigation', 'buddyboss' ),
-					'section'  => 'boss_colors_layout_section',
-					'settings' => 'boss_navigation_color',
+					'label'    => __( 'Navigation', 'buddy-classic' ),
+					'section'  => 'buddy_classic_colors_layout_section',
+					'settings' => 'buddy_classic_navigation_color',
 					'priority' => 3,
 				)
 			)
@@ -203,7 +203,7 @@ function buddyboss_customize_register( $wp_customize ) {
 
 		// Links & Buttons Color
 		$wp_customize->add_setting(
-			'boss_links_color',
+			'buddy_classic_links_color',
 			array(
 				'default'           => '#1db4da',
 				'transport'         => 'postMessage',
@@ -215,11 +215,11 @@ function buddyboss_customize_register( $wp_customize ) {
 		$wp_customize->add_control(
 			new WP_Customize_Color_Control(
 				$wp_customize,
-				'boss_links_color',
+				'buddy_classic_links_color',
 				array(
-					'label'    => __( 'Links &amp; Buttons', 'buddyboss' ),
-					'section'  => 'boss_colors_layout_section',
-					'settings' => 'boss_links_color',
+					'label'    => __( 'Links &amp; Buttons', 'buddy-classic' ),
+					'section'  => 'buddy_classic_colors_layout_section',
+					'settings' => 'buddy_classic_links_color',
 					'priority' => 4,
 				)
 			)
@@ -227,7 +227,7 @@ function buddyboss_customize_register( $wp_customize ) {
 
 		// Icons & Indicators Color
 		$wp_customize->add_setting(
-			'boss_icon_color',
+			'buddy_classic_icon_color',
 			array(
 				'default'           => '#1db4da',
 				'transport'         => 'postMessage',
@@ -239,11 +239,11 @@ function buddyboss_customize_register( $wp_customize ) {
 		$wp_customize->add_control(
 			new WP_Customize_Color_Control(
 				$wp_customize,
-				'boss_icon_color',
+				'buddy_classic_icon_color',
 				array(
-					'label'    => __( 'Icons & Indicators', 'buddyboss' ),
-					'section'  => 'boss_colors_layout_section',
-					'settings' => 'boss_icon_color',
+					'label'    => __( 'Icons & Indicators', 'buddy-classic' ),
+					'section'  => 'buddy_classic_colors_layout_section',
+					'settings' => 'buddy_classic_icon_color',
 					'priority' => 5,
 				)
 			)
@@ -251,7 +251,7 @@ function buddyboss_customize_register( $wp_customize ) {
 
 		// Body Background Color
 		$wp_customize->add_setting(
-			'boss_body_bg_color',
+			'buddy_classic_body_bg_color',
 			array(
 				'default'           => '#fff',
 				'transport'         => 'postMessage',
@@ -263,11 +263,11 @@ function buddyboss_customize_register( $wp_customize ) {
 		$wp_customize->add_control(
 			new WP_Customize_Color_Control(
 				$wp_customize,
-				'boss_body_bg_color',
+				'buddy_classic_body_bg_color',
 				array(
-					'label'    => __( 'Background (large screens)', 'buddyboss' ),
-					'section'  => 'boss_colors_layout_section',
-					'settings' => 'boss_body_bg_color',
+					'label'    => __( 'Background (large screens)', 'buddy-classic' ),
+					'section'  => 'buddy_classic_colors_layout_section',
+					'settings' => 'buddy_classic_body_bg_color',
 					'priority' => 6,
 				)
 			)
@@ -275,7 +275,7 @@ function buddyboss_customize_register( $wp_customize ) {
 
 		// 1st Footer Background Color
 		$wp_customize->add_setting(
-			'boss_footer_top_bg_color',
+			'buddy_classic_footer_top_bg_color',
 			array(
 				'default'           => '#f5f6f7',
 				'transport'         => 'postMessage',
@@ -287,11 +287,11 @@ function buddyboss_customize_register( $wp_customize ) {
 		$wp_customize->add_control(
 			new WP_Customize_Color_Control(
 				$wp_customize,
-				'boss_footer_top_bg_color',
+				'buddy_classic_footer_top_bg_color',
 				array(
-					'label'    => __( 'Footer #1 (widget area)', 'buddyboss' ),
-					'section'  => 'boss_colors_layout_section',
-					'settings' => 'boss_footer_top_bg_color',
+					'label'    => __( 'Footer #1 (widget area)', 'buddy-classic' ),
+					'section'  => 'buddy_classic_colors_layout_section',
+					'settings' => 'buddy_classic_footer_top_bg_color',
 					'priority' => 7,
 				)
 			)
@@ -299,7 +299,7 @@ function buddyboss_customize_register( $wp_customize ) {
 
 		// 2nd Footer Background Color
 		$wp_customize->add_setting(
-			'boss_footer_bottom_bg_color',
+			'buddy_classic_footer_bottom_bg_color',
 			array(
 				'default'           => '#242424',
 				'transport'         => 'postMessage',
@@ -311,11 +311,11 @@ function buddyboss_customize_register( $wp_customize ) {
 		$wp_customize->add_control(
 			new WP_Customize_Color_Control(
 				$wp_customize,
-				'boss_footer_bottom_bg_color',
+				'buddy_classic_footer_bottom_bg_color',
 				array(
-					'label'    => __( 'Footer #2', 'buddyboss' ),
-					'section'  => 'boss_colors_layout_section',
-					'settings' => 'boss_footer_bottom_bg_color',
+					'label'    => __( 'Footer #2', 'buddy-classic' ),
+					'section'  => 'buddy_classic_colors_layout_section',
+					'settings' => 'buddy_classic_footer_bottom_bg_color',
 					'priority' => 8,
 				)
 			)
@@ -330,9 +330,9 @@ function buddyboss_customize_register( $wp_customize ) {
 	 */
 
 	$wp_customize->add_section(
-		'boss_colors_text_section',
+		'buddy_classic_colors_text_section',
 		array(
-			'title'       => __( 'Colors &rarr; Text', 'buddyboss' ),
+			'title'       => __( 'Colors &rarr; Text', 'buddy-classic' ),
 			'priority'    => 60,
 			'description' => __( 'Text color options. To preview in mobile, just collapse the width of this browser window.' ),
 		)
@@ -340,7 +340,7 @@ function buddyboss_customize_register( $wp_customize ) {
 
 		// Site Title & Tagline Color
 		$wp_customize->add_setting(
-			'boss_site_title_color',
+			'buddy_classic_site_title_color',
 			array(
 				'default'           => '#666',
 				'transport'         => 'postMessage',
@@ -352,11 +352,11 @@ function buddyboss_customize_register( $wp_customize ) {
 		$wp_customize->add_control(
 			new WP_Customize_Color_Control(
 				$wp_customize,
-				'boss_site_title_color',
+				'buddy_classic_site_title_color',
 				array(
-					'label'    => __( 'Site Title &amp; Tagline', 'buddyboss' ),
-					'section'  => 'boss_colors_text_section',
-					'settings' => 'boss_site_title_color',
+					'label'    => __( 'Site Title &amp; Tagline', 'buddy-classic' ),
+					'section'  => 'buddy_classic_colors_text_section',
+					'settings' => 'buddy_classic_site_title_color',
 					'priority' => 1,
 				)
 			)
@@ -364,7 +364,7 @@ function buddyboss_customize_register( $wp_customize ) {
 
 		// Slideshow Text Color
 		$wp_customize->add_setting(
-			'boss_slideshow_font_color',
+			'buddy_classic_slideshow_font_color',
 			array(
 				'default'           => '#fff',
 				'transport'         => 'postMessage',
@@ -376,11 +376,11 @@ function buddyboss_customize_register( $wp_customize ) {
 		$wp_customize->add_control(
 			new WP_Customize_Color_Control(
 				$wp_customize,
-				'boss_slideshow_font_color',
+				'buddy_classic_slideshow_font_color',
 				array(
-					'label'    => __( 'Slide Titles', 'buddyboss' ),
-					'section'  => 'boss_colors_text_section',
-					'settings' => 'boss_slideshow_font_color',
+					'label'    => __( 'Slide Titles', 'buddy-classic' ),
+					'section'  => 'buddy_classic_colors_text_section',
+					'settings' => 'buddy_classic_slideshow_font_color',
 					'priority' => 2,
 				)
 			)
@@ -389,7 +389,7 @@ function buddyboss_customize_register( $wp_customize ) {
 		// Heading Text Color
 
 		$wp_customize->add_setting(
-			'boss_heading_font_color',
+			'buddy_classic_heading_font_color',
 			array(
 				'default'           => '#555',
 				'transport'         => 'postMessage',
@@ -401,11 +401,11 @@ function buddyboss_customize_register( $wp_customize ) {
 		$wp_customize->add_control(
 			new WP_Customize_Color_Control(
 				$wp_customize,
-				'boss_heading_font_color',
+				'buddy_classic_heading_font_color',
 				array(
-					'label'    => __( 'Headings', 'buddyboss' ),
-					'section'  => 'boss_colors_text_section',
-					'settings' => 'boss_heading_font_color',
+					'label'    => __( 'Headings', 'buddy-classic' ),
+					'section'  => 'buddy_classic_colors_text_section',
+					'settings' => 'buddy_classic_heading_font_color',
 					'priority' => 3,
 				)
 			)
@@ -413,7 +413,7 @@ function buddyboss_customize_register( $wp_customize ) {
 
 		// Body Text Color
 		$wp_customize->add_setting(
-			'boss_body_font_color',
+			'buddy_classic_body_font_color',
 			array(
 				'default'           => '#333',
 				'transport'         => 'postMessage',
@@ -425,11 +425,11 @@ function buddyboss_customize_register( $wp_customize ) {
 		$wp_customize->add_control(
 			new WP_Customize_Color_Control(
 				$wp_customize,
-				'boss_body_font_color',
+				'buddy_classic_body_font_color',
 				array(
-					'label'    => __( 'Body Content', 'buddyboss' ),
-					'section'  => 'boss_colors_text_section',
-					'settings' => 'boss_body_font_color',
+					'label'    => __( 'Body Content', 'buddy-classic' ),
+					'section'  => 'buddy_classic_colors_text_section',
+					'settings' => 'buddy_classic_body_font_color',
 					'priority' => 4,
 				)
 			)
@@ -444,9 +444,9 @@ function buddyboss_customize_register( $wp_customize ) {
 	 */
 
 	$wp_customize->add_section(
-		'buddyboss_body_font_section',
+		'buddy_classic_body_font_section',
 		array(
-			'title'       => __( 'Typography', 'buddyboss' ),
+			'title'       => __( 'Typography', 'buddy-classic' ),
 			'priority'    => 70,
 			'description' => __( 'Select your desired fonts.' ),
 		)
@@ -454,81 +454,81 @@ function buddyboss_customize_register( $wp_customize ) {
 
 		// Site Title Font
 		$wp_customize->add_setting(
-			'boss_site_title_font_family',
+			'buddy_classic_site_title_font_family',
 			array(
 				'default'           => 'helvetica',
 				'transport'         => 'postMessage',
-				'sanitize_callback' => 'buddyboss_sanitize_font_dropdown',
+				'sanitize_callback' => 'buddy_classic_sanitize_font_dropdown',
 			)
 		);
 		$wp_customize->add_control(
-			'boss_site_title_font_family',
+			'buddy_classic_site_title_font_family',
 			array(
-				'label'    => __( 'Site Title', 'buddyboss' ),
-				'section'  => 'buddyboss_body_font_section',
+				'label'    => __( 'Site Title', 'buddy-classic' ),
+				'section'  => 'buddy_classic_body_font_section',
 				'priority' => 1,
 				'type'     => 'select',
-				'choices'  => buddyboss_customizer_default_fonts(),
+				'choices'  => buddy_classic_customizer_default_fonts(),
 			)
 		);
 
 		// Slideshow Title Font
 		$wp_customize->add_setting(
-			'boss_slideshow_font_family',
+			'buddy_classic_slideshow_font_family',
 			array(
 				'default'           => 'helvetica',
 				'transport'         => 'postMessage',
-				'sanitize_callback' => 'buddyboss_sanitize_font_dropdown',
+				'sanitize_callback' => 'buddy_classic_sanitize_font_dropdown',
 			)
 		);
 		$wp_customize->add_control(
-			'boss_slideshow_font_family',
+			'buddy_classic_slideshow_font_family',
 			array(
-				'label'    => __( 'Slide Titles', 'buddyboss' ),
-				'section'  => 'buddyboss_body_font_section',
+				'label'    => __( 'Slide Titles', 'buddy-classic' ),
+				'section'  => 'buddy_classic_body_font_section',
 				'priority' => 2,
 				'type'     => 'select',
-				'choices'  => buddyboss_customizer_default_fonts(),
+				'choices'  => buddy_classic_customizer_default_fonts(),
 			)
 		);
 
 		// Heading Font
 		$wp_customize->add_setting(
-			'boss_heading_font_family',
+			'buddy_classic_heading_font_family',
 			array(
 				'default'           => 'opensans',
 				'transport'         => 'postMessage',
-				'sanitize_callback' => 'buddyboss_sanitize_font_dropdown',
+				'sanitize_callback' => 'buddy_classic_sanitize_font_dropdown',
 			)
 		);
 		$wp_customize->add_control(
-			'boss_heading_font_family',
+			'buddy_classic_heading_font_family',
 			array(
-				'label'    => __( 'Headings', 'buddyboss' ),
-				'section'  => 'buddyboss_body_font_section',
+				'label'    => __( 'Headings', 'buddy-classic' ),
+				'section'  => 'buddy_classic_body_font_section',
 				'priority' => 3,
 				'type'     => 'select',
-				'choices'  => buddyboss_customizer_default_fonts(),
+				'choices'  => buddy_classic_customizer_default_fonts(),
 			)
 		);
 
 		// Body Font
 		$wp_customize->add_setting(
-			'boss_body_font_family',
+			'buddy_classic_body_font_family',
 			array(
 				'default'           => 'opensans',
 				'transport'         => 'postMessage',
-				'sanitize_callback' => 'buddyboss_sanitize_font_dropdown',
+				'sanitize_callback' => 'buddy_classic_sanitize_font_dropdown',
 			)
 		);
 		$wp_customize->add_control(
-			'boss_body_font_family',
+			'buddy_classic_body_font_family',
 			array(
-				'label'    => __( 'Body Content', 'buddyboss' ),
-				'section'  => 'buddyboss_body_font_section',
+				'label'    => __( 'Body Content', 'buddy-classic' ),
+				'section'  => 'buddy_classic_body_font_section',
 				'priority' => 4,
 				'type'     => 'select',
-				'choices'  => buddyboss_customizer_default_fonts(),
+				'choices'  => buddy_classic_customizer_default_fonts(),
 			)
 		);
 
@@ -541,9 +541,9 @@ function buddyboss_customize_register( $wp_customize ) {
 	 */
 
 	$wp_customize->add_section(
-		'buddyboss_social_section',
+		'buddy_classic_social_section',
 		array(
-			'title'       => __( 'Social Media Links', 'buddyboss' ),
+			'title'       => __( 'Social Media Links', 'buddy-classic' ),
 			'priority'    => 80,
 			'description' => __( 'Social media links will display in the footer after you click Save &amp; Publish.' ),
 		)
@@ -551,17 +551,17 @@ function buddyboss_customize_register( $wp_customize ) {
 
 		// Facebook
 		$wp_customize->add_setting(
-			'boss_link_facebook',
+			'buddy_classic_link_facebook',
 			array(
 				'default'           => '',
-				'sanitize_callback' => 'buddyboss_sanitize_text',
+				'sanitize_callback' => 'buddy_classic_sanitize_text',
 			)
 		);
 		$wp_customize->add_control(
-			'boss_link_facebook',
+			'buddy_classic_link_facebook',
 			array(
-				'label'    => __( 'Facebook', 'buddyboss' ),
-				'section'  => 'buddyboss_social_section',
+				'label'    => __( 'Facebook', 'buddy-classic' ),
+				'section'  => 'buddy_classic_social_section',
 				'type'     => 'text',
 				'priority' => 1,
 			)
@@ -569,17 +569,17 @@ function buddyboss_customize_register( $wp_customize ) {
 
 		// Twitter
 		$wp_customize->add_setting(
-			'boss_link_twitter',
+			'buddy_classic_link_twitter',
 			array(
 				'default'           => '',
-				'sanitize_callback' => 'buddyboss_sanitize_text',
+				'sanitize_callback' => 'buddy_classic_sanitize_text',
 			)
 		);
 		$wp_customize->add_control(
-			'boss_link_twitter',
+			'buddy_classic_link_twitter',
 			array(
-				'label'    => __( 'Twitter', 'buddyboss' ),
-				'section'  => 'buddyboss_social_section',
+				'label'    => __( 'Twitter', 'buddy-classic' ),
+				'section'  => 'buddy_classic_social_section',
 				'type'     => 'text',
 				'priority' => 2,
 			)
@@ -587,17 +587,17 @@ function buddyboss_customize_register( $wp_customize ) {
 
 		// LinkedIn
 		$wp_customize->add_setting(
-			'boss_link_linkedin',
+			'buddy_classic_link_linkedin',
 			array(
 				'default'           => '',
-				'sanitize_callback' => 'buddyboss_sanitize_text',
+				'sanitize_callback' => 'buddy_classic_sanitize_text',
 			)
 		);
 		$wp_customize->add_control(
-			'boss_link_linkedin',
+			'buddy_classic_link_linkedin',
 			array(
-				'label'    => __( 'LinkedIn', 'buddyboss' ),
-				'section'  => 'buddyboss_social_section',
+				'label'    => __( 'LinkedIn', 'buddy-classic' ),
+				'section'  => 'buddy_classic_social_section',
 				'type'     => 'text',
 				'priority' => 3,
 			)
@@ -605,17 +605,17 @@ function buddyboss_customize_register( $wp_customize ) {
 
 		// Google+
 		$wp_customize->add_setting(
-			'boss_link_googleplus',
+			'buddy_classic_link_googleplus',
 			array(
 				'default'           => '',
-				'sanitize_callback' => 'buddyboss_sanitize_text',
+				'sanitize_callback' => 'buddy_classic_sanitize_text',
 			)
 		);
 		$wp_customize->add_control(
-			'boss_link_googleplus',
+			'buddy_classic_link_googleplus',
 			array(
-				'label'    => __( 'Google+', 'buddyboss' ),
-				'section'  => 'buddyboss_social_section',
+				'label'    => __( 'Google+', 'buddy-classic' ),
+				'section'  => 'buddy_classic_social_section',
 				'type'     => 'text',
 				'priority' => 4,
 			)
@@ -623,17 +623,17 @@ function buddyboss_customize_register( $wp_customize ) {
 
 		// Youtube
 		$wp_customize->add_setting(
-			'boss_link_youtube',
+			'buddy_classic_link_youtube',
 			array(
 				'default'           => '',
-				'sanitize_callback' => 'buddyboss_sanitize_text',
+				'sanitize_callback' => 'buddy_classic_sanitize_text',
 			)
 		);
 		$wp_customize->add_control(
-			'boss_link_youtube',
+			'buddy_classic_link_youtube',
 			array(
-				'label'    => __( 'Youtube', 'buddyboss' ),
-				'section'  => 'buddyboss_social_section',
+				'label'    => __( 'Youtube', 'buddy-classic' ),
+				'section'  => 'buddy_classic_social_section',
 				'type'     => 'text',
 				'priority' => 5,
 			)
@@ -641,17 +641,17 @@ function buddyboss_customize_register( $wp_customize ) {
 
 		// Instagram
 		$wp_customize->add_setting(
-			'boss_link_instagram',
+			'buddy_classic_link_instagram',
 			array(
 				'default'           => '',
-				'sanitize_callback' => 'buddyboss_sanitize_text',
+				'sanitize_callback' => 'buddy_classic_sanitize_text',
 			)
 		);
 		$wp_customize->add_control(
-			'boss_link_instagram',
+			'buddy_classic_link_instagram',
 			array(
-				'label'    => __( 'Instagram', 'buddyboss' ),
-				'section'  => 'buddyboss_social_section',
+				'label'    => __( 'Instagram', 'buddy-classic' ),
+				'section'  => 'buddy_classic_social_section',
 				'type'     => 'text',
 				'priority' => 6,
 			)
@@ -659,17 +659,17 @@ function buddyboss_customize_register( $wp_customize ) {
 
 		// Pinterest
 		$wp_customize->add_setting(
-			'boss_link_pinterest',
+			'buddy_classic_link_pinterest',
 			array(
 				'default'           => '',
-				'sanitize_callback' => 'buddyboss_sanitize_text',
+				'sanitize_callback' => 'buddy_classic_sanitize_text',
 			)
 		);
 		$wp_customize->add_control(
-			'boss_link_pinterest',
+			'buddy_classic_link_pinterest',
 			array(
-				'label'    => __( 'Pinterest', 'buddyboss' ),
-				'section'  => 'buddyboss_social_section',
+				'label'    => __( 'Pinterest', 'buddy-classic' ),
+				'section'  => 'buddy_classic_social_section',
 				'type'     => 'text',
 				'priority' => 7,
 			)
@@ -677,24 +677,24 @@ function buddyboss_customize_register( $wp_customize ) {
 
 		// Email Address
 		$wp_customize->add_setting(
-			'boss_link_email',
+			'buddy_classic_link_email',
 			array(
 				'default'           => '',
-				'sanitize_callback' => 'buddyboss_sanitize_text',
+				'sanitize_callback' => 'buddy_classic_sanitize_text',
 			)
 		);
 		$wp_customize->add_control(
-			'boss_link_email',
+			'buddy_classic_link_email',
 			array(
-				'label'    => __( 'Email Address', 'buddyboss' ),
-				'section'  => 'buddyboss_social_section',
+				'label'    => __( 'Email Address', 'buddy-classic' ),
+				'section'  => 'buddy_classic_social_section',
 				'type'     => 'text',
 				'priority' => 8,
 			)
 		);
 } // End Of BuddyBoss Customizer Function
 
-add_action( 'customize_register', 'buddyboss_customize_register' );
+add_action( 'customize_register', 'buddy_classic_customize_register' );
 
 
 /*************************************************************
@@ -706,7 +706,7 @@ add_action( 'customize_register', 'buddyboss_customize_register' );
  *
  * @since  BuddyBoss 3.1
  */
-function buddyboss_customizer_default_fonts() {
+function buddy_classic_customizer_default_fonts() {
 	// Websafe font reference: http://www.w3schools.com/cssref/css_websafe_fonts.asp
 	return array(
 		'opensans'  => 'Open Sans',
@@ -731,8 +731,8 @@ function buddyboss_customizer_default_fonts() {
  *
  * @since  BuddyBoss 3.1
  */
-function buddyboss_sanitize_font_dropdown( $input ) {
-	$valid = buddyboss_customizer_default_fonts();
+function buddy_classic_sanitize_font_dropdown( $input ) {
+	$valid = buddy_classic_customizer_default_fonts();
 
 	if ( array_key_exists( $input, $valid ) ) {
 		return $input;
@@ -749,8 +749,8 @@ function buddyboss_sanitize_font_dropdown( $input ) {
  *
  * @since  BuddyBoss 3.1
  */
-function buddyboss_get_fontstack( $fontkey ) {
-	$fonts = buddyboss_customizer_default_fonts();
+function buddy_classic_get_fontstack( $fontkey ) {
+	$fonts = buddy_classic_customizer_default_fonts();
 	$key   = get_theme_mod( $fontkey );
 
 	if ( ! empty( $key ) && ! empty( $fonts[ $key ] ) ) {
@@ -765,7 +765,7 @@ function buddyboss_get_fontstack( $fontkey ) {
  *
  * @since  BuddyBoss 3.1
  */
-function buddyboss_sanitize_text( $input ) {
+function buddy_classic_sanitize_text( $input ) {
 	return wp_kses_post( force_balance_tags( $input ) );
 }
 
@@ -778,7 +778,7 @@ function buddyboss_sanitize_text( $input ) {
  *
  * @since  BuddyBoss 3.1.1
  */
-function buddyboss_sanitize_adminbar_dropdown( $input ) {
+function buddy_classic_sanitize_adminbar_dropdown( $input ) {
 	$valid = array(
 		'fixed'    => 'Full Width',
 		'floating' => 'Float Right',
@@ -797,19 +797,19 @@ function buddyboss_sanitize_adminbar_dropdown( $input ) {
  */
 
 // Custom CSS For Customizer
-function buddyboss_customizer_css() {
+function buddy_classic_customizer_css() {
 	?>
 
 	<style type="text/css">
 
 		/* Header Background color */
 		.site-header {
-			background-color: <?php echo esc_attr( get_option( 'boss_header_bg_color' ) ); ?>;
+			background-color: <?php echo esc_attr( get_option( 'buddy_classic_header_bg_color' ) ); ?>;
 		}
 	
 		/* Links & Buttons color */
 		a {
-			color: <?php echo esc_attr( get_option( 'boss_links_color' ) ); ?>;
+			color: <?php echo esc_attr( get_option( 'buddy_classic_links_color' ) ); ?>;
 		}
 		button,
 		input[type="submit"],
@@ -825,25 +825,25 @@ function buddyboss_customizer_css() {
 		.entry-header .entry-title a.button,
 		a.bp-title-button,
 		#buddypress div.activity-comments form input[disabled] {
-			background-color: <?php echo esc_attr( get_option( 'boss_links_color' ) ); ?>;
+			background-color: <?php echo esc_attr( get_option( 'buddy_classic_links_color' ) ); ?>;
 		}
 
 		/* Heading Text color */
 		h1, h2, h3, h4, h5, h6 {
-			color: <?php echo esc_attr( get_option( 'boss_heading_font_color' ) ); ?>;
+			color: <?php echo esc_attr( get_option( 'buddy_classic_heading_font_color' ) ); ?>;
 		}
 
 		/* Site Title & Tagline color */
 		.site-header h1.site-title,
 		.site-header h1.site-title a,
 		.site-header p.site-description {
-			color: <?php echo esc_attr( get_option( 'boss_site_title_color' ) ); ?>;
+			color: <?php echo esc_attr( get_option( 'buddy_classic_site_title_color' ) ); ?>;
 		}
 
 		/* Slideshow Text color */
 		#fwslider .title,
 		#fwslider .description {
-			color: <?php echo esc_attr( get_option( 'boss_slideshow_font_color' ) ); ?>;
+			color: <?php echo esc_attr( get_option( 'buddy_classic_slideshow_font_color' ) ); ?>;
 		}
 
 		/* Icons & Indicators color */
@@ -851,49 +851,49 @@ function buddyboss_customizer_css() {
 		#fwslider .readmore a,
 		.pagination .current,
 		.bbp-pagination-links span {
-			background-color: <?php echo esc_attr( get_option( 'boss_icon_color' ) ); ?>;
+			background-color: <?php echo esc_attr( get_option( 'buddy_classic_icon_color' ) ); ?>;
 		}
 		.bbp-topics-front ul.super-sticky div.bbp-topic-title-content:before,
 		.bbp-topics ul.super-sticky div.bbp-topic-title-content:before,
 		.bbp-topics ul.sticky div.bbp-topic-title-content:before,
 		.bbp-forum-content ul.sticky:before {
-			color: <?php echo esc_attr( get_option( 'boss_icon_color' ) ); ?>;
+			color: <?php echo esc_attr( get_option( 'buddy_classic_icon_color' ) ); ?>;
 		}		
 
 		/* 1st Footer Background Color */
 		div.footer-inner-top {
-			background-color: <?php echo esc_attr( get_option( 'boss_footer_top_bg_color' ) ); ?>;
+			background-color: <?php echo esc_attr( get_option( 'buddy_classic_footer_top_bg_color' ) ); ?>;
 		}
 
 		/* 2nd Footer Background Color */
 		div.footer-inner-bottom {
-			background-color: <?php echo esc_attr( get_option( 'boss_footer_bottom_bg_color' ) ); ?>;
+			background-color: <?php echo esc_attr( get_option( 'buddy_classic_footer_bottom_bg_color' ) ); ?>;
 		}
 
 		/* Body Text color */
 		body {
-			color: <?php echo esc_attr( get_option( 'boss_body_font_color' ) ); ?>;
+			color: <?php echo esc_attr( get_option( 'buddy_classic_body_font_color' ) ); ?>;
 		}
 
 		/* Fonts */
 		body {
-			font-family: <?php echo buddyboss_get_fontstack( 'boss_body_font_family' ); ?>;
+			font-family: <?php echo buddy_classic_get_fontstack( 'buddy_classic_body_font_family' ); ?>;
 		}
 		h1, h2, h3, h4, h5, h6 {
-			font-family: <?php echo buddyboss_get_fontstack( 'boss_heading_font_family' ); ?>;
+			font-family: <?php echo buddy_classic_get_fontstack( 'buddy_classic_heading_font_family' ); ?>;
 		}
 		.site-header h1.site-title {
-			font-family: <?php echo buddyboss_get_fontstack( 'boss_site_title_font_family' ); ?>;
+			font-family: <?php echo buddy_classic_get_fontstack( 'buddy_classic_site_title_font_family' ); ?>;
 		}
 		#fwslider .slide .title {
-			font-family: <?php echo buddyboss_get_fontstack( 'boss_slideshow_font_family' ); ?>;
+			font-family: <?php echo buddy_classic_get_fontstack( 'buddy_classic_slideshow_font_family' ); ?>;
 		}
 
 		@media screen and (max-width: 720px) {
 			
 			/* Navigation color */
 			#main-wrap #mobile-header {
-				background-color: <?php echo esc_attr( get_option( 'boss_navigation_color' ) ); ?>;
+				background-color: <?php echo esc_attr( get_option( 'buddy_classic_navigation_color' ) ); ?>;
 			}
 			/* Icons & Indicators color */
 			#buddypress div.item-list-tabs ul li.current,
@@ -904,7 +904,7 @@ function buddyboss_customizer_css() {
 			#buddypress #mobile-item-nav ul li.current,
 			#buddypress #mobile-item-nav ul li.selected,
 			#buddypress .activity-list li.load-more a {
-				background-color: <?php echo esc_attr( get_option( 'boss_icon_color' ) ); ?>;
+				background-color: <?php echo esc_attr( get_option( 'buddy_classic_icon_color' ) ); ?>;
 			}
 		}
 		@media screen and (min-width: 721px) {
@@ -914,13 +914,13 @@ function buddyboss_customizer_css() {
 			#wpadminbar .ab-top-menu,
 			#wpadminbar .ab-top-secondary,
 			#wpadminbar .menupop .ab-sub-wrapper {
-				background-color: <?php echo esc_attr( get_option( 'boss_adminbar_bg_color' ) ); ?>;
+				background-color: <?php echo esc_attr( get_option( 'buddy_classic_adminbar_bg_color' ) ); ?>;
 			}
 			
 			/* Navigation color */
 			.main-navigation,
 			.main-navigation ul.nav-menu {
-				background-color: <?php echo esc_attr( get_option( 'boss_navigation_color' ) ); ?>;
+				background-color: <?php echo esc_attr( get_option( 'buddy_classic_navigation_color' ) ); ?>;
 			}
 
 			/* Icons & Indicators color */
@@ -928,15 +928,15 @@ function buddyboss_customizer_css() {
 			#buddypress .dir-form div.item-list-tabs ul li a span,
 			.bp-legacy div#item-body div.item-list-tabs ul li a span,
 			#buddypress div#item-nav .item-list-tabs ul li a span {
-				background-color: <?php echo esc_attr( get_option( 'boss_icon_color' ) ); ?>;
+				background-color: <?php echo esc_attr( get_option( 'buddy_classic_icon_color' ) ); ?>;
 			}
 			#whats-new-pic {
-				color: <?php echo esc_attr( get_option( 'boss_icon_color' ) ); ?>;
+				color: <?php echo esc_attr( get_option( 'buddy_classic_icon_color' ) ); ?>;
 			}
 
 			/* Body Background color */
 			body #main-wrap {
-				background-color: <?php echo esc_attr( get_option( 'boss_body_bg_color' ) ); ?>;
+				background-color: <?php echo esc_attr( get_option( 'buddy_classic_body_bg_color' ) ); ?>;
 			}
 		}
 	</style>
@@ -944,6 +944,6 @@ function buddyboss_customizer_css() {
 	<?php
 } // End BuddyBoss Customizer CSS
 
-add_action( 'wp_head', 'buddyboss_customizer_css' );
+add_action( 'wp_head', 'buddy_classic_customizer_css' );
 
 ?>

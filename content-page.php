@@ -3,7 +3,7 @@
  * The template used for displaying page content in page.php
  *
  * @package WordPress
- * @subpackage BuddyBoss
+ * @subpackage Buddy_Classic
  * @since BuddyBoss 3.0
  */
 ?>
@@ -18,14 +18,14 @@
 			<?php the_content(); ?>
 			<?php wp_link_pages(
 				array(
-					'before' => '<div class="page-links">' . __( 'Pages:', 'buddyboss' ),
+					'before' => '<div class="page-links">' . __( 'Pages:', 'buddy-classic' ),
 					'after'  => '</div>',
 				)
 			); ?>
 		</div><!-- .entry-content -->
 
 		<footer class="entry-meta">
-			<?php edit_post_link( __( 'Edit', 'buddyboss' ), '<span class="edit-link">', '</span>' ); ?>
+			<?php edit_post_link( __( 'Edit', 'buddy-classic' ), '<span class="edit-link">', '</span>' ); ?>
 		</footer><!-- .entry-meta -->
 
 	</article><!-- #post -->

@@ -10,7 +10,7 @@
  * Learn more: http://codex.wordpress.org/Template_Hierarchy
  *
  * @package WordPress
- * @subpackage BuddyBoss
+ * @subpackage Buddy_Classic
  * @since BuddyBoss 3.0
  */
 
@@ -54,7 +54,7 @@ endif; ?>
 			<?php endwhile; ?>
 
 			<div class="pagination-below">
-				<?php buddyboss_pagination(); ?>
+				<?php buddy_classic_pagination(); ?>
 			</div>
 
 		<?php else : ?>
@@ -65,22 +65,22 @@ endif; ?>
 				// Show a different message to a logged-in user who can add posts.
 				?>
 				<header class="entry-header">
-					<h1 class="entry-title"><?php _e( 'No posts to display', 'buddyboss' ); ?></h1>
+					<h1 class="entry-title"><?php _e( 'No posts to display', 'buddy-classic' ); ?></h1>
 				</header>
 
 				<div class="entry-content">
-					<p><?php printf( __( 'Ready to publish your first post? <a href="%s">Get started here</a>.', 'buddyboss' ), admin_url( 'post-new.php' ) ); ?></p>
+					<p><?php printf( __( 'Ready to publish your first post? <a href="%s">Get started here</a>.', 'buddy-classic' ), admin_url( 'post-new.php' ) ); ?></p>
 				</div><!-- .entry-content -->
 
 			<?php else :
 				// Show the default message to everyone else.
 				?>
 				<header class="entry-header">
-					<h1 class="entry-title"><?php _e( 'Nothing Found', 'buddyboss' ); ?></h1>
+					<h1 class="entry-title"><?php _e( 'Nothing Found', 'buddy-classic' ); ?></h1>
 				</header>
 
 				<div class="entry-content">
-					<p><?php _e( 'Apologies, but no results were found. Perhaps searching will help find a related post.', 'buddyboss' ); ?></p>
+					<p><?php _e( 'Apologies, but no results were found. Perhaps searching will help find a related post.', 'buddy-classic' ); ?></p>
 					<?php get_search_form(); ?>
 				</div><!-- .entry-content -->
 			<?php endif; // end current_user_can() check ?>

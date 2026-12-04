@@ -4,14 +4,14 @@
  * Slides post type is registered at /inc/slides/slides-loader.php
  *
  * @package WordPress
- * @subpackage BuddyBoss
+ * @subpackage Buddy_Classic
  * @since BuddyBoss 3.1
  */
 ?>	
 
 <?php
-$queryObject = new WP_Query( 'post_type=buddyboss_slides&posts_per_page=-1' );
-// Check if we have posts from buddyboss_slides post type
+$queryObject = new WP_Query( 'post_type=buddy_classic_slides&posts_per_page=-1' );
+// Check if we have posts from buddy_classic_slides post type
 if ( $queryObject->have_posts() ) {
 	?>
 
@@ -36,7 +36,7 @@ if ( $queryObject->have_posts() ) {
 			
 				<div class="slide"> 
 									   
-					<?php the_post_thumbnail( 'buddyboss_slides' ); ?>
+					<?php the_post_thumbnail( 'buddy_classic_slides' ); ?>
 
 					<div class="slide_content">
 						<div class="slide_content_wrap">

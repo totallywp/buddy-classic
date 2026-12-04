@@ -3,7 +3,7 @@
  * The template for displaying WordPress pages.
  *
  * @package WordPress
- * @subpackage BuddyBoss
+ * @subpackage Buddy_Classic
  * @since BuddyBoss 3.0
  */
 get_header(); ?>

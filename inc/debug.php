@@ -11,7 +11,7 @@
  * @param  boolean $echo  Print the current template
  * @return string         Current template
  */
-function get_current_template( $echo = false ) {
+function buddy_classic_get_current_template( $echo = false ) {
 	if ( ! isset( $GLOBALS['current_theme_template'] ) ) {
 		return false;
 	}
@@ -26,19 +26,19 @@ function get_current_template( $echo = false ) {
 /**
  * Store the template file that will be called
  */
-function var_template_include( $t ) {
+function buddy_classic_var_template_include( $t ) {
 	$GLOBALS['current_theme_template'] = basename( $t );
 
 	return $t;
 }
-add_filter( 'template_include', 'var_template_include', 1000 );
+add_filter( 'template_include', 'buddy_classic_var_template_include', 1000 );
 
 /**
  * Lists all hooked functions
  *
  * @param  string $tag Will list only functions specific to this tag
  */
-function list_hooked_functions( $tag = false ) {
+function buddy_classic_list_hooked_functions( $tag = false ) {
 	global $wp_filter;
 
 	if ( $tag ) {
@@ -78,48 +78,48 @@ function list_hooked_functions( $tag = false ) {
 /**
  * Add to debug log
  */
-function buddyboss_log( $msg ) {
-	if ( ! BUDDYBOSS_DEBUG ) {
+function buddy_classic_log( $msg ) {
+	if ( ! BUDDY_CLASSIC_DEBUG ) {
 		return false;
 	}
 
-	global $buddyboss_debug_log;
+	global $buddy_classic_debug_log;
 
-	$buddyboss_debug_log .= ' <li> <pre>' . print_r( $msg, true ) . '</pre> </li>';
+	$buddy_classic_debug_log .= ' <li> <pre>' . print_r( $msg, true ) . '</pre> </li>';
 }
 
 /**
  * Prints the debug log
  */
-function buddyboss_dump_log() {
-	if ( ! BUDDYBOSS_DEBUG ) {
+function buddy_classic_dump_log() {
+	if ( ! BUDDY_CLASSIC_DEBUG ) {
 		return false;
 	}
 
 	return;
 
-	global $buddyboss_debug_log;
+	global $buddy_classic_debug_log;
 
 	?>
 	<style type="text/css">
-	.buddyboss_debug {
+	.buddy_classic_debug {
 	clear: both;
 	font: 16px Consolas, monospace;
 	padding: 20px;
 	background: #101011;
 	color: #f9f9ff;
 	}
-	.buddyboss_debug ul {
+	.buddy_classic_debug ul {
 	list-style: none;
 	}
-	.buddyboss_debug li {
+	.buddy_classic_debug li {
 	margin: 6px 0;
 	}
 	</style>
-	<div class="clearfix buddyboss_debug">
+	<div class="clearfix buddy_classic_debug">
 	<h2>DEBUG LOG</h2>
 	<pre><code>
-		<ul><?php echo $buddyboss_debug_log?></ul>
+		<ul><?php echo $buddy_classic_debug_log?></ul>
 	</code></pre>
 	</div>
 	<?php
@@ -130,14 +130,14 @@ function buddyboss_dump_log() {
  *
  * @return boolean
  */
-function buddyboss_is_dev() {
+function buddy_classic_is_dev() {
 	return (bool) stristr( home_url(), 'buddyboss.comd' );
 }
 
 /**
  * Force all user meta last activity to be updated
  */
-function buddyboss_update_all_user_meta() {
+function buddy_classic_update_all_user_meta() {
 	global $wpdb;
 
 	// Get all users

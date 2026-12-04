@@ -8,7 +8,7 @@
  * anything you'd like -- followed by front-page-only widgets in one or two columns.
  *
  * @package WordPress
- * @subpackage BuddyBoss
+ * @subpackage Buddy_Classic
  * @since BuddyBoss 3.0
  */
 

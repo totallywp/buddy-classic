@@ -7,10 +7,10 @@
  * each activity.
  *
  * @package BuddyPress
- * @subpackage buddyboss
+ * @subpackage Buddy_Classic
  */
 
-if ( BUDDYBOSS_WALL_ENABLED ) :
+if ( BUDDY_CLASSIC_WALL_ENABLED ) :
 
 	// If the BuddyBoss wall is enabled, we need the custom entry-wall.php
 	locate_template( array( 'buddypress/activity/entry-wall.php' ), true, false );

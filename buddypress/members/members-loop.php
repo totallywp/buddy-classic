@@ -111,7 +111,7 @@
 <?php else : ?>
 
 	<div id="message" class="info">
-		<p><?php _e( 'Sorry, no members were found.', 'buddyboss' ); ?></p>
+		<p><?php _e( 'Sorry, no members were found.', 'buddy-classic' ); ?></p>
 	</div>
 
 <?php endif; ?>

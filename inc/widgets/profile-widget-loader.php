@@ -1,7 +1,7 @@
 <?php
 /**
  * @package WordPress
- * @subpackage BuddyBoss
+ * @subpackage Buddy_Classic
  * @since 3.0
  */
 
@@ -10,14 +10,14 @@
  * BuddyPress must be activated for the widget to appear.
  */
 
-class BuddyBossLoginWidget extends WP_Widget {
+class Buddy_Classic_Login_Widget extends WP_Widget {
 
 	function __construct() {
 		$widget_ops = array(
 			'classname'   => 'buddyboss-login-widget',
 			'description' => 'Displays BuddyPress login and profile info.',
 		);
-		parent::__construct( 'BuddyBossLoginWidget', '(BuddyBoss) Profile Login Widget', $widget_ops );
+		parent::__construct( 'buddy_classic_login_widget', '(Buddy Classic) Profile Login Widget', $widget_ops );
 	}
 
 	function form( $instance ) {
@@ -62,7 +62,7 @@ class BuddyBossLoginWidget extends WP_Widget {
 					echo "<ul class='sidebarme-quicklinks'>";
 					echo "<li class='sidebarme-username'>" . bp_core_get_userlink( bp_loggedin_user_id() ) . '</li>';
 					echo "<li class='sidebarme-profile'>";
-						echo "<a href='" . bp_loggedin_user_domain() . "profile/edit'>" . __( 'Edit Profile', 'buddyboss' ) . '</a>';
+						echo "<a href='" . bp_loggedin_user_domain() . "profile/edit'>" . __( 'Edit Profile', 'buddy-classic' ) . '</a>';
 						echo ' &middot; ';
 						echo wp_loginout( $redirect );
 					echo '</li>';
@@ -73,7 +73,7 @@ class BuddyBossLoginWidget extends WP_Widget {
 			else :
 
 				echo "<form name='login-form' id='sidebar-login-form' class='standard-form' action='" . site_url( 'wp-login.php', 'login_post' ) . "' method='post'>";
-				echo '<label>' . __( 'Username', 'buddyboss' ) . '</label>';
+				echo '<label>' . __( 'Username', 'buddy-classic' ) . '</label>';
 				$return .= "<input type='text' name='log' id='sidebar-user-login' class='input' value='";
 				if ( isset( $user_login ) ) {
 					$return .= esc_attr( stripslashes( $user_login ) );
@@ -81,16 +81,16 @@ class BuddyBossLoginWidget extends WP_Widget {
 				$return .= "'tabindex='97' />";
 				echo $return;
 
-				echo '<label>' . __( 'Password', 'buddyboss' ) . '</label>';
+				echo '<label>' . __( 'Password', 'buddy-classic' ) . '</label>';
 				echo "<input type='password' name='pwd' id='sidebar-user-pass' class='input' value='' tabindex='98' />";
 
-				echo "<p class='forgetmenot'><input name='rememberme' type='checkbox' id='sidebar-rememberme' value='forever' tabindex='99' /> " . __( 'Remember Me', 'buddyboss' ) . '</p>';
+				echo "<p class='forgetmenot'><input name='rememberme' type='checkbox' id='sidebar-rememberme' value='forever' tabindex='99' /> " . __( 'Remember Me', 'buddy-classic' ) . '</p>';
 
 				echo do_action( 'bp_sidebar_login_form' );
-				echo "<input type='submit' name='wp-submit' id='sidebar-wp-submit' value='" . __( 'Log In', 'buddyboss' ) . "' tabindex='100' />";
+				echo "<input type='submit' name='wp-submit' id='sidebar-wp-submit' value='" . __( 'Log In', 'buddy-classic' ) . "' tabindex='100' />";
 
 				if ( bp_get_signup_allowed() ) {
-					echo " <a class='sidebar-wp-register' href='" . bp_get_signup_page() . "'>" . __( 'Register', 'buddyboss' ) . '</a>';
+					echo " <a class='sidebar-wp-register' href='" . bp_get_signup_page() . "'>" . __( 'Register', 'buddy-classic' ) . '</a>';
 				}
 
 				echo "<input type='hidden' name='testcookie' value='1' />";
@@ -104,9 +104,9 @@ class BuddyBossLoginWidget extends WP_Widget {
 		echo $after_widget;
 	}
 }
-function buddyboss_register_login_widget() {
-	register_widget( 'BuddyBossLoginWidget' );
+function buddy_classic_register_login_widget() {
+	register_widget( 'buddy_classic_login_widget' );
 }
-add_action( 'widgets_init', 'buddyboss_register_login_widget' );
+add_action( 'widgets_init', 'buddy_classic_register_login_widget' );
 
 ?>

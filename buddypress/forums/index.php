@@ -19,11 +19,11 @@
 
 		<div class="item-list-tabs" role="navigation">
 			<ul>
-				<li class="selected" id="forums-all"><a href="<?php echo trailingslashit( bp_get_root_domain() . '/' . bp_get_forums_root_slug() ); ?>"><?php printf( __( 'All Topics <span>%s</span>', 'buddyboss' ), bp_get_forum_topic_count() ); ?></a></li>
+				<li class="selected" id="forums-all"><a href="<?php echo trailingslashit( bp_get_root_domain() . '/' . bp_get_forums_root_slug() ); ?>"><?php printf( __( 'All Topics <span>%s</span>', 'buddy-classic' ), bp_get_forum_topic_count() ); ?></a></li>
 
 				<?php if ( is_user_logged_in() && bp_get_forum_topic_count_for_user( bp_loggedin_user_id() ) ) : ?>
 
-					<li id="forums-personal"><a href="<?php echo trailingslashit( bp_loggedin_user_domain() . bp_get_forums_slug() . '/topics' ); ?>"><?php printf( __( 'My Topics <span>%s</span>', 'buddyboss' ), bp_get_forum_topic_count_for_user( bp_loggedin_user_id() ) ); ?></a></li>
+					<li id="forums-personal"><a href="<?php echo trailingslashit( bp_loggedin_user_domain() . bp_get_forums_slug() . '/topics' ); ?>"><?php printf( __( 'My Topics <span>%s</span>', 'buddy-classic' ), bp_get_forum_topic_count_for_user( bp_loggedin_user_id() ) ); ?></a></li>
 
 				<?php endif; ?>
 
@@ -33,11 +33,11 @@
 
 				<li id="forums-order-select" class="last filter">
 
-					<label for="forums-order-by"><?php _e( 'Order By:', 'buddyboss' ); ?></label>
+					<label for="forums-order-by"><?php _e( 'Order By:', 'buddy-classic' ); ?></label>
 					<select id="forums-order-by">
-						<option value="active"><?php _e( 'Last Active', 'buddyboss' ); ?></option>
-						<option value="popular"><?php _e( 'Most Posts', 'buddyboss' ); ?></option>
-						<option value="unreplied"><?php _e( 'Unreplied', 'buddyboss' ); ?></option>
+						<option value="active"><?php _e( 'Last Active', 'buddy-classic' ); ?></option>
+						<option value="popular"><?php _e( 'Most Posts', 'buddy-classic' ); ?></option>
+						<option value="unreplied"><?php _e( 'Unreplied', 'buddy-classic' ); ?></option>
 
 						<?php do_action( 'bp_forums_directory_order_options' ); ?>
 
@@ -74,23 +74,23 @@
 					<?php do_action( 'groups_forum_new_topic_before' ); ?>
 
 					<a name="post-new"></a>
-					<h5><?php _e( 'Create New Topic:', 'buddyboss' ); ?></h5>
+					<h5><?php _e( 'Create New Topic:', 'buddy-classic' ); ?></h5>
 
 					<?php do_action( 'template_notices' ); ?>
 
-					<label><?php _e( 'Title:', 'buddyboss' ); ?></label>
+					<label><?php _e( 'Title:', 'buddy-classic' ); ?></label>
 					<input type="text" name="topic_title" id="topic_title" value="" maxlength="100" />
 
-					<label><?php _e( 'Content:', 'buddyboss' ); ?></label>
+					<label><?php _e( 'Content:', 'buddy-classic' ); ?></label>
 					<textarea name="topic_text" id="topic_text"></textarea>
 
-					<label><?php _e( 'Tags (comma separated):', 'buddyboss' ); ?></label>
+					<label><?php _e( 'Tags (comma separated):', 'buddy-classic' ); ?></label>
 					<input type="text" name="topic_tags" id="topic_tags" value="" />
 
-					<label><?php _e( 'Post In Group Forum:', 'buddyboss' ); ?></label>
+					<label><?php _e( 'Post In Group Forum:', 'buddy-classic' ); ?></label>
 					<select id="topic_group_id" name="topic_group_id">
 
-						<option value=""><?php /* translators: no option picked in select box */ _e( '----', 'buddyboss' ); ?></option>
+						<option value=""><?php /* translators: no option picked in select box */ _e( '----', 'buddy-classic' ); ?></option>
 
 						<?php while ( bp_groups() ) :
 							bp_the_group(); ?>
@@ -108,8 +108,8 @@
 					<?php do_action( 'groups_forum_new_topic_after' ); ?>
 
 					<div class="submit">
-						<input type="submit" name="submit_topic" id="submit" value="<?php _e( 'Post Topic', 'buddyboss' ); ?>" />
-						<input type="button" name="submit_topic_cancel" id="submit_topic_cancel" value="<?php _e( 'Cancel', 'buddyboss' ); ?>" />
+						<input type="submit" name="submit_topic" id="submit" value="<?php _e( 'Post Topic', 'buddy-classic' ); ?>" />
+						<input type="button" name="submit_topic_cancel" id="submit_topic_cancel" value="<?php _e( 'Cancel', 'buddy-classic' ); ?>" />
 					</div>
 
 					<?php wp_nonce_field( 'bp_forums_new_topic' ); ?>
@@ -120,7 +120,7 @@
 
 				<div id="message" class="info">
 
-					<p><?php printf( __( "You are not a member of any groups so you don't have any group forums you can post in. To start posting, first find a group that matches the topic subject you'd like to start. If this group does not exist, why not <a href='%s'>create a new group</a>? Once you have joined or created the group you can post your topic in that group's forum.", 'buddyboss' ), site_url( bp_get_groups_root_slug() . '/create/' ) ); ?></p>
+					<p><?php printf( __( "You are not a member of any groups so you don't have any group forums you can post in. To start posting, first find a group that matches the topic subject you'd like to start. If this group does not exist, why not <a href='%s'>create a new group</a>? Once you have joined or created the group you can post your topic in that group's forum.", 'buddy-classic' ), site_url( bp_get_groups_root_slug() . '/create/' ) ); ?></p>
 
 				</div>
 

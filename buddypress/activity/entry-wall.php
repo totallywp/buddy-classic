@@ -7,10 +7,10 @@
  * each activity.
  *
  * @package BuddyPress
- * @subpackage buddyboss
+ * @subpackage Buddy_Classic
  */
 
-	global $buddyboss_wall;
+	global $buddy_classic_wall;
 ?>
 
 <?php do_action( 'bp_before_activity_entry' ); ?>
@@ -36,7 +36,7 @@
 		<?php if ( 'activity_comment' == bp_get_activity_type() ) : ?>
 
 			<div class="activity-inreplyto">
-				<strong><?php _e( 'In reply to: ', 'buddyboss' ); ?></strong><?php bp_activity_parent_content(); ?> <a href="<?php bp_activity_thread_permalink(); ?>" class="view" title="<?php _e( 'View Thread / Permalink', 'buddyboss' ); ?>"><?php _e( 'View', 'buddyboss' ); ?></a>
+				<strong><?php _e( 'In reply to: ', 'buddy-classic' ); ?></strong><?php bp_activity_parent_content(); ?> <a href="<?php bp_activity_thread_permalink(); ?>" class="view" title="<?php _e( 'View Thread / Permalink', 'buddy-classic' ); ?>"><?php _e( 'View', 'buddy-classic' ); ?></a>
 			</div>
 
 		<?php endif; ?>
@@ -63,11 +63,11 @@
 
 				<?php if ( ! bp_get_activity_is_favorite() ) : ?>
 
-					<a href="<?php bp_activity_favorite_link(); ?>" class="button fav bp-secondary-action" title="<?php esc_attr_e( 'Like', 'buddyboss' ); ?>"><?php _e( 'Like', 'buddyboss' ); ?></a>
+					<a href="<?php bp_activity_favorite_link(); ?>" class="button fav bp-secondary-action" title="<?php esc_attr_e( 'Like', 'buddy-classic' ); ?>"><?php _e( 'Like', 'buddy-classic' ); ?></a>
 
 				<?php else : ?>
 
-					<a href="<?php bp_activity_unfavorite_link(); ?>" class="button unfav bp-secondary-action" title="<?php esc_attr_e( 'Unlike', 'buddyboss' ); ?>"><?php _e( 'Unlike', 'buddyboss' ); ?></a>
+					<a href="<?php bp_activity_unfavorite_link(); ?>" class="button unfav bp-secondary-action" title="<?php esc_attr_e( 'Unlike', 'buddy-classic' ); ?>"><?php _e( 'Unlike', 'buddy-classic' ); ?></a>
 
 				<?php endif; ?>
 
@@ -81,7 +81,7 @@
 
 			<?php if ( bp_activity_can_comment() ) : ?>
 
-				<a href="<?php bp_get_activity_comment_link(); ?>" class="button acomment-reply bp-primary-action" id="acomment-comment-<?php bp_activity_id(); ?>"><?php printf( __( 'Comment <span>%s</span>', 'buddyboss' ), bp_activity_get_comment_count() ); ?></a>
+				<a href="<?php bp_get_activity_comment_link(); ?>" class="button acomment-reply bp-primary-action" id="acomment-comment-<?php bp_activity_id(); ?>"><?php printf( __( 'Comment <span>%s</span>', 'buddy-classic' ), bp_activity_get_comment_count() ); ?></a>
 
 			<?php endif; ?>
 
@@ -93,13 +93,13 @@
 
 	<?php do_action( 'bp_before_activity_entry_comments' ); ?>
 
-	<?php if ( ( is_user_logged_in() && bp_activity_can_comment() ) || bp_activity_get_comment_count() || $buddyboss_wall->has_likes( bp_get_activity_id() ) ) : ?>
+	<?php if ( ( is_user_logged_in() && bp_activity_can_comment() ) || bp_activity_get_comment_count() || $buddy_classic_wall->has_likes( bp_get_activity_id() ) ) : ?>
 
 		<div class="activity-comments">
 
 			<?php if ( ! ( bp_activity_can_comment() ) || ! bp_activity_get_comment_count() ) : ?>
 
-				<?php wall_add_likes_comments(); ?>
+				<?php buddy_classic_wall_add_likes_comments(); ?>
 
 			<?php else : ?>
 
@@ -115,7 +115,7 @@
 						<div class="ac-textarea">
 							<textarea id="ac-input-<?php bp_activity_id(); ?>" class="ac-input" name="ac_input_<?php bp_activity_id(); ?>"></textarea>
 						</div>
-						<button type="submit" name="ac_form_submit"><?php _e( 'Post', 'buddyboss' ); ?></button> &nbsp; <a href="#" class="ac-reply-cancel desktop"><?php _e( 'or press esc to cancel', 'buddyboss' ); ?></a> <a href="#" class="ac-reply-cancel mobile"><?php _e( 'Cancel', 'buddyboss' ); ?></a>
+						<button type="submit" name="ac_form_submit"><?php _e( 'Post', 'buddy-classic' ); ?></button> &nbsp; <a href="#" class="ac-reply-cancel desktop"><?php _e( 'or press esc to cancel', 'buddy-classic' ); ?></a> <a href="#" class="ac-reply-cancel mobile"><?php _e( 'Cancel', 'buddy-classic' ); ?></a>
 						<input type="hidden" name="comment_form_id" value="<?php bp_activity_id(); ?>" />
 					</div>
 

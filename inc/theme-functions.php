@@ -1,6 +1,6 @@
 <?php
 /**
- * @package BuddyBoss
+ * @package Buddy_Classic
  */
 
 /**
@@ -21,11 +21,11 @@ if ( ! isset( $content_width ) ) {
  *
  * @since BuddyBoss 1.0
  */
-function buddyboss_setup() {
+function buddy_classic_setup() {
 	/*
 	 * Makes BuddyBoss available for translation.
 	 */
-	load_theme_textdomain( 'buddyboss', get_template_directory() . '/languages' );
+	load_theme_textdomain( 'buddy-classic', get_template_directory() . '/languages' );
 
 	// This theme styles the visual editor with editor-style.css to match the theme style.
 	add_editor_style();
@@ -39,16 +39,16 @@ function buddyboss_setup() {
 	// Adds wp_nav_menu() in two locations with BuddyPress deactivated.
 		register_nav_menus(
 			array(
-				'primary-menu'   => __( 'Primary Menu', 'buddyboss' ),
-				'secondary-menu' => __( 'Footer Menu', 'buddyboss' ),
+				'primary-menu'   => __( 'Primary Menu', 'buddy-classic' ),
+				'secondary-menu' => __( 'Footer Menu', 'buddy-classic' ),
 			)
 		);
 	// Adds wp_nav_menu() in two additional locations with BuddyPress activated.
 	if ( function_exists( 'bp_is_active' ) ) {
 		register_nav_menus(
 			array(
-				'profile-menu' => __( 'Profile: Extra Links', 'buddyboss' ),
-				'group-menu'   => __( 'Group: Extra Links', 'buddyboss' ),
+				'profile-menu' => __( 'Profile: Extra Links', 'buddy-classic' ),
+				'group-menu'   => __( 'Group: Extra Links', 'buddy-classic' ),
 			)
 		);
 	}
@@ -57,12 +57,12 @@ function buddyboss_setup() {
 	add_theme_support( 'post-thumbnails' );
 	set_post_thumbnail_size( 624, 9999 ); // Unlimited height, soft crop
 
-	add_image_size( 'buddyboss_pic_tn', 150, 150, true );
-	add_image_size( 'buddyboss_pic_med', 501, 9999 );
-	add_image_size( 'buddyboss_pic_wide', 750, 9999 );
-	add_image_size( 'buddyboss_pic_large', 1300, 9999 );
+	add_image_size( 'buddy_classic_pic_tn', 150, 150, true );
+	add_image_size( 'buddy_classic_pic_med', 501, 9999 );
+	add_image_size( 'buddy_classic_pic_wide', 750, 9999 );
+	add_image_size( 'buddy_classic_pic_large', 1300, 9999 );
 }
-add_action( 'after_setup_theme', 'buddyboss_setup' );
+add_action( 'after_setup_theme', 'buddy_classic_setup' );
 
 
 /**
@@ -70,7 +70,7 @@ add_action( 'after_setup_theme', 'buddyboss_setup' );
  *
  * @since BuddyBoss 3.1
  */
-function buddyboss_add_profile_menu() {
+function buddy_classic_add_profile_menu() {
 	if ( function_exists( 'bp_is_active' ) ) {
 		if ( has_nav_menu( 'profile-menu' ) ) {
 			wp_nav_menu(
@@ -83,14 +83,14 @@ function buddyboss_add_profile_menu() {
 		}
 	}
 }
-add_action( 'bp_member_options_nav', 'buddyboss_add_profile_menu' );
+add_action( 'bp_member_options_nav', 'buddy_classic_add_profile_menu' );
 
 /**
  * Adds Group menu to BuddyPress groups
  *
  * @since BuddyBoss 3.1
  */
-function buddyboss_add_group_menu() {
+function buddy_classic_add_group_menu() {
 	if ( function_exists( 'bp_is_active' ) ) {
 		if ( has_nav_menu( 'group-menu' ) ) {
 			wp_nav_menu(
@@ -103,7 +103,7 @@ function buddyboss_add_group_menu() {
 		}
 	}
 }
-add_action( 'bp_group_options_nav', 'buddyboss_add_group_menu' );
+add_action( 'bp_group_options_nav', 'buddy_classic_add_group_menu' );
 
 
 /**
@@ -111,11 +111,11 @@ add_action( 'bp_group_options_nav', 'buddyboss_add_group_menu' );
  *
  * @since BuddyBoss 1.0
  */
-function buddyboss_scripts_styles() {
+function buddy_classic_scripts_styles() {
 
 	/****************************** SCRIPTS */
 
-	global $bp, $buddyboss, $buddyboss_js_params;
+	global $bp, $buddy_classic, $buddy_classic_js_params;
 
 	/*
 	 * Loads JavaScript file to add support for CSS3 media queries elements in older IE versions.
@@ -140,7 +140,7 @@ function buddyboss_scripts_styles() {
 		wp_enqueue_script( 'touch-swipe', get_template_directory_uri() . '/js/jquery.touchSwipe.min.js', array( 'jquery' ), '1.0', true );
 		wp_enqueue_script( 'idangerous-swiper', get_template_directory_uri() . '/js/idangerous.swiper.js', array( 'jquery' ), '1.9.2', true );
 		wp_enqueue_script( 'fitvids', get_template_directory_uri() . '/js/jquery.fitvids.js', array( 'jquery' ), '1.0', true );
-		wp_enqueue_script( 'buddyboss-mobile-main', get_template_directory_uri() . '/js/mobile-main.js', array( 'jquery' ), '3.1.3', true );
+		wp_enqueue_script( 'buddy_classic_mobile_main', get_template_directory_uri() . '/js/mobile-main.js', array( 'jquery' ), '3.1.3', true );
 	}
 
 	/*
@@ -148,10 +148,10 @@ function buddyboss_scripts_styles() {
 	 * We need to deregister the BuddyPress JS first then load our own.
 	 * AJAX will not work without it.
 	 */
-	if ( $buddyboss->buddypress_active && ! is_admin() ) {
+	if ( $buddy_classic->buddypress_active && ! is_admin() ) {
 		wp_dequeue_script( 'bp-legacy-js' );
 		wp_dequeue_script( 'bp-parent-js' );
-		wp_enqueue_script( 'buddyboss-buddypress-js', get_template_directory_uri() . '/js/buddypress.js', array( 'jquery' ), '3.1' );
+		wp_enqueue_script( 'buddy_classic_buddypress_js', get_template_directory_uri() . '/js/buddypress.js', array( 'jquery' ), '3.1' );
 	}
 
 		$user_profile = null;
@@ -164,44 +164,44 @@ function buddyboss_scripts_styles() {
 		// Add words that we need to use in JS to the end of the page
 		// so they can be translated and still used.
 		$params = array(
-			'accepted'            => __( 'Accepted', 'buddyboss' ),
-			'close'               => __( 'Close', 'buddyboss' ),
-			'comments'            => __( 'comments', 'buddyboss' ),
-			'leave_group_confirm' => __( 'Are you sure you want to leave this group?', 'buddyboss' ),
-			'mark_as_fav'         => __( 'Like', 'buddyboss' ),
-			'my_favs'             => __( 'My Likes', 'buddyboss' ),
-			'rejected'            => __( 'Rejected', 'buddyboss' ),
-			'remove_fav'          => __( 'Unlike', 'buddyboss' ),
-			'show_all'            => __( 'Show all', 'buddyboss' ),
-			'show_all_comments'   => __( 'Show all comments for this thread', 'buddyboss' ),
-			'show_x_comments'     => __( 'Show all %d comments', 'buddyboss' ),
-			'unsaved_changes'     => __( 'Your profile has unsaved changes. If you leave the page, the changes will be lost.', 'buddyboss' ),
-			'view'                => __( 'View', 'buddyboss' ),
-			'add_photo'           => __( 'Add Photo', 'buddyboss' ),
-			'photo_uploading'     => __( 'Photo is currently uploading, please wait!', 'buddyboss' ),
-			'cancel'              => __( 'Cancel', 'buddyboss' ),
-			'failed'              => __( 'Failed', 'buddyboss' ),
-			'person'              => __( 'person', 'buddyboss' ),
-			'people'              => __( 'people', 'buddyboss' ),
-			'like'                => __( 'like', 'buddyboss' ),
-			'likes'               => __( 'likes', 'buddyboss' ),
-			'this_1'              => __( 'this', 'buddyboss' ),
-			'select_label'        => __( 'Show:', 'buddyboss' ),
-			'post_in_label'       => __( 'Post in:', 'buddyboss' ),
+			'accepted'            => __( 'Accepted', 'buddy-classic' ),
+			'close'               => __( 'Close', 'buddy-classic' ),
+			'comments'            => __( 'comments', 'buddy-classic' ),
+			'leave_group_confirm' => __( 'Are you sure you want to leave this group?', 'buddy-classic' ),
+			'mark_as_fav'         => __( 'Like', 'buddy-classic' ),
+			'my_favs'             => __( 'My Likes', 'buddy-classic' ),
+			'rejected'            => __( 'Rejected', 'buddy-classic' ),
+			'remove_fav'          => __( 'Unlike', 'buddy-classic' ),
+			'show_all'            => __( 'Show all', 'buddy-classic' ),
+			'show_all_comments'   => __( 'Show all comments for this thread', 'buddy-classic' ),
+			'show_x_comments'     => __( 'Show all %d comments', 'buddy-classic' ),
+			'unsaved_changes'     => __( 'Your profile has unsaved changes. If you leave the page, the changes will be lost.', 'buddy-classic' ),
+			'view'                => __( 'View', 'buddy-classic' ),
+			'add_photo'           => __( 'Add Photo', 'buddy-classic' ),
+			'photo_uploading'     => __( 'Photo is currently uploading, please wait!', 'buddy-classic' ),
+			'cancel'              => __( 'Cancel', 'buddy-classic' ),
+			'failed'              => __( 'Failed', 'buddy-classic' ),
+			'person'              => __( 'person', 'buddy-classic' ),
+			'people'              => __( 'people', 'buddy-classic' ),
+			'like'                => __( 'like', 'buddy-classic' ),
+			'likes'               => __( 'likes', 'buddy-classic' ),
+			'this_1'              => __( 'this', 'buddy-classic' ),
+			'select_label'        => __( 'Show:', 'buddy-classic' ),
+			'post_in_label'       => __( 'Post in:', 'buddy-classic' ),
 			'tpl_url'             => get_template_directory_uri(),
 			'child_url'           => get_stylesheet_directory_uri(),
 			'user_profile'        => $user_profile,
 		);
-		wp_localize_script( 'buddyboss-buddypress-js', 'BP_DTheme', $params );
+		wp_localize_script( 'buddy_classic_buddypress_js', 'BP_DTheme', $params );
 
-		// Child themes can add variables by adding them to $buddyboss_js_params global
-		$js_params = array_merge( $params, (array) $buddyboss_js_params );
+		// Child themes can add variables by adding them to $buddy_classic_js_params global
+		$js_params = array_merge( $params, (array) $buddy_classic_js_params );
 
 		/*
 		* Adds custom BuddyBoss JavaScript functionality.
 		*/
 		if ( ! is_admin() ) {
-			wp_enqueue_script( 'buddyboss-main', get_template_directory_uri() . '/js/buddy-classic.js', array( 'jquery' ), '3.1' );
+			wp_enqueue_script( 'buddy_classic_main', get_template_directory_uri() . '/js/buddy-classic.js', array( 'jquery' ), '3.1' );
 		}
 
 		/**
@@ -224,7 +224,7 @@ function buddyboss_scripts_styles() {
 
 		// Main WordPress stylesheet
 		if ( ! is_admin() ) {
-			wp_enqueue_style( 'buddyboss-wp-frontend', get_template_directory_uri() . '/css/wordpress.css', false, '3.1.3', 'all' );
+			wp_enqueue_style( 'buddy_classic_wp_frontend', get_template_directory_uri() . '/css/wordpress.css', false, '3.1.3', 'all' );
 		}
 
 		/*
@@ -232,10 +232,10 @@ function buddyboss_scripts_styles() {
 		* We need to deregister the BuddyPress styles first then load our own.
 		* We need to do this for proper CSS load order.
 		*/
-		if ( $buddyboss->buddypress_active && ! is_admin() ) {
+		if ( $buddy_classic->buddypress_active && ! is_admin() ) {
 			wp_deregister_style( 'bp-child-css' );
 			wp_deregister_style( 'bp-parent-css' );
-			wp_enqueue_style( 'buddyboss-bp-frontend', get_template_directory_uri() . '/css/buddypress.css', false, '3.1.2', 'all' );
+			wp_enqueue_style( 'buddy_classic_bp_frontend', get_template_directory_uri() . '/css/buddypress.css', false, '3.1.2', 'all' );
 		}
 
 		/*
@@ -243,27 +243,27 @@ function buddyboss_scripts_styles() {
 		* We need to deregister the bbPress style first then load our own.
 		* We need to do this for proper CSS load order.
 		*/
-		if ( $buddyboss->bbpress_active && ! is_admin() ) {
+		if ( $buddy_classic->bbpress_active && ! is_admin() ) {
 			wp_deregister_style( 'bbp-child-bbpress' );
 			wp_deregister_style( 'bbp-parent-bbpress' );
 			wp_deregister_style( 'bbp-default' );
-			wp_enqueue_style( 'buddyboss-bbpress-frontend', get_template_directory_uri() . '/css/bbpress.css', false, '3.1.2', 'all' );
+			wp_enqueue_style( 'buddy_classic_bbpress_frontend', get_template_directory_uri() . '/css/bbpress.css', false, '3.1.2', 'all' );
 		}
 
 		// Load our CSS support for 3rd party plugins here.
 		if ( ! is_admin() ) {
-			wp_enqueue_style( 'buddyboss-wp-plugins', get_template_directory_uri() . '/css/plugins.css', false, '3.1', 'all' );
+			wp_enqueue_style( 'buddy_classic_wp_plugins', get_template_directory_uri() . '/css/plugins.css', false, '3.1', 'all' );
 		}
 
 		// Load our adminbar aka Toolbar styles.
 		if ( ! is_admin() ) {
 			// Mobile
-			wp_enqueue_style( 'buddyboss-wp-adminbar-mobile', get_template_directory_uri() . '/css/adminbar-mobile.css', false, '3.1.2', 'all' );
+			wp_enqueue_style( 'buddy_classic_wp_adminbar_mobile', get_template_directory_uri() . '/css/adminbar-mobile.css', false, '3.1.2', 'all' );
 			// Fixed or Floating (defaults to Fixed)
-			wp_enqueue_style( 'buddyboss-wp-adminbar-desktop-' . esc_attr( get_theme_mod( 'boss_adminbar_layout', 'fixed' ) ), get_template_directory_uri() . '/css/adminbar-desktop-' . esc_attr( get_theme_mod( 'boss_adminbar_layout', 'fixed' ) ) . '.css', false, '3.1.1', 'all' );
+			wp_enqueue_style( 'buddy_classic_wp_adminbar_desktop_' . esc_attr( get_theme_mod( 'buddy_classic_adminbar_layout', 'fixed' ) ), get_template_directory_uri() . '/css/adminbar-desktop-' . esc_attr( get_theme_mod( 'buddy_classic_adminbar_layout', 'fixed' ) ) . '.css', false, '3.1.1', 'all' );
 		}
 }
-add_action( 'wp_enqueue_scripts', 'buddyboss_scripts_styles' );
+add_action( 'wp_enqueue_scripts', 'buddy_classic_scripts_styles' );
 
 /**
  * We need to enqueue jQuery migrate before anything else for legacy
@@ -272,7 +272,7 @@ add_action( 'wp_enqueue_scripts', 'buddyboss_scripts_styles' );
  * @package  BuddyPress
  * @since    BuddyPress 3.0
  */
-function buddyboss_scripts_jquery_migrate() {
+function buddy_classic_scripts_jquery_migrate() {
 	if ( ! is_admin() ) {
 
 		// Adds jQuery
@@ -285,7 +285,7 @@ function buddyboss_scripts_jquery_migrate() {
 
 	}
 }
-add_action( 'init', 'buddyboss_scripts_jquery_migrate', 0 );
+add_action( 'init', 'buddy_classic_scripts_jquery_migrate', 0 );
 
 
 /**
@@ -294,7 +294,7 @@ add_action( 'init', 'buddyboss_scripts_jquery_migrate', 0 );
  * @package  BuddyPress
  * @since    BuddyPress 3.1
  */
-function buddyboss_remove_adminbar_inline_styles() {
+function buddy_classic_remove_adminbar_inline_styles() {
 	if ( ! is_admin() ) {
 
 		remove_action( 'wp_head', 'wp_admin_bar_header' );
@@ -302,7 +302,7 @@ function buddyboss_remove_adminbar_inline_styles() {
 
 	}
 }
-add_action( 'wp_head', 'buddyboss_remove_adminbar_inline_styles', 9 );
+add_action( 'wp_head', 'buddy_classic_remove_adminbar_inline_styles', 9 );
 
 
 /**
@@ -311,7 +311,7 @@ add_action( 'wp_head', 'buddyboss_remove_adminbar_inline_styles', 9 );
  * @package  BuddyPress
  * @since    BuddyPress 3.0
  */
-function buddyboss_print_html5_js() {
+function buddy_classic_print_html5_js() {
 
 	?>
 <!-- Loads HTML5 JavaScript file to add support for HTML5 elements in older IE versions. -->
@@ -321,7 +321,7 @@ function buddyboss_print_html5_js() {
 
 	<?php
 }
-add_action( 'wp_head', 'buddyboss_print_html5_js', -1 );
+add_action( 'wp_head', 'buddy_classic_print_html5_js', -1 );
 
 /**
  * respond.js conditional
@@ -329,7 +329,7 @@ add_action( 'wp_head', 'buddyboss_print_html5_js', -1 );
  * @package  BuddyPress
  * @since    BuddyPress 3.0
  */
-function buddyboss_print_respond_js() {
+function buddy_classic_print_respond_js() {
 
 	?>
 <!--[if lt IE 9]>
@@ -338,7 +338,7 @@ function buddyboss_print_respond_js() {
 
 	<?php
 }
-add_action( 'wp_footer', 'buddyboss_print_respond_js', -1 );
+add_action( 'wp_footer', 'buddy_classic_print_respond_js', -1 );
 
 
 /**
@@ -347,7 +347,7 @@ add_action( 'wp_footer', 'buddyboss_print_respond_js', -1 );
  * @package  BuddyPress
  * @since    BuddyPress 3.0
  */
-function buddyboss_mobile_js_init() {
+function buddy_classic_mobile_js_init() {
 	?>
 <!--
 BuddyBoss Mobile Init
@@ -381,7 +381,7 @@ if ( BuddyBoss_is_mobile ) {
 </script>
 	<?php
 }
-add_action( 'buddyboss_before_header', 'buddyboss_mobile_js_init' );
+add_action( 'buddy_classic_before_header', 'buddy_classic_mobile_js_init' );
 
 /**
  * Dynamically removes the no-js class from the <body> element.
@@ -398,30 +398,30 @@ add_action( 'buddyboss_before_header', 'buddyboss_mobile_js_init' );
  * @since BuddyPress (1.5).1
  * @see bp_dtheme_add_nojs_body_class()
  */
-function buddyboss_remove_nojs_body_class() {
+function buddy_classic_remove_nojs_body_class() {
 	?><script type="text/JavaScript">//<![CDATA[
 (function(){var c=document.body.className;c=c.replace(/no-js/,'js');document.body.className=c;})();
 $=jQuery.noConflict();
 //]]></script>
 	<?php
 }
-add_action( 'buddyboss_before_header', 'buddyboss_remove_nojs_body_class' );
+add_action( 'buddy_classic_before_header', 'buddy_classic_remove_nojs_body_class' );
 
 /**
  * Determines if the currently logged in user is an admin
  * TODO: This should check in a better way, by capability not role title and
  * this function probably belongs in a functions.php file or utility.php
  */
-function buddyboss_is_admin() {
+function buddy_classic_is_admin() {
 	return is_user_logged_in() && current_user_can( 'administrator' );
 }
 
-function buddyboss_members_latest_update_filter( $latest ) {
+function buddy_classic_members_latest_update_filter( $latest ) {
 	$latest = str_replace( array( '- &quot;', '&quot;' ), '', $latest );
 
 	return $latest;
 }
-add_filter( 'bp_get_activity_latest_update_excerpt', 'buddyboss_members_latest_update_filter' );
+add_filter( 'bp_get_activity_latest_update_excerpt', 'buddy_classic_members_latest_update_filter' );
 
 /**
  * Moves sitewide notices to the header
@@ -431,7 +431,7 @@ add_filter( 'bp_get_activity_latest_update_excerpt', 'buddyboss_members_latest_u
  *
  * @since BuddyBoss 3.0
  */
-function buddyboss_fix_sitewide_notices() {
+function buddy_classic_fix_sitewide_notices() {
 	// Check if BP_Legacy is being used and messages are active
 	if ( class_exists( 'BP_Legacy' ) && bp_is_active( 'messages' ) ) {
 		remove_action( 'wp_footer', array( 'BP_Legacy', 'sitewide_notices' ), 9999 );
@@ -455,7 +455,7 @@ function buddyboss_fix_sitewide_notices() {
 					$key  = $keys[0];
 
 					if ( stristr( $key, 'sitewide_notices' ) ) {
-						add_action( 'buddyboss_inside_wrapper', 'buddyboss_print_sitewide_notices', 9999 );
+						add_action( 'buddy_classic_inside_wrapper', 'buddy_classic_print_sitewide_notices', 9999 );
 					} else {
 						$new_footer_cbs[ $priority ] = $footer_cb;
 					}
@@ -468,25 +468,25 @@ function buddyboss_fix_sitewide_notices() {
 		}
 	}
 }
-add_action( 'wp', 'buddyboss_fix_sitewide_notices' );
+add_action( 'wp', 'buddy_classic_fix_sitewide_notices' );
 
 /**
  * Prints sitewide notices (used in the header, by default is in footer)
  */
-function buddyboss_print_sitewide_notices() {
+function buddy_classic_print_sitewide_notices() {
 	BP_Legacy::sitewide_notices();
 }
 
 /**
  * Load admin bar in header (fixes JetPack chart issue)
  */
-function buddyboss_admin_bar_in_header() {
+function buddy_classic_admin_bar_in_header() {
 	if ( ! is_admin() ) {
 		remove_action( 'wp_footer', 'wp_admin_bar_render', 1000 );
-		add_action( 'buddyboss_before_header', 'wp_admin_bar_render' );
+		add_action( 'buddy_classic_before_header', 'wp_admin_bar_render' );
 	}
 }
-add_action( 'wp', 'buddyboss_admin_bar_in_header' );
+add_action( 'wp', 'buddy_classic_admin_bar_in_header' );
 
 /**
  * Creates a nicely formatted and more specific title element text
@@ -498,7 +498,7 @@ add_action( 'wp', 'buddyboss_admin_bar_in_header' );
  * @param string $sep Optional separator.
  * @return string Filtered title.
  */
-function buddyboss_wp_title( $title, $sep ) {
+function buddy_classic_wp_title( $title, $sep ) {
 	global $paged, $page;
 
 	if ( is_feed() ) {
@@ -516,30 +516,30 @@ function buddyboss_wp_title( $title, $sep ) {
 
 	// Add a page number if necessary.
 	if ( $paged >= 2 || $page >= 2 ) {
-		$title = "$title $sep " . sprintf( __( 'Page %s', 'buddyboss' ), max( $paged, $page ) );
+		$title = "$title $sep " . sprintf( __( 'Page %s', 'buddy-classic' ), max( $paged, $page ) );
 	}
 
 	return $title;
 }
-add_filter( 'wp_title', 'buddyboss_wp_title', 10, 2 );
+add_filter( 'wp_title', 'buddy_classic_wp_title', 10, 2 );
 
 /**
  * Makes our wp_nav_menu() fallback -- wp_page_menu() -- show a home link.
  *
  * @since BuddyBoss 1.0
  */
-function buddyboss_page_menu_args( $args ) {
+function buddy_classic_page_menu_args( $args ) {
 	$args['show_home'] = true;
 	return $args;
 }
-add_filter( 'wp_page_menu_args', 'buddyboss_page_menu_args' );
+add_filter( 'wp_page_menu_args', 'buddy_classic_page_menu_args' );
 
 /**
  * Registers all of our widget areas.
  *
  * @since BuddyBoss 3.0
  */
-function buddyboss_widgets_init() {
+function buddy_classic_widgets_init() {
 	// Area 1, located in the pages and posts right column.
 	register_sidebar(
 		array(
@@ -737,39 +737,39 @@ function buddyboss_widgets_init() {
 		)
 	);
 }
-add_action( 'widgets_init', 'buddyboss_widgets_init' );
+add_action( 'widgets_init', 'buddy_classic_widgets_init' );
 
-if ( ! function_exists( 'buddyboss_content_nav' ) ) :
+if ( ! function_exists( 'buddy_classic_content_nav' ) ) :
 	/**
 	 * Displays navigation to next/previous pages when applicable.
 	 *
 	 * @since BuddyBoss 1.0
 	 */
-	function buddyboss_content_nav( $nav_id ) {
+	function buddy_classic_content_nav( $nav_id ) {
 		global $wp_query;
 
 		if ( $wp_query->max_num_pages > 1 ) : ?>
 		<nav id="<?php echo esc_attr( $nav_id ); ?>" class="navigation" role="navigation">
-			<h3 class="assistive-text"><?php _e( 'Post navigation', 'buddyboss' ); ?></h3>
-			<div class="nav-previous alignleft"><?php next_posts_link( __( '<span class="meta-nav">&larr;</span> Older posts', 'buddyboss' ) ); ?></div>
-			<div class="nav-next alignright"><?php previous_posts_link( __( 'Newer posts <span class="meta-nav">&rarr;</span>', 'buddyboss' ) ); ?></div>
+			<h3 class="assistive-text"><?php _e( 'Post navigation', 'buddy-classic' ); ?></h3>
+			<div class="nav-previous alignleft"><?php next_posts_link( __( '<span class="meta-nav">&larr;</span> Older posts', 'buddy-classic' ) ); ?></div>
+			<div class="nav-next alignright"><?php previous_posts_link( __( 'Newer posts <span class="meta-nav">&rarr;</span>', 'buddy-classic' ) ); ?></div>
 		</nav><!-- #<?php echo esc_attr( $nav_id ); ?> .navigation -->
 		<?php endif;
 	}
 endif;
 
-if ( ! function_exists( 'buddyboss_comment' ) ) :
+if ( ! function_exists( 'buddy_classic_comment' ) ) :
 	/**
 	 * Template for comments and pingbacks.
 	 *
 	 * To override this walker in a child theme without modifying the comments template
-	 * simply create your own buddyboss_comment(), and that function will be used instead.
+	 * simply create your own buddy_classic_comment(), and that function will be used instead.
 	 *
 	 * Used as a callback by wp_list_comments() for displaying the comments.
 	 *
 	 * @since Twenty Twelve 1.0
 	 */
-	function buddyboss_comment( $comment, $args, $depth ) {
+	function buddy_classic_comment( $comment, $args, $depth ) {
 		$GLOBALS['comment'] = $comment;
 		switch ( $comment->comment_type ) :
 			case 'pingback':
@@ -777,7 +777,7 @@ if ( ! function_exists( 'buddyboss_comment' ) ) :
 				// Display trackbacks differently than normal comments.
 				?>
 	<li <?php comment_class(); ?> id="comment-<?php comment_ID(); ?>">
-		<p><?php _e( 'Pingback:', 'buddyboss' ); ?> <?php comment_author_link(); ?> <?php edit_comment_link( __( '(Edit)', 'buddyboss' ), '<span class="edit-link">', '</span>' ); ?></p>
+		<p><?php _e( 'Pingback:', 'buddy-classic' ); ?> <?php comment_author_link(); ?> <?php edit_comment_link( __( '(Edit)', 'buddy-classic' ), '<span class="edit-link">', '</span>' ); ?></p>
 				<?php
 				break;
 			default:
@@ -793,20 +793,20 @@ if ( ! function_exists( 'buddyboss_comment' ) ) :
 						'<cite class="fn">%1$s %2$s</cite>',
 						get_comment_author_link(),
 						// If current post author is also comment author, make it known visually.
-						( $comment->user_id === $post->post_author ) ? '<span> ' . __( 'Post author', 'buddyboss' ) . '</span>' : ''
+						( $comment->user_id === $post->post_author ) ? '<span> ' . __( 'Post author', 'buddy-classic' ) . '</span>' : ''
 					);
 					printf(
 						'<a href="%1$s"><time pubdate datetime="%2$s">%3$s</time></a>',
 						esc_url( get_comment_link( $comment->comment_ID ) ),
 						get_comment_time( 'c' ),
 						/* translators: 1: date, 2: time */
-						sprintf( __( '%1$s at %2$s', 'buddyboss' ), get_comment_date(), get_comment_time() )
+						sprintf( __( '%1$s at %2$s', 'buddy-classic' ), get_comment_date(), get_comment_time() )
 					);
 				?>
 			</header><!-- .comment-meta -->
 
 				<?php if ( '0' == $comment->comment_approved ) : ?>
-				<p class="comment-awaiting-moderation"><?php _e( 'Your comment is awaiting moderation.', 'buddyboss' ); ?></p>
+				<p class="comment-awaiting-moderation"><?php _e( 'Your comment is awaiting moderation.', 'buddy-classic' ); ?></p>
 			<?php endif; ?>
 
 			<section class="comment-content comment">
@@ -814,12 +814,12 @@ if ( ! function_exists( 'buddyboss_comment' ) ) :
 			</section><!-- .comment-content -->
 
 			<div class="reply">
-				<?php edit_comment_link( __( 'Edit', 'buddyboss' ), '<span class="edit-link">', '</span>' ); ?>
+				<?php edit_comment_link( __( 'Edit', 'buddy-classic' ), '<span class="edit-link">', '</span>' ); ?>
 				<?php comment_reply_link(
 					array_merge(
 						$args,
 						array(
-							'reply_text' => __( 'Reply <span>&darr;</span>', 'buddyboss' ),
+							'reply_text' => __( 'Reply <span>&darr;</span>', 'buddy-classic' ),
 							'depth'      => $depth,
 							'max_depth'  => $args['max_depth'],
 						)
@@ -833,20 +833,20 @@ if ( ! function_exists( 'buddyboss_comment' ) ) :
 	}
 endif;
 
-if ( ! function_exists( 'buddyboss_entry_meta' ) ) :
+if ( ! function_exists( 'buddy_classic_entry_meta' ) ) :
 	/**
 	 * Prints HTML with meta information for current post: categories, tags, permalink, author, and date.
 	 *
-	 * Create your own buddyboss_entry_meta() to override in a child theme.
+	 * Create your own buddy_classic_entry_meta() to override in a child theme.
 	 *
 	 * @since BuddyBoss 1.0
 	 */
-	function buddyboss_entry_meta() {
+	function buddy_classic_entry_meta() {
 		// Translators: used between list items, there is a space after the comma.
-		$categories_list = get_the_category_list( __( ', ', 'buddyboss' ) );
+		$categories_list = get_the_category_list( __( ', ', 'buddy-classic' ) );
 
 		// Translators: used between list items, there is a space after the comma.
-		$tag_list = get_the_tag_list( '', __( ', ', 'buddyboss' ) );
+		$tag_list = get_the_tag_list( '', __( ', ', 'buddy-classic' ) );
 
 		$date = sprintf(
 			'<a href="%1$s" title="%2$s" rel="bookmark"><time class="entry-date" datetime="%3$s" pubdate>%4$s</time></a>',
@@ -859,17 +859,17 @@ if ( ! function_exists( 'buddyboss_entry_meta' ) ) :
 		$author = sprintf(
 			'<span class="author vcard"><a class="url fn n" href="%1$s" title="%2$s" rel="author">%3$s</a></span>',
 			esc_url( get_author_posts_url( get_the_author_meta( 'ID' ) ) ),
-			esc_attr( sprintf( __( 'View all posts by %s', 'buddyboss' ), get_the_author() ) ),
+			esc_attr( sprintf( __( 'View all posts by %s', 'buddy-classic' ), get_the_author() ) ),
 			get_the_author()
 		);
 
 		// Translators: 3 is the date and 4 is the author's name.
 		if ( $tag_list ) {
-			$utility_text = __( '%3$s <span class="by-author"> by %4$s</span>', 'buddyboss' );
+			$utility_text = __( '%3$s <span class="by-author"> by %4$s</span>', 'buddy-classic' );
 		} elseif ( $categories_list ) {
-			$utility_text = __( '%3$s <span class="by-author"> by %4$s</span>', 'buddyboss' );
+			$utility_text = __( '%3$s <span class="by-author"> by %4$s</span>', 'buddy-classic' );
 		} else {
-			$utility_text = __( '%3$s <span class="by-author"> by %4$s</span>', 'buddyboss' );
+			$utility_text = __( '%3$s <span class="by-author"> by %4$s</span>', 'buddy-classic' );
 		}
 
 		printf(
@@ -890,7 +890,7 @@ endif;
  * @param array Existing class values.
  * @return array Filtered class values.
  */
-function buddyboss_body_class( $classes ) {
+function buddy_classic_body_class( $classes ) {
 	global $wp_customize;
 
 	if ( ! empty( $wp_customize ) ) {
@@ -911,8 +911,8 @@ function buddyboss_body_class( $classes ) {
 
 	return array_unique( $classes );
 }
-if ( buddyboss_is_bp_active() ) {
-	add_filter( 'body_class', 'buddyboss_body_class' );
+if ( buddy_classic_is_bp_active() ) {
+	add_filter( 'body_class', 'buddy_classic_body_class' );
 }
 
 
@@ -921,7 +921,7 @@ if ( buddyboss_is_bp_active() ) {
  *
  * @since BuddyBoss 3.1
  */
-function load_fonts() {
+function buddy_classic_load_fonts() {
 	if ( ! is_admin() ) {
 
 		// Google
@@ -936,7 +936,7 @@ function load_fonts() {
 		wp_enqueue_style( 'dashicons' );
 	}
 }
-add_action( 'wp_print_styles', 'load_fonts' );
+add_action( 'wp_print_styles', 'buddy_classic_load_fonts' );
 
 
 /**
@@ -945,27 +945,27 @@ add_action( 'wp_print_styles', 'load_fonts' );
  *
  * @since BuddyBoss 1.0
  */
-function buddyboss_content_width() {
+function buddy_classic_content_width() {
 	if ( is_page_template( 'full-width.php' ) || is_attachment() || ! is_active_sidebar( 'sidebar-1' ) ) {
 		global $content_width;
 		$content_width = 960;
 	}
 }
-add_action( 'template_redirect', 'buddyboss_content_width' );
+add_action( 'template_redirect', 'buddy_classic_content_width' );
 
 
 
 /****************************** LOGIN FUNCTIONS ******************************/
-function buddyboss_is_login_page() {
+function buddy_classic_is_login_page() {
 	return in_array( $GLOBALS['pagenow'], array( 'wp-login.php', 'wp-register.php' ) );
 }
 
 // remove_all_filters( 'login_redirect', 99 );
-add_filter( 'login_redirect', 'buddyboss_redirect_previous_page', 10, 3 );
-// add_filter( 'bbp_user_login_redirect_to', 'buddyboss_redirect_previous_page', 10, 3 );
+add_filter( 'login_redirect', 'buddy_classic_redirect_previous_page', 10, 3 );
+// add_filter( 'bbp_user_login_redirect_to', 'buddy_classic_redirect_previous_page', 10, 3 );
 
-function buddyboss_redirect_previous_page( $redirect_to, $request, $user ) {
-	if ( buddyboss_is_bp_active() ) {
+function buddy_classic_redirect_previous_page( $redirect_to, $request, $user ) {
+	if ( buddy_classic_is_bp_active() ) {
 		$bp_pages           = bp_get_option( 'bp-pages' );
 		$activate_page_id   = $bp_pages['activate'];
 		$activate_page      = get_post( $activate_page_id );
@@ -1002,8 +1002,8 @@ function buddyboss_redirect_previous_page( $redirect_to, $request, $user ) {
  *
  * @since BuddyBoss 1.0
  */
-function buddyboss_custom_login_logo() {
-	$logo = get_theme_mod( 'buddyboss_logo', false );
+function buddy_classic_custom_login_logo() {
+	$logo = get_theme_mod( 'buddy_classic_logo', false );
 
 	if ( $logo ) {
 		list( $width, $height ) = getimagesize( $logo );
@@ -1028,7 +1028,7 @@ function buddyboss_custom_login_logo() {
 		    </style>';
 	}
 }
-add_action( 'login_head', 'buddyboss_custom_login_logo' );
+add_action( 'login_head', 'buddy_classic_custom_login_logo' );
 
 
 /**
@@ -1036,14 +1036,14 @@ add_action( 'login_head', 'buddyboss_custom_login_logo' );
  *
  * @since BuddyBoss 1.0.8
  */
-function change_wp_login_url() {
+function buddy_classic_login_url() {
 	return home_url();
 }
-function change_wp_login_title() {
+function buddy_classic_login_title() {
 	get_option( 'blogname' );
 }
-add_filter( 'login_headerurl', 'change_wp_login_url' );
-add_filter( 'login_headertitle', 'change_wp_login_title' );
+add_filter( 'login_headerurl', 'buddy_classic_login_url' );
+add_filter( 'login_headertitle', 'buddy_classic_login_title' );
 
 
 
@@ -1055,7 +1055,7 @@ add_filter( 'login_headertitle', 'change_wp_login_title' );
  *
  * @since BuddyBoss 2.1
  */
-function remove_admin_bar_links() {
+function buddy_classic_remove_admin_bar_links() {
 	global $wp_admin_bar;
 	$wp_admin_bar->remove_menu( 'wp-logo' );
 	$wp_admin_bar->remove_menu( 'search' );
@@ -1064,7 +1064,7 @@ function remove_admin_bar_links() {
 		$wp_admin_bar->remove_menu( 'site-name' );
 	endif;
 }
-add_action( 'wp_before_admin_bar_render', 'remove_admin_bar_links' );
+add_action( 'wp_before_admin_bar_render', 'buddy_classic_remove_admin_bar_links' );
 
 
 /**
@@ -1072,7 +1072,7 @@ add_action( 'wp_before_admin_bar_render', 'remove_admin_bar_links' );
  *
  * @since BuddyBoss 2.1.1
  */
-function replace_howdy( $wp_admin_bar ) {
+function buddy_classic_replace_howdy( $wp_admin_bar ) {
 	$my_account = $wp_admin_bar->get_node( 'my-account' );
 	$newtitle   = str_replace( 'Howdy,', '', $my_account->title );
 	$wp_admin_bar->add_node(
@@ -1082,7 +1082,7 @@ function replace_howdy( $wp_admin_bar ) {
 		)
 	);
 }
-add_filter( 'admin_bar_menu', 'replace_howdy', 25 );
+add_filter( 'admin_bar_menu', 'buddy_classic_replace_howdy', 25 );
 
 
 /**
@@ -1104,13 +1104,13 @@ if ( ! is_admin() ) {
  *
  * @since BuddyBoss 2.0
  */
-if ( ! function_exists( 'buddyboss_addgravatar' ) ) {
-	function buddyboss_addgravatar( $avatar_defaults ) {
+if ( ! function_exists( 'buddy_classic_addgravatar' ) ) {
+	function buddy_classic_addgravatar( $avatar_defaults ) {
 		$myavatar                     = get_bloginfo( 'template_directory' ) . '/images/avatar-member.jpg';
-		$avatar_defaults[ $myavatar ] = 'BuddyBoss Man';
+		$avatar_defaults[ $myavatar ] = 'Buddy Classic Man';
 		return $avatar_defaults;
 	}
-	add_filter( 'avatar_defaults', 'buddyboss_addgravatar' );
+	add_filter( 'avatar_defaults', 'buddy_classic_addgravatar' );
 }
 
 
@@ -1119,7 +1119,7 @@ if ( ! function_exists( 'buddyboss_addgravatar' ) ) {
  *
  * @since BuddyBoss 1.0
  */
-function buddyboss_default_group_avatar( $avatar ) {
+function buddy_classic_default_group_avatar( $avatar ) {
 	global $bp, $groups_template;
 	if ( strpos( $avatar, 'group-avatars' ) ) {
 		return $avatar;
@@ -1133,8 +1133,8 @@ function buddyboss_default_group_avatar( $avatar ) {
 		}
 	}
 }
-add_filter( 'bp_get_group_avatar', 'buddyboss_default_group_avatar' );
-add_filter( 'bp_get_new_group_avatar', 'buddyboss_default_group_avatar' );
+add_filter( 'bp_get_group_avatar', 'buddy_classic_default_group_avatar' );
+add_filter( 'bp_get_new_group_avatar', 'buddy_classic_default_group_avatar' );
 
 
 /****************************** WordPress FUNCTIONS ******************************/
@@ -1144,24 +1144,24 @@ add_filter( 'bp_get_new_group_avatar', 'buddyboss_default_group_avatar' );
  *
  * @since BuddyBoss 3.1
  */
-function buddyboss_set_previous_logo() {
+function buddy_classic_set_previous_logo() {
 
 	// If there was a logo uploaded prior to upgrading to BuddyBoss 3.1,
 	// set it as the new logo to be used in the Theme Customizer
 
 	$previous_logo = '';
-	$previous_logo = get_option( 'buddyboss_custom_logo' );
+	$previous_logo = get_option( 'buddy_classic_custom_logo' );
 
 	if ( $previous_logo != '' ) {
-		set_theme_mod( 'buddyboss_logo', $previous_logo );
+		set_theme_mod( 'buddy_classic_logo', $previous_logo );
 	}
 
 	// Remove the previous logo option afterwards
 
-	delete_option( 'buddyboss_custom_logo' );
+	delete_option( 'buddy_classic_custom_logo' );
 }
 
-add_action( 'after_setup_theme', 'buddyboss_set_previous_logo' );
+add_action( 'after_setup_theme', 'buddy_classic_set_previous_logo' );
 
 
 /**
@@ -1170,7 +1170,7 @@ add_action( 'after_setup_theme', 'buddyboss_set_previous_logo' );
  *
  * @since BuddyBoss 3.0
  */
-function buddyboss_pagination( $pages = '', $range = 2 ) {
+function buddy_classic_pagination( $pages = '', $range = 2 ) {
 	$showitems = ( $range * 2 ) + 1;
 
 	global $paged;
@@ -1217,7 +1217,7 @@ function buddyboss_pagination( $pages = '', $range = 2 ) {
  *
  * @since BuddyBoss 2.0
  */
-function buddyboss_is_plugin_active( $plugin ) {
+function buddy_classic_is_plugin_active( $plugin ) {
 	return in_array( $plugin, (array) get_option( 'active_plugins', array() ) );
 }
 
@@ -1245,15 +1245,15 @@ endif;
  *
  * @since BuddyBoss 2.0
  */
-function user_row_actions_bp_view( $actions, $user_object ) {
+function buddy_classic_user_row_actions_bp_view( $actions, $user_object ) {
 	if ( function_exists( 'bp_is_active' ) ) {
 
-		$actions['view'] = '<a href="' . bp_core_get_user_domain( $user_object->ID ) . '">' . __( 'View Profile', 'buddyboss' ) . '</a>';
+		$actions['view'] = '<a href="' . bp_core_get_user_domain( $user_object->ID ) . '">' . __( 'View Profile', 'buddy-classic' ) . '</a>';
 		return $actions;
 
 	}
 }
-add_filter( 'user_row_actions', 'user_row_actions_bp_view', 10, 2 );
+add_filter( 'user_row_actions', 'buddy_classic_user_row_actions_bp_view', 10, 2 );
 
 
 /**
@@ -1261,7 +1261,7 @@ add_filter( 'user_row_actions', 'user_row_actions_bp_view', 10, 2 );
  *
  * @since BuddyBoss 3.0
  */
-function buddyboss_is_bp_active() {
+function buddy_classic_is_bp_active() {
 	if ( function_exists( 'bp_is_active' ) ) {
 		return true;
 	} else {
@@ -1269,7 +1269,7 @@ function buddyboss_is_bp_active() {
 	}
 }
 
-function buddyboss_override_page_template( $template ) {
+function buddy_classic_override_page_template( $template ) {
 	global $bp;
 	$id            = get_queried_object_id();
 	$page_template = get_page_template_slug();
@@ -1289,4 +1289,4 @@ function buddyboss_override_page_template( $template ) {
 	}
 	// die;
 }
-// add_action( 'template_redirect', 'buddyboss_override_page_template' );
+// add_action( 'template_redirect', 'buddy_classic_override_page_template' );

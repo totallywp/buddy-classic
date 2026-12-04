@@ -16,10 +16,10 @@
 
 		<div class="item-list-tabs" role="navigation">
 			<ul>
-				<li class="selected" id="groups-all"><a href="<?php bp_groups_directory_permalink(); ?>"><?php printf( __( 'All Groups <span>%s</span>', 'buddyboss' ), bp_get_total_group_count() ); ?></a></li>
+				<li class="selected" id="groups-all"><a href="<?php bp_groups_directory_permalink(); ?>"><?php printf( __( 'All Groups <span>%s</span>', 'buddy-classic' ), bp_get_total_group_count() ); ?></a></li>
 
 				<?php if ( is_user_logged_in() && bp_get_total_group_count_for_user( bp_loggedin_user_id() ) ) : ?>
-					<li id="groups-personal"><a href="<?php echo bp_loggedin_user_domain() . bp_get_groups_slug() . '/my-groups/'; ?>"><?php printf( __( 'My Groups <span>%s</span>', 'buddyboss' ), bp_get_total_group_count_for_user( bp_loggedin_user_id() ) ); ?></a></li>
+					<li id="groups-personal"><a href="<?php echo bp_loggedin_user_domain() . bp_get_groups_slug() . '/my-groups/'; ?>"><?php printf( __( 'My Groups <span>%s</span>', 'buddy-classic' ), bp_get_total_group_count_for_user( bp_loggedin_user_id() ) ); ?></a></li>
 				<?php endif; ?>
 
 				<?php do_action( 'bp_groups_directory_group_filter' ); ?>
@@ -28,13 +28,13 @@
 
 				<li id="groups-order-select" class="last filter">
 
-					<label for="groups-order-by"><?php _e( 'Order By:', 'buddyboss' ); ?></label>
+					<label for="groups-order-by"><?php _e( 'Order By:', 'buddy-classic' ); ?></label>
 
 					<select id="groups-order-by">
-						<option value="active"><?php _e( 'Last Active', 'buddyboss' ); ?></option>
-						<option value="popular"><?php _e( 'Most Members', 'buddyboss' ); ?></option>
-						<option value="newest"><?php _e( 'Newly Created', 'buddyboss' ); ?></option>
-						<option value="alphabetical"><?php _e( 'Alphabetical', 'buddyboss' ); ?></option>
+						<option value="active"><?php _e( 'Last Active', 'buddy-classic' ); ?></option>
+						<option value="popular"><?php _e( 'Most Members', 'buddy-classic' ); ?></option>
+						<option value="newest"><?php _e( 'Newly Created', 'buddy-classic' ); ?></option>
+						<option value="alphabetical"><?php _e( 'Alphabetical', 'buddy-classic' ); ?></option>
 
 						<?php do_action( 'bp_groups_directory_order_options' ); ?>
 					</select>

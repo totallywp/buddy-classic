@@ -5,7 +5,7 @@
  * Description: Use this page template for a page with no sidebars.
  *
  * @package WordPress
- * @subpackage BuddyBoss
+ * @subpackage Buddy_Classic
  * @since BuddyBoss 1.0
  */
 get_header(); ?>

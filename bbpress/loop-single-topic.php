@@ -72,7 +72,7 @@
 				<!--
 				<?php do_action( 'bbp_theme_before_topic_started_by' ); ?>
 	
-				<div class="bbp-topic-started-by"><?php printf( __( 'Started by: %1$s', 'buddyboss' ), bbp_get_topic_author_link( array( 'size' => '14' ) ) ); ?></div>
+				<div class="bbp-topic-started-by"><?php printf( __( 'Started by: %1$s', 'buddy-classic' ), bbp_get_topic_author_link( array( 'size' => '14' ) ) ); ?></div>
 	
 				<?php do_action( 'bbp_theme_after_topic_started_by' ); ?>
 				-->
@@ -81,7 +81,7 @@
 	
 					<?php do_action( 'bbp_theme_before_topic_started_in' ); ?>
 	
-					<div class="bbp-topic-started-in"><?php printf( __( 'in: <a href="%1$s">%2$s</a>', 'buddyboss' ), bbp_get_forum_permalink( bbp_get_topic_forum_id() ), bbp_get_forum_title( bbp_get_topic_forum_id() ) ); ?></div>
+					<div class="bbp-topic-started-in"><?php printf( __( 'in: <a href="%1$s">%2$s</a>', 'buddy-classic' ), bbp_get_forum_permalink( bbp_get_topic_forum_id() ), bbp_get_forum_title( bbp_get_topic_forum_id() ) ); ?></div>
 	
 					<?php do_action( 'bbp_theme_after_topic_started_in' ); ?>
 	

@@ -3,7 +3,7 @@
 /**
  * BuddyPress - Users Photos
  *
- * @package BuddyBoss
+ * @package Buddy_Classic
  */
 
 ?>
@@ -68,22 +68,22 @@
 
 				<?php endif; ?>
 
-				<?php if ( buddyboss_has_pics() ) : ?>
+				<?php if ( buddy_classic_has_pics() ) : ?>
 					<div class="gallery has-sidebar" id="buddyboss-pics-grid">
-					<?php while ( buddyboss_has_pics() ) :
-						buddyboss_the_pic(); ?>
+					<?php while ( buddy_classic_has_pics() ) :
+						buddy_classic_the_pic(); ?>
 
 						<?php
-							$image = get_buddyboss_pic_image();
-							$tn    = get_buddyboss_pic_tn();
+							$image = buddy_classic_get_pic_image();
+							$tn    = buddy_classic_get_pic_tn();
 						if ( is_array( $image ) && ! empty( $image ) && is_array( $tn ) && ! empty( $tn ) ) :
 							?>
 							<dl class="gallery-item">
 								<dt class="gallery-icon">
-									<a rel="gal_item" href="<?php echo get_buddyboss_pic_link(); ?>">
-										<img src="<?php echo esc_url( $tn[0] ); ?>" width="<?php echo (int) $tn[1]; ?>" height="<?php echo (int) $tn[2]; ?>" data-permalink="<?php echo get_buddyboss_pic_permalink(); ?>" />
+									<a rel="gal_item" href="<?php echo buddy_classic_get_pic_link(); ?>">
+										<img src="<?php echo esc_url( $tn[0] ); ?>" width="<?php echo (int) $tn[1]; ?>" height="<?php echo (int) $tn[2]; ?>" data-permalink="<?php echo buddy_classic_get_pic_permalink(); ?>" />
 									</a>
-								<?php echo get_buddyboss_pic_action(); ?>
+								<?php echo buddy_classic_get_pic_action(); ?>
 								</dt>
 							</dl>
 						<?php endif; ?>
@@ -91,18 +91,18 @@
 					<?php endwhile; ?>
 					</div>
 
-					<?php buddyboss_pics_pagination(); ?>
+					<?php buddy_classic_pics_pagination(); ?>
 
 				<?php else : ?>
 
-					<div class="info" id="message"><p><?php _e( 'There were no photos found.', 'buddyboss' ); ?></p></div>
+					<div class="info" id="message"><p><?php _e( 'There were no photos found.', 'buddy-classic' ); ?></p></div>
 
 				<?php endif; ?>
 
 				<?php do_action( 'bp_after_member_body' ); ?>
 
 				<div id="is-buddyboss-pics-grid" data-url="<?php global $bp;
-				echo $bp->loggedin_user->domain . BUDDYBOSS_PICS_SLUG . '/'; ?>"></div>
+				echo $bp->loggedin_user->domain . BUDDY_CLASSIC_PICS_SLUG . '/'; ?>"></div>
 
 			</div><!-- #item-body -->
 

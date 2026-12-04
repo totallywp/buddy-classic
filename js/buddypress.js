@@ -365,7 +365,7 @@ jq(document).ready( function() {
 			url: ajaxurl,
 			multipart: true,
 			multipart_params: {
-				action: 'buddyboss_post_picture',
+				action: 'buddy_classic_post_picture',
 				'cookie': encodeURIComponent(document.cookie),
 				'_wpnonce_post_update': jq("input#_wpnonce_post_update").val()
 			},

@@ -1,14 +1,14 @@
 <?php
 /**
  * @package WordPress
- * @subpackage BuddyBoss
+ * @subpackage Buddy_Classic
  * @since BuddyBoss 2.0
  */
 
 
 /****************************** MAIN BUDDYBOSS THEME CLASS ******************************/
 
-class BuddyBoss_Theme {
+class Buddy_Classic_Theme {
 
 	/**
 	 * BuddyBoss parent/main theme path
@@ -101,7 +101,7 @@ class BuddyBoss_Theme {
 	 * Global variables
 	 */
 	public function globals() {
-		global $bp, $buddyboss_debug_log, $buddyboss_js_params;
+		global $bp, $buddy_classic_debug_log, $buddy_classic_js_params;
 
 		// Get theme path
 		$this->tpl_dir = get_template_directory();
@@ -115,8 +115,8 @@ class BuddyBoss_Theme {
 		// Get includes url
 		$this->inc_url = $this->tpl_url . '/inc';
 
-		if ( ! defined( 'BUDDYBOSS_DEBUG' ) ) {
-			define( 'BUDDYBOSS_DEBUG', false );
+		if ( ! defined( 'BUDDY_CLASSIC_DEBUG' ) ) {
+			define( 'BUDDY_CLASSIC_DEBUG', false );
 		}
 
 		// Set BuddyPress and BBPress as inactive by default, then we hook into
@@ -125,11 +125,11 @@ class BuddyBoss_Theme {
 		$this->bbpress_active    = false;
 
 		// A variable to hold the event log
-		$buddyboss_debug_log = '';
+		$buddy_classic_debug_log = '';
 
 		// Child themes can add variables to this array for JS on the front end
-		if ( empty( $buddyboss_js_params ) ) {
-			$buddyboss_js_params = array();
+		if ( empty( $buddy_classic_js_params ) ) {
+			$buddy_classic_js_params = array();
 		}
 	}
 
@@ -137,19 +137,19 @@ class BuddyBoss_Theme {
 	 * Load options
 	 */
 	public function options() {
-		$opt = get_option( 'buddyboss_theme_options' );
+		$opt = get_option( 'buddy_classic_theme_options' );
 
-		$old_wall_opt = get_option( 'buddyboss_wall_on' );
-		$old_pics_opt = get_option( 'buddyboss_pics_on' );
+		$old_wall_opt = get_option( 'buddy_classic_wall_on' );
+		$old_pics_opt = get_option( 'buddy_classic_pics_on' );
 
 		$wall_enabled = $old_wall_opt == true || ( isset( $opt['mod_wall'] ) && $opt['mod_wall'] == true );
 		$pics_enabled = $old_pics_opt == true || ( isset( $opt['mod_pics'] ) && $opt['mod_pics'] == true );
 
-		if ( ! defined( 'BUDDYBOSS_WALL_ENABLED' ) ) {
-			define( 'BUDDYBOSS_WALL_ENABLED', $wall_enabled );
+		if ( ! defined( 'BUDDY_CLASSIC_WALL_ENABLED' ) ) {
+			define( 'BUDDY_CLASSIC_WALL_ENABLED', $wall_enabled );
 		}
-		if ( ! defined( 'BUDDYBOSS_PICS_ENABLED' ) ) {
-			define( 'BUDDYBOSS_PICS_ENABLED', $pics_enabled );
+		if ( ! defined( 'BUDDY_CLASSIC_PICS_ENABLED' ) ) {
+			define( 'BUDDY_CLASSIC_PICS_ENABLED', $pics_enabled );
 		}
 
 		$this->opt['mod_wall'] = $wall_enabled;
@@ -205,20 +205,20 @@ class BuddyBoss_Theme {
 	 * Load BuddyBoss modules/plugins
 	 */
 	public function modules() {
-		global $buddyboss_wall, $buddyboss_pics;
+		global $buddy_classic_wall, $buddy_classic_pics;
 
 		// If Wall module is active instantiate class, only if the theme is still using
 		// the packaged plugin/module
-		if ( $this->opt['mod_wall'] && class_exists( 'BuddyBoss_Wall' )
+		if ( $this->opt['mod_wall'] && class_exists( 'Buddy_Classic_Wall' )
 				&& file_exists( $this->inc_dir . '/wall/wall-loader.php' ) ) {
-			$buddyboss_wall = new BuddyBoss_Wall();
+			$buddy_classic_wall = new Buddy_Classic_Wall();
 		}
 
 		// If Pics module is active instantiate class, only if the theme is still using
 		// the packaged plugin/module
-		if ( $this->opt['mod_pics'] && class_exists( 'BuddyBoss_Pics' )
+		if ( $this->opt['mod_pics'] && class_exists( 'Buddy_Classic_Pics' )
 				&& file_exists( $this->inc_dir . '/pics/pics-loader.php' ) ) {
-			$buddyboss_pics = new BuddyBoss_Pics();
+			$buddy_classic_pics = new Buddy_Classic_Pics();
 		}
 	}
 
@@ -226,8 +226,8 @@ class BuddyBoss_Theme {
 	 * Actions and filters
 	 */
 	public function actions_filters() {
-		if ( BUDDYBOSS_DEBUG ) {
-			add_action( 'bp_footer', 'buddyboss_dump_log' );
+		if ( BUDDY_CLASSIC_DEBUG ) {
+			add_action( 'bp_footer', 'buddy_classic_dump_log' );
 		}
 
 		// If BuddyPress or BBPress is active we'll update our
@@ -264,7 +264,7 @@ class BuddyBoss_Theme {
 	 */
 	public function add_mod( $mod_info ) {
 		if ( ! isset( $mod_info['name'] ) ) {
-			wp_die( __( 'Module does not have the proper info array', 'buddyboss' ) );
+			wp_die( __( 'Module does not have the proper info array', 'buddy-classic' ) );
 		}
 
 		$this->mods[ $mod_info['name'] ] = $mod_info;
@@ -294,8 +294,8 @@ class BuddyBoss_Theme {
 	}
 }
 
-$GLOBALS['buddyboss'] = new BuddyBoss_Theme();
+$GLOBALS['buddy_classic'] = new Buddy_Classic_Theme();
 
-function buddyboss() {
-	return $GLOBALS['buddyboss'];
+function buddy_classic() {
+	return $GLOBALS['buddy_classic'];
 }

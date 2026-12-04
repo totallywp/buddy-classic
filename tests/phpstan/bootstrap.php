@@ -10,11 +10,11 @@
  * @package Buddy_Classic
  */
 
-// Theme constants, defined in BuddyBoss_Theme::setup_globals() (inc/init.php).
+// Theme constants, defined in Buddy_Classic_Theme::setup_globals() (inc/init.php).
 // Phase 02 renames these; update this list with them.
-define( 'BUDDYBOSS_DEBUG', false );
-define( 'BUDDYBOSS_WALL_ENABLED', false );
-define( 'BUDDYBOSS_PICS_ENABLED', false );
+define( 'BUDDY_CLASSIC_DEBUG', false );
+define( 'BUDDY_CLASSIC_WALL_ENABLED', false );
+define( 'BUDDY_CLASSIC_PICS_ENABLED', false );
 
 // BuddyPress constants, defined in BuddyPress::constants() and bp_core_set_avatar_constants().
 // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- BuddyPress's own constants, declared for analysis only.

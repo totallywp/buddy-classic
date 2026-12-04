@@ -6,7 +6,7 @@
  * #main and #page div elements.
  *
  * @package WordPress
- * @subpackage BuddyBoss
+ * @subpackage Buddy_Classic
  * @since BuddyBoss 3.0
  */
 ?>
@@ -62,7 +62,7 @@
 				
 				<p class="footer-credits <?php if ( ! has_nav_menu( 'secondary-menu' ) ) :
 					?>footer-credits-single<?php endif; ?>">
-					<?php _e( 'Copyright &copy;', 'buddyboss' ); ?> <?php echo date( 'Y' ); ?> <?php bloginfo( 'name' ); ?> <?php _e( '&nbsp;&middot;&nbsp; Designed by <a href="http://www.buddyboss.com/" target="_blank" title="responsive BuddyPress theme">BuddyBoss</a>', 'buddyboss' ); ?>
+					<?php _e( 'Copyright &copy;', 'buddy-classic' ); ?> <?php echo date( 'Y' ); ?> <?php bloginfo( 'name' ); ?> <?php _e( '&nbsp;&middot;&nbsp; Designed by <a href="http://www.buddyboss.com/" target="_blank" title="responsive BuddyPress theme">BuddyBoss</a>', 'buddy-classic' ); ?>
 				</p>
 				
 				<ul class="footer-menu">
@@ -84,36 +84,36 @@
 				<ul class="social-icons">
 					
 					<!-- display social icons if added in Theme Customizer -->
-					<?php if ( get_theme_mod( 'boss_link_facebook' ) !== '' ) : ?>
-						<li><a class="link-facebook" title="<?php _e( 'Facebook', 'buddyboss' ); ?>" href="<?php echo esc_url( get_theme_mod( 'boss_link_facebook' ) ); ?>" target="_blank"><span></span></a></li>
+					<?php if ( get_theme_mod( 'buddy_classic_link_facebook' ) !== '' ) : ?>
+						<li><a class="link-facebook" title="<?php _e( 'Facebook', 'buddy-classic' ); ?>" href="<?php echo esc_url( get_theme_mod( 'buddy_classic_link_facebook' ) ); ?>" target="_blank"><span></span></a></li>
 					<?php endif; ?>
 
-					<?php if ( get_theme_mod( 'boss_link_twitter' ) !== '' ) : ?>
-						<li><a class="link-twitter" title="<?php _e( 'Twitter', 'buddyboss' ); ?>" href="<?php echo esc_url( get_theme_mod( 'boss_link_twitter' ) ); ?>" target="_blank"><span></span></a></li>
+					<?php if ( get_theme_mod( 'buddy_classic_link_twitter' ) !== '' ) : ?>
+						<li><a class="link-twitter" title="<?php _e( 'Twitter', 'buddy-classic' ); ?>" href="<?php echo esc_url( get_theme_mod( 'buddy_classic_link_twitter' ) ); ?>" target="_blank"><span></span></a></li>
 					<?php endif; ?>
 
-					<?php if ( get_theme_mod( 'boss_link_linkedin' ) !== '' ) : ?>
-						<li><a class="link-linkedin" title="<?php _e( 'LinkedIn', 'buddyboss' ); ?>" href="<?php echo esc_url( get_theme_mod( 'boss_link_linkedin' ) ); ?>" target="_blank"><span></span></a></li>
+					<?php if ( get_theme_mod( 'buddy_classic_link_linkedin' ) !== '' ) : ?>
+						<li><a class="link-linkedin" title="<?php _e( 'LinkedIn', 'buddy-classic' ); ?>" href="<?php echo esc_url( get_theme_mod( 'buddy_classic_link_linkedin' ) ); ?>" target="_blank"><span></span></a></li>
 					<?php endif; ?>
 
-					<?php if ( get_theme_mod( 'boss_link_googleplus' ) !== '' ) : ?>
-						<li><a class="link-googleplus" title="<?php _e( 'Google+', 'buddyboss' ); ?>" href="<?php echo esc_url( get_theme_mod( 'boss_link_googleplus' ) ); ?>" target="_blank"><span></span></a></li>
+					<?php if ( get_theme_mod( 'buddy_classic_link_googleplus' ) !== '' ) : ?>
+						<li><a class="link-googleplus" title="<?php _e( 'Google+', 'buddy-classic' ); ?>" href="<?php echo esc_url( get_theme_mod( 'buddy_classic_link_googleplus' ) ); ?>" target="_blank"><span></span></a></li>
 					<?php endif; ?>
 
-					<?php if ( get_theme_mod( 'boss_link_youtube' ) !== '' ) : ?>
-						<li><a class="link-youtube" title="<?php _e( 'Youtube', 'buddyboss' ); ?>" href="<?php echo esc_url( get_theme_mod( 'boss_link_youtube' ) ); ?>" target="_blank"><span></span></a></li>
+					<?php if ( get_theme_mod( 'buddy_classic_link_youtube' ) !== '' ) : ?>
+						<li><a class="link-youtube" title="<?php _e( 'Youtube', 'buddy-classic' ); ?>" href="<?php echo esc_url( get_theme_mod( 'buddy_classic_link_youtube' ) ); ?>" target="_blank"><span></span></a></li>
 					<?php endif; ?>
 
-					<?php if ( get_theme_mod( 'boss_link_instagram' ) !== '' ) : ?>
-						<li><a class="link-instagram" title="<?php _e( 'Instagram', 'buddyboss' ); ?>" href="<?php echo esc_url( get_theme_mod( 'boss_link_instagram' ) ); ?>" target="_blank"><span></span></a></li>
+					<?php if ( get_theme_mod( 'buddy_classic_link_instagram' ) !== '' ) : ?>
+						<li><a class="link-instagram" title="<?php _e( 'Instagram', 'buddy-classic' ); ?>" href="<?php echo esc_url( get_theme_mod( 'buddy_classic_link_instagram' ) ); ?>" target="_blank"><span></span></a></li>
 					<?php endif; ?>
 
-					<?php if ( get_theme_mod( 'boss_link_pinterest' ) !== '' ) : ?>
-						<li><a class="link-pinterest" title="<?php _e( 'Pinterest', 'buddyboss' ); ?>" href="<?php echo esc_url( get_theme_mod( 'boss_link_pinterest' ) ); ?>" target="_blank"><span></span></a></li>
+					<?php if ( get_theme_mod( 'buddy_classic_link_pinterest' ) !== '' ) : ?>
+						<li><a class="link-pinterest" title="<?php _e( 'Pinterest', 'buddy-classic' ); ?>" href="<?php echo esc_url( get_theme_mod( 'buddy_classic_link_pinterest' ) ); ?>" target="_blank"><span></span></a></li>
 					<?php endif; ?>
 					
-					<?php if ( get_theme_mod( 'boss_link_email' ) !== '' ) : ?>
-						<li><a class="link-email" title="<?php _e( 'Email', 'buddyboss' ); ?>" href="mailto:<?php echo esc_attr( get_theme_mod( 'boss_link_email' ) ); ?>" target="_blank"><span></span></a></li>
+					<?php if ( get_theme_mod( 'buddy_classic_link_email' ) !== '' ) : ?>
+						<li><a class="link-email" title="<?php _e( 'Email', 'buddy-classic' ); ?>" href="mailto:<?php echo esc_attr( get_theme_mod( 'buddy_classic_link_email' ) ); ?>" target="_blank"><span></span></a></li>
 					<?php endif; ?>
 				</ul>
 			</div>

@@ -1,12 +1,12 @@
 <?php
 /**
- * @package BuddyBoss
+ * @package Buddy_Classic
  */
 
 /**
  * Wizardry.
  */
-class BuddyBoss_BP_Legacy {
+class Buddy_Classic_BP_Legacy {
 
 	/**
 	 * @var int
@@ -175,15 +175,15 @@ class BuddyBoss_BP_Legacy {
 	}
 }
 
-function buddyboss_bp_legacy_init() {
-	global $buddyboss;
-	$buddyboss->bp_legacy = new BuddyBoss_BP_Legacy();
+function buddy_classic_bp_legacy_init() {
+	global $buddy_classic;
+	$buddy_classic->bp_legacy = new Buddy_Classic_BP_Legacy();
 }
-add_action( 'init', 'buddyboss_bp_legacy_init' );
+add_action( 'init', 'buddy_classic_bp_legacy_init' );
 
-function buddyboss_bp_legacy_title() {
-	echo get_buddyboss_bp_legacy_title();
+function buddy_classic_bp_legacy_title() {
+	echo buddy_classic_get_bp_legacy_title();
 }
-function get_buddyboss_bp_legacy_title() {
-	return buddyboss()->bp_legacy->get_legacy_title();
+function buddy_classic_get_bp_legacy_title() {
+	return buddy_classic()->bp_legacy->get_legacy_title();
 }

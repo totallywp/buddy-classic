@@ -5,7 +5,7 @@
  * Description: Use this page template to add the right sidebar to any page.
  *
  * @package WordPress
- * @subpackage BuddyBoss
+ * @subpackage Buddy_Classic
  * @since BuddyBoss 3.0
  */
 

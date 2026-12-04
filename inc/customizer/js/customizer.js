@@ -34,7 +34,7 @@
             checked = true;
             $('body').prepend( sampleAdminBarHTML );
         }
-        wp.customize( 'boss_adminbar_bg_color', function( value ) {
+        wp.customize( 'buddy_classic_adminbar_bg_color', function( value ) {
             value.bind( function( to ) {
                 // Tablets and up
                 if ( $(window).width() > 721) {
@@ -48,7 +48,7 @@
 
     /* Header Background Color */
     (function( $ ) {
-        wp.customize( 'boss_header_bg_color', function( value ) {
+        wp.customize( 'buddy_classic_header_bg_color', function( value ) {
             value.bind( function( to ) {
                 // All screen sizes
                 $( '.site-header' ).css( 'background-color', to );
@@ -59,7 +59,7 @@
 
     /* Navigation Color */
     (function( $ ) {
-        wp.customize( 'boss_navigation_color', function( value ) {
+        wp.customize( 'buddy_classic_navigation_color', function( value ) {
             value.bind( function( to ) {
                 // All screen sizes
                 $( '#main-wrap #mobile-header, .main-navigation, .main-navigation ul.nav-menu' ).css( 'background-color', to );
@@ -70,7 +70,7 @@
 
     /* Links & Buttons Color */
     (function( $ ) {
-        wp.customize( 'boss_links_color', function( value ) {
+        wp.customize( 'buddy_classic_links_color', function( value ) {
             value.bind( function( to ) {
                 // All screen sizes
                 $( 'body:not(.buddypress) .entry-title a, body.bp-user .entry-title a, body.single-item .entry-title a, .item-title a, #secondary .widget a, #buddypress .activity-content a, #buddypress .activity-comments a, .bbp-breadcrumb a, #bbpress-forums li.bbp-body ul.forum a, #bbpress-forums li.bbp-body ul.topic a, #buddypress div#item-nav .item-list-tabs ul li a' ).css( 'color', to );
@@ -82,7 +82,7 @@
 
     /* Icons & Indicators Color */
     (function( $ ) {
-        wp.customize( 'boss_icon_color', function( value ) {
+        wp.customize( 'buddy_classic_icon_color', function( value ) {
             value.bind( function( to ) {
                 // All screen sizes
                 $( '#fwslider .progress, #fwslider .readmore a, .pagination .current, .bbp-pagination-links span' ).css( 'background-color', to );
@@ -103,7 +103,7 @@
 
     /* Body Background Color */
     (function( $ ) {
-        wp.customize( 'boss_body_bg_color', function( value ) {
+        wp.customize( 'buddy_classic_body_bg_color', function( value ) {
             value.bind( function( to ) {
                 // Tablets and up
                 if ( $(window).width() > 721) {        
@@ -116,7 +116,7 @@
 
     /* 1st Footer Background Color */
     (function( $ ) {
-        wp.customize( 'boss_footer_top_bg_color', function( value ) {
+        wp.customize( 'buddy_classic_footer_top_bg_color', function( value ) {
             value.bind( function( to ) {
                 // All screen sizes
                 $( 'div.footer-inner-top' ).css( 'background-color', to );
@@ -127,7 +127,7 @@
 
     /* 2nd Footer Background Color */
     (function( $ ) {
-        wp.customize( 'boss_footer_bottom_bg_color', function( value ) {
+        wp.customize( 'buddy_classic_footer_bottom_bg_color', function( value ) {
             value.bind( function( to ) {
                 // All screen sizes
                 $( 'div.footer-inner-bottom' ).css( 'background-color', to );
@@ -142,7 +142,7 @@
 
     /* Site Title & Tagline Color */
     (function( $ ) {
-        wp.customize( 'boss_site_title_color', function( value ) {
+        wp.customize( 'buddy_classic_site_title_color', function( value ) {
             value.bind( function( to ) {
                 // All screen sizes
                 $( '.site-header h1.site-title, .site-header h1.site-title a, .site-header p.site-description' ).css( 'color', to );
@@ -153,7 +153,7 @@
 
     /* Slideshow Text Color */
     (function( $ ) {
-        wp.customize( 'boss_slideshow_font_color', function( value ) {
+        wp.customize( 'buddy_classic_slideshow_font_color', function( value ) {
             value.bind( function( to ) {
                 // All screen sizes
                 $( '#fwslider .title, #fwslider .description' ).css( 'color', to );
@@ -164,7 +164,7 @@
 
     /* Heading Text Color */
     (function( $ ) {
-        wp.customize( 'boss_heading_font_color', function( value ) {
+        wp.customize( 'buddy_classic_heading_font_color', function( value ) {
             value.bind( function( to ) {
                 // All screen sizes
                 $( 'h1, h2, h3, h4, h5, h6' ).css( 'color', to );
@@ -175,7 +175,7 @@
 
     /* Body Text Color */
     (function( $ ) {
-        wp.customize( 'boss_body_font_color', function( value ) {
+        wp.customize( 'buddy_classic_body_font_color', function( value ) {
             value.bind( function( to ) {
                 // All screen sizes
                 $( 'body' ).css( 'color', to );
@@ -264,7 +264,7 @@
         var $headings = $( 'h1,h2,h3,h4,h5,h6' ).not( $siteHeader ).not( $slideHeaders );
 
         /* Site Title */
-        wp.customize( 'boss_site_title_font_family', function( value ) {
+        wp.customize( 'buddy_classic_site_title_font_family', function( value ) {
             value.bind( function( to ) {
                 $siteHeader.css({
                     fontFamily: getFontStack( to )
@@ -273,7 +273,7 @@
         });
 
         /* Slideshow Title Font */
-        wp.customize( 'boss_slideshow_font_family', function( value ) {
+        wp.customize( 'buddy_classic_slideshow_font_family', function( value ) {
             value.bind( function( to ) {
                 $slideHeaders.css({
                     fontFamily: getFontStack( to )
@@ -282,7 +282,7 @@
         });
 
         /* Heading Font */
-        wp.customize( 'boss_heading_font_family', function( value ) {
+        wp.customize( 'buddy_classic_heading_font_family', function( value ) {
             value.bind( function( to ) {
                 $headings.css({
                     fontFamily: getFontStack( to )
@@ -291,7 +291,7 @@
         });
 
         /* Body Font Family */
-        wp.customize( 'boss_body_font_family', function( value ) {
+        wp.customize( 'buddy_classic_body_font_family', function( value ) {
             value.bind( function( to ) {
                 $( 'body' ).css({
                     fontFamily: getFontStack( to )

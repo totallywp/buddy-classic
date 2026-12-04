@@ -3,7 +3,7 @@
  * The default template for displaying content. Used for both single and index/archive/search.
  *
  * @package WordPress
- * @subpackage BuddyBoss
+ * @subpackage Buddy_Classic
  * @since BuddyBoss 3.0
  */
 ?>
@@ -20,12 +20,12 @@
 	
 				<div class="entry-meta">
 					
-					<?php buddyboss_entry_meta(); ?>
+					<?php buddy_classic_entry_meta(); ?>
 					
 					<!-- reply link -->
 					<?php if ( comments_open() ) : ?>
 						<span class="comments-link">
-							<?php comments_popup_link( '<span class="leave-reply">' . __( 'Leave a reply', 'buddyboss' ) . '</span>', __( '1 Reply', 'buddyboss' ), __( '% Replies', 'buddyboss' ) ); ?>
+							<?php comments_popup_link( '<span class="leave-reply">' . __( 'Leave a reply', 'buddy-classic' ) . '</span>', __( '1 Reply', 'buddy-classic' ), __( '% Replies', 'buddy-classic' ) ); ?>
 						</span><!-- .comments-link -->
 					<?php endif; // comments_open() ?>
 
@@ -35,7 +35,7 @@
 			<?php else : ?>
 			
 				<h1 class="entry-title">
-					<a href="<?php the_permalink(); ?>" title="<?php echo esc_attr( sprintf( __( 'Permalink to %s', 'buddyboss' ), the_title_attribute( 'echo=0' ) ) ); ?>" rel="bookmark"><?php the_title(); ?></a>
+					<a href="<?php the_permalink(); ?>" title="<?php echo esc_attr( sprintf( __( 'Permalink to %s', 'buddy-classic' ), the_title_attribute( 'echo=0' ) ) ); ?>" rel="bookmark"><?php the_title(); ?></a>
 				</h1>
 
 			<?php endif; // is_single() ?>
@@ -58,12 +58,12 @@
 
 				<footer class="entry-meta">
 										
-					<?php buddyboss_entry_meta(); ?>
+					<?php buddy_classic_entry_meta(); ?>
 					
 					<!-- reply link -->
 					<?php if ( comments_open() ) : ?>
 						<span class="comments-link">
-							<?php comments_popup_link( '<span class="leave-reply">' . __( 'Leave a reply', 'buddyboss' ) . '</span>', __( '1 Reply', 'buddyboss' ), __( '% Replies', 'buddyboss' ) ); ?>
+							<?php comments_popup_link( '<span class="leave-reply">' . __( 'Leave a reply', 'buddy-classic' ) . '</span>', __( '1 Reply', 'buddy-classic' ), __( '% Replies', 'buddy-classic' ) ); ?>
 						</span><!-- .comments-link -->
 					<?php endif; // comments_open() ?>
 
@@ -75,10 +75,10 @@
 		<?php else : ?>
 			
 			<div class="entry-content">
-				<?php the_content( __( 'Continue reading <span class="meta-nav">&rarr;</span>', 'buddyboss' ) ); ?>
+				<?php the_content( __( 'Continue reading <span class="meta-nav">&rarr;</span>', 'buddy-classic' ) ); ?>
 				<?php wp_link_pages(
 					array(
-						'before' => '<div class="page-links">' . __( 'Pages:', 'buddyboss' ),
+						'before' => '<div class="page-links">' . __( 'Pages:', 'buddy-classic' ),
 						'after'  => '</div>',
 					)
 				); ?>
@@ -86,7 +86,7 @@
 
 			<footer class="entry-meta">
 								
-				<?php edit_post_link( __( 'Edit', 'buddyboss' ), '<span class="edit-link">', '</span>' ); ?>
+				<?php edit_post_link( __( 'Edit', 'buddy-classic' ), '<span class="edit-link">', '</span>' ); ?>
 
 			</footer><!-- .entry-meta -->
 		

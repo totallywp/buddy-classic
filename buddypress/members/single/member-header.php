@@ -4,7 +4,7 @@
  * BuddyPress - User Header
  *
  * @package BuddyPress
- * @subpackage BuddyBoss
+ * @subpackage Buddy_Classic
  */
 
 ?>

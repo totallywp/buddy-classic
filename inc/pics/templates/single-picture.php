@@ -58,7 +58,7 @@ body.init-load .buddyboss-popup {
 			<div id="buddypress" class="mfp-figure">
 				<div class="buddyboss-popup-content buddyboss-popup-height">
 					<?php if ( bp_has_activities( 'display_comments=stream&include=' . bp_current_action() ) ) : ?>
-						<?php echo buddyboss_pics_ajax_picture( bp_current_action() ) ?>
+						<?php echo buddy_classic_pics_ajax_picture( bp_current_action() ) ?>
 					<?php endif; ?>
 				</div>
 		<div class="buddyboss-popup-comments buddyboss-popup-height">
@@ -87,7 +87,7 @@ body.init-load .buddyboss-popup {
 		jQuery( document ).ready( function($) {
 			jQuery( 'a.confirm').click( function(e) {
 				e.preventDefault();
-				if ( confirm( '<?php _e( 'Are you sure?', 'buddyboss' ) ?>' ) ) {
+				if ( confirm( '<?php _e( 'Are you sure?', 'buddy-classic' ) ?>' ) ) {
 					top.location = $(this).attr('href');
 				}
 			});

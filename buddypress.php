@@ -3,7 +3,7 @@
  * The template for displaying BuddyPress content.
  *
  * @package WordPress
- * @subpackage BuddyBoss
+ * @subpackage Buddy_Classic
  * @since BuddyBoss 3.0
  */
 

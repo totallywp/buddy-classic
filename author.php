@@ -7,7 +7,7 @@
  * Learn more: http://codex.wordpress.org/Template_Hierarchy
  *
  * @package WordPress
- * @subpackage BuddyBoss
+ * @subpackage Buddy_Classic
  * @since BuddyBoss 3.0
  */
 
@@ -30,7 +30,7 @@ get_header(); ?>
 			?>
 
 			<header class="archive-header">
-				<h1 class="archive-title"><?php printf( __( 'Author Archives: %s', 'buddyboss' ), '<span class="vcard"><a class="url fn n" href="' . esc_url( get_author_posts_url( get_the_author_meta( 'ID' ) ) ) . '" title="' . esc_attr( get_the_author() ) . '" rel="me">' . get_the_author() . '</a></span>' ); ?></h1>
+				<h1 class="archive-title"><?php printf( __( 'Author Archives: %s', 'buddy-classic' ), '<span class="vcard"><a class="url fn n" href="' . esc_url( get_author_posts_url( get_the_author_meta( 'ID' ) ) ) . '" title="' . esc_attr( get_the_author() ) . '" rel="me">' . get_the_author() . '</a></span>' ); ?></h1>
 			</header><!-- .archive-header -->
 
 			<?php
@@ -43,7 +43,7 @@ get_header(); ?>
 			?>
 
 			<div class="pagination-above">
-				<?php buddyboss_pagination(); ?>
+				<?php buddy_classic_pagination(); ?>
 			</div>
 
 			<?php
@@ -51,10 +51,10 @@ get_header(); ?>
 			if ( get_the_author_meta( 'description' ) ) : ?>
 			<div class="author-info">
 				<div class="author-avatar">
-					<?php echo get_avatar( get_the_author_meta( 'user_email' ), apply_filters( 'buddyboss_author_bio_avatar_size', 60 ) ); ?>
+					<?php echo get_avatar( get_the_author_meta( 'user_email' ), apply_filters( 'buddy_classic_author_bio_avatar_size', 60 ) ); ?>
 				</div><!-- .author-avatar -->
 				<div class="author-description">
-					<h2><?php printf( __( 'About %s', 'buddyboss' ), get_the_author() ); ?></h2>
+					<h2><?php printf( __( 'About %s', 'buddy-classic' ), get_the_author() ); ?></h2>
 					<p><?php the_author_meta( 'description' ); ?></p>
 				</div><!-- .author-description	-->
 			</div><!-- .author-info -->
@@ -67,7 +67,7 @@ get_header(); ?>
 			<?php endwhile; ?>
 
 			<div class="pagination-below">
-				<?php buddyboss_pagination(); ?>
+				<?php buddy_classic_pagination(); ?>
 			</div>
 
 		<?php else : ?>

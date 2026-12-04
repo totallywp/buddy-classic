@@ -5,7 +5,7 @@
  * Displays all of the <head> section and everything up until <div id="main">
  *
  * @package WordPress
- * @subpackage BuddyBoss
+ * @subpackage Buddy_Classic
  * @since BuddyBoss 3.0
  */
 ?><!DOCTYPE html>
@@ -33,16 +33,16 @@
 <body <?php if ( current_user_can( 'manage_options' ) ) :
 	?>id="role-admin"<?php endif; ?> <?php body_class(); ?>>
 
-<?php do_action( 'buddyboss_before_header' ); ?>
+<?php do_action( 'buddy_classic_before_header' ); ?>
 
 <header id="masthead" class="site-header" role="banner">
 
 	<div class="header-inner">
 
 		<!-- Look for uploaded logo -->
-		<?php if ( get_theme_mod( 'buddyboss_logo' ) ) : ?>           
+		<?php if ( get_theme_mod( 'buddy_classic_logo' ) ) : ?>           
 			<div id="logo">
-				<a href="<?php echo esc_url( home_url( '/' ) ); ?>" title="<?php echo esc_attr( get_bloginfo( 'name', 'display' ) ); ?>" rel="home"><img src="<?php echo esc_url( get_theme_mod( 'buddyboss_logo' ) ); ?>" alt="<?php echo esc_attr( get_bloginfo( 'name', 'display' ) ); ?>"></a>
+				<a href="<?php echo esc_url( home_url( '/' ) ); ?>" title="<?php echo esc_attr( get_bloginfo( 'name', 'display' ) ); ?>" rel="home"><img src="<?php echo esc_url( get_theme_mod( 'buddy_classic_logo' ) ); ?>" alt="<?php echo esc_attr( get_bloginfo( 'name', 'display' ) ); ?>"></a>
 			</div>
 
 		<!-- If no logo, display site title and description -->
@@ -58,14 +58,14 @@
 		<?php endif; ?>
 
 		<!-- Register/Login links for logged out users -->
-		<?php if ( ! is_user_logged_in() && buddyboss_is_bp_active() && ! bp_hide_loggedout_adminbar( false ) ) : ?>
+		<?php if ( ! is_user_logged_in() && buddy_classic_is_bp_active() && ! bp_hide_loggedout_adminbar( false ) ) : ?>
 
 			<div class="header-account">
-				<?php if ( buddyboss_is_bp_active() && bp_get_signup_allowed() ) : ?>
-					<a href="<?php echo bp_get_signup_page(); ?>"><?php _e( 'Register', 'buddyboss' ); ?></a>
+				<?php if ( buddy_classic_is_bp_active() && bp_get_signup_allowed() ) : ?>
+					<a href="<?php echo bp_get_signup_page(); ?>"><?php _e( 'Register', 'buddy-classic' ); ?></a>
 				<?php endif; ?>
 
-				<a href="<?php echo wp_login_url( $redirect ); ?>" class="button"><?php _e( 'Login', 'buddyboss' ); ?></a>
+				<a href="<?php echo wp_login_url( $redirect ); ?>" class="button"><?php _e( 'Login', 'buddy-classic' ); ?></a>
 			</div>
 
 		<?php endif; ?>
@@ -75,7 +75,7 @@
 	<nav id="site-navigation" class="main-navigation" role="navigation">
 		<div class="nav-inner">
 
-			<a class="assistive-text" href="#content" title="<?php esc_attr_e( 'Skip to content', 'buddyboss' ); ?>"><?php _e( 'Skip to content', 'buddyboss' ); ?></a>
+			<a class="assistive-text" href="#content" title="<?php esc_attr_e( 'Skip to content', 'buddy-classic' ); ?>"><?php _e( 'Skip to content', 'buddy-classic' ); ?></a>
 			<?php wp_nav_menu(
 				array(
 					'theme_location' => 'primary-menu',
@@ -86,7 +86,7 @@
 	</nav><!-- #site-navigation -->
 </header><!-- #masthead -->
 
-<?php do_action( 'buddyboss_after_header' ); ?>
+<?php do_action( 'buddy_classic_after_header' ); ?>
 
 <div id="main-wrap"> <!-- Wrap for Mobile -->
 	<div id="mobile-header">
@@ -94,7 +94,7 @@
 			<div class="left-btn">
 				<?php if ( is_user_logged_in() ) : ?>
 					<a href="#" id="user-nav" class="closed "></a>
-				<?php elseif ( ! is_user_logged_in() && buddyboss_is_bp_active() && ! bp_hide_loggedout_adminbar( false ) ) : ?>
+				<?php elseif ( ! is_user_logged_in() && buddy_classic_is_bp_active() && ! bp_hide_loggedout_adminbar( false ) ) : ?>
 					<a href="#" id="user-nav" class="closed "></a>
 				<?php endif; ?>
 			</div>
@@ -110,7 +110,7 @@
 	</div><!-- #mobile-header -->
 
 	<div id="inner-wrap"> <!-- Inner Wrap for Mobile -->
-		<?php do_action( 'buddyboss_inside_wrapper' ); ?>
+		<?php do_action( 'buddy_classic_inside_wrapper' ); ?>
 		<div id="page" class="hfeed site">
 			<div id="swipe-area">
 			</div>

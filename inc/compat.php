@@ -7,7 +7,7 @@
  * the theme templates keep working. Everything is guarded, so plugins such as
  * BP Classic can still provide their own versions.
  *
- * @package BuddyBoss
+ * @package Buddy_Classic
  */
 
 // Exit if accessed directly

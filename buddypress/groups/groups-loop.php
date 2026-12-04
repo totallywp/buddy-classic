@@ -45,7 +45,7 @@
 
 			<div class="item">
 				<div class="item-title"><a href="<?php bp_group_permalink(); ?>"><?php bp_group_name(); ?></a></div>
-				<div class="item-meta"><span class="activity"><?php printf( __( 'active %s', 'buddyboss' ), bp_get_group_last_active() ); ?></span></div>
+				<div class="item-meta"><span class="activity"><?php printf( __( 'active %s', 'buddy-classic' ), bp_get_group_last_active() ); ?></span></div>
 
 				<div class="item-desc"><?php bp_group_description_excerpt(); ?></div>
 
@@ -93,7 +93,7 @@
 <?php else : ?>
 
 	<div id="message" class="info">
-		<p><?php _e( 'There were no groups found.', 'buddyboss' ); ?></p>
+		<p><?php _e( 'There were no groups found.', 'buddy-classic' ); ?></p>
 	</div>
 
 <?php endif; ?>

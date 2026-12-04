@@ -26,12 +26,12 @@ along with this program; if not, write to the Free Software
 Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
  */
 
-function merty_attachment_uploaded( $id ) {
+function buddy_classic_attachment_uploaded( $id ) {
 	$attachment = get_post( $id );
 	$path       = get_attached_file( $id );
 
 	if ( 'image/jpeg' == $attachment->post_mime_type && ! empty( $path ) && file_exists( $path ) ) {
-		$status = merty_fix_rotation( $path );
+		$status = buddy_classic_fix_rotation( $path );
 
 		if ( $status != false && ! empty( $status ) ) {
 			$attachment_meta = wp_generate_attachment_metadata( $id, $path );
@@ -40,9 +40,9 @@ function merty_attachment_uploaded( $id ) {
 		}
 	}
 }
-add_action( 'buddyboss_add_attachment', 'merty_attachment_uploaded' );
+add_action( 'buddy_classic_add_attachment', 'buddy_classic_attachment_uploaded' );
 
-function merty_fix_rotation( $source ) {
+function buddy_classic_fix_rotation( $source ) {
 	if ( ! file_exists( $source ) ) {
 		return false;
 	}
@@ -69,23 +69,23 @@ function merty_fix_rotation( $source ) {
 	switch ( $ort ) {
 
 		case 2:
-			merty_flip_image( $dimg );
+			buddy_classic_flip_image( $dimg );
 			break;
 		case 3:
 			$destinationImage = imagerotate( $destinationImage, 180, -1 );
 			break;
 		case 4:
-			merty_flip_image( $dimg );
+			buddy_classic_flip_image( $dimg );
 			break;
 		case 5:
-			merty_flip_image( $destinationImage );
+			buddy_classic_flip_image( $destinationImage );
 			$destinationImage = imagerotate( $destinationImage, -90, -1 );
 			break;
 		case 6:
 			$destinationImage = imagerotate( $destinationImage, -90, -1 );
 			break;
 		case 7:
-			merty_flip_image( $destinationImage );
+			buddy_classic_flip_image( $destinationImage );
 			$destinationImage = imagerotate( $destinationImage, -90, -1 );
 			break;
 		case 8:
@@ -96,7 +96,7 @@ function merty_fix_rotation( $source ) {
 	return imagejpeg( $destinationImage, $destination, 100 );
 }
 
-function merty_flip_image( &$image ) {
+function buddy_classic_flip_image( &$image ) {
 	$x      = 0;
 	$y      = 0;
 	$height = null;

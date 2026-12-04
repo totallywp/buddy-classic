@@ -3,7 +3,7 @@
  * The sidebar containing the widget area for WordPress blog posts and pages.
  *
  * @package WordPress
- * @subpackage BuddyBoss
+ * @subpackage Buddy_Classic
  * @since BuddyBoss 3.0
  */
 ?>

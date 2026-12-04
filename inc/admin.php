@@ -5,18 +5,18 @@
 /**
  * Add BuddyBoss to the Appearance menu
  */
-function buddyboss_admin_menu() {
+function buddy_classic_admin_menu() {
 	global $wp_admin_bar;
 
-	add_theme_page( 'BuddyBoss Settings', 'BuddyBoss', 'manage_options', 'buddyboss_settings_menu', 'buddyboss_general_settings' );
+	add_theme_page( 'Buddy Classic Settings', 'Buddy Classic', 'manage_options', 'buddy_classic_settings_menu', 'buddy_classic_general_settings' );
 }
-add_action( 'admin_menu', 'buddyboss_admin_menu' );
+add_action( 'admin_menu', 'buddy_classic_admin_menu' );
 
 /**
  * General Settings Page
  */
-function buddyboss_general_settings() {
-	global $buddyboss;
+function buddy_classic_general_settings() {
+	global $buddy_classic;
 
 	$error          = false;
 	$error_messages = array();
@@ -37,24 +37,24 @@ function buddyboss_general_settings() {
 		// or success messages and perform required actions
 
 		if ( $state === true && ! function_exists( 'bp_head' ) ) {
-			update_option( 'buddyboss_wall_on', 0 );
+			update_option( 'buddy_classic_wall_on', 0 );
 			$error_messages[] = 'Wall cannot be turned on without BuddyPress activated.';
 			$error            = true;
 		} elseif ( $state === true && ( ! bp_is_active( 'friends' ) || ! bp_is_active( 'activity' ) ) ) {
-			update_option( 'buddyboss_wall_on', 0 );
+			update_option( 'buddy_classic_wall_on', 0 );
 			$error_messages[] = "Wall cannot be turned on without activity and the friend's component activated.";
 			$error            = true;
 		} else {
-			update_option( 'buddyboss_wall_on', $state );
+			update_option( 'buddy_classic_wall_on', $state );
 			$state_lbl          = ( $state === true ) ? 'enabled' : 'disabled';
 			$updated_messages[] = "User Wall Posting is <strong>$state_lbl</strong>.";
 			$updated            = true;
 
 			if ( $state == 1 ) {
-				$wall_activate_log = buddyboss_wall_on_activate();
+				$wall_activate_log = buddy_classic_wall_on_activate();
 			}
 			if ( $state == 0 ) {
-				$wall_activate_log = buddyboss_wall_on_deactivate();
+				$wall_activate_log = buddy_classic_wall_on_deactivate();
 			}
 		}
 	}
@@ -72,26 +72,26 @@ function buddyboss_general_settings() {
 		// or success messages and perform required actions
 
 		if ( $state === true && ! function_exists( 'bp_head' ) ) {
-			update_option( 'buddyboss_pics_on', 0 );
+			update_option( 'buddy_classic_pics_on', 0 );
 			$error_messages[] = 'Photo Uploading cannot be turned on without BuddyPress activated.';
 			$error            = true;
 		} elseif ( $state === true && ( ! bp_is_active( 'activity' ) ) ) {
-			update_option( 'buddyboss_pics_on', 0 );
+			update_option( 'buddy_classic_pics_on', 0 );
 			$error_messages[] = 'Photo Uploading cannot be turned on without the activity component activated.';
 			$error            = true;
 		} else {
-			update_option( 'buddyboss_pics_on', $state );
+			update_option( 'buddy_classic_pics_on', $state );
 			$state_lbl          = ( $state === true ) ? 'enabled' : 'disabled';
 			$updated_messages[] = "User Photo Uploading is <strong>$state_lbl</strong>.";
 			$updated            = true;
 
 			if ( $state == 1 ) {
-				$pics_activate_log = function_exists( 'buddyboss_pics_on_activate' )
-													? buddyboss_pics_on_activate()
+				$pics_activate_log = function_exists( 'buddy_classic_pics_on_activate' )
+													? buddy_classic_pics_on_activate()
 													: '';
 			} elseif ( $state == 0 ) {
-				$pics_activate_log = function_exists( 'buddyboss_pics_on_deactivate' )
-													? buddyboss_pics_on_deactivate()
+				$pics_activate_log = function_exists( 'buddy_classic_pics_on_deactivate' )
+													? buddy_classic_pics_on_deactivate()
 													: '';
 			}
 		}
@@ -124,17 +124,17 @@ function buddyboss_general_settings() {
 	}
 
 	// Prepare HTML for radio button status
-	$wall_on_status  = ( get_option( 'buddyboss_wall_on', 0 ) == 1 && function_exists( 'friends_get_alphabetically' ) == true ) ? 'checked' : '';
-	$wall_off_status = ( get_option( 'buddyboss_wall_on', 0 ) == 0 ) ? 'checked' : '';
+	$wall_on_status  = ( get_option( 'buddy_classic_wall_on', 0 ) == 1 && function_exists( 'friends_get_alphabetically' ) == true ) ? 'checked' : '';
+	$wall_off_status = ( get_option( 'buddy_classic_wall_on', 0 ) == 0 ) ? 'checked' : '';
 
-	$pics_on_status  = ( get_option( 'buddyboss_pics_on', 0 ) == 1 ) ? 'checked' : '';
-	$pics_off_status = ( get_option( 'buddyboss_pics_on', 0 ) == 0 ) ? 'checked' : '';
+	$pics_on_status  = ( get_option( 'buddy_classic_pics_on', 0 ) == 1 ) ? 'checked' : '';
+	$pics_off_status = ( get_option( 'buddy_classic_pics_on', 0 ) == 0 ) ? 'checked' : '';
 
 	// Get the URL for the Appearance > Customize screen
 	$customize_url = admin_url( 'customize.php' );
 
 	// Get the URL for the Slides screen
-	$slides_url = admin_url( 'edit.php?post_type=buddyboss_slides' );
+	$slides_url = admin_url( 'edit.php?post_type=buddy_classic_slides' );
 
 	// Get the URL for the Settings > BuddyPress > Components screen
 	$buddypress_components_url = admin_url( 'options-general.php?page=bp-components' );
@@ -155,7 +155,7 @@ function buddyboss_general_settings() {
 			}
 		</style>
 
-		<h2>BuddyBoss Theme Settings</h2>
+		<h2>Buddy Classic Theme Settings</h2>
 
 		$message
 
@@ -260,7 +260,7 @@ EOF;
 		</div><!-- end bpdisabled -->
 
 		<p class="submit">
-			<input type="submit" class="button button-primary" name="buddyboss_admin_update" value="Save configuration" />
+			<input type="submit" class="button button-primary" name="buddy_classic_admin_update" value="Save configuration" />
 		</p>
 
 		</form>

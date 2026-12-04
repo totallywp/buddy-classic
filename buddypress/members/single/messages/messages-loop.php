@@ -34,25 +34,25 @@
 
 				<?php if ( 'sentbox' != bp_current_action() ) : ?>
 					<li class="thread-from">
-						<?php _e( 'From:', 'buddyboss' ); ?> <?php bp_message_thread_from(); ?><br />
+						<?php _e( 'From:', 'buddy-classic' ); ?> <?php bp_message_thread_from(); ?><br />
 						<span class="activity"><?php bp_message_thread_last_post_date(); ?></span>
 					</li>
 				<?php else : ?>
 					<li class="thread-from">
-						<?php _e( 'To:', 'buddyboss' ); ?> <?php bp_message_thread_to(); ?><br />
+						<?php _e( 'To:', 'buddy-classic' ); ?> <?php bp_message_thread_to(); ?><br />
 						<span class="activity"><?php bp_message_thread_last_post_date(); ?></span>
 					</li>
 				<?php endif; ?>
 
 				<li class="thread-info">
-					<p><a href="<?php bp_message_thread_view_link(); ?>" title="<?php _e( 'View Message', 'buddyboss' ); ?>"><?php bp_message_thread_subject(); ?></a></p>
+					<p><a href="<?php bp_message_thread_view_link(); ?>" title="<?php _e( 'View Message', 'buddy-classic' ); ?>"><?php bp_message_thread_subject(); ?></a></p>
 					<p class="thread-excerpt"><?php bp_message_thread_excerpt(); ?></p>
 				</li>
 
 				<?php do_action( 'bp_messages_inbox_list_item' ); ?>
 
 				<li class="thread-options">
-					<a class="button confirm" href="<?php bp_message_thread_delete_link(); ?>" title="<?php _e( 'Delete Message', 'buddyboss' ); ?>"><?php _e( 'Delete', 'buddyboss' ); ?></a> &nbsp;
+					<a class="button confirm" href="<?php bp_message_thread_delete_link(); ?>" title="<?php _e( 'Delete Message', 'buddy-classic' ); ?>"><?php _e( 'Delete', 'buddy-classic' ); ?></a> &nbsp;
 					<span class="checkbox">
 						<input type="checkbox" name="message_ids[]" id="message_ids_<?php bp_message_thread_id(); ?>" value="<?php bp_message_thread_id(); ?>" />
 						<label for="message_ids_<?php bp_message_thread_id(); ?>"><span class="btn"></span></label>
@@ -73,7 +73,7 @@
 <?php else : ?>
 
 	<div id="message" class="info">
-		<p><?php _e( 'Sorry, no messages were found.', 'buddyboss' ); ?></p>
+		<p><?php _e( 'Sorry, no messages were found.', 'buddy-classic' ); ?></p>
 	</div>
 
 <?php endif;?>

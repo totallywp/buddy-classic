@@ -4,7 +4,7 @@
  * BuddyPress - Users Activity
  *
  * @package BuddyPress
- * @subpackage buddyboss
+ * @subpackage Buddy_Classic
  */
 
 ?>
@@ -14,27 +14,27 @@
 
 		<?php bp_get_options_nav(); ?>
 
-		<?php if ( BUDDYBOSS_WALL_ENABLED ) : ?>
+		<?php if ( BUDDY_CLASSIC_WALL_ENABLED ) : ?>
 
 		<li id="activity-filter-select" class="last">
-			<label for="activity-filter-by"><?php _e( 'Show:', 'buddyboss' ); ?></label>
+			<label for="activity-filter-by"><?php _e( 'Show:', 'buddy-classic' ); ?></label>
 			<select id="activity-filter-by">
-				<option value="-1"><?php _e( 'Everything', 'buddyboss' ); ?></option>
-				<option value="activity_update"><?php _e( 'Updates', 'buddyboss' ); ?></option>
+				<option value="-1"><?php _e( 'Everything', 'buddy-classic' ); ?></option>
+				<option value="activity_update"><?php _e( 'Updates', 'buddy-classic' ); ?></option>
 
 				<?php
 				if ( ! bp_is_current_action( 'groups' ) ) :
 					if ( bp_is_active( 'blogs' ) ) : ?>
 
-						<option value="new_blog_post"><?php _e( 'Posts', 'buddyboss' ); ?></option>
-						<option value="new_blog_comment"><?php _e( 'Comments', 'buddyboss' ); ?></option>
+						<option value="new_blog_post"><?php _e( 'Posts', 'buddy-classic' ); ?></option>
+						<option value="new_blog_comment"><?php _e( 'Comments', 'buddy-classic' ); ?></option>
 
 						<?php
 					endif;
 
 					if ( bp_is_active( 'friends' ) ) : ?>
 
-						<option value="friendship_accepted,friendship_created"><?php _e( 'Friendships', 'buddyboss' ); ?></option>
+						<option value="friendship_accepted,friendship_created"><?php _e( 'Friendships', 'buddy-classic' ); ?></option>
 
 					<?php endif;
 
@@ -42,15 +42,15 @@
 
 				if ( bp_is_active( 'forums' ) ) : ?>
 
-					<option value="new_forum_topic"><?php _e( 'Forum Topics', 'buddyboss' ); ?></option>
-					<option value="new_forum_post"><?php _e( 'Forum Replies', 'buddyboss' ); ?></option>
+					<option value="new_forum_topic"><?php _e( 'Forum Topics', 'buddy-classic' ); ?></option>
+					<option value="new_forum_post"><?php _e( 'Forum Replies', 'buddy-classic' ); ?></option>
 
 				<?php endif;
 
 				if ( bp_is_active( 'groups' ) ) : ?>
 
-					<option value="created_group"><?php _e( 'New Groups', 'buddyboss' ); ?></option>
-					<option value="joined_group"><?php _e( 'Group Memberships', 'buddyboss' ); ?></option>
+					<option value="created_group"><?php _e( 'New Groups', 'buddy-classic' ); ?></option>
+					<option value="joined_group"><?php _e( 'Group Memberships', 'buddy-classic' ); ?></option>
 
 				<?php endif;
 
@@ -66,8 +66,8 @@
 
 <?php do_action( 'bp_before_member_activity_post_form' ) ?>
 
-<?php if ( BUDDYBOSS_WALL_ENABLED && ( '' == bp_current_action() || 'just-me' == bp_current_action() )
-			|| ! BUDDYBOSS_WALL_ENABLED && bp_is_my_profile() ) : ?>
+<?php if ( BUDDY_CLASSIC_WALL_ENABLED && ( '' == bp_current_action() || 'just-me' == bp_current_action() )
+			|| ! BUDDY_CLASSIC_WALL_ENABLED && bp_is_my_profile() ) : ?>
 
 	<?php bp_get_template_part( 'activity/post-form' ) ?>
 
