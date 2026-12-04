@@ -1,19 +1,21 @@
 <?php
-
 /**
- * BuddyPress - Activity Stream (Single Item)
+ * BuddyPress - Activity Stream (Single Item), with the Wall on
  *
  * This template is used by activity-loop.php and AJAX functions to show
  * each activity.
+ *
+ * Based on bp-legacy activity/entry.php (BuddyPress 12.0.0), plus the
+ * Wall's "in reply to" line, Like/Unlike buttons and likes list.
  *
  * @package BuddyPress
  * @subpackage Buddy_Classic
  */
 
-	global $buddy_classic_wall;
-?>
+global $buddy_classic_wall;
 
-<?php do_action( 'bp_before_activity_entry' ); ?>
+/** This action is documented in buddypress/activity/entry-default.php */
+do_action( 'bp_before_activity_entry' ); ?>
 
 <li class="<?php bp_activity_css_class(); ?>" id="activity-<?php bp_activity_id(); ?>">
 
@@ -33,7 +35,7 @@
 
 		</div>
 
-		<?php if ( 'activity_comment' == bp_get_activity_type() ) : ?>
+		<?php if ( 'activity_comment' === bp_get_activity_type() ) : ?>
 
 			<div class="activity-inreplyto">
 				<strong><?php esc_html_e( 'In reply to: ', 'buddy-classic' ); ?></strong><?php bp_activity_parent_content(); ?> <a href="<?php bp_activity_thread_permalink(); ?>" class="view" title="<?php esc_attr_e( 'View Thread / Permalink', 'buddy-classic' ); ?>"><?php esc_html_e( 'View', 'buddy-classic' ); ?></a>
@@ -45,13 +47,16 @@
 
 			<div class="activity-inner">
 
-				<?php bp_activity_content_body(); ?>
+				<?php bp_get_template_part( 'activity/type-parts/content', bp_activity_type_part() ); ?>
 
 			</div>
 
 		<?php endif; ?>
 
-		<?php do_action( 'bp_activity_entry_content' ); ?>
+		<?php
+		/** This action is documented in buddypress/activity/entry-default.php */
+		do_action( 'bp_activity_entry_content' );
+		?>
 
 	</div>
 
@@ -81,19 +86,30 @@
 
 			<?php if ( bp_activity_can_comment() ) : ?>
 
-				<a href="<?php bp_get_activity_comment_link(); ?>" class="button acomment-reply bp-primary-action" id="acomment-comment-<?php bp_activity_id(); ?>"><?php printf( wp_kses_post( __( 'Comment <span>%s</span>', 'buddy-classic' ) ), esc_html( number_format_i18n( bp_activity_get_comment_count() ) ) ); ?></a>
+				<a href="<?php bp_activity_comment_link(); ?>" class="button acomment-reply bp-primary-action" id="acomment-comment-<?php bp_activity_id(); ?>">
+					<?php
+					/* translators: %s: number of activity comments */
+					printf( esc_html__( 'Comment %s', 'buddy-classic' ), '<span>' . esc_html( number_format_i18n( bp_activity_get_comment_count() ) ) . '</span>' );
+					?>
+				</a>
 
 			<?php endif; ?>
 
-			<?php do_action( 'bp_activity_entry_meta' ); ?>
+			<?php
+			/** This action is documented in buddypress/activity/entry-default.php */
+			do_action( 'bp_activity_entry_meta' );
+			?>
 
 		</div>
 
 	<?php endif; ?>
 
-	<?php do_action( 'bp_before_activity_entry_comments' ); ?>
+	<?php
+	/** This action is documented in buddypress/activity/entry-default.php */
+	do_action( 'bp_before_activity_entry_comments' );
+	?>
 
-	<?php if ( ( is_user_logged_in() && bp_activity_can_comment() ) || bp_activity_get_comment_count() || $buddy_classic_wall->has_likes( bp_get_activity_id() ) ) : ?>
+	<?php if ( ( is_user_logged_in() && bp_activity_can_comment() ) || bp_activity_get_comment_count() || bp_is_single_activity() || $buddy_classic_wall->has_likes( bp_get_activity_id() ) ) : ?>
 
 		<div class="activity-comments">
 
@@ -107,23 +123,9 @@
 
 			<?php endif; ?>
 
-			<?php if ( is_user_logged_in() ) : ?>
+			<?php if ( is_user_logged_in() && bp_activity_can_comment() ) : ?>
 
-				<form action="<?php bp_activity_comment_form_action(); ?>" method="post" id="ac-form-<?php bp_activity_id(); ?>" class="ac-form"<?php bp_activity_comment_form_nojs_display(); ?>>
-					<div class="ac-reply-avatar"><?php bp_loggedin_user_avatar( 'width=' . BP_AVATAR_THUMB_WIDTH . '&height=' . BP_AVATAR_THUMB_HEIGHT ); ?></div>
-					<div class="ac-reply-content">
-						<div class="ac-textarea">
-							<textarea id="ac-input-<?php bp_activity_id(); ?>" class="ac-input" name="ac_input_<?php bp_activity_id(); ?>"></textarea>
-						</div>
-						<button type="submit" name="ac_form_submit"><?php esc_html_e( 'Post', 'buddy-classic' ); ?></button> &nbsp; <a href="#" class="ac-reply-cancel desktop"><?php esc_html_e( 'or press esc to cancel', 'buddy-classic' ); ?></a> <a href="#" class="ac-reply-cancel mobile"><?php esc_html_e( 'Cancel', 'buddy-classic' ); ?></a>
-						<input type="hidden" name="comment_form_id" value="<?php bp_activity_id(); ?>" />
-					</div>
-
-					<?php do_action( 'bp_activity_entry_comments' ); ?>
-
-					<?php wp_nonce_field( 'new_activity_comment', '_wpnonce_new_activity_comment' ); ?>
-
-				</form>
+				<?php get_template_part( 'buddypress/activity/comment-form' ); ?>
 
 			<?php endif; ?>
 
@@ -131,8 +133,13 @@
 
 	<?php endif; ?>
 
-	<?php do_action( 'bp_after_activity_entry_comments' ); ?>
+	<?php
+	/** This action is documented in buddypress/activity/entry-default.php */
+	do_action( 'bp_after_activity_entry_comments' );
+	?>
 
 </li>
 
-<?php do_action( 'bp_after_activity_entry' ); ?>
+<?php
+/** This action is documented in buddypress/activity/entry-default.php */
+do_action( 'bp_after_activity_entry' );

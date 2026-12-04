@@ -1,11 +1,34 @@
-<!-- replace "My Favorites" text with "My Likes" when Wall is enabled. -->
-<?php $buddy_classic_fav_tab_text = BUDDY_CLASSIC_WALL_ENABLED ? __( 'My Likes', 'buddy-classic' ) : __( 'My Favorites', 'buddy-classic' ); ?>
+<?php
+/**
+ * BuddyPress Activity templates
+ *
+ * Based on bp-legacy activity/index.php (BuddyPress 12.0.0). The theme
+ * keeps the type tabs, the RSS link and the filter in one #subnav bar, and
+ * calls "My Favorites" "My Likes" when the Wall is on.
+ *
+ * @package BuddyPress
+ * @subpackage Buddy_Classic
+ */
 
-<?php do_action( 'bp_before_directory_activity' ); ?>
+$buddy_classic_fav_tab_text = BUDDY_CLASSIC_WALL_ENABLED ? __( 'My Likes', 'buddy-classic' ) : __( 'My Favorites', 'buddy-classic' );
+
+/**
+ * Fires before the activity directory listing.
+ *
+ * @since 1.5.0
+ */
+do_action( 'bp_before_directory_activity' ); ?>
 
 <div id="buddypress">
 
-	<?php do_action( 'bp_before_directory_activity_content' ); ?>
+	<?php
+	/**
+	 * Fires before the activity directory display content.
+	 *
+	 * @since 1.2.0
+	 */
+	do_action( 'bp_before_directory_activity_content' );
+	?>
 
 	<?php if ( is_user_logged_in() ) : ?>
 
@@ -13,123 +36,231 @@
 
 	<?php endif; ?>
 
-	<?php do_action( 'template_notices' ); ?>
+	<div id="template-notices" role="alert" aria-atomic="true">
+		<?php
+		/**
+		 * Fires towards the top of template pages for notice display.
+		 *
+		 * @since 1.0.0
+		 */
+		do_action( 'template_notices' );
+		?>
+	</div>
 
-	<div id="subnav" class="item-list-tabs activity-type-tabs" role="navigation">
+	<div id="subnav" class="item-list-tabs activity-type-tabs" aria-label="<?php esc_attr_e( 'Sitewide activities navigation', 'buddy-classic' ); ?>" role="navigation">
 		<ul>
-			<?php do_action( 'bp_before_activity_type_tab_all' ); ?>
+			<?php
+			/**
+			 * Fires before the listing of activity type tabs.
+			 *
+			 * @since 1.2.0
+			 */
+			do_action( 'bp_before_activity_type_tab_all' );
+			?>
 
-			<li class="selected" id="activity-all"><a href="<?php bp_activity_directory_permalink(); ?>" title="<?php esc_attr_e( 'The public activity for everyone on this site.', 'buddy-classic' ); ?>"><?php printf( wp_kses_post( __( 'All Members <span>%s</span>', 'buddy-classic' ) ), esc_html( number_format_i18n( bp_get_total_member_count() ) ) ); ?></a></li>
+			<li class="selected" id="activity-all">
+				<a href="<?php bp_activity_directory_permalink(); ?>">
+					<?php
+					/* translators: %s: number of members */
+					printf( esc_html__( 'All Members %s', 'buddy-classic' ), '<span>' . esc_html( number_format_i18n( bp_get_total_member_count() ) ) . '</span>' );
+					?>
+				</a>
+			</li>
 
 			<?php if ( is_user_logged_in() ) : ?>
 
-				<?php do_action( 'bp_before_activity_type_tab_friends' ); ?>
+				<?php
+				/**
+				 * Fires before the listing of friends activity type tab.
+				 *
+				 * @since 1.2.0
+				 */
+				do_action( 'bp_before_activity_type_tab_friends' );
+				?>
 
 				<?php if ( bp_is_active( 'friends' ) ) : ?>
 
 					<?php if ( bp_get_total_friend_count( bp_loggedin_user_id() ) ) : ?>
 
-					<li id="activity-friends"><a href="<?php echo esc_url( bp_loggedin_user_domain() . bp_get_activity_slug() . '/' . bp_get_friends_slug() . '/' ); ?>" title="<?php esc_attr_e( 'The activity of my friends only.', 'buddy-classic' ); ?>"><?php printf( wp_kses_post( __( 'My Friends <span>%s</span>', 'buddy-classic' ) ), esc_html( number_format_i18n( bp_get_total_friend_count( bp_loggedin_user_id() ) ) ) ); ?></a></li>
+						<li id="activity-friends">
+							<a href="<?php bp_loggedin_user_link( array( bp_get_activity_slug(), bp_get_friends_slug() ) ); ?>">
+								<?php
+								/* translators: %s: number of friends */
+								printf( esc_html__( 'My Friends %s', 'buddy-classic' ), '<span>' . esc_html( number_format_i18n( bp_get_total_friend_count( bp_loggedin_user_id() ) ) ) . '</span>' );
+								?>
+							</a>
+						</li>
+
+					<?php endif; ?>
 
 				<?php endif; ?>
 
-				<?php endif; ?>
-
-				<?php do_action( 'bp_before_activity_type_tab_groups' ); ?>
+				<?php
+				/**
+				 * Fires before the listing of groups activity type tab.
+				 *
+				 * @since 1.2.0
+				 */
+				do_action( 'bp_before_activity_type_tab_groups' );
+				?>
 
 				<?php if ( bp_is_active( 'groups' ) ) : ?>
 
 					<?php if ( bp_get_total_group_count_for_user( bp_loggedin_user_id() ) ) : ?>
 
-					<li id="activity-groups"><a href="<?php echo esc_url( bp_loggedin_user_domain() . bp_get_activity_slug() . '/' . bp_get_groups_slug() . '/' ); ?>" title="<?php esc_attr_e( 'The activity of groups I am a member of.', 'buddy-classic' ); ?>"><?php printf( wp_kses_post( __( 'My Groups <span>%s</span>', 'buddy-classic' ) ), esc_html( bp_get_total_group_count_for_user( bp_loggedin_user_id() ) ) ); ?></a></li>
+						<li id="activity-groups">
+							<a href="<?php bp_loggedin_user_link( array( bp_get_activity_slug(), bp_get_groups_slug() ) ); ?>">
+								<?php
+								/* translators: %s: current user groups count */
+								printf( esc_html__( 'My Groups %s', 'buddy-classic' ), '<span>' . esc_html( number_format_i18n( absint( bp_get_total_group_count_for_user( bp_loggedin_user_id() ) ) ) ) . '</span>' );
+								?>
+							</a>
+						</li>
+
+					<?php endif; ?>
 
 				<?php endif; ?>
 
-				<?php endif; ?>
-
-				<?php do_action( 'bp_before_activity_type_tab_favorites' ); ?>
+				<?php
+				/**
+				 * Fires before the listing of favorites activity type tab.
+				 *
+				 * @since 1.2.0
+				 */
+				do_action( 'bp_before_activity_type_tab_favorites' );
+				?>
 
 				<?php if ( bp_get_total_favorite_count_for_user( bp_loggedin_user_id() ) ) : ?>
 
-				<li id="activity-favorites"><a href="<?php echo esc_url( bp_loggedin_user_domain() . bp_get_activity_slug() . '/favorites/' ); ?>" title="<?php esc_attr_e( "The activity I've marked as a favorite.", 'buddy-classic' ); ?>"><?php printf( '%s <span>%s</span>', esc_html( $buddy_classic_fav_tab_text ), esc_html( number_format_i18n( bp_get_total_favorite_count_for_user( bp_loggedin_user_id() ) ) ) ); ?></a></li>
+					<li id="activity-favorites">
+						<a href="<?php bp_loggedin_user_link( array( bp_get_activity_slug(), 'favorites' ) ); ?>">
+							<?php echo esc_html( $buddy_classic_fav_tab_text ); ?> <span><?php echo esc_html( number_format_i18n( bp_get_total_favorite_count_for_user( bp_loggedin_user_id() ) ) ); ?></span>
+						</a>
+					</li>
 
 				<?php endif; ?>
 
 				<?php if ( bp_activity_do_mentions() ) : ?>
 
-					<?php do_action( 'bp_before_activity_type_tab_mentions' ); ?>
+					<?php
+					/**
+					 * Fires before the listing of mentions activity type tab.
+					 *
+					 * @since 1.2.0
+					 */
+					do_action( 'bp_before_activity_type_tab_mentions' );
+					?>
 
-					<li id="activity-mentions"><a href="<?php echo esc_url( bp_loggedin_user_domain() . bp_get_activity_slug() . '/mentions/' ); ?>" title="<?php esc_attr_e( 'Activity that I have been mentioned in.', 'buddy-classic' ); ?>"><?php esc_html_e( 'Mentions', 'buddy-classic' ); ?><?php if ( bp_get_total_mention_count_for_user( bp_loggedin_user_id() ) ) :
-						?> <strong><span><?php printf( esc_html( _nx( '%s new', '%s new', bp_get_total_mention_count_for_user( bp_loggedin_user_id() ), 'Number of new activity mentions', 'buddy-classic' ) ), esc_html( number_format_i18n( bp_get_total_mention_count_for_user( bp_loggedin_user_id() ) ) ) ); ?></span></strong><?php endif; ?></a></li>
+					<li id="activity-mentions">
+						<a href="<?php bp_loggedin_user_link( array( bp_get_activity_slug(), 'mentions' ) ); ?>">
+							<?php esc_html_e( 'Mentions', 'buddy-classic' ); ?>
+							<?php if ( bp_get_total_mention_count_for_user( bp_loggedin_user_id() ) ) : ?>
+								<strong><span>
+									<?php
+									$buddy_classic_new_mentions = bp_get_total_mention_count_for_user( bp_loggedin_user_id() );
 
+									/* translators: %s: new mentions count */
+									printf( esc_html( _nx( '%s new', '%s new', $buddy_classic_new_mentions, 'Number of new activity mentions', 'buddy-classic' ) ), esc_html( number_format_i18n( $buddy_classic_new_mentions ) ) );
+									?>
+								</span></strong>
+							<?php endif; ?>
+						</a>
+					</li>
 
 				<?php endif; ?>
 
 			<?php endif; ?>
 
-			<?php do_action( 'bp_activity_type_tabs' ); ?>
+			<?php
+			/**
+			 * Fires after the listing of activity type tabs.
+			 *
+			 * @since 1.2.0
+			 */
+			do_action( 'bp_activity_type_tabs' );
+			?>
 
-			<li class="feed"><a href="<?php bp_sitewide_activity_feed_link(); ?>" title="<?php esc_attr_e( 'RSS Feed', 'buddy-classic' ); ?>"><?php esc_html_e( 'RSS', 'buddy-classic' ); ?></a></li>
+			<?php if ( bp_activity_is_feed_enable( 'sitewide' ) ) : ?>
+				<li class="feed"><a href="<?php bp_sitewide_activity_feed_link(); ?>" aria-label="<?php esc_attr_e( 'RSS Feed', 'buddy-classic' ); ?>"><?php esc_html_e( 'RSS', 'buddy-classic' ); ?></a></li>
+			<?php endif; ?>
 
-			<?php do_action( 'bp_activity_syndication_options' ); ?>
+			<?php
+			/**
+			 * Fires before the display of the activity syndication options.
+			 *
+			 * @since 1.2.0
+			 */
+			do_action( 'bp_activity_syndication_options' );
+			?>
 
 			<li id="activity-filter-select" class="last">
-			<label for="activity-filter-by"><?php esc_html_e( 'Show:', 'buddy-classic' ); ?></label>
-			<select id="activity-filter-by">
-				<option value="-1"><?php esc_html_e( 'Everything', 'buddy-classic' ); ?></option>
-				<option value="activity_update"><?php esc_html_e( 'Updates', 'buddy-classic' ); ?></option>
+				<label for="activity-filter-by"><?php esc_html_e( 'Show:', 'buddy-classic' ); ?></label>
+				<select id="activity-filter-by">
+					<option value="-1"><?php esc_html_e( 'Everything', 'buddy-classic' ); ?></option>
 
-				<?php if ( bp_is_active( 'blogs' ) ) : ?>
+					<?php bp_activity_show_filters(); ?>
 
-				<option value="new_blog_post"><?php esc_html_e( 'Posts', 'buddy-classic' ); ?></option>
-				<option value="new_blog_comment"><?php esc_html_e( 'Comments', 'buddy-classic' ); ?></option>
-
-				<?php endif; ?>
-
-				<?php if ( bp_is_active( 'forums' ) ) : ?>
-
-				<option value="new_forum_topic"><?php esc_html_e( 'Forum Topics', 'buddy-classic' ); ?></option>
-				<option value="new_forum_post"><?php esc_html_e( 'Forum Replies', 'buddy-classic' ); ?></option>
-
-				<?php endif; ?>
-
-				<?php if ( bp_is_active( 'groups' ) ) : ?>
-
-				<option value="created_group"><?php esc_html_e( 'New Groups', 'buddy-classic' ); ?></option>
-				<option value="joined_group"><?php esc_html_e( 'Group Memberships', 'buddy-classic' ); ?></option>
-
-				<?php endif; ?>
-
-				<?php if ( bp_is_active( 'friends' ) ) : ?>
-
-				<option value="friendship_accepted,friendship_created"><?php esc_html_e( 'Friendships', 'buddy-classic' ); ?></option>
-
-				<?php endif; ?>
-
-				<option value="new_member"><?php esc_html_e( 'New Members', 'buddy-classic' ); ?></option>
-
-				<?php do_action( 'bp_activity_filter_options' ); ?>
-
-			</select>
+					<?php
+					/**
+					 * Fires inside the select input for activity filter by options.
+					 *
+					 * @since 1.2.0
+					 */
+					do_action( 'bp_activity_filter_options' );
+					?>
+				</select>
 			</li>
 
 		</ul>
 	</div><!-- .item-list-tabs -->
-	
-	<?php do_action( 'bp_before_directory_activity_list' ); ?>
 
-	<div class="activity" role="main">
+	<?php
+	/**
+	 * Fires before the display of the activity list.
+	 *
+	 * @since 1.5.0
+	 */
+	do_action( 'bp_before_directory_activity_list' );
+	?>
 
-	<?php bp_get_template_part( 'activity/activity-loop' ); ?>
+	<div class="activity" aria-live="polite" aria-atomic="true" aria-relevant="all">
+
+		<?php bp_get_template_part( 'activity/activity-loop' ); ?>
 
 	</div><!-- .activity -->
 
-	<?php do_action( 'bp_after_directory_activity_list' ); ?>
+	<?php
+	/**
+	 * Fires after the display of the activity list.
+	 *
+	 * @since 1.5.0
+	 */
+	do_action( 'bp_after_directory_activity_list' );
+	?>
 
-	<?php do_action( 'bp_directory_activity_content' ); ?>
+	<?php
+	/**
+	 * Fires inside and displays the activity directory display content.
+	 */
+	do_action( 'bp_directory_activity_content' );
+	?>
 
-	<?php do_action( 'bp_after_directory_activity_content' ); ?>
+	<?php
+	/**
+	 * Fires after the activity directory display content.
+	 *
+	 * @since 1.2.0
+	 */
+	do_action( 'bp_after_directory_activity_content' );
+	?>
 
-	<?php do_action( 'bp_after_directory_activity' ); ?>
+	<?php
+	/**
+	 * Fires after the activity directory listing.
+	 *
+	 * @since 1.5.0
+	 */
+	do_action( 'bp_after_directory_activity' );
+	?>
 
-</div><!-- #buddybpress -->
+</div><!-- #buddypress -->

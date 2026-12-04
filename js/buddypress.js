@@ -1009,7 +1009,7 @@ jq( function() {
 			var ajaxdata = {
 				action: 'new_activity_comment',
 				'cookie': encodeURIComponent(document.cookie),
-				'_wpnonce_new_activity_comment': jq("#_wpnonce_new_activity_comment").val(),
+				'_wpnonce_new_activity_comment': jq("#_wpnonce_new_activity_comment_" + form_id[2]).val(),
 				'comment_id': comment_id,
 				'form_id': form_id[2],
 				'content': content.val()
@@ -1201,7 +1201,7 @@ jq( function() {
 	});
 
 	/* Link for cancelling comment forms */
-	jq('.ac-reply-cancel').on( 'click', function() {
+	jq(document).on( 'click', '.ac-reply-cancel', function() {
 		jq(this).closest('.ac-form').slideUp( 200 );
 		return false;
 	});
