@@ -33,7 +33,10 @@ How they work:
   Global setup checks that and saves the options the tests change
   (`test-results/e2e-state.json`); global teardown restores them.
 - Tests create their own members, content, groups, forums and slides with
-  WP-CLI (`lib/wp.js`, `lib/data.js`) and delete them afterwards.
+  WP-CLI (`lib/wp.js`, `lib/data.js`) and delete them afterwards. Their
+  names start with `e2e` (logins, group slugs) or `E2E ` (post titles);
+  global teardown sweeps anything left with those names, so a run that
+  stopped half-way leaves nothing behind.
 - Every test fails on a JavaScript or console error, a failed request or an
   HTTP error for a local asset, a 5xx, a PHP error printed in a page, or a
   new PHP warning, notice or deprecation in `wp-content/debug.log`
