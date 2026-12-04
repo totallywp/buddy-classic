@@ -1277,3 +1277,153 @@ function buddy_classic_is_bp_active() {
 		return false;
 	}
 }
+
+
+/****************************** HEADER AND FOOTER ******************************/
+
+
+/**
+ * Prints the logo, or the site title and tagline when no logo is set.
+ *
+ * Also the render callback of the logo's Customizer partial.
+ *
+ * @since 0.9.0
+ */
+function buddy_classic_site_branding() {
+	$logo = (string) get_theme_mod( 'buddy_classic_logo', '' );
+	$name = get_bloginfo( 'name', 'display' );
+
+	if ( '' !== $logo ) :
+		?>
+		<div id="logo">
+			<a href="<?php echo esc_url( home_url( '/' ) ); ?>" title="<?php echo esc_attr( $name ); ?>" rel="home"><img src="<?php echo esc_url( $logo ); ?>" alt="<?php echo esc_attr( $name ); ?>"></a>
+		</div>
+	<?php else : ?>
+		<div class="site-name">
+			<h1 class="site-title">
+				<a href="<?php echo esc_url( home_url( '/' ) ); ?>" title="<?php echo esc_attr( $name ); ?>">
+					<?php bloginfo( 'name' ); ?>
+				</a>
+			</h1>
+			<p class="site-description"><?php bloginfo( 'description' ); ?></p>
+		</div>
+		<?php
+	endif;
+}
+
+/**
+ * The footer text used when none is set in the Customizer.
+ *
+ * @since 0.9.0
+ *
+ * @return string Text with the {year} and {site} placeholders.
+ */
+function buddy_classic_default_footer_text() {
+	/* translators: Footer copyright line. Keep {year} (the current year) and {site} (the site title) untranslated. */
+	return __( 'Copyright &copy; {year} {site}', 'buddy-classic' );
+}
+
+/**
+ * The footer text, with the placeholders filled in.
+ *
+ * @since 0.9.0
+ *
+ * @return string HTML.
+ */
+function buddy_classic_footer_text() {
+	$text = buddy_classic_sanitize_footer_text( get_theme_mod( 'buddy_classic_footer_text', '' ) );
+
+	if ( '' === $text ) {
+		$text = buddy_classic_default_footer_text();
+	}
+
+	$text = str_replace(
+		array( '{year}', '{site}' ),
+		array( esc_html( wp_date( 'Y' ) ), esc_html( get_bloginfo( 'name', 'display' ) ) ),
+		$text
+	);
+
+	/**
+	 * Filters the footer text.
+	 *
+	 * @since 0.9.0
+	 *
+	 * @param string $text HTML.
+	 */
+	return (string) apply_filters( 'buddy_classic_footer_text', $text );
+}
+
+/**
+ * The theme credit in the footer.
+ *
+ * @since 0.9.0
+ *
+ * @return string HTML, or '' when hidden.
+ */
+function buddy_classic_footer_credit() {
+	$credit = '';
+
+	if ( get_theme_mod( 'buddy_classic_footer_credit', true ) ) {
+		$credit = sprintf(
+			/* translators: %s: the theme name, linked to its website. */
+			__( 'Powered by %s', 'buddy-classic' ),
+			'<a href="https://github.com/aronprins/buddy-classic">' . esc_html__( 'Buddy Classic', 'buddy-classic' ) . '</a>'
+		);
+	}
+
+	/**
+	 * Filters the theme credit in the footer.
+	 *
+	 * Return '' to remove it, or other HTML to replace it. The Customizer has an
+	 * option to hide it.
+	 *
+	 * @since 0.9.0
+	 *
+	 * @param string $credit HTML, or '' when hidden in the Customizer.
+	 */
+	return (string) apply_filters( 'buddy_classic_footer_credit', $credit );
+}
+
+/**
+ * Prints the footer text and the theme credit.
+ *
+ * Also the render callback of the footer's Customizer partial.
+ *
+ * @since 0.9.0
+ */
+function buddy_classic_footer_credits() {
+	$parts = array_filter( array( buddy_classic_footer_text(), buddy_classic_footer_credit() ) );
+
+	echo wp_kses_post( implode( ' &nbsp;&middot;&nbsp; ', $parts ) );
+}
+
+/**
+ * Prints the footer's social icons.
+ *
+ * Also the render callback of the social links' Customizer partial.
+ *
+ * @since 0.9.0
+ */
+function buddy_classic_social_links() {
+	echo '<ul class="social-icons">';
+
+	foreach ( buddy_classic_social_networks() as $network => $label ) {
+		$value = (string) get_theme_mod( 'buddy_classic_link_' . $network, '' );
+
+		if ( '' === $value ) {
+			continue;
+		}
+
+		$href = 'email' === $network ? 'mailto:' . antispambot( sanitize_email( $value ) ) : esc_url( $value );
+
+		printf(
+			'<li><a class="link-%1$s" title="%2$s" href="%3$s"%4$s><span></span></a></li>',
+			esc_attr( $network ),
+			esc_attr( $label ),
+			esc_attr( $href ),
+			'email' === $network ? '' : ' target="_blank" rel="noopener"'
+		);
+	}
+
+	echo '</ul>';
+}

@@ -30,23 +30,7 @@
 
 	<div class="header-inner">
 
-		<!-- Look for uploaded logo -->
-		<?php if ( get_theme_mod( 'buddy_classic_logo' ) ) : ?>           
-			<div id="logo">
-				<a href="<?php echo esc_url( home_url( '/' ) ); ?>" title="<?php echo esc_attr( get_bloginfo( 'name', 'display' ) ); ?>" rel="home"><img src="<?php echo esc_url( get_theme_mod( 'buddy_classic_logo' ) ); ?>" alt="<?php echo esc_attr( get_bloginfo( 'name', 'display' ) ); ?>"></a>
-			</div>
-
-		<!-- If no logo, display site title and description -->
-		<?php else : ?>          
-			<div class="site-name">
-				<h1 class="site-title">
-					<a href="<?php echo esc_url( home_url( '/' ) ); ?>" title="<?php echo esc_attr( get_bloginfo( 'name', 'display' ) ); ?>">
-						<?php bloginfo( 'name' ); ?>
-					</a>
-				</h1>
-				<p class="site-description"><?php bloginfo( 'description' ); ?></p>
-			</div>
-		<?php endif; ?>
+		<?php buddy_classic_site_branding(); ?>
 
 		<!-- Register/Login links for logged out users -->
 		<?php if ( ! is_user_logged_in() && buddy_classic_is_bp_active() && ! bp_hide_loggedout_adminbar( false ) ) : ?>

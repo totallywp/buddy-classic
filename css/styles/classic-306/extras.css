@@ -9,7 +9,7 @@ PhotoSwipe base styles are in the plugin. 3.0.6 had no slideshow, so
 section 2.0 gives the Buddy Classic slideshow colours that match.
 
 Loaded only when the plugin is active. Colours and fonts set in the
-Customizer still apply (see inc/customizer/customizer-loader.php).
+Customizer still apply (see inc/customizer/css.php).
 
 ----------------------------------------------------------------
 >>> TABLE OF CONTENTS:

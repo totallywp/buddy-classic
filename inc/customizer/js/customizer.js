@@ -1,301 +1,119 @@
 /**
- * Theme Customizer enhancements for a better user experience.
+ * Customizer live preview for the colour and font settings.
  *
- * Contains handlers to make Theme Customizer preview reload changes asynchronously.
- * @since BuddyBoss 3.1
+ * The theme prints one stylesheet from these settings (inc/customizer/css.php).
+ * PHP passes the same rule table here (buddyClassicCustomizer), so while a
+ * setting changes this script rebuilds that stylesheet exactly as PHP would,
+ * for the selected style. The logo, footer text and social links preview
+ * through selective refresh (PHP partials); the other settings reload.
+ *
+ * @since 0.9.0
  */
 
+( function ( $, api, data ) {
+	'use strict';
 
-/**
- * Colors > Layout 
- * @since BuddyBoss 3.1
- */
+	if ( ! data ) {
+		return;
+	}
 
+	var hex = /^#([0-9a-f]{3}){1,2}$/i;
 
-    /* Add Dummy Toolbar */
+	/**
+	 * The CSS value of a setting, or '' when it has none.
+	 *
+	 * @param {string} id Setting id.
+	 * @return {string}
+	 */
+	function cssValue( id ) {
+		var setting = api( id ),
+			value = setting ? String( setting.get() || '' ) : '';
 
-    var sampleAdminBarHTML = '<div id="wpadminbar" role="navigation"><div class="quicklinks" id="wp-toolbar">'
-                           + '  <ul id="wp-admin-bar-root-default" class="ab-top-menu">'
-                           + '    <li id="wp-admin-bar-site-name" class="menupop">'
-                           + '    <a class="ab-item" href="#" style="cursor:default">Toolbar</a>'
-                           + '    </li>'
-                           + '  </ul>'
-                           + '  <ul id="wp-admin-bar-top-secondary" class="ab-top-secondary ab-top-menu">'
-                           + '    <li id="wp-admin-bar-my-account" class="menupop">'
-                           + '    <a class="ab-item" href="#" style="cursor:default">My Account</a>'
-                           + '    </li>'
-                           + '  </ul>'
-                           + '</div></div>';
+		if ( 'font' === data.settings[ id ].type ) {
+			return data.fonts[ value ] || data.defaultFont || '';
+		}
 
-    /* Toolbar Background Color */
-    (function( $ ) {
-        var checked = false;
-        if ( ! checked && $('body').hasClass('wp-customizer') ) {
-            checked = true;
-            $('body').prepend( sampleAdminBarHTML );
-        }
-        wp.customize( 'buddy_classic_adminbar_bg_color', function( value ) {
-            value.bind( function( to ) {
-                // Tablets and up
-                if ( $(window).width() > 721) {
-                    // Preview shows 32px margin at the top and no adminbar, so this is just a preview hack
-                    $( '#wpadminbar, #wpadminbar .ab-top-menu, #wpadminbar .ab-top-secondary' ).css( 'background-color', to );
-                }
-            });
-        });
-    }( jQuery ));
+		return hex.test( value ) ? value : '';
+	}
 
+	/**
+	 * Builds the stylesheet like buddy_classic_customizer_css().
+	 *
+	 * @return {string}
+	 */
+	function buildCss() {
+		var values = {},
+			vars = [],
+			groups = {},
+			order = [],
+			css;
 
-    /* Header Background Color */
-    (function( $ ) {
-        wp.customize( 'buddy_classic_header_bg_color', function( value ) {
-            value.bind( function( to ) {
-                // All screen sizes
-                $( '.site-header' ).css( 'background-color', to );
-            });
-        });
-    }( jQuery ));
+		$.each( data.settings, function ( id, setting ) {
+			var value = cssValue( id );
 
+			if ( value ) {
+				values[ id ] = value;
+				vars.push( '\t' + setting.var + ': ' + value + ';' );
+			}
+		} );
 
-    /* Navigation Color */
-    (function( $ ) {
-        wp.customize( 'buddy_classic_navigation_color', function( value ) {
-            value.bind( function( to ) {
-                // All screen sizes
-                $( '#main-wrap #mobile-header, .main-navigation, .main-navigation ul.nav-menu' ).css( 'background-color', to );
-            });
-        });
-    }( jQuery ));
+		if ( ! vars.length ) {
+			return '';
+		}
 
+		$.each( data.rules, function ( i, rule ) {
+			if ( ! values[ rule.setting ] ) {
+				return;
+			}
+			if ( ! groups.hasOwnProperty( rule.media ) ) {
+				groups[ rule.media ] = [];
+				order.push( rule.media );
+			}
+			groups[ rule.media ].push( rule.css );
+		} );
 
-    /* Links & Buttons Color */
-    (function( $ ) {
-        wp.customize( 'buddy_classic_links_color', function( value ) {
-            value.bind( function( to ) {
-                // All screen sizes
-                $( 'body:not(.buddypress) .entry-title a, body.bp-user .entry-title a, body.single-item .entry-title a, .item-title a, #secondary .widget a, #buddypress .activity-content a, #buddypress .activity-comments a, .bbp-breadcrumb a, #bbpress-forums li.bbp-body ul.forum a, #bbpress-forums li.bbp-body ul.topic a, #buddypress div#item-nav .item-list-tabs ul li a' ).css( 'color', to );
-                $( 'button, input[type="submit"], input[type="button"], input[type="reset"], article.post-password-required input[type=submit], a.comment-reply-link, a.comment-edit-link, li.bypostauthor cite span, a.button, #buddypress ul.button-nav li a, #buddypress div.generic-button a, #buddypress .comment-reply-link, .entry-header .entry-title a.button, a.bp-title-button, #buddypress div.activity-comments form input[disabled]' ).css( 'background-color', to );
-            });
-        });
-    }( jQuery ));
+		css = ':root {\n' + vars.join( '\n' ) + '\n}\n';
+		$.each( order, function ( i, media ) {
+			if ( '' === media ) {
+				css += groups[ media ].join( '\n' ) + '\n';
+			} else {
+				css += '@media ' + media + ' {\n\t' + groups[ media ].join( '\n\t' ) + '\n}\n';
+			}
+		} );
 
+		return css;
+	}
 
-    /* Icons & Indicators Color */
-    (function( $ ) {
-        wp.customize( 'buddy_classic_icon_color', function( value ) {
-            value.bind( function( to ) {
-                // All screen sizes
-                $( '#fwslider .progress, #fwslider .readmore a, .pagination .current, .bbp-pagination-links span' ).css( 'background-color', to );
-                $( '.bbp-topics-front ul.super-sticky div.bbp-topic-title-content:before, .bbp-topics ul.super-sticky div.bbp-topic-title-content:before, .bbp-topics ul.sticky div.bbp-topic-title-content:before, .bbp-forum-content ul.sticky:before' ).css( 'color', to );
-                // Mobile only
-                if ( $(window).width() < 720) {
-                    $( '#buddypress div.item-list-tabs ul li.current, #buddypress div.item-list-tabs ul li.selected, #buddypress div#group-create-tabs ul li.current, #buddypress div#group-create-tabs ul li.selected, #buddypress #mobile-item-nav ul li:active, #buddypress #mobile-item-nav ul li.current, #buddypress #mobile-item-nav ul li.selected, #buddypress .activity-list li.load-more a' ).css( 'background-color', to );
-                }
-                // Tablets and up
-                if ( $(window).width() > 721) {
-                    $( '#buddypress div#subnav.item-list-tabs ul li a span, #buddypress .dir-form div.item-list-tabs ul li a span, .bp-legacy div#item-body div.item-list-tabs ul li a span, #buddypress div#item-nav .item-list-tabs ul li a span' ).css( 'background-color', to );
-                    $( '#whats-new-pic' ).css( 'color', to );
-                }
-            });
-        });
-    }( jQuery ));
+	function update() {
+		var style = document.getElementById( data.styleId );
 
+		if ( ! style ) {
+			style = document.createElement( 'style' );
+			style.id = data.styleId;
+			document.head.appendChild( style );
+		}
 
-    /* Body Background Color */
-    (function( $ ) {
-        wp.customize( 'buddy_classic_body_bg_color', function( value ) {
-            value.bind( function( to ) {
-                // Tablets and up
-                if ( $(window).width() > 721) {        
-                    $( 'body #main-wrap' ).css( 'background-color', to );
-                }
-            });
-        });
-    }( jQuery ));
+		style.textContent = buildCss();
+	}
 
+	$.each( data.settings, function ( id ) {
+		api( id, function ( setting ) {
+			setting.bind( update );
+		} );
+	} );
 
-    /* 1st Footer Background Color */
-    (function( $ ) {
-        wp.customize( 'buddy_classic_footer_top_bg_color', function( value ) {
-            value.bind( function( to ) {
-                // All screen sizes
-                $( 'div.footer-inner-top' ).css( 'background-color', to );
-            });
-        });
-    }( jQuery ));
-
-
-    /* 2nd Footer Background Color */
-    (function( $ ) {
-        wp.customize( 'buddy_classic_footer_bottom_bg_color', function( value ) {
-            value.bind( function( to ) {
-                // All screen sizes
-                $( 'div.footer-inner-bottom' ).css( 'background-color', to );
-            });
-        });
-    }( jQuery ));
-
-/**
- * Colors > Text 
- * @since BuddyBoss 3.1
- */
-
-    /* Site Title & Tagline Color */
-    (function( $ ) {
-        wp.customize( 'buddy_classic_site_title_color', function( value ) {
-            value.bind( function( to ) {
-                // All screen sizes
-                $( '.site-header h1.site-title, .site-header h1.site-title a, .site-header p.site-description' ).css( 'color', to );
-            });
-        });
-    }( jQuery ));
-
-
-    /* Slideshow Text Color */
-    (function( $ ) {
-        wp.customize( 'buddy_classic_slideshow_font_color', function( value ) {
-            value.bind( function( to ) {
-                // All screen sizes
-                $( '#fwslider .title, #fwslider .description' ).css( 'color', to );
-            });
-        });
-    }( jQuery ));
-
-
-    /* Heading Text Color */
-    (function( $ ) {
-        wp.customize( 'buddy_classic_heading_font_color', function( value ) {
-            value.bind( function( to ) {
-                // All screen sizes
-                $( 'h1, h2, h3, h4, h5, h6' ).css( 'color', to );
-            });
-        });
-    }( jQuery ));
-
-
-    /* Body Text Color */
-    (function( $ ) {
-        wp.customize( 'buddy_classic_body_font_color', function( value ) {
-            value.bind( function( to ) {
-                // All screen sizes
-                $( 'body' ).css( 'color', to );
-            });
-        });
-    }( jQuery ));
-
-/**
- * Typography
- * @since BuddyBoss 3.1
- */
-
-    (function( $ ) {
-
-        /**
-         * Validates and returns the proper CSS font stack
-         * from the customizer's dropdown
-         *
-         * @param  {string} fontKey Dropdown option value
-         * @return {string}         CSS font stack
-         */
-        var getFontStack = function( fontKey ) {
-
-            // Default font stack
-            var cssFontStack = 'Open Sans';
-
-            // Normalize font key value
-            var fontKeyValue = fontKey.toString().toLowerCase();
-
-            switch( fontKeyValue ) {
-                case 'opensans':
-                    cssFontStack = 'Open Sans';
-                    break;
-
-                case 'arial':
-                    cssFontStack = 'Arial';
-                    break;
-
-                case 'helvetica':
-                    cssFontStack = 'Helvetica';
-                    break;
-
-                case 'verdana':
-                    cssFontStack = 'Verdana';
-                    break;
-
-                case 'lucida':
-                    cssFontStack = 'Lucida Sans Unicode';
-                    break;
-
-                case 'trebuchet':
-                    cssFontStack = 'Trebuchet MS';
-                    break;
-
-                case 'tahoma':
-                    cssFontStack = 'Tahoma';
-                    break;
-
-                case 'georgia':
-                    cssFontStack = 'Georgia';
-                    break;
-
-                case 'palatino':
-                    cssFontStack = 'Palatino Linotype';
-                    break;
-
-                case 'times':
-                    cssFontStack = 'Times New Roman'
-                    break;
-
-                case 'courier':
-                    cssFontStack = 'Courier New, Courier';
-                    break;
-
-                default:
-                    cssFontStack = 'Open Sans';
-                    break;
-            }
-
-            return cssFontStack;
-
-        } // getFontStack()
-
-        var $siteHeader = $( '.site-header .site-title' );
-        var $slideHeaders = $( '#fwslider .slide .title' );
-        var $headings = $( 'h1,h2,h3,h4,h5,h6' ).not( $siteHeader ).not( $slideHeaders );
-
-        /* Site Title */
-        wp.customize( 'buddy_classic_site_title_font_family', function( value ) {
-            value.bind( function( to ) {
-                $siteHeader.css({
-                    fontFamily: getFontStack( to )
-                });
-            });
-        });
-
-        /* Slideshow Title Font */
-        wp.customize( 'buddy_classic_slideshow_font_family', function( value ) {
-            value.bind( function( to ) {
-                $slideHeaders.css({
-                    fontFamily: getFontStack( to )
-                });
-            });
-        });
-
-        /* Heading Font */
-        wp.customize( 'buddy_classic_heading_font_family', function( value ) {
-            value.bind( function( to ) {
-                $headings.css({
-                    fontFamily: getFontStack( to )
-                });
-            });
-        });
-
-        /* Body Font Family */
-        wp.customize( 'buddy_classic_body_font_family', function( value ) {
-            value.bind( function( to ) {
-                $( 'body' ).css({
-                    fontFamily: getFontStack( to )
-                });
-            });
-        });
-    }( jQuery ));
+	/*
+	 * The preview has no Toolbar. A sample one is added so the Toolbar colour
+	 * can be previewed (body class wp-customizer, see buddy_classic_body_class()).
+	 */
+	$( function () {
+		if ( $( 'body' ).hasClass( 'wp-customizer' ) && ! $( '#wpadminbar' ).length ) {
+			$( 'body' ).prepend(
+				'<div id="wpadminbar" class="buddy-classic-sample-toolbar" role="presentation"><div class="quicklinks" id="wp-toolbar">' +
+				'<ul id="wp-admin-bar-root-default" class="ab-top-menu"><li id="wp-admin-bar-site-name" class="menupop"><a class="ab-item" href="#" style="cursor:default">Toolbar</a></li></ul>' +
+				'<ul id="wp-admin-bar-top-secondary" class="ab-top-secondary ab-top-menu"><li id="wp-admin-bar-my-account" class="menupop"><a class="ab-item" href="#" style="cursor:default">My Account</a></li></ul>' +
+				'</div></div>'
+			);
+		}
+	} );
+}( jQuery, wp.customize, window.buddyClassicCustomizer ) );

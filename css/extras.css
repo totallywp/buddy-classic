@@ -5,7 +5,7 @@ Buddy Classic: the look of the Buddy Classic Extras plugin
 The plugin's own stylesheets make these work with any theme; this file
 gives them the Buddy Classic look on top. Loaded only when the plugin is
 active. Colours and fonts set in the Customizer still apply (see
-inc/customizer/customizer-loader.php).
+inc/customizer/css.php).
 
 ----------------------------------------------------------------
 >>> TABLE OF CONTENTS:
