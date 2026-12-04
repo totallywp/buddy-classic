@@ -499,42 +499,6 @@ parameters:
 			path: inc/widgets/profile-widget-loader.php
 
 		-
-			message: '#^Result of function do_action \(void\) is used\.$#'
-			identifier: function.void
-			count: 1
-			path: inc/widgets/profile-widget-loader.php
-
-		-
-			message: '#^Result of function wp_loginout \(void\) is used\.$#'
-			identifier: function.void
-			count: 1
-			path: inc/widgets/profile-widget-loader.php
-
-		-
-			message: '#^Undefined variable\: \$redirect$#'
-			identifier: variable.undefined
-			count: 1
-			path: inc/widgets/profile-widget-loader.php
-
-		-
-			message: '#^Undefined variable\: \$return$#'
-			identifier: variable.undefined
-			count: 1
-			path: inc/widgets/profile-widget-loader.php
-
-		-
-			message: '#^Undefined variable\: \$user_login$#'
-			identifier: variable.undefined
-			count: 1
-			path: inc/widgets/profile-widget-loader.php
-
-		-
-			message: '#^Variable \$user_login in isset\(\) is never defined\.$#'
-			identifier: isset.variable
-			count: 1
-			path: inc/widgets/profile-widget-loader.php
-
-		-
 			message: '#^Function woocommerce_content not found\.$#'
 			identifier: function.notFound
 			count: 1
