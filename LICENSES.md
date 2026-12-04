@@ -2,7 +2,7 @@
 
 Buddy Classic is released under the GNU General Public License, version 3 or later (see `_license.txt`). It is a fork of the BuddyBoss 3.x theme, Copyright BuddyBoss.com, which was released under the same licence. Buddy Classic is not affiliated with or endorsed by BuddyBoss.
 
-This file lists every third-party file in the theme and every remote resource it loads, with its origin, version and licence. All of them are compatible with GPLv3. "UNVERIFIED" means the file itself states no version or licence and it could not be checked offline; each such entry says what is known.
+This file lists every third-party file in the theme and every remote resource it loads, with its origin, version and licence. All of them are compatible with GPLv3. Where a file states no origin or licence itself, the entry says how it was checked.
 
 ## Theme code
 
@@ -20,12 +20,9 @@ This file lists every third-party file in the theme and every remote resource it
 | `js/idangerous.swiper.js` | Swiper by iDangero.us (Vladimir Kharlampidi) | 1.9.2+ | https://idangero.us/swiper/ | GPL and MIT (header says "Licensed under GPL & MIT") | Yes |
 | `js/jquery.fitvids.js` | FitVids (Chris Coyier, Dave Rupert) | 1.1 (npm `fitvids.js` 1.2.0) | https://github.com/davatron5000/FitVids.js | WTFPL | Yes |
 | `js/jquery.touchSwipe.min.js` | jQuery TouchSwipe (Matt Bryson) | 1.6.19 (file header says 1.6.18) | https://github.com/mattbryson/TouchSwipe-Jquery-Plugin (npm `jquery-touchswipe`) | MIT or GPLv2 (dual, stated in the file header) | Yes |
-| `js/buddypress.js` (bottom of file) | jQuery ScrollTo (Ariel Flesler), inlined and minified | UNVERIFIED | https://github.com/flesler/jquery.scrollTo | MIT, earlier dual MIT/GPL | Yes |
 | `js/buddypress.js` (bottom of file) | jQuery Easing (George McGinley Smith) | 1.3 | http://gsgd.co.uk/sandbox/jquery/easing/ | BSD | Yes |
-| `js/buddypress.js` (bottom of file) | jQuery Cookie (Klaus Hartl) | UNVERIFIED | https://github.com/carhartl/jquery-cookie | MIT, earlier dual MIT/GPL | Yes |
-| `js/buddypress.js` (bottom of file) | jQuery Query / querystring (Blair Mitchelmore) | UNVERIFIED | — | WTFPL | Yes |
 
-The four plugins at the bottom of `js/buddypress.js` were copied from the BuddyPress bp-default `global.js`, which shipped them in the same form.
+jQuery Easing was copied from the BuddyPress bp-default `global.js`, which shipped it in the same form. `js/buddypress.js` used to inline three more plugins from the same file (jQuery ScrollTo, jQuery Cookie and jQuery Query, whose versions could not be established); it now uses the copies BuddyPress registers itself (`bp-jquery-scroll-to`, `bp-jquery-cookie`, `bp-jquery-query`), which BuddyPress lists with their versions and licences.
 
 ## Bundled fonts
 
@@ -39,17 +36,19 @@ The four plugins at the bottom of `js/buddypress.js` were copied from the BuddyP
 
 | File | Origin | Licence | GPL-compatible |
 | --- | --- | --- | --- |
-| `images/avatar-member.jpg`, `images/avatar-group.jpg` | Shipped with BuddyBoss 3.1.3 (plain silhouette and globe). Origin UNVERIFIED, assumed to be BuddyBoss's own work | GPLv3 with the theme (assumed) | Yes |
+| `images/avatar-member.png`, `images/avatar-group.png` | The default member and group pictures, drawn for Buddy Classic (a silhouette and a globe, after the BuddyBoss 3.1.3 pictures they replace). Sources: `docs/images/*.svg` in the git repository | GPLv3 or later, with the theme | Yes |
 
 ## "Classic (3.0)" style (`css/styles/classic-306/`)
 
-The style's stylesheets (`wordpress.css`, `buddypress.css`, `bbpress.css`, `plugins.css`, `adminbar-*.css`) are the BuddyBoss 3.0.6 theme's, Copyright BuddyBoss.com, GPLv3 or later like the rest of the theme code, with changes for Buddy Classic. `classic-306.css` and `extras.css` were written for Buddy Classic (the Photos part of `extras.css` follows 3.0.6's `buddyboss-pics.css`). The images in `css/styles/classic-306/images/` were copied unchanged from BuddyBoss 3.0.6's `images/` folder; the BuddyBoss logos and `favicon.ico` were not copied. None of the image files states an origin or licence, and none is byte-identical to a file in the current WordPress, BuddyPress or bbPress, so the origins below are what the file names and 3.0.6's CSS suggest and are UNVERIFIED.
+The style's stylesheets (`wordpress.css`, `buddypress.css`, `bbpress.css`, `plugins.css`, `adminbar-*.css`) are the BuddyBoss 3.0.6 theme's, Copyright BuddyBoss.com, GPLv3 or later like the rest of the theme code, with changes for Buddy Classic. `classic-306.css` and `extras.css` were written for Buddy Classic (the Photos part of `extras.css` follows 3.0.6's `buddyboss-pics.css`). The images in `css/styles/classic-306/images/` are:
 
-| Files in `css/styles/classic-306/images/` | Probable origin | Licence | GPL-compatible |
+| Files in `css/styles/classic-306/images/` | Origin | Licence | GPL-compatible |
 | --- | --- | --- | --- |
-| `admin-bar-sprite.png`, `admin-bar-sprite-2x.png`, `wpmini-blue.png`, `wpmini-blue-2x.png` | WordPress 3.x core (`wp-includes/images/`), the Toolbar icons and the small WordPress logo. UNVERIFIED. The logo only shows on the Toolbar's WordPress menu, which the theme removes | GPLv2 or later (WordPress); the WordPress logo is a trademark of the WordPress Foundation | Yes |
-| `activity-comments-arrow.gif`, `icon-status.gif`, `item-list-tabs_bottom.gif`, `forum.gif`, `forum-closed.gif`, `forum-hidden.gif`, `forum-private.gif`, `forum-topic.gif`, `forum-topic-closed.gif`, `forum-topic-sticky.gif` | The BuddyPress bp-default theme and bbPress 1.x/2.0 icons that BuddyBoss 3.0 restyled. UNVERIFIED | GPLv2 or later (BuddyPress, bbPress), or GPLv3 with the theme | Yes |
-| `icon-photo.gif`, `ajax-loader.gif`, `checkboxes.png`, `radio_btns.png`, `search-erase-icon.png`, `show-options-arrow.png`, `show-options-arrow-up.png`, `responsive-dropdown-btn.png`, `mobile_main_menu_btn.png`, `mobile_user_menu_btn.png`, `mobile_user_nav_bullet.png`, `carousel/g_*.png` (10 menu icons) | Shipped with BuddyBoss 3.0.6, assumed to be BuddyBoss's own work. UNVERIFIED | GPLv3 with the theme (assumed) | Yes |
+| `admin-bar-sprite.png`, `admin-bar-sprite-2x.png`, `wpmini-blue.png`, `wpmini-blue-2x.png` | WordPress 3.5, `wp-includes/images/` (byte-identical). The Toolbar icons and the small WordPress logo, which only shows on the Toolbar's WordPress menu that the theme removes | GPLv2 or later (WordPress); the WordPress logo is a trademark of the WordPress Foundation | Yes |
+| `ajax-loader.gif` | BuddyPress 1.6–2.0, `bp-themes/bp-default/_inc/images/ajax-loader.gif` (byte-identical) | GPLv2 or later | Yes |
+| All `*.svg` files, including `carousel/*.svg` | Drawn for Buddy Classic at the sizes of the BuddyBoss 3.0.6 images they replace (the forum and activity icons, checkboxes, radio buttons, menu buttons, arrows and the 10 phone menu icons) | GPLv3 or later, with the theme | Yes |
+
+The BuddyBoss logos and `favicon.ico` were never copied.
 
 ## Moved to Buddy Classic Extras
 
@@ -84,3 +83,6 @@ These are not in the theme folder; the theme asks WordPress to load them. The th
 | `js/html5.js` (HTML5 Shiv 3.6), `js/respond.min.js` (Respond.js 1.1.0), `js/modernizr.min.js` (Modernizr 2.6.2) | Only needed by Internet Explorer 8 and older, which WordPress no longer supports. Modernizr was not loaded at all. |
 | Google Fonts (Open Sans) and Font Awesome 4.0.3 from `netdna.bootstrapcdn.com` | Loaded from other sites, which tells them who visits. Replaced by the bundled copies above (Font Awesome 4.7.0 keeps every 4.0 icon name). |
 | `images/favicon.ico` | Hard-coded in the header, which overrode the site's own icon. Sites set their icon under Customizer → Site Identity (Site Icon) now. |
+| `images/avatar-member.jpg`, `images/avatar-group.jpg` | Their origin could not be established. Replaced by Buddy Classic's own drawings (`images/avatar-*.png`). |
+| 30 GIF and PNG images in `css/styles/classic-306/images/` (copied from BuddyBoss 3.0.6) | None states an origin or licence and none matches a file in WordPress 3.5, BuddyPress 1.6–2.0 or bbPress 2.0–2.5. Redrawn as SVG for Buddy Classic (see above). |
+| jQuery ScrollTo, jQuery Cookie and jQuery Query, inlined in `js/buddypress.js` | Versions unknown. BuddyPress's own registered copies are used instead. |
