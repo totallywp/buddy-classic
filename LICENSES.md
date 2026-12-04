@@ -19,8 +19,8 @@ This file lists every third-party file in the theme and every remote resource it
 | File | Library | Version | Origin | Licence | GPL-compatible |
 | --- | --- | --- | --- | --- | --- |
 | `js/idangerous.swiper.js` | Swiper by iDangero.us (Vladimir Kharlampidi) | 1.9.2+ | https://idangero.us/swiper/ | GPL and MIT (header says "Licensed under GPL & MIT") | Yes |
-| `js/jquery.fitvids.js` | FitVids (Chris Coyier, Dave Rupert) | 1.0 | https://github.com/davatron5000/FitVids.js | WTFPL | Yes |
-| `js/jquery.touchSwipe.min.js` | jQuery TouchSwipe (Matt Bryson) | UNVERIFIED (about 1.5–1.6, judging by its options) | https://github.com/mattbryson/TouchSwipe-Jquery-Plugin | UNVERIFIED: the minified file has no header. The project was dual-licensed MIT/GPLv2 in the 1.x series and is MIT now | Yes, either way |
+| `js/jquery.fitvids.js` | FitVids (Chris Coyier, Dave Rupert) | 1.1 (npm `fitvids.js` 1.2.0) | https://github.com/davatron5000/FitVids.js | WTFPL | Yes |
+| `js/jquery.touchSwipe.min.js` | jQuery TouchSwipe (Matt Bryson) | 1.6.19 (file header says 1.6.18) | https://github.com/mattbryson/TouchSwipe-Jquery-Plugin (npm `jquery-touchswipe`) | MIT or GPLv2 (dual, stated in the file header) | Yes |
 | `inc/pics/js/code.photoswipe.jquery-3.0.5.js`, `.min.js` | PhotoSwipe (Code Computerlove) | 3.0.5 | https://github.com/dimsemenov/PhotoSwipe (formerly codecomputerlove/PhotoSwipe; v3 history) | MIT | Yes |
 | `inc/pics/js/klass.min.js` | Klass (Dustin Diaz) | 1.0 | https://github.com/ded/klass | MIT | Yes |
 | `js/buddypress.js` (bottom of file) | jQuery ScrollTo (Ariel Flesler), inlined and minified | UNVERIFIED | https://github.com/flesler/jquery.scrollTo | MIT, earlier dual MIT/GPL | Yes |

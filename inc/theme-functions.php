@@ -136,9 +136,9 @@ function buddy_classic_scripts_styles() {
 	 * Adds mobile JavaScript functionality.
 	 */
 	if ( ! is_admin() ) {
-		wp_enqueue_script( 'touch-swipe', get_template_directory_uri() . '/js/jquery.touchSwipe.min.js', array( 'jquery' ), '1.0', true );
+		wp_enqueue_script( 'touch-swipe', get_template_directory_uri() . '/js/jquery.touchSwipe.min.js', array( 'jquery' ), '1.6.19', true );
 		wp_enqueue_script( 'idangerous-swiper', get_template_directory_uri() . '/js/idangerous.swiper.js', array( 'jquery' ), '1.9.2', true );
-		wp_enqueue_script( 'fitvids', get_template_directory_uri() . '/js/jquery.fitvids.js', array( 'jquery' ), '1.0', true );
+		wp_enqueue_script( 'fitvids', get_template_directory_uri() . '/js/jquery.fitvids.js', array( 'jquery' ), '1.1', true );
 		wp_enqueue_script( 'buddy_classic_mobile_main', get_template_directory_uri() . '/js/mobile-main.js', array( 'jquery' ), BUDDY_CLASSIC_VERSION, true );
 	}
 
