@@ -107,7 +107,15 @@ class Buddy_Classic_BP_Legacy {
 			$status          = false;
 		}
 
-		if ( $status && false === (bool) locate_template( array( 'members/single/item-header.php' ), false ) ) {
+		/*
+		 * The fallback member header is only needed on a member page whose
+		 * templates have no header of their own. Printed anywhere else it
+		 * stays hidden in the footer and repeats the ids #item-header-avatar
+		 * and #item-header-content of the real header.
+		 */
+		$has_member_header = (bool) locate_template( array( 'buddypress/members/single/member-header.php', 'community/members/single/member-header.php', 'members/single/member-header.php', 'members/single/item-header.php' ), false );
+
+		if ( $status && bp_is_user() && ! $has_member_header ) {
 
 			add_action( 'wp_footer', array( $this, 'item_header' ) );
 		}
