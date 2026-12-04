@@ -206,6 +206,29 @@ class Buddy_Classic_Migration {
 	}
 
 	/**
+	 * Whether an old option holds BuddyBoss 3.x's own default colour.
+	 *
+	 * BuddyBoss 3.1's Customizer defaulted the link, navigation and icon
+	 * colours to the cyan #1db4da, and saved it as a value when "Default" was
+	 * clicked. Buddy Classic's default is a darker shade of it that meets WCAG
+	 * AA, so that value is left out: the site gets the theme's default, as a
+	 * site that never touched the colour does. Other values are copied.
+	 *
+	 * @param string $old_option Old option name.
+	 * @param mixed  $value      Its value.
+	 * @return bool
+	 */
+	public static function is_legacy_default( $old_option, $value ) {
+		$defaults = array(
+			'boss_links_color'      => '#1db4da',
+			'boss_navigation_color' => '#1db4da',
+			'boss_icon_color'       => '#1db4da',
+		);
+
+		return isset( $defaults[ $old_option ] ) && is_string( $value ) && strtolower( trim( $value ) ) === $defaults[ $old_option ];
+	}
+
+	/**
 	 * Customizer colour settings (stored as options), without prefix.
 	 *
 	 * @return string[]
@@ -278,6 +301,11 @@ class Buddy_Classic_Migration {
 
 			if ( null !== $this->get_existing_option( $new ) ) {
 				$this->add_log( 'option', $old, $new, 'exists' );
+				continue;
+			}
+
+			if ( self::is_legacy_default( $old, $value ) ) {
+				$this->add_log( 'option', $old, $new, 'old default' );
 				continue;
 			}
 

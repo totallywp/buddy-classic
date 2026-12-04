@@ -186,6 +186,8 @@ update_option(
 update_option( 'boss_links_color', '#ff0000' );
 update_option( 'boss_header_bg_color', '#123456' );
 update_option( 'boss_icon_color', '#00aa00' );
+// BuddyBoss 3.1's own default, saved by its "Default" button: not copied (Buddy Classic's default is darker).
+update_option( 'boss_navigation_color', '#1DB4DA' );
 // 3.0.x leftovers.
 update_option( 'buddyboss_custom_logo', 'http://example.org/old-30-logo.png' );
 update_option( 'buddyboss_adminbar', 0 );
@@ -377,7 +379,11 @@ try {
 	t_equals( '#ff0000', t_option( 'buddy_classic_links_color' ), 'colour option copied' );
 	t_equals( '#123456', t_option( 'buddy_classic_header_bg_color' ), 'second colour option copied' );
 	t_equals( '#0000ff', t_option( 'buddy_classic_icon_color' ), 'existing Buddy Classic colour not overwritten' );
-	t_equals( null, t_option( 'buddy_classic_navigation_color' ), 'colour that was never set is not created' );
+	t_equals( null, t_option( 'buddy_classic_footer_top_bg_color' ), 'colour that was never set is not created' );
+	t_equals( null, t_option( 'buddy_classic_navigation_color' ), 'BuddyBoss 3.x default cyan is not copied as a value' );
+	t_equals( '#1DB4DA', t_option( 'boss_navigation_color' ), 'old option with the default kept' );
+	t_assert( Buddy_Classic_Migration::is_legacy_default( 'boss_links_color', ' #1db4da ' ), 'old default recognised for links' );
+	t_assert( ! Buddy_Classic_Migration::is_legacy_default( 'boss_header_bg_color', '#1db4da' ), 'cyan kept where it was not the default' );
 	t_equals( '#ff0000', t_option( 'boss_links_color' ), 'old option kept' );
 	t_equals( Buddy_Classic_Migration::DB_VERSION, (int) t_option( Buddy_Classic_Migration::VERSION_OPTION ), 'done-flag recorded' );
 	$log = t_option( Buddy_Classic_Migration::LOG_OPTION );
