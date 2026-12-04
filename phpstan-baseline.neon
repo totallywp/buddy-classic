@@ -187,12 +187,6 @@ parameters:
 			path: inc/bp-legacy/bp-legacy-loader.php
 
 		-
-			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$fontkey \[description\]\)\: Unexpected token "\[", expected type at offset 66 on line 4$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: inc/customizer/customizer-loader.php
-
-		-
 			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$input \[description\]\)\: Unexpected token "\[", expected type at offset 49 on line 4$#'
 			identifier: phpDoc.parseError
 			count: 1
@@ -200,12 +194,6 @@ parameters:
 
 		-
 			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$input \[description\]\)\: Unexpected token "\[", expected type at offset 53 on line 4$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: inc/customizer/customizer-loader.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(\[type\]        \[description\]\)\: Unexpected token "\[", expected type at offset 107 on line 5$#'
 			identifier: phpDoc.parseError
 			count: 1
 			path: inc/customizer/customizer-loader.php

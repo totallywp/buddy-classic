@@ -60,7 +60,13 @@ function buddy_classic_customize_register( $wp_customize ) {
 	);
 
 		// Logo Upload
-		$wp_customize->add_setting( 'buddy_classic_logo' )->transport = 'postMessage';
+		$wp_customize->add_setting(
+			'buddy_classic_logo',
+			array(
+				'transport'         => 'postMessage',
+				'sanitize_callback' => 'esc_url_raw',
+			)
+		);
 		$wp_customize->add_control(
 			new WP_Customize_Image_Control(
 				$wp_customize,
@@ -554,7 +560,7 @@ function buddy_classic_customize_register( $wp_customize ) {
 			'buddy_classic_link_facebook',
 			array(
 				'default'           => '',
-				'sanitize_callback' => 'buddy_classic_sanitize_text',
+				'sanitize_callback' => 'esc_url_raw',
 			)
 		);
 		$wp_customize->add_control(
@@ -572,7 +578,7 @@ function buddy_classic_customize_register( $wp_customize ) {
 			'buddy_classic_link_twitter',
 			array(
 				'default'           => '',
-				'sanitize_callback' => 'buddy_classic_sanitize_text',
+				'sanitize_callback' => 'esc_url_raw',
 			)
 		);
 		$wp_customize->add_control(
@@ -590,7 +596,7 @@ function buddy_classic_customize_register( $wp_customize ) {
 			'buddy_classic_link_linkedin',
 			array(
 				'default'           => '',
-				'sanitize_callback' => 'buddy_classic_sanitize_text',
+				'sanitize_callback' => 'esc_url_raw',
 			)
 		);
 		$wp_customize->add_control(
@@ -608,7 +614,7 @@ function buddy_classic_customize_register( $wp_customize ) {
 			'buddy_classic_link_googleplus',
 			array(
 				'default'           => '',
-				'sanitize_callback' => 'buddy_classic_sanitize_text',
+				'sanitize_callback' => 'esc_url_raw',
 			)
 		);
 		$wp_customize->add_control(
@@ -626,7 +632,7 @@ function buddy_classic_customize_register( $wp_customize ) {
 			'buddy_classic_link_youtube',
 			array(
 				'default'           => '',
-				'sanitize_callback' => 'buddy_classic_sanitize_text',
+				'sanitize_callback' => 'esc_url_raw',
 			)
 		);
 		$wp_customize->add_control(
@@ -644,7 +650,7 @@ function buddy_classic_customize_register( $wp_customize ) {
 			'buddy_classic_link_instagram',
 			array(
 				'default'           => '',
-				'sanitize_callback' => 'buddy_classic_sanitize_text',
+				'sanitize_callback' => 'esc_url_raw',
 			)
 		);
 		$wp_customize->add_control(
@@ -662,7 +668,7 @@ function buddy_classic_customize_register( $wp_customize ) {
 			'buddy_classic_link_pinterest',
 			array(
 				'default'           => '',
-				'sanitize_callback' => 'buddy_classic_sanitize_text',
+				'sanitize_callback' => 'esc_url_raw',
 			)
 		);
 		$wp_customize->add_control(
@@ -680,7 +686,7 @@ function buddy_classic_customize_register( $wp_customize ) {
 			'buddy_classic_link_email',
 			array(
 				'default'           => '',
-				'sanitize_callback' => 'buddy_classic_sanitize_text',
+				'sanitize_callback' => 'sanitize_email',
 			)
 		);
 		$wp_customize->add_control(
@@ -744,8 +750,11 @@ function buddy_classic_sanitize_font_dropdown( $input ) {
 /**
  * Get font stack for font key and escapes data
  *
- * @param  [type] $fontkey [description]
- * @return [type]        [description]
+ * The result is safe in a <style> block: the font names come from
+ * buddy_classic_customizer_default_fonts(), never from the stored value.
+ *
+ * @param  string $fontkey Theme mod that holds the font key.
+ * @return string CSS font-family value.
  *
  * @since  BuddyBoss 3.1
  */
@@ -804,12 +813,12 @@ function buddy_classic_customizer_css() {
 
 		/* Header Background color */
 		.site-header {
-			background-color: <?php echo esc_attr( get_option( 'buddy_classic_header_bg_color' ) ); ?>;
+			background-color: <?php echo esc_attr( (string) sanitize_hex_color( get_option( 'buddy_classic_header_bg_color' ) ) ); ?>;
 		}
 	
 		/* Links & Buttons color */
 		a {
-			color: <?php echo esc_attr( get_option( 'buddy_classic_links_color' ) ); ?>;
+			color: <?php echo esc_attr( (string) sanitize_hex_color( get_option( 'buddy_classic_links_color' ) ) ); ?>;
 		}
 		button,
 		input[type="submit"],
@@ -825,25 +834,25 @@ function buddy_classic_customizer_css() {
 		.entry-header .entry-title a.button,
 		a.bp-title-button,
 		#buddypress div.activity-comments form input[disabled] {
-			background-color: <?php echo esc_attr( get_option( 'buddy_classic_links_color' ) ); ?>;
+			background-color: <?php echo esc_attr( (string) sanitize_hex_color( get_option( 'buddy_classic_links_color' ) ) ); ?>;
 		}
 
 		/* Heading Text color */
 		h1, h2, h3, h4, h5, h6 {
-			color: <?php echo esc_attr( get_option( 'buddy_classic_heading_font_color' ) ); ?>;
+			color: <?php echo esc_attr( (string) sanitize_hex_color( get_option( 'buddy_classic_heading_font_color' ) ) ); ?>;
 		}
 
 		/* Site Title & Tagline color */
 		.site-header h1.site-title,
 		.site-header h1.site-title a,
 		.site-header p.site-description {
-			color: <?php echo esc_attr( get_option( 'buddy_classic_site_title_color' ) ); ?>;
+			color: <?php echo esc_attr( (string) sanitize_hex_color( get_option( 'buddy_classic_site_title_color' ) ) ); ?>;
 		}
 
 		/* Slideshow Text color */
 		#fwslider .title,
 		#fwslider .description {
-			color: <?php echo esc_attr( get_option( 'buddy_classic_slideshow_font_color' ) ); ?>;
+			color: <?php echo esc_attr( (string) sanitize_hex_color( get_option( 'buddy_classic_slideshow_font_color' ) ) ); ?>;
 		}
 
 		/* Icons & Indicators color */
@@ -851,49 +860,49 @@ function buddy_classic_customizer_css() {
 		#fwslider .readmore a,
 		.pagination .current,
 		.bbp-pagination-links span {
-			background-color: <?php echo esc_attr( get_option( 'buddy_classic_icon_color' ) ); ?>;
+			background-color: <?php echo esc_attr( (string) sanitize_hex_color( get_option( 'buddy_classic_icon_color' ) ) ); ?>;
 		}
 		.bbp-topics-front ul.super-sticky div.bbp-topic-title-content:before,
 		.bbp-topics ul.super-sticky div.bbp-topic-title-content:before,
 		.bbp-topics ul.sticky div.bbp-topic-title-content:before,
 		.bbp-forum-content ul.sticky:before {
-			color: <?php echo esc_attr( get_option( 'buddy_classic_icon_color' ) ); ?>;
+			color: <?php echo esc_attr( (string) sanitize_hex_color( get_option( 'buddy_classic_icon_color' ) ) ); ?>;
 		}		
 
 		/* 1st Footer Background Color */
 		div.footer-inner-top {
-			background-color: <?php echo esc_attr( get_option( 'buddy_classic_footer_top_bg_color' ) ); ?>;
+			background-color: <?php echo esc_attr( (string) sanitize_hex_color( get_option( 'buddy_classic_footer_top_bg_color' ) ) ); ?>;
 		}
 
 		/* 2nd Footer Background Color */
 		div.footer-inner-bottom {
-			background-color: <?php echo esc_attr( get_option( 'buddy_classic_footer_bottom_bg_color' ) ); ?>;
+			background-color: <?php echo esc_attr( (string) sanitize_hex_color( get_option( 'buddy_classic_footer_bottom_bg_color' ) ) ); ?>;
 		}
 
 		/* Body Text color */
 		body {
-			color: <?php echo esc_attr( get_option( 'buddy_classic_body_font_color' ) ); ?>;
+			color: <?php echo esc_attr( (string) sanitize_hex_color( get_option( 'buddy_classic_body_font_color' ) ) ); ?>;
 		}
 
 		/* Fonts */
 		body {
-			font-family: <?php echo buddy_classic_get_fontstack( 'buddy_classic_body_font_family' ); ?>;
+			font-family: <?php echo buddy_classic_get_fontstack( 'buddy_classic_body_font_family' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- CSS value built from the fixed font list; HTML escaping would break the quotes. ?>;
 		}
 		h1, h2, h3, h4, h5, h6 {
-			font-family: <?php echo buddy_classic_get_fontstack( 'buddy_classic_heading_font_family' ); ?>;
+			font-family: <?php echo buddy_classic_get_fontstack( 'buddy_classic_heading_font_family' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- CSS value built from the fixed font list; HTML escaping would break the quotes. ?>;
 		}
 		.site-header h1.site-title {
-			font-family: <?php echo buddy_classic_get_fontstack( 'buddy_classic_site_title_font_family' ); ?>;
+			font-family: <?php echo buddy_classic_get_fontstack( 'buddy_classic_site_title_font_family' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- CSS value built from the fixed font list; HTML escaping would break the quotes. ?>;
 		}
 		#fwslider .slide .title {
-			font-family: <?php echo buddy_classic_get_fontstack( 'buddy_classic_slideshow_font_family' ); ?>;
+			font-family: <?php echo buddy_classic_get_fontstack( 'buddy_classic_slideshow_font_family' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- CSS value built from the fixed font list; HTML escaping would break the quotes. ?>;
 		}
 
 		@media screen and (max-width: 720px) {
 			
 			/* Navigation color */
 			#main-wrap #mobile-header {
-				background-color: <?php echo esc_attr( get_option( 'buddy_classic_navigation_color' ) ); ?>;
+				background-color: <?php echo esc_attr( (string) sanitize_hex_color( get_option( 'buddy_classic_navigation_color' ) ) ); ?>;
 			}
 			/* Icons & Indicators color */
 			#buddypress div.item-list-tabs ul li.current,
@@ -904,7 +913,7 @@ function buddy_classic_customizer_css() {
 			#buddypress #mobile-item-nav ul li.current,
 			#buddypress #mobile-item-nav ul li.selected,
 			#buddypress .activity-list li.load-more a {
-				background-color: <?php echo esc_attr( get_option( 'buddy_classic_icon_color' ) ); ?>;
+				background-color: <?php echo esc_attr( (string) sanitize_hex_color( get_option( 'buddy_classic_icon_color' ) ) ); ?>;
 			}
 		}
 		@media screen and (min-width: 721px) {
@@ -914,13 +923,13 @@ function buddy_classic_customizer_css() {
 			#wpadminbar .ab-top-menu,
 			#wpadminbar .ab-top-secondary,
 			#wpadminbar .menupop .ab-sub-wrapper {
-				background-color: <?php echo esc_attr( get_option( 'buddy_classic_adminbar_bg_color' ) ); ?>;
+				background-color: <?php echo esc_attr( (string) sanitize_hex_color( get_option( 'buddy_classic_adminbar_bg_color' ) ) ); ?>;
 			}
 			
 			/* Navigation color */
 			.main-navigation,
 			.main-navigation ul.nav-menu {
-				background-color: <?php echo esc_attr( get_option( 'buddy_classic_navigation_color' ) ); ?>;
+				background-color: <?php echo esc_attr( (string) sanitize_hex_color( get_option( 'buddy_classic_navigation_color' ) ) ); ?>;
 			}
 
 			/* Icons & Indicators color */
@@ -928,15 +937,15 @@ function buddy_classic_customizer_css() {
 			#buddypress .dir-form div.item-list-tabs ul li a span,
 			.bp-legacy div#item-body div.item-list-tabs ul li a span,
 			#buddypress div#item-nav .item-list-tabs ul li a span {
-				background-color: <?php echo esc_attr( get_option( 'buddy_classic_icon_color' ) ); ?>;
+				background-color: <?php echo esc_attr( (string) sanitize_hex_color( get_option( 'buddy_classic_icon_color' ) ) ); ?>;
 			}
 			#whats-new-pic {
-				color: <?php echo esc_attr( get_option( 'buddy_classic_icon_color' ) ); ?>;
+				color: <?php echo esc_attr( (string) sanitize_hex_color( get_option( 'buddy_classic_icon_color' ) ) ); ?>;
 			}
 
 			/* Body Background color */
 			body #main-wrap {
-				background-color: <?php echo esc_attr( get_option( 'buddy_classic_body_bg_color' ) ); ?>;
+				background-color: <?php echo esc_attr( (string) sanitize_hex_color( get_option( 'buddy_classic_body_bg_color' ) ) ); ?>;
 			}
 		}
 	</style>
