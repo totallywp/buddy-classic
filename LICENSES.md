@@ -18,9 +18,6 @@ This file lists every third-party file in the theme and every remote resource it
 
 | File | Library | Version | Origin | Licence | GPL-compatible |
 | --- | --- | --- | --- | --- | --- |
-| `js/html5.js` | HTML5 Shiv | 3.6 | https://github.com/aFarkas/html5shiv | MIT or GPLv2 (dual) | Yes |
-| `js/respond.min.js` | Respond.js (Scott Jehl), with the matchMedia polyfill (Scott Jehl, Paul Irish, Nicholas Zakas) | 1.1.0 | https://github.com/scottjehl/Respond | Respond.js: MIT or GPLv2. matchMedia polyfill: MIT or BSD | Yes |
-| `js/modernizr.min.js` | Modernizr (custom build) | 2.6.2 | https://modernizr.com | MIT and BSD | Yes |
 | `js/idangerous.swiper.js` | Swiper by iDangero.us (Vladimir Kharlampidi) | 1.9.2+ | https://idangero.us/swiper/ | GPL and MIT (header says "Licensed under GPL & MIT") | Yes |
 | `js/jquery.fitvids.js` | FitVids (Chris Coyier, Dave Rupert) | 1.0 | https://github.com/davatron5000/FitVids.js | WTFPL | Yes |
 | `js/jquery.touchSwipe.min.js` | jQuery TouchSwipe (Matt Bryson) | UNVERIFIED (about 1.5–1.6, judging by its options) | https://github.com/mattbryson/TouchSwipe-Jquery-Plugin | UNVERIFIED: the minified file has no header. The project was dual-licensed MIT/GPLv2 in the 1.x series and is MIT now | Yes, either way |
@@ -59,3 +56,4 @@ These are not in the theme folder; the theme asks the browser or WordPress to lo
 | `screenshot.png` (BuddyBoss marketing image) | BuddyBoss branding, an iPhone mock-up, a portrait and a flower photo with no known licence or model release. Replaced by a wireframe drawn for Buddy Classic. |
 | `js/jquery.1.10.2.min.js` | MIT, but outdated with known XSS bugs. The theme uses WordPress's jQuery now. |
 | `inc/pics/assets/plupload*` (Plupload 1.5.7 with Flash and Silverlight binaries) | GPLv2, but unused apart from the Flash file, which is the kind WordPress removed for security reasons. The theme uses WordPress's Plupload now. |
+| `js/html5.js` (HTML5 Shiv 3.6), `js/respond.min.js` (Respond.js 1.1.0), `js/modernizr.min.js` (Modernizr 2.6.2) | Only needed by Internet Explorer 8 and older, which WordPress no longer supports. Modernizr was not loaded at all. |

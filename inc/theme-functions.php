@@ -125,14 +125,6 @@ function buddy_classic_scripts_styles() {
 	wp_enqueue_script( 'jquery' );
 
 	/*
-	 * Loads JavaScript file to add support for CSS3 media queries elements in older IE versions.
-	 */
-	global $is_IE;
-	if ( $is_IE ) {
-		wp_enqueue_script( 'respondjs', get_template_directory_uri() . '/js/respond.min.js', false, '1.1.0', false );
-	}
-
-	/*
 	 * Adds JavaScript to pages with the comment form to support
 	 * sites with threaded comments (when in use).
 	 */
@@ -274,42 +266,6 @@ function buddy_classic_scripts_styles() {
 		}
 }
 add_action( 'wp_enqueue_scripts', 'buddy_classic_scripts_styles' );
-
-/**
- * HTML5.js conditional
- *
- * @package  BuddyPress
- * @since    BuddyPress 3.0
- */
-function buddy_classic_print_html5_js() {
-
-	?>
-<!-- Loads HTML5 JavaScript file to add support for HTML5 elements in older IE versions. -->
-<!--[if lt IE 9]>
-<script src="<?php echo esc_url( get_template_directory_uri() . '/js/html5.js' ); ?>"> </script>
-<![endif]-->
-
-	<?php
-}
-add_action( 'wp_head', 'buddy_classic_print_html5_js', -1 );
-
-/**
- * respond.js conditional
- *
- * @package  BuddyPress
- * @since    BuddyPress 3.0
- */
-function buddy_classic_print_respond_js() {
-
-	?>
-<!--[if lt IE 9]>
-<script src="<?php echo esc_url( get_template_directory_uri() . '/js/respond.min.js' ); ?>"></script>
-<![endif]-->
-
-	<?php
-}
-add_action( 'wp_footer', 'buddy_classic_print_respond_js', -1 );
-
 
 /**
  * JavaScript mobile init

@@ -11,13 +11,9 @@
 	<exclude-pattern>/.phpstan-cache/*</exclude-pattern>
 
 	<!-- Bundled third-party JS/CSS libraries (not our code). Only PHP is scanned anyway, see "extensions". -->
-	<exclude-pattern>/js/html5\.js$</exclude-pattern>
 	<exclude-pattern>/js/idangerous\.swiper\.js$</exclude-pattern>
-	<exclude-pattern>/js/jquery\.1\.10\.2\.min\.js$</exclude-pattern>
 	<exclude-pattern>/js/jquery\.fitvids\.js$</exclude-pattern>
 	<exclude-pattern>/js/jquery\.touchSwipe\.min\.js$</exclude-pattern>
-	<exclude-pattern>/js/modernizr\.min\.js$</exclude-pattern>
-	<exclude-pattern>/js/respond\.min\.js$</exclude-pattern>
 	<exclude-pattern>/inc/pics/js/*</exclude-pattern>
 	<exclude-pattern>/inc/slides/js/*</exclude-pattern>
 
