@@ -8,6 +8,7 @@
 	<exclude-pattern>/vendor/*</exclude-pattern>
 	<exclude-pattern>/node_modules/*</exclude-pattern>
 	<exclude-pattern>/build/*</exclude-pattern>
+	<exclude-pattern>/.phpstan-cache/*</exclude-pattern>
 
 	<!-- Bundled third-party JS/CSS libraries (not our code). Only PHP is scanned anyway, see "extensions". -->
 	<exclude-pattern>/js/html5\.js$</exclude-pattern>
