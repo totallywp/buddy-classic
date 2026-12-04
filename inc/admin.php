@@ -3,7 +3,7 @@
 /* ADMIN OPTIONS */
 
 /**
- * Add BuddyBoss to the Appearance menu
+ * Add the theme settings page to the Appearance menu
  */
 function buddy_classic_admin_menu() {
 	global $wp_admin_bar;
@@ -129,26 +129,23 @@ function buddy_classic_general_settings() {
 		<div class="welcome-panel">
 			<div class="welcome-panel-content">
 
-				<h3>Welcome to BuddyBoss</h3>
-				<p class="about-description">Thanks for purchasing BuddyBoss! Here are some links to get you started:</p>
+				<h3><?php esc_html_e( 'Welcome to Buddy Classic', 'buddy-classic' ); ?></h3>
+				<p class="about-description"><?php esc_html_e( 'A community-maintained fork of the BuddyBoss 3.x theme for BuddyPress and bbPress. Not affiliated with or endorsed by BuddyBoss.', 'buddy-classic' ); ?></p>
 
 				<div class="welcome-panel-column-container">
 
 					<div class="welcome-panel-column">
-						<h4>Get Started</h4>
-						<a class="button button-primary button-hero" href="http://www.buddyboss.com/tutorials/buddyboss-setup/" target="_blank">Setup Instructions</a>
-						<p><a href="http://www.buddyboss.com/affiliates/affiliate-program/" target="_blank">Earn money with our affiliate program!</a></p>
+						<h4><?php esc_html_e( 'Get Started', 'buddy-classic' ); ?></h4>
+						<a class="button button-primary button-hero" href="https://github.com/aronprins/buddy-classic#readme" target="_blank"><?php esc_html_e( 'Read the documentation', 'buddy-classic' ); ?></a>
 					</div>
 
 
 					<div class="welcome-panel-column welcome-panel-last">
-						<h4>Need some help?</h4>
+						<h4><?php esc_html_e( 'Need some help?', 'buddy-classic' ); ?></h4>
 							<ul>
-								<li><a href="http://www.buddyboss.com/faq/" target="_blank">Frequently Asked Questions</a></li>
-								<li><a href="http://www.buddyboss.com/support-forums/" target="_blank">Support Forums</a></li>
-								<li><a href="http://www.buddyboss.com/release-notes/" target="_blank">Current Version &amp; Release Notes</a></li>
-								<li><a href="http://www.buddyboss.com/updating/" target="_blank">How to Update</a></li>
-								<li><a href="http://www.buddyboss.com/child-themes/" target="_blank">Guide to Child Themes</a></li>
+								<li><a href="https://github.com/aronprins/buddy-classic/issues" target="_blank"><?php esc_html_e( 'Report a problem', 'buddy-classic' ); ?></a></li>
+								<li><a href="https://github.com/aronprins/buddy-classic/releases" target="_blank"><?php esc_html_e( 'Releases and release notes', 'buddy-classic' ); ?></a></li>
+								<li><a href="https://github.com/aronprins/buddy-classic#child-themes" target="_blank"><?php esc_html_e( 'Child themes', 'buddy-classic' ); ?></a></li>
 							</ul>
 					</div>
 
