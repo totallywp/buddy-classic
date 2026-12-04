@@ -1,0 +1,1379 @@
+# Copyright (C) 2026 Aron Prins, based on work by BuddyBoss.com
+# This file is distributed under the GNU General Public License v3 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Buddy Classic 0.9.0\n"
+"Report-Msgid-Bugs-To: https://github.com/aronprins/buddy-classic/issues\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-04T11:53:49+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: buddy-classic\n"
+
+#. Theme Name of the theme
+#: style.css
+msgid "Buddy Classic"
+msgstr ""
+
+#. Description of the theme
+#: style.css
+msgid "A community-maintained fork of the BuddyBoss 3.x theme for BuddyPress and bbPress. Not affiliated with or endorsed by BuddyBoss."
+msgstr ""
+
+#. Author of the theme
+#: style.css
+msgid "Aron Prins, based on work by BuddyBoss.com"
+msgstr ""
+
+#: 404.php:17
+msgid "Not Found"
+msgstr ""
+
+#: 404.php:21
+msgid "It looks like nothing was found at this location. Maybe try a search?"
+msgstr ""
+
+#: archive.php:29
+#, php-format
+msgid "Daily Archives: %s"
+msgstr ""
+
+#: archive.php:31
+#, php-format
+msgid "Monthly Archives: %s"
+msgstr ""
+
+#: archive.php:31
+msgctxt "monthly archives date format"
+msgid "F Y"
+msgstr ""
+
+#: archive.php:33
+#, php-format
+msgid "Yearly Archives: %s"
+msgstr ""
+
+#: archive.php:33
+msgctxt "yearly archives date format"
+msgid "Y"
+msgstr ""
+
+#: archive.php:35
+msgid "Archives"
+msgstr ""
+
+#: author.php:33
+#, php-format
+msgid "Author Archives: %s"
+msgstr ""
+
+#: author.php:57
+#, php-format
+msgid "About %s"
+msgstr ""
+
+#: bbpress/form-search.php:14
+msgid "Search for:"
+msgstr ""
+
+#: bbpress/form-search.php:17
+msgid "Search"
+msgstr ""
+
+#: bbpress/loop-single-reply.php:21
+msgid "in reply to: "
+msgstr ""
+
+#: bbpress/loop-single-topic.php:75
+#, php-format
+msgid "Started by: %1$s"
+msgstr ""
+
+#: bbpress/loop-single-topic.php:84
+#, php-format
+msgid "in: <a href=\"%1$s\">%2$s</a>"
+msgstr ""
+
+#: buddypress/activity/entry-default.php:54
+#: buddypress/activity/entry-wall.php:84
+#, php-format
+msgid "Comment <span>%s</span>"
+msgstr ""
+
+#: buddypress/activity/entry-default.php:62
+msgid "Mark as Favorite"
+msgstr ""
+
+#: buddypress/activity/entry-default.php:62
+msgid "Favorite"
+msgstr ""
+
+#: buddypress/activity/entry-default.php:66
+msgid "Remove Favorite"
+msgstr ""
+
+#: buddypress/activity/entry-default.php:97
+#: buddypress/activity/entry-wall.php:118
+msgid "Post"
+msgstr ""
+
+#: buddypress/activity/entry-default.php:97
+#: buddypress/activity/entry-wall.php:118
+msgid "or press esc to cancel"
+msgstr ""
+
+#: buddypress/activity/entry-default.php:97
+#: buddypress/activity/entry-wall.php:118
+#: buddypress/forums/index.php:112
+#: inc/theme-functions.php:182
+msgid "Cancel"
+msgstr ""
+
+#: buddypress/activity/entry-wall.php:39
+msgid "In reply to: "
+msgstr ""
+
+#: buddypress/activity/entry-wall.php:39
+msgid "View Thread / Permalink"
+msgstr ""
+
+#: buddypress/activity/entry-wall.php:39
+#: inc/pics/pics-loader.php:243
+#: inc/theme-functions.php:179
+msgid "View"
+msgstr ""
+
+#: buddypress/activity/entry-wall.php:66
+#: inc/theme-functions.php:171
+#: inc/wall/wall-loader.php:1009
+#: inc/wall/wall-loader.php:1034
+msgid "Like"
+msgstr ""
+
+#: buddypress/activity/entry-wall.php:70
+#: inc/theme-functions.php:174
+#: inc/wall/wall-loader.php:1007
+#: inc/wall/wall-loader.php:1036
+msgid "Unlike"
+msgstr ""
+
+#: buddypress/activity/index.php:2
+#: inc/theme-functions.php:172
+#: inc/wall/wall-loader.php:79
+msgid "My Likes"
+msgstr ""
+
+#: buddypress/activity/index.php:2
+msgid "My Favorites"
+msgstr ""
+
+#: buddypress/activity/index.php:22
+msgid "The public activity for everyone on this site."
+msgstr ""
+
+#: buddypress/activity/index.php:22
+#: buddypress/members/index.php:19
+#, php-format
+msgid "All Members <span>%s</span>"
+msgstr ""
+
+#: buddypress/activity/index.php:32
+msgid "The activity of my friends only."
+msgstr ""
+
+#: buddypress/activity/index.php:32
+#: buddypress/members/index.php:22
+#, php-format
+msgid "My Friends <span>%s</span>"
+msgstr ""
+
+#: buddypress/activity/index.php:44
+msgid "The activity of groups I am a member of."
+msgstr ""
+
+#: buddypress/activity/index.php:44
+#: buddypress/groups/index.php:22
+#, php-format
+msgid "My Groups <span>%s</span>"
+msgstr ""
+
+#: buddypress/activity/index.php:54
+msgid "The activity I've marked as a favorite."
+msgstr ""
+
+#: buddypress/activity/index.php:62
+msgid "Activity that I have been mentioned in."
+msgstr ""
+
+#: buddypress/activity/index.php:62
+msgid "Mentions"
+msgstr ""
+
+#: buddypress/activity/index.php:63
+#, php-format
+msgctxt "Number of new activity mentions"
+msgid "%s new"
+msgid_plural "%s new"
+msgstr[0] ""
+msgstr[1] ""
+
+#: buddypress/activity/index.php:72
+msgid "RSS Feed"
+msgstr ""
+
+#: buddypress/activity/index.php:72
+msgid "RSS"
+msgstr ""
+
+#: buddypress/activity/index.php:77
+#: buddypress/members/single/activity.php:20
+#: inc/theme-functions.php:189
+msgid "Show:"
+msgstr ""
+
+#: buddypress/activity/index.php:79
+#: buddypress/members/single/activity.php:22
+msgid "Everything"
+msgstr ""
+
+#: buddypress/activity/index.php:80
+#: buddypress/members/single/activity.php:23
+msgid "Updates"
+msgstr ""
+
+#: buddypress/activity/index.php:84
+#: buddypress/members/single/activity.php:29
+msgid "Posts"
+msgstr ""
+
+#: buddypress/activity/index.php:85
+#: buddypress/members/single/activity.php:30
+msgid "Comments"
+msgstr ""
+
+#: buddypress/activity/index.php:91
+#: buddypress/members/single/activity.php:45
+msgid "Forum Topics"
+msgstr ""
+
+#: buddypress/activity/index.php:92
+#: buddypress/members/single/activity.php:46
+msgid "Forum Replies"
+msgstr ""
+
+#: buddypress/activity/index.php:98
+#: buddypress/members/single/activity.php:52
+msgid "New Groups"
+msgstr ""
+
+#: buddypress/activity/index.php:99
+#: buddypress/members/single/activity.php:53
+msgid "Group Memberships"
+msgstr ""
+
+#: buddypress/activity/index.php:105
+#: buddypress/members/single/activity.php:37
+msgid "Friendships"
+msgstr ""
+
+#: buddypress/activity/index.php:109
+msgid "New Members"
+msgstr ""
+
+#: buddypress/activity/post-form.php:19
+#, php-format
+msgid "You need to <a href=\"%s\" title=\"Log in\">log in</a>"
+msgstr ""
+
+#: buddypress/activity/post-form.php:20
+#, php-format
+msgid " or <a class=\"create-account\" href=\"%s\" title=\"Create an account\">create an account</a>"
+msgstr ""
+
+#: buddypress/activity/post-form.php:20
+msgid " to post to this user's Wall."
+msgstr ""
+
+#: buddypress/activity/post-form.php:26
+#, php-format
+msgid "You and %s are not friends. Request friendship to post to their Wall."
+msgstr ""
+
+#: buddypress/activity/post-form.php:35
+#, php-format
+msgid "You are mentioning %s in a new update, this user will be sent a notification of your message."
+msgstr ""
+
+#: buddypress/activity/post-form.php:47
+#, php-format
+msgid "What's new in %1$s, %2$s?"
+msgstr ""
+
+#: buddypress/activity/post-form.php:51
+#, php-format
+msgid "What's new, %s?"
+msgstr ""
+
+#: buddypress/activity/post-form.php:55
+#, php-format
+msgid "Write something to %s?"
+msgstr ""
+
+#: buddypress/activity/post-form.php:59
+#, php-format
+msgid "Add a photo, %s"
+msgstr ""
+
+#: buddypress/activity/post-form.php:67
+#: inc/theme-functions.php:180
+msgid "Add Photo"
+msgstr ""
+
+#: buddypress/activity/post-form.php:84
+msgid "Post Update"
+msgstr ""
+
+#: buddypress/activity/post-form.php:94
+#: inc/theme-functions.php:190
+msgid "Post in:"
+msgstr ""
+
+#: buddypress/activity/post-form.php:96
+msgid "My Profile"
+msgstr ""
+
+#: buddypress/blogs/index.php:16
+#, php-format
+msgid "All Sites <span>%s</span>"
+msgstr ""
+
+#: buddypress/blogs/index.php:20
+#, php-format
+msgid "My Sites <span>%s</span>"
+msgstr ""
+
+#: buddypress/blogs/index.php:30
+#: buddypress/forums/index.php:36
+#: buddypress/groups/index.php:31
+#: buddypress/members/index.php:30
+msgid "Order By:"
+msgstr ""
+
+#: buddypress/blogs/index.php:32
+#: buddypress/forums/index.php:38
+#: buddypress/groups/index.php:34
+#: buddypress/members/index.php:32
+msgid "Last Active"
+msgstr ""
+
+#: buddypress/blogs/index.php:33
+msgid "Newest"
+msgstr ""
+
+#: buddypress/blogs/index.php:34
+#: buddypress/groups/index.php:37
+#: buddypress/members/index.php:36
+msgid "Alphabetical"
+msgstr ""
+
+#: buddypress/forums/index.php:22
+#, php-format
+msgid "All Topics <span>%s</span>"
+msgstr ""
+
+#: buddypress/forums/index.php:26
+#, php-format
+msgid "My Topics <span>%s</span>"
+msgstr ""
+
+#: buddypress/forums/index.php:39
+msgid "Most Posts"
+msgstr ""
+
+#: buddypress/forums/index.php:40
+msgid "Unreplied"
+msgstr ""
+
+#: buddypress/forums/index.php:77
+msgid "Create New Topic:"
+msgstr ""
+
+#: buddypress/forums/index.php:81
+msgid "Title:"
+msgstr ""
+
+#: buddypress/forums/index.php:84
+msgid "Content:"
+msgstr ""
+
+#: buddypress/forums/index.php:87
+msgid "Tags (comma separated):"
+msgstr ""
+
+#: buddypress/forums/index.php:90
+msgid "Post In Group Forum:"
+msgstr ""
+
+#. translators: no option picked in select box
+#: buddypress/forums/index.php:93
+msgid "----"
+msgstr ""
+
+#: buddypress/forums/index.php:111
+msgid "Post Topic"
+msgstr ""
+
+#: buddypress/forums/index.php:123
+#, php-format
+msgid "You are not a member of any groups so you don't have any group forums you can post in. To start posting, first find a group that matches the topic subject you'd like to start. If this group does not exist, why not <a href='%s'>create a new group</a>? Once you have joined or created the group you can post your topic in that group's forum."
+msgstr ""
+
+#: buddypress/groups/groups-loop.php:48
+#: buddypress/groups/single/group-header.php:49
+#, php-format
+msgid "active %s"
+msgstr ""
+
+#: buddypress/groups/groups-loop.php:96
+msgid "There were no groups found."
+msgstr ""
+
+#: buddypress/groups/index.php:19
+#, php-format
+msgid "All Groups <span>%s</span>"
+msgstr ""
+
+#: buddypress/groups/index.php:35
+msgid "Most Members"
+msgstr ""
+
+#: buddypress/groups/index.php:36
+msgid "Newly Created"
+msgstr ""
+
+#: buddypress/groups/single/admin.php:16
+msgid "Group Name (required)"
+msgstr ""
+
+#: buddypress/groups/single/admin.php:19
+msgid "Group Description (required)"
+msgstr ""
+
+#: buddypress/groups/single/admin.php:26
+msgid "Notify group members of these changes via email"
+msgstr ""
+
+#: buddypress/groups/single/admin.php:32
+#: buddypress/groups/single/admin.php:117
+msgid "Save Changes"
+msgstr ""
+
+#: buddypress/groups/single/admin.php:47
+msgid "Enable discussion forum"
+msgstr ""
+
+#: buddypress/groups/single/admin.php:56
+msgid "Privacy Options"
+msgstr ""
+
+#: buddypress/groups/single/admin.php:61
+msgid "This is a public group"
+msgstr ""
+
+#: buddypress/groups/single/admin.php:63
+msgid "Any site member can join this group."
+msgstr ""
+
+#: buddypress/groups/single/admin.php:64
+#: buddypress/groups/single/admin.php:74
+msgid "This group will be listed in the groups directory and in search results."
+msgstr ""
+
+#: buddypress/groups/single/admin.php:65
+msgid "Group content and activity will be visible to any site member."
+msgstr ""
+
+#: buddypress/groups/single/admin.php:71
+msgid "This is a private group"
+msgstr ""
+
+#: buddypress/groups/single/admin.php:73
+msgid "Only users who request membership and are accepted can join the group."
+msgstr ""
+
+#: buddypress/groups/single/admin.php:75
+#: buddypress/groups/single/admin.php:85
+msgid "Group content and activity will only be visible to members of the group."
+msgstr ""
+
+#: buddypress/groups/single/admin.php:81
+msgid "This is a hidden group"
+msgstr ""
+
+#: buddypress/groups/single/admin.php:83
+msgid "Only users who are invited can join the group."
+msgstr ""
+
+#: buddypress/groups/single/admin.php:84
+msgid "This group will not be listed in the groups directory or search results."
+msgstr ""
+
+#: buddypress/groups/single/admin.php:92
+msgid "Group Invitations"
+msgstr ""
+
+#: buddypress/groups/single/admin.php:94
+msgid "Which members of this group are allowed to invite others?"
+msgstr ""
+
+#: buddypress/groups/single/admin.php:99
+msgid "All group members"
+msgstr ""
+
+#: buddypress/groups/single/admin.php:104
+msgid "Group admins and mods only"
+msgstr ""
+
+#: buddypress/groups/single/admin.php:109
+msgid "Group admins only"
+msgstr ""
+
+#: buddypress/groups/single/admin.php:127
+msgid "Upload an image to use as an avatar for this group. The image will be shown on the main group page, and in search results."
+msgstr ""
+
+#: buddypress/groups/single/admin.php:131
+msgid "Upload Image"
+msgstr ""
+
+#: buddypress/groups/single/admin.php:137
+msgid "If you'd like to remove the existing avatar but not upload a new one, please use the delete avatar button."
+msgstr ""
+
+#: buddypress/groups/single/admin.php:146
+#: buddypress/groups/single/admin.php:147
+msgid "Delete Avatar"
+msgstr ""
+
+#: buddypress/groups/single/admin.php:159
+msgid "Crop Avatar"
+msgstr ""
+
+#: buddypress/groups/single/admin.php:161
+msgid "Avatar to crop"
+msgstr ""
+
+#: buddypress/groups/single/admin.php:164
+msgid "Avatar preview"
+msgstr ""
+
+#: buddypress/groups/single/admin.php:167
+msgid "Crop Image"
+msgstr ""
+
+#: buddypress/groups/single/admin.php:187
+msgid "Administrators"
+msgstr ""
+
+#: buddypress/groups/single/admin.php:202
+#: buddypress/groups/single/admin.php:238
+#, php-format
+msgid "Profile picture of %s"
+msgstr ""
+
+#: buddypress/groups/single/admin.php:210
+#: buddypress/groups/single/admin.php:247
+msgid "Demote to Member"
+msgstr ""
+
+#: buddypress/groups/single/admin.php:224
+msgid "Moderators"
+msgstr ""
+
+#: buddypress/groups/single/admin.php:246
+#: buddypress/groups/single/admin.php:306
+msgid "Promote to Admin"
+msgstr ""
+
+#: buddypress/groups/single/admin.php:260
+msgid "Members"
+msgstr ""
+
+#: buddypress/groups/single/admin.php:291
+msgid "(banned)"
+msgstr ""
+
+#: buddypress/groups/single/admin.php:300
+msgid "Unban this member"
+msgstr ""
+
+#: buddypress/groups/single/admin.php:300
+msgid "Remove Ban"
+msgstr ""
+
+#: buddypress/groups/single/admin.php:304
+msgid "Kick and ban this member"
+msgstr ""
+
+#: buddypress/groups/single/admin.php:304
+msgid "Kick &amp; Ban"
+msgstr ""
+
+#: buddypress/groups/single/admin.php:305
+msgid "Promote to Mod"
+msgstr ""
+
+#: buddypress/groups/single/admin.php:310
+msgid "Remove this member"
+msgstr ""
+
+#: buddypress/groups/single/admin.php:310
+msgid "Remove from group"
+msgstr ""
+
+#: buddypress/groups/single/admin.php:323
+#: buddypress/groups/single/members.php:90
+msgid "This group has no members."
+msgstr ""
+
+#: buddypress/groups/single/admin.php:360
+#: buddypress/groups/single/admin.php:361
+#: buddypress/members/single/groups/invites.php:30
+msgid "Accept"
+msgstr ""
+
+#: buddypress/groups/single/admin.php:371
+#: buddypress/groups/single/admin.php:372
+#: buddypress/members/single/groups/invites.php:31
+msgid "Reject"
+msgstr ""
+
+#: buddypress/groups/single/admin.php:387
+msgid "There are no pending membership requests."
+msgstr ""
+
+#: buddypress/groups/single/admin.php:404
+msgid "WARNING: Deleting this group will completely remove ALL content associated with it. There is no way back, please be careful with this option."
+msgstr ""
+
+#: buddypress/groups/single/admin.php:407
+msgid "I understand the consequences of deleting this group."
+msgstr ""
+
+#: buddypress/groups/single/admin.php:412
+msgid "Delete Group"
+msgstr ""
+
+#: buddypress/groups/single/group-header.php:18
+msgid "Group Admins"
+msgstr ""
+
+#: buddypress/groups/single/group-header.php:27
+msgid "Group Mods"
+msgstr ""
+
+#: buddypress/groups/single/send-invites.php:22
+msgid "Select people to invite from your friends list."
+msgstr ""
+
+#: buddypress/groups/single/send-invites.php:45
+msgid "Remove Invite"
+msgstr ""
+
+#: buddypress/groups/single/send-invites.php:63
+msgid "Send Invites"
+msgstr ""
+
+#: buddypress/groups/single/send-invites.php:76
+msgid "Once you have built up friend connections you will be able to invite others to your group."
+msgstr ""
+
+#: buddypress/members/index.php:33
+msgid "Newest Registered"
+msgstr ""
+
+#: buddypress/members/members-loop.php:114
+msgid "Sorry, no members were found."
+msgstr ""
+
+#: buddypress/members/single/groups/invites.php:17
+#, php-format
+msgid "%s members"
+msgstr ""
+
+#: buddypress/members/single/groups/invites.php:44
+msgid "You have no outstanding group invites."
+msgstr ""
+
+#: buddypress/members/single/messages/compose.php:5
+msgid "Send To (Username or Friend's Name)"
+msgstr ""
+
+#: buddypress/members/single/messages/compose.php:14
+msgid "This is a notice to all users."
+msgstr ""
+
+#: buddypress/members/single/messages/compose.php:17
+msgid "Subject"
+msgstr ""
+
+#: buddypress/members/single/messages/compose.php:20
+msgid "Message"
+msgstr ""
+
+#: buddypress/members/single/messages/compose.php:28
+msgid "Send Message"
+msgstr ""
+
+#: buddypress/members/single/messages/messages-loop.php:37
+msgid "From:"
+msgstr ""
+
+#: buddypress/members/single/messages/messages-loop.php:42
+msgid "To:"
+msgstr ""
+
+#: buddypress/members/single/messages/messages-loop.php:48
+msgid "View Message"
+msgstr ""
+
+#: buddypress/members/single/messages/messages-loop.php:55
+#: buddypress/members/single/messages/notices-loop.php:43
+msgid "Delete Message"
+msgstr ""
+
+#: buddypress/members/single/messages/messages-loop.php:55
+#: buddypress/members/single/messages/notices-loop.php:43
+msgid "Delete"
+msgstr ""
+
+#: buddypress/members/single/messages/messages-loop.php:76
+msgid "Sorry, no messages were found."
+msgstr ""
+
+#: buddypress/members/single/messages/notices-loop.php:36
+msgid "Sent:"
+msgstr ""
+
+#: buddypress/members/single/messages/notices-loop.php:54
+msgid "Sorry, no notices were found."
+msgstr ""
+
+#: buddypress/members/single/pictures.php:98
+msgid "There were no photos found."
+msgstr ""
+
+#: category.php:21
+#, php-format
+msgid "Category Archives: %s"
+msgstr ""
+
+#: comments.php:35
+#, php-format
+msgid "One thought on &ldquo;%2$s&rdquo;"
+msgid_plural "%1$s thoughts on &ldquo;%2$s&rdquo;"
+msgstr[0] ""
+msgstr[1] ""
+
+#: comments.php:53
+msgid "Comment navigation"
+msgstr ""
+
+#: comments.php:54
+msgid "&larr; Older Comments"
+msgstr ""
+
+#: comments.php:55
+msgid "Newer Comments &rarr;"
+msgstr ""
+
+#: comments.php:65
+msgid "Comments are closed."
+msgstr ""
+
+#: content-buddypress.php:72
+#: content-page.php:28
+#: content.php:89
+#: image.php:39
+#: inc/theme-functions.php:817
+msgid "Edit"
+msgstr ""
+
+#: content-none.php:13
+#: index.php:79
+#: search.php:35
+msgid "Nothing Found"
+msgstr ""
+
+#: content-none.php:17
+#: index.php:83
+msgid "Apologies, but no results were found. Perhaps searching will help find a related post."
+msgstr ""
+
+#: content-page.php:21
+#: content.php:81
+#: image.php:108
+msgid "Pages:"
+msgstr ""
+
+#: content.php:28
+#: content.php:66
+msgid "Leave a reply"
+msgstr ""
+
+#: content.php:28
+#: content.php:66
+msgid "1 Reply"
+msgstr ""
+
+#: content.php:28
+#: content.php:66
+msgid "% Replies"
+msgstr ""
+
+#: content.php:38
+#, php-format
+msgid "Permalink to %s"
+msgstr ""
+
+#: content.php:78
+msgid "Continue reading <span class=\"meta-nav\">&rarr;</span>"
+msgstr ""
+
+#: footer.php:65
+msgid "Copyright &copy;"
+msgstr ""
+
+#: footer.php:65
+msgid "&nbsp;&middot;&nbsp; Designed by <a href=\"http://www.buddyboss.com/\" target=\"_blank\" title=\"responsive BuddyPress theme\">BuddyBoss</a>"
+msgstr ""
+
+#: footer.php:88
+#: inc/customizer/customizer-loader.php:563
+msgid "Facebook"
+msgstr ""
+
+#: footer.php:92
+#: inc/customizer/customizer-loader.php:581
+msgid "Twitter"
+msgstr ""
+
+#: footer.php:96
+#: inc/customizer/customizer-loader.php:599
+msgid "LinkedIn"
+msgstr ""
+
+#: footer.php:100
+#: inc/customizer/customizer-loader.php:617
+msgid "Google+"
+msgstr ""
+
+#: footer.php:104
+#: inc/customizer/customizer-loader.php:635
+msgid "Youtube"
+msgstr ""
+
+#: footer.php:108
+#: inc/customizer/customizer-loader.php:653
+msgid "Instagram"
+msgstr ""
+
+#: footer.php:112
+#: inc/customizer/customizer-loader.php:671
+msgid "Pinterest"
+msgstr ""
+
+#: footer.php:116
+msgid "Email"
+msgstr ""
+
+#. Template Name of the theme
+msgid "Front Page Template"
+msgstr ""
+
+#: functions.php:12
+msgid "Buddy Classic cannot find the starter file, should be located at: *wp root*/wp-content/themes/buddy-classic/inc/init.php"
+msgstr ""
+
+#: header.php:65
+#: inc/widgets/profile-widget-loader.php:93
+msgid "Register"
+msgstr ""
+
+#: header.php:68
+msgid "Login"
+msgstr ""
+
+#: header.php:78
+msgid "Skip to content"
+msgstr ""
+
+#: image.php:28
+#, php-format
+msgid "<span class=\"meta-prep meta-prep-entry-date\">Published </span> <span class=\"entry-date\"><time class=\"entry-date\" datetime=\"%1$s\">%2$s</time></span> at <a href=\"%3$s\" title=\"Link to full-size image\">%4$s &times; %5$s</a> in <a href=\"%6$s\" title=\"Return to %7$s\" rel=\"gallery\">%8$s</a>."
+msgstr ""
+
+#: image.php:43
+msgid "&larr; Previous"
+msgstr ""
+
+#: image.php:44
+msgid "Next &rarr;"
+msgstr ""
+
+#: inc/customizer/customizer-loader.php:56
+#: inc/customizer/customizer-loader.php:69
+msgid "Logo"
+msgstr ""
+
+#: inc/customizer/customizer-loader.php:87
+#: inc/customizer/customizer-loader.php:148
+msgid "WordPress Toolbar"
+msgstr ""
+
+#: inc/customizer/customizer-loader.php:89
+msgid "Dock a full-width Toolbar to the top of the page, or float it to the right."
+msgstr ""
+
+#: inc/customizer/customizer-loader.php:104
+msgid "Toolbar Layout"
+msgstr ""
+
+#: inc/customizer/customizer-loader.php:126
+msgid "Colors &rarr; Layout"
+msgstr ""
+
+#: inc/customizer/customizer-loader.php:128
+msgid "Select your color scheme. To preview in mobile, just collapse the width of this browser window."
+msgstr ""
+
+#: inc/customizer/customizer-loader.php:172
+msgid "Header"
+msgstr ""
+
+#: inc/customizer/customizer-loader.php:196
+msgid "Navigation"
+msgstr ""
+
+#: inc/customizer/customizer-loader.php:220
+msgid "Links &amp; Buttons"
+msgstr ""
+
+#: inc/customizer/customizer-loader.php:244
+msgid "Icons & Indicators"
+msgstr ""
+
+#: inc/customizer/customizer-loader.php:268
+msgid "Background (large screens)"
+msgstr ""
+
+#: inc/customizer/customizer-loader.php:292
+msgid "Footer #1 (widget area)"
+msgstr ""
+
+#: inc/customizer/customizer-loader.php:316
+msgid "Footer #2"
+msgstr ""
+
+#: inc/customizer/customizer-loader.php:335
+msgid "Colors &rarr; Text"
+msgstr ""
+
+#: inc/customizer/customizer-loader.php:337
+msgid "Text color options. To preview in mobile, just collapse the width of this browser window."
+msgstr ""
+
+#: inc/customizer/customizer-loader.php:357
+msgid "Site Title &amp; Tagline"
+msgstr ""
+
+#: inc/customizer/customizer-loader.php:381
+#: inc/customizer/customizer-loader.php:487
+msgid "Slide Titles"
+msgstr ""
+
+#: inc/customizer/customizer-loader.php:406
+#: inc/customizer/customizer-loader.php:507
+msgid "Headings"
+msgstr ""
+
+#: inc/customizer/customizer-loader.php:430
+#: inc/customizer/customizer-loader.php:527
+msgid "Body Content"
+msgstr ""
+
+#: inc/customizer/customizer-loader.php:449
+msgid "Typography"
+msgstr ""
+
+#: inc/customizer/customizer-loader.php:451
+msgid "Select your desired fonts."
+msgstr ""
+
+#: inc/customizer/customizer-loader.php:467
+msgid "Site Title"
+msgstr ""
+
+#: inc/customizer/customizer-loader.php:546
+msgid "Social Media Links"
+msgstr ""
+
+#: inc/customizer/customizer-loader.php:548
+msgid "Social media links will display in the footer after you click Save &amp; Publish."
+msgstr ""
+
+#: inc/customizer/customizer-loader.php:689
+msgid "Email Address"
+msgstr ""
+
+#: inc/init.php:290
+msgid "Module does not have the proper info array"
+msgstr ""
+
+#: inc/pics/pics-loader.php:20
+#: inc/pics/pics-loader.php:78
+#: inc/pics/pics-loader.php:213
+#: inc/pics/pics-loader.php:234
+msgid "Photos"
+msgstr ""
+
+#: inc/pics/pics-loader.php:201
+#, php-format
+msgid "Photos <span>%d</span>"
+msgstr ""
+
+#: inc/pics/pics-loader.php:702
+msgid "posted a new picture"
+msgstr ""
+
+#: inc/pics/pics-loader.php:1078
+msgid "First"
+msgstr ""
+
+#: inc/pics/pics-loader.php:1105
+msgid "Last"
+msgstr ""
+
+#: inc/pics/templates/single-picture.php:91
+msgid "Are you sure?"
+msgstr ""
+
+#: inc/slides/slides-loader.php:18
+msgid "Slides"
+msgstr ""
+
+#: inc/slides/slides-loader.php:19
+msgid "Slide"
+msgstr ""
+
+#: inc/slides/slides-loader.php:20
+msgid "Add New"
+msgstr ""
+
+#: inc/slides/slides-loader.php:21
+#: inc/slides/slides-loader.php:23
+msgid "Add New Slide"
+msgstr ""
+
+#: inc/slides/slides-loader.php:22
+msgid "Edit Slide"
+msgstr ""
+
+#: inc/slides/slides-loader.php:24
+msgid "View Slide"
+msgstr ""
+
+#: inc/slides/slides-loader.php:25
+msgid "Search Slides"
+msgstr ""
+
+#: inc/slides/slides-loader.php:26
+msgid "No Slides found"
+msgstr ""
+
+#: inc/slides/slides-loader.php:27
+msgid "No Slides found in trash"
+msgstr ""
+
+#: inc/theme-functions.php:42
+msgid "Primary Menu"
+msgstr ""
+
+#: inc/theme-functions.php:43
+msgid "Footer Menu"
+msgstr ""
+
+#: inc/theme-functions.php:50
+msgid "Profile: Extra Links"
+msgstr ""
+
+#: inc/theme-functions.php:51
+msgid "Group: Extra Links"
+msgstr ""
+
+#: inc/theme-functions.php:167
+msgid "Accepted"
+msgstr ""
+
+#: inc/theme-functions.php:168
+msgid "Close"
+msgstr ""
+
+#: inc/theme-functions.php:169
+msgid "comments"
+msgstr ""
+
+#: inc/theme-functions.php:170
+msgid "Are you sure you want to leave this group?"
+msgstr ""
+
+#: inc/theme-functions.php:173
+msgid "Rejected"
+msgstr ""
+
+#: inc/theme-functions.php:175
+msgid "Show all"
+msgstr ""
+
+#: inc/theme-functions.php:176
+msgid "Show all comments for this thread"
+msgstr ""
+
+#: inc/theme-functions.php:177
+#, php-format
+msgid "Show all %d comments"
+msgstr ""
+
+#: inc/theme-functions.php:178
+msgid "Your profile has unsaved changes. If you leave the page, the changes will be lost."
+msgstr ""
+
+#: inc/theme-functions.php:181
+msgid "Photo is currently uploading, please wait!"
+msgstr ""
+
+#: inc/theme-functions.php:183
+msgid "Failed"
+msgstr ""
+
+#: inc/theme-functions.php:184
+#: inc/wall/wall-loader.php:656
+#: inc/wall/wall-loader.php:702
+msgid "person"
+msgstr ""
+
+#: inc/theme-functions.php:185
+#: inc/wall/wall-loader.php:656
+#: inc/wall/wall-loader.php:702
+#: inc/wall/wall-loader.php:855
+msgid "people"
+msgstr ""
+
+#: inc/theme-functions.php:186
+#: inc/wall/wall-loader.php:657
+#: inc/wall/wall-loader.php:703
+#: inc/wall/wall-loader.php:714
+msgid "like"
+msgstr ""
+
+#: inc/theme-functions.php:187
+#: inc/wall/wall-loader.php:657
+#: inc/wall/wall-loader.php:703
+msgid "likes"
+msgstr ""
+
+#: inc/theme-functions.php:188
+#: inc/wall/wall-loader.php:658
+#: inc/wall/wall-loader.php:731
+msgid "this"
+msgstr ""
+
+#: inc/theme-functions.php:519
+#, php-format
+msgid "Page %s"
+msgstr ""
+
+#: inc/theme-functions.php:753
+#: single.php:21
+msgid "Post navigation"
+msgstr ""
+
+#: inc/theme-functions.php:754
+msgid "<span class=\"meta-nav\">&larr;</span> Older posts"
+msgstr ""
+
+#: inc/theme-functions.php:755
+msgid "Newer posts <span class=\"meta-nav\">&rarr;</span>"
+msgstr ""
+
+#: inc/theme-functions.php:780
+msgid "Pingback:"
+msgstr ""
+
+#: inc/theme-functions.php:780
+msgid "(Edit)"
+msgstr ""
+
+#: inc/theme-functions.php:796
+msgid "Post author"
+msgstr ""
+
+#. translators: 1: date, 2: time
+#: inc/theme-functions.php:803
+#, php-format
+msgid "%1$s at %2$s"
+msgstr ""
+
+#: inc/theme-functions.php:809
+msgid "Your comment is awaiting moderation."
+msgstr ""
+
+#: inc/theme-functions.php:822
+msgid "Reply <span>&darr;</span>"
+msgstr ""
+
+#. Translators: used between list items, there is a space after the comma.
+#: inc/theme-functions.php:846
+#: inc/theme-functions.php:849
+msgid ", "
+msgstr ""
+
+#: inc/theme-functions.php:862
+#, php-format
+msgid "View all posts by %s"
+msgstr ""
+
+#: inc/theme-functions.php:868
+#: inc/theme-functions.php:870
+#: inc/theme-functions.php:872
+#, php-format
+msgid "%3$s <span class=\"by-author\"> by %4$s</span>"
+msgstr ""
+
+#: inc/theme-functions.php:1230
+msgid "View Profile"
+msgstr ""
+
+#: inc/wall/wall-loader.php:60
+#: inc/wall/wall-loader.php:77
+#: inc/wall/wall-loader.php:80
+msgid "Wall"
+msgstr ""
+
+#: inc/wall/wall-loader.php:78
+msgid "News Feed"
+msgstr ""
+
+#: inc/wall/wall-loader.php:597
+#, php-format
+msgid "@%s Mentions"
+msgstr ""
+
+#: inc/wall/wall-loader.php:600
+#, php-format
+msgid "You have %1$d new mentions"
+msgstr ""
+
+#: inc/wall/wall-loader.php:603
+#, php-format
+msgid "%1$s mentioned you"
+msgstr ""
+
+#: inc/wall/wall-loader.php:718
+msgid "You"
+msgstr ""
+
+#: inc/wall/wall-loader.php:848
+#: inc/wall/wall-loader.php:855
+msgid "mentioned"
+msgstr ""
+
+#: inc/wall/wall-loader.php:865
+msgid "in a public message"
+msgstr ""
+
+#: inc/wall/wall-loader.php:882
+#, php-format
+msgid "%1$s wrote on %2$s Wall"
+msgstr ""
+
+#: inc/wall/wall-loader.php:953
+msgid "Please enter some content to post."
+msgstr ""
+
+#: inc/wall/wall-loader.php:981
+msgid "There was a problem posting your update, please try again."
+msgstr ""
+
+#: inc/widgets/profile-widget-loader.php:65
+msgid "Edit Profile"
+msgstr ""
+
+#: inc/widgets/profile-widget-loader.php:76
+msgid "Username"
+msgstr ""
+
+#: inc/widgets/profile-widget-loader.php:84
+msgid "Password"
+msgstr ""
+
+#: inc/widgets/profile-widget-loader.php:87
+msgid "Remember Me"
+msgstr ""
+
+#: inc/widgets/profile-widget-loader.php:90
+msgid "Log In"
+msgstr ""
+
+#: index.php:68
+msgid "No posts to display"
+msgstr ""
+
+#: index.php:72
+#, php-format
+msgid "Ready to publish your first post? <a href=\"%s\">Get started here</a>."
+msgstr ""
+
+#. Template Name of the theme
+msgid "Full Width Content"
+msgstr ""
+
+#. Template Name of the theme
+msgid "Left Sidebar"
+msgstr ""
+
+#. Template Name of the theme
+msgid "Right Sidebar"
+msgstr ""
+
+#. Template Name of the theme
+msgid "Three Columns (two sidebars)"
+msgstr ""
+
+#: search.php:18
+#, php-format
+msgid "Search Results for: %s"
+msgstr ""
+
+#: search.php:39
+msgid "Sorry, but nothing matched your search criteria. Please try again with some different keywords."
+msgstr ""
+
+#: single.php:22
+msgctxt "Previous post link"
+msgid "&larr;"
+msgstr ""
+
+#: single.php:23
+msgctxt "Next post link"
+msgid "&rarr;"
+msgstr ""
+
+#: tag.php:21
+#, php-format
+msgid "Tag Archives: %s"
+msgstr ""
