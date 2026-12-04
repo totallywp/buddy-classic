@@ -60,14 +60,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          FLAGS=""
-          if [[ "$GITHUB_REF_NAME" == *-* ]]; then FLAGS="--prerelease"; fi
-          ASSETS="build/buddy-classic.zip build/update.json"
+          FLAGS=()
+          if [[ "$GITHUB_REF_NAME" == *-* ]]; then FLAGS=(--prerelease); fi
+          ASSETS=(build/buddy-classic.zip build/update.json)
           if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
             # A release drafted by hand for this tag: keep its notes, attach the files (replacing old ones) and publish it.
-            gh release upload "$GITHUB_REF_NAME" $ASSETS --clobber
-            gh release edit "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --draft=false $FLAGS
+            gh release upload "$GITHUB_REF_NAME" "${ASSETS[@]}" --clobber
+            gh release edit "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --draft=false "${FLAGS[@]}"
           else
             # gh uploads the files before publishing, so sites never see a release without its zip.
-            gh release create "$GITHUB_REF_NAME" $ASSETS --title "$GITHUB_REF_NAME" --notes-file build/notes.md --verify-tag $FLAGS
+            gh release create "$GITHUB_REF_NAME" "${ASSETS[@]}" --title "$GITHUB_REF_NAME" --notes-file build/notes.md --verify-tag "${FLAGS[@]}"
           fi

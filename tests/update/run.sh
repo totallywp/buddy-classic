@@ -140,7 +140,7 @@ wpt theme update "$SCRATCH" > "$WORK/update.log" 2>&1 || true
 sed 's/^/     /' "$WORK/update.log"
 check "version after the update" "$(wpt eval 'echo wp_get_theme( getenv( "UPDATE_TEST_SLUG" ) )->get( "Version" );')" "$NEW"
 check "installed files are version $NEW" "$(sed -n 's/^Version:[[:space:]]*//p' "$TARGET/style.css")" "$NEW"
-check "folder name is kept" "$(ls "$PARENT" | grep -c -x "$SCRATCH")" "1"
+check "folder name is kept" "$([ -d "$PARENT/$SCRATCH" ] && echo 1 || echo 0)" "1"
 check "no other folder was created" "$(comm -13 <(echo "$BEFORE") <(ls "$PARENT") | tr '\n' ' ')" "$SCRATCH "
 check "no update is offered any more" "$(offered)" "none"
 check "WordPress lists $NEW as current" "$(wpt eval 'echo get_site_transient( "update_themes" )->no_update[ getenv( "UPDATE_TEST_SLUG" ) ]["new_version"] ?? "missing";')" "$NEW"
