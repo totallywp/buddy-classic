@@ -172,6 +172,7 @@ function buddy_classic_scripts_styles() {
 		$params = array(
 			'accepted'            => __( 'Accepted', 'buddy-classic' ),
 			'close'               => __( 'Close', 'buddy-classic' ),
+			'clear_search'        => __( 'Clear search', 'buddy-classic' ),
 			'comments'            => __( 'comments', 'buddy-classic' ),
 			'leave_group_confirm' => __( 'Are you sure you want to leave this group?', 'buddy-classic' ),
 			'mark_as_fav'         => __( 'Like', 'buddy-classic' ),
@@ -1186,22 +1187,28 @@ function buddy_classic_autocomplete_browser_shim() {
 add_action( 'wp_enqueue_scripts', 'buddy_classic_autocomplete_browser_shim', 100 );
 
 /**
- * Keeps BuddyPress's message recipient autocomplete working with jQuery 3.
+ * Labels for the bbPress topic and reply text areas.
  *
- * The legacy autocomplete BuddyPress loads on Messages > Compose
- * (bp-jquery-autocomplete) reads jQuery.browser.msie when it shows the
- * list of names. jQuery 1.9 removed jQuery.browser, so every suggestion
- * threw "Cannot read properties of undefined". An empty object answers
- * "not Internet Explorer", which is what the script needs.
+ * bbPress prints the editor without a label when it uses the WordPress
+ * editor; screen readers then announce an unnamed text field. The label is
+ * hidden on screen (.assistive-text), like the skip link.
  *
  * @since 1.0.0
  */
-function buddy_classic_autocomplete_browser_shim() {
-	if ( wp_script_is( 'bp-jquery-autocomplete', 'enqueued' ) ) {
-		wp_add_inline_script( 'bp-jquery-autocomplete', 'window.jQuery.browser = window.jQuery.browser || {};', 'before' );
-	}
+function buddy_classic_bbp_topic_content_label() {
+	echo '<label class="assistive-text" for="bbp_topic_content">' . esc_html__( 'Topic text', 'buddy-classic' ) . '</label>';
 }
-add_action( 'wp_enqueue_scripts', 'buddy_classic_autocomplete_browser_shim', 100 );
+add_action( 'bbp_theme_before_topic_form_content', 'buddy_classic_bbp_topic_content_label' );
+
+/**
+ * See buddy_classic_bbp_topic_content_label().
+ *
+ * @since 1.0.0
+ */
+function buddy_classic_bbp_reply_content_label() {
+	echo '<label class="assistive-text" for="bbp_reply_content">' . esc_html__( 'Reply text', 'buddy-classic' ) . '</label>';
+}
+add_action( 'bbp_theme_before_reply_form_content', 'buddy_classic_bbp_reply_content_label' );
 
 // Default avatars: inc/avatars.php.
 

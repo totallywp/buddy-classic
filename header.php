@@ -12,7 +12,7 @@
 <html <?php language_attributes(); ?>>
 <head>
 <meta charset="<?php bloginfo( 'charset' ); ?>" />
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <link rel="profile" href="https://gmpg.org/xfn/11" />
 <link rel="pingback" href="<?php bloginfo( 'pingback_url' ); ?>" />
@@ -70,9 +70,9 @@
 		<div class="mobile-header-inner">
 			<div class="left-btn">
 				<?php if ( is_user_logged_in() ) : ?>
-					<a href="#" id="user-nav" class="closed "></a>
+					<a href="#" id="user-nav" class="closed " aria-label="<?php esc_attr_e( 'Account menu', 'buddy-classic' ); ?>"></a>
 				<?php elseif ( ! is_user_logged_in() && buddy_classic_is_bp_active() && ! bp_hide_loggedout_adminbar( false ) ) : ?>
-					<a href="#" id="user-nav" class="closed "></a>
+					<a href="#" id="user-nav" class="closed " aria-label="<?php esc_attr_e( 'Account menu', 'buddy-classic' ); ?>"></a>
 				<?php endif; ?>
 			</div>
 
@@ -81,7 +81,7 @@
 			</div>
 
 			<div class="right-btn">
-				<a href="#" id="main-nav" class="closed"></a>
+				<a href="#" id="main-nav" class="closed" aria-label="<?php esc_attr_e( 'Site menu', 'buddy-classic' ); ?>"></a>
 			</div>
 		</div>
 	</div><!-- #mobile-header -->
