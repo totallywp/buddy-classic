@@ -62,7 +62,77 @@
 				<element value="BuddyBoss"/>
 				<element value="BUDDYBOSS"/>
 				<element value="boss"/>
+				<element value="bboss"/>
 			</property>
 		</properties>
 	</rule>
+
+	<!--
+	============================================================================
+	TEMPORARY RELAXATIONS (added in phase 01, after the phpcbf formatting pass).
+
+	The inherited BuddyBoss 3.x code still has the errors below. So that
+	`composer phpcs` can gate every later commit, each of these error codes is
+	demoted to a warning: it is still reported, but no longer fails the run
+	(see ignore_warnings_on_exit). Nothing is excluded or hidden.
+
+	The number after each code is how many errors it had at the start of
+	phase 01. The phase named in each group removes its lines and gets those
+	codes to zero. Phase 04 removes whatever is left, so that WordPress-Extra
+	errors are at zero and this block is gone.
+	============================================================================
+	-->
+
+	<!-- Warnings (WordPress-Docs, loose comparisons and the demoted codes below) do not fail the run. -->
+	<config name="ignore_warnings_on_exit" value="1"/>
+
+	<!-- Phase 02 (rename and migration): text domain and prefixes. -->
+	<rule ref="WordPress.WP.I18n.TextDomainMismatch"><type>warning</type></rule><!-- 419 -->
+	<rule ref="WordPress.WP.I18n.MissingArgDomain"><type>warning</type></rule><!-- 6 -->
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound"><type>warning</type></rule><!-- 229 -->
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound"><type>warning</type></rule><!-- 42 -->
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound"><type>warning</type></rule><!-- 32 -->
+
+	<!-- Phase 03 (security): escaping, nonces, SQL, extract(). -->
+	<rule ref="WordPress.Security.EscapeOutput.UnsafePrintingFunction"><type>warning</type></rule><!-- 186 -->
+	<rule ref="WordPress.Security.EscapeOutput.OutputNotEscaped"><type>warning</type></rule><!-- 171 -->
+	<rule ref="WordPress.Security.NonceVerification.Missing"><type>warning</type></rule><!-- 17 -->
+	<rule ref="WordPress.DB.PreparedSQL.NotPrepared"><type>warning</type></rule><!-- 11 -->
+	<rule ref="WordPress.DB.PreparedSQL.InterpolatedNotPrepared"><type>warning</type></rule><!-- 2 -->
+	<rule ref="WordPress.PHP.DontExtract.extract_extract"><type>warning</type></rule><!-- 3 -->
+
+	<!-- Phase 04 (cleanup): everything else. -->
+	<!-- Embedded PHP layout in templates. phpcbf leaves these alone on purpose: its fixes change the rendered HTML. -->
+	<rule ref="Squiz.PHP.EmbeddedPhp.ContentAfterOpen"><type>warning</type></rule><!-- 78 -->
+	<rule ref="Squiz.PHP.EmbeddedPhp.ContentBeforeEnd"><type>warning</type></rule><!-- 69 -->
+	<rule ref="Squiz.PHP.EmbeddedPhp.NoSemicolon"><type>warning</type></rule><!-- 19 -->
+	<rule ref="Squiz.PHP.EmbeddedPhp.ContentBeforeOpen"><type>warning</type></rule><!-- 14 -->
+	<rule ref="Squiz.PHP.EmbeddedPhp.ContentAfterEnd"><type>warning</type></rule><!-- 13 -->
+	<rule ref="Squiz.PHP.EmbeddedPhp.SpacingBeforeClose"><type>warning</type></rule><!-- 9 -->
+	<rule ref="Squiz.ControlStructures.ControlSignature.SpaceAfterCloseBrace"><type>warning</type></rule><!-- 6 -->
+	<!-- Code style and naming. -->
+	<rule ref="WordPress.PHP.YodaConditions.NotYoda"><type>warning</type></rule><!-- 77 -->
+	<rule ref="WordPress.NamingConventions.ValidVariableName.VariableNotSnakeCase"><type>warning</type></rule><!-- 41 -->
+	<rule ref="WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase"><type>warning</type></rule><!-- 8 -->
+	<rule ref="WordPress.NamingConventions.ValidVariableName.PropertyNotSnakeCase"><type>warning</type></rule><!-- 4 -->
+	<rule ref="WordPress.NamingConventions.ValidVariableName.InterpolatedVariableNotSnakeCase"><type>warning</type></rule><!-- 3 -->
+	<rule ref="WordPress.NamingConventions.ValidFunctionName.MethodNameInvalid"><type>warning</type></rule><!-- 17 -->
+	<rule ref="Squiz.Scope.MethodScope.Missing"><type>warning</type></rule><!-- 24 -->
+	<rule ref="Squiz.PHP.DisallowMultipleAssignments.Found"><type>warning</type></rule><!-- 8 -->
+	<rule ref="Universal.Files.SeparateFunctionsFromOO.Mixed"><type>warning</type></rule><!-- 5 -->
+	<rule ref="WordPress.Files.FileName.InvalidClassFileName"><type>warning</type></rule><!-- 5 -->
+	<rule ref="Generic.Files.OneObjectStructurePerFile.MultipleFound"><type>warning</type></rule><!-- 1 -->
+	<rule ref="Generic.CodeAnalysis.RequireExplicitBooleanOperatorPrecedence.MissingParentheses"><type>warning</type></rule><!-- 3 -->
+	<rule ref="Generic.Strings.UnnecessaryStringConcat.Found"><type>warning</type></rule><!-- 3 -->
+	<rule ref="Generic.CodeAnalysis.EmptyStatement.DetectedIf"><type>warning</type></rule><!-- 1 -->
+	<rule ref="Universal.ControlStructures.DisallowLonelyIf.Found"><type>warning</type></rule><!-- 1 -->
+	<!-- Translations. -->
+	<rule ref="WordPress.WP.I18n.MissingTranslatorsComment"><type>warning</type></rule><!-- 72 -->
+	<rule ref="WordPress.WP.I18n.NonSingularStringLiteralText"><type>warning</type></rule><!-- 3 -->
+	<rule ref="WordPress.WP.I18n.MissingSingularPlaceholder"><type>warning</type></rule><!-- 1 -->
+	<!-- WordPress API usage. -->
+	<rule ref="WordPress.WP.GlobalVariablesOverride.Prohibited"><type>warning</type></rule><!-- 3 -->
+	<rule ref="WordPress.WP.Capabilities.RoleFound"><type>warning</type></rule><!-- 2 -->
+	<rule ref="WordPress.WP.EnqueuedResources.NonEnqueuedScript"><type>warning</type></rule><!-- 2 -->
+	<rule ref="WordPress.DateTime.RestrictedFunctions.date_date"><type>warning</type></rule><!-- 1 -->
 </ruleset>
