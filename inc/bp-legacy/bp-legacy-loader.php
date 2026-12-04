@@ -29,9 +29,25 @@ class Buddy_Classic_BP_Legacy {
 	private $is_legacy;
 
 	/**
+	 * Whether the buffered header markup has been printed.
+	 *
 	 * @var boolean
 	 */
-	public static $ran = false;
+	private $ran = false;
+
+	/**
+	 * Buffered page title markup.
+	 *
+	 * @var string
+	 */
+	public $page_title = '';
+
+	/**
+	 * Buffered member header markup.
+	 *
+	 * @var string
+	 */
+	public $item_header = '';
 
 	/**
 	 * If we're on a third party component this will store the name
@@ -133,7 +149,7 @@ class Buddy_Classic_BP_Legacy {
 	}
 
 	public function echo_legacy_tpl() {
-		if ( isset( $this->ran ) ) {
+		if ( $this->ran ) {
 			return;
 		}
 
@@ -149,18 +165,12 @@ class Buddy_Classic_BP_Legacy {
 	}
 
 	public function get_legacy_title() {
-		global $bp;
+		$user_id = bp_displayed_user_id();
 
-		$markup = '';
+		if ( $user_id > 0 ) {
+			$user_link = bp_members_get_user_url( $user_id );
 
-		if ( is_object( $bp ) && ! empty( $bp->displayed_user )
-				&& (int) $bp->displayed_user->id > 0
-				&& function_exists( 'bp_core_get_user_domain' ) ) {
-			$user_id = (int) $bp->displayed_user->id;
-
-			$user_link = bp_core_get_user_domain( $user_id );
-
-			$title = esc_html( $bp->displayed_user->fullname );
+			$title = esc_html( bp_get_displayed_user_fullname() );
 
 			$markup = '<a href="' . esc_url( $user_link ) . '">' . $title . '</a>';
 		} else {

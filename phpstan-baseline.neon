@@ -73,12 +73,6 @@ parameters:
 			path: header.php
 
 		-
-			message: '#^Variable \$redirect might not be defined\.$#'
-			identifier: variable.undefined
-			count: 1
-			path: header.php
-
-		-
 			message: '#^Parameter \#1 \$size of function next_image_link expects array\<int\>\|string, false given\.$#'
 			identifier: argument.type
 			count: 1
@@ -103,18 +97,6 @@ parameters:
 			path: image.php
 
 		-
-			message: '#^Access to an undefined property Buddy_Classic_BP_Legacy\:\:\$item_header\.$#'
-			identifier: property.notFound
-			count: 1
-			path: inc/bp-legacy/bp-legacy-loader.php
-
-		-
-			message: '#^Access to an undefined property Buddy_Classic_BP_Legacy\:\:\$page_title\.$#'
-			identifier: property.notFound
-			count: 1
-			path: inc/bp-legacy/bp-legacy-loader.php
-
-		-
 			message: '#^Callback expects 1 parameter, \$accepted_args is set to 2\.$#'
 			identifier: arguments.count
 			count: 1
@@ -130,12 +112,6 @@ parameters:
 			message: '#^Left side of && is always true\.$#'
 			identifier: booleanAnd.leftAlwaysTrue
 			count: 1
-			path: inc/bp-legacy/bp-legacy-loader.php
-
-		-
-			message: '#^Non\-static access to static property Buddy_Classic_BP_Legacy\:\:\$ran\.$#'
-			identifier: staticProperty.nonStaticAccess
-			count: 2
 			path: inc/bp-legacy/bp-legacy-loader.php
 
 		-
@@ -333,12 +309,6 @@ parameters:
 		-
 			message: '#^Negated boolean expression is always false\.$#'
 			identifier: booleanNot.alwaysFalse
-			count: 1
-			path: inc/slides/slides-loader.php
-
-		-
-			message: '#^Parameter \#3 \$deps of function wp_enqueue_style expects array\<string\>, false given\.$#'
-			identifier: argument.type
 			count: 1
 			path: inc/slides/slides-loader.php
 

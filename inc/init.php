@@ -72,6 +72,13 @@ class Buddy_Classic_Theme {
 	public $bbpress_active;
 
 	/**
+	 * Helper for the BuddyPress legacy template pages, set on init.
+	 *
+	 * @var Buddy_Classic_BP_Legacy|null
+	 */
+	public $bp_legacy;
+
+	/**
 	 * Constructor
 	 */
 	public function __construct() {

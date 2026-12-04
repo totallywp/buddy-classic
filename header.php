@@ -65,7 +65,7 @@
 					<a href="<?php echo esc_url( bp_get_signup_page() ); ?>"><?php esc_html_e( 'Register', 'buddy-classic' ); ?></a>
 				<?php endif; ?>
 
-				<a href="<?php echo esc_url( wp_login_url( $redirect ) ); ?>" class="button"><?php esc_html_e( 'Login', 'buddy-classic' ); ?></a>
+				<a href="<?php echo esc_url( wp_login_url() ); ?>" class="button"><?php esc_html_e( 'Login', 'buddy-classic' ); ?></a>
 			</div>
 
 		<?php endif; ?>

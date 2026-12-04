@@ -33,6 +33,10 @@ function buddy_classic_setup() {
 	// Adds RSS feed links to <head> for posts and comments.
 	add_theme_support( 'automatic-feed-links' );
 
+	// The theme's own admin bar styles position the page, so core must not
+	// add its "bump" margin.
+	add_theme_support( 'admin-bar', array( 'callback' => '__return_false' ) );
+
 	// Declare theme support for WooCommerce
 	add_theme_support( 'woocommerce' );
 
@@ -270,23 +274,6 @@ function buddy_classic_scripts_styles() {
 		}
 }
 add_action( 'wp_enqueue_scripts', 'buddy_classic_scripts_styles' );
-
-/**
- * Removes CSS in the header so we can control the admin bar and be responsive
- *
- * @package  BuddyPress
- * @since    BuddyPress 3.1
- */
-function buddy_classic_remove_adminbar_inline_styles() {
-	if ( ! is_admin() ) {
-
-		remove_action( 'wp_head', 'wp_admin_bar_header' );
-		remove_action( 'wp_head', '_admin_bar_bump_cb' );
-
-	}
-}
-add_action( 'wp_head', 'buddy_classic_remove_adminbar_inline_styles', 9 );
-
 
 /**
  * HTML5.js conditional
@@ -1059,10 +1046,10 @@ function buddy_classic_login_url() {
 	return home_url();
 }
 function buddy_classic_login_title() {
-	get_option( 'blogname' );
+	return get_option( 'blogname' );
 }
 add_filter( 'login_headerurl', 'buddy_classic_login_url' );
-add_filter( 'login_headertitle', 'buddy_classic_login_title' );
+add_filter( 'login_headertext', 'buddy_classic_login_title' );
 
 
 
@@ -1089,34 +1076,48 @@ add_action( 'wp_before_admin_bar_render', 'buddy_classic_remove_admin_bar_links'
 /**
  * Replace admin bar "Howdy" text
  *
+ * Shows only the display name and avatar in the account menu. Core adds
+ * that menu at priority 9991, so this runs right after it.
+ *
  * @since BuddyBoss 2.1.1
+ *
+ * @param WP_Admin_Bar $wp_admin_bar The admin bar.
  */
 function buddy_classic_replace_howdy( $wp_admin_bar ) {
 	$my_account = $wp_admin_bar->get_node( 'my-account' );
 	if ( ! $my_account ) {
 		return;
 	}
-	$newtitle = str_replace( 'Howdy,', '', $my_account->title );
+
+	$user = wp_get_current_user();
+	$meta = (array) $my_account->meta;
+
+	$meta['menu_title'] = $user->display_name;
+
 	$wp_admin_bar->add_node(
 		array(
 			'id'    => 'my-account',
-			'title' => $newtitle,
+			'title' => '<span class="display-name">' . esc_html( $user->display_name ) . '</span>' . get_avatar( $user->ID, 28 ),
+			'meta'  => $meta,
 		)
 	);
 }
-add_filter( 'admin_bar_menu', 'buddy_classic_replace_howdy', 25 );
+add_action( 'admin_bar_menu', 'buddy_classic_replace_howdy', 9992 );
 
 
 /**
  * Disable admin bar CSS except in Dashboard.
- * BuddyBoss loads its own admin bar stylesheet.
+ * The theme loads its own admin bar stylesheets (css/adminbar-*.css), so
+ * core's and BuddyPress's are left out on the front end. They stay
+ * registered, so styles that depend on them still resolve.
  *
  * @since BuddyBoss 3.0
  */
-
-if ( ! is_admin() ) {
-	wp_deregister_style( 'admin-bar' );
+function buddy_classic_dequeue_admin_bar_styles() {
+	wp_dequeue_style( 'admin-bar' );
+	wp_dequeue_style( 'bp-admin-bar' );
 }
+add_action( 'wp_enqueue_scripts', 'buddy_classic_dequeue_admin_bar_styles', 100 );
 
 /****************************** AVATAR FUNCTIONS */
 
@@ -1247,12 +1248,11 @@ endif;
  * @since BuddyBoss 2.0
  */
 function buddy_classic_user_row_actions_bp_view( $actions, $user_object ) {
-	if ( function_exists( 'bp_is_active' ) ) {
-
-		$actions['view'] = '<a href="' . bp_core_get_user_domain( $user_object->ID ) . '">' . __( 'View Profile', 'buddy-classic' ) . '</a>';
-		return $actions;
-
+	if ( function_exists( 'bp_members_get_user_url' ) ) {
+		$actions['view'] = '<a href="' . esc_url( bp_members_get_user_url( $user_object->ID ) ) . '">' . esc_html__( 'View Profile', 'buddy-classic' ) . '</a>';
 	}
+
+	return $actions;
 }
 add_filter( 'user_row_actions', 'buddy_classic_user_row_actions_bp_view', 10, 2 );
 

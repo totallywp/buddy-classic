@@ -146,7 +146,8 @@ class Buddy_Classic_Pics extends BP_Component {
 			add_action( 'after_setup_theme', array( $this, 'single_pic_remove_confirmation_js' ) );
 		}
 
-		add_action( 'after_setup_theme', array( $this, 'assets' ) );
+		// Before the theme's own styles (priority 10), so the stylesheet order stays the same.
+		add_action( 'wp_enqueue_scripts', array( $this, 'assets' ), 5 );
 
 		parent::setup_actions();
 	}

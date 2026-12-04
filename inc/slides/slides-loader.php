@@ -179,14 +179,11 @@ add_action( 'admin_head', 'buddy_classic_slides_dashicon' );
 
 
 /**
- * Assets
+ * Enqueues the styles and script of the image slider on the front end.
  */
-// Adds styles for the image slider.
-if ( ! is_admin() ) { // no loading in the dashboard
-	wp_enqueue_style( 'buddy_classic_slides_main', get_template_directory_uri() . '/inc/slides/css/slides.css', false, BUDDY_CLASSIC_VERSION, 'all' );
-}
-
-// Adds JavaScript for the image slider.
-if ( ! is_admin() ) { // no loading in the dashboard
+function buddy_classic_slides_assets() {
+	wp_enqueue_style( 'buddy_classic_slides_main', get_template_directory_uri() . '/inc/slides/css/slides.css', array(), BUDDY_CLASSIC_VERSION, 'all' );
 	wp_enqueue_script( 'buddy_classic_slides_fwslider', get_template_directory_uri() . '/inc/slides/js/slider.js', array( 'jquery' ), BUDDY_CLASSIC_VERSION, true );
 }
+// Before the theme's own styles (priority 10), so the stylesheet order stays the same.
+add_action( 'wp_enqueue_scripts', 'buddy_classic_slides_assets', 5 );
