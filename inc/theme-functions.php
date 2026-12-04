@@ -934,11 +934,11 @@ function buddy_classic_load_fonts() {
 	if ( ! is_admin() ) {
 
 		// Google
-		wp_register_style( 'googleFonts', 'http://fonts.googleapis.com/css?family=Open+Sans:300italic,400italic,600italic,700italic,400,700,600,300' );
+		wp_register_style( 'googleFonts', 'https://fonts.googleapis.com/css?family=Open+Sans:300italic,400italic,600italic,700italic,400,700,600,300' );
 		wp_enqueue_style( 'googleFonts' );
 
 		// FontAwesome
-		wp_register_style( 'fontAwesome', '//netdna.bootstrapcdn.com/font-awesome/4.0.3/css/font-awesome.css' );
+		wp_register_style( 'fontAwesome', 'https://netdna.bootstrapcdn.com/font-awesome/4.0.3/css/font-awesome.css' );
 		wp_enqueue_style( 'fontAwesome' );
 
 		// Dashicons (WordPress 3.8+)
