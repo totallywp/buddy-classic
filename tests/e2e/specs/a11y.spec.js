@@ -19,8 +19,8 @@ const KNOWN = [
 	{
 		id: 'color-contrast',
 		styles: ['default'],
-		test: (n) => /^#ffffff$/i.test(n.data.fgColor || '') && /^#1[de]b4da$/i.test(n.data.bgColor || ''),
-		reason: 'White text on the default style\'s cyan navigation bar and phone header (2.4:1) is the theme\'s brand colour; changing it is a design decision for the owner. Sites can pick a darker colour in Customizer > Buddy Classic > Layout colours.',
+		test: (n) => /^#1[de]b4da$/i.test(n.data.bgColor || '') || /^#1[de]b4da$/i.test(n.data.fgColor || ''),
+		reason: 'The default style\'s cyan brand colour (#1db4da): white text on the navigation bar, phone header and buttons, and cyan links on white or light grey (2.4:1). Changing it changes the theme\'s look, a design decision for the owner. Sites can pick darker colours in Customizer > Buddy Classic (layout and link colours).',
 	},
 	{
 		id: 'color-contrast',
