@@ -17,24 +17,24 @@
 		<?php if ( BUDDY_CLASSIC_WALL_ENABLED ) : ?>
 
 		<li id="activity-filter-select" class="last">
-			<label for="activity-filter-by"><?php _e( 'Show:', 'buddy-classic' ); ?></label>
+			<label for="activity-filter-by"><?php esc_html_e( 'Show:', 'buddy-classic' ); ?></label>
 			<select id="activity-filter-by">
-				<option value="-1"><?php _e( 'Everything', 'buddy-classic' ); ?></option>
-				<option value="activity_update"><?php _e( 'Updates', 'buddy-classic' ); ?></option>
+				<option value="-1"><?php esc_html_e( 'Everything', 'buddy-classic' ); ?></option>
+				<option value="activity_update"><?php esc_html_e( 'Updates', 'buddy-classic' ); ?></option>
 
 				<?php
 				if ( ! bp_is_current_action( 'groups' ) ) :
 					if ( bp_is_active( 'blogs' ) ) : ?>
 
-						<option value="new_blog_post"><?php _e( 'Posts', 'buddy-classic' ); ?></option>
-						<option value="new_blog_comment"><?php _e( 'Comments', 'buddy-classic' ); ?></option>
+						<option value="new_blog_post"><?php esc_html_e( 'Posts', 'buddy-classic' ); ?></option>
+						<option value="new_blog_comment"><?php esc_html_e( 'Comments', 'buddy-classic' ); ?></option>
 
 						<?php
 					endif;
 
 					if ( bp_is_active( 'friends' ) ) : ?>
 
-						<option value="friendship_accepted,friendship_created"><?php _e( 'Friendships', 'buddy-classic' ); ?></option>
+						<option value="friendship_accepted,friendship_created"><?php esc_html_e( 'Friendships', 'buddy-classic' ); ?></option>
 
 					<?php endif;
 
@@ -42,15 +42,15 @@
 
 				if ( bp_is_active( 'forums' ) ) : ?>
 
-					<option value="new_forum_topic"><?php _e( 'Forum Topics', 'buddy-classic' ); ?></option>
-					<option value="new_forum_post"><?php _e( 'Forum Replies', 'buddy-classic' ); ?></option>
+					<option value="new_forum_topic"><?php esc_html_e( 'Forum Topics', 'buddy-classic' ); ?></option>
+					<option value="new_forum_post"><?php esc_html_e( 'Forum Replies', 'buddy-classic' ); ?></option>
 
 				<?php endif;
 
 				if ( bp_is_active( 'groups' ) ) : ?>
 
-					<option value="created_group"><?php _e( 'New Groups', 'buddy-classic' ); ?></option>
-					<option value="joined_group"><?php _e( 'Group Memberships', 'buddy-classic' ); ?></option>
+					<option value="created_group"><?php esc_html_e( 'New Groups', 'buddy-classic' ); ?></option>
+					<option value="joined_group"><?php esc_html_e( 'Group Memberships', 'buddy-classic' ); ?></option>
 
 				<?php endif;
 

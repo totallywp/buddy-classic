@@ -28,13 +28,13 @@
 
 				<li id="groups-order-select" class="last filter">
 
-					<label for="groups-order-by"><?php _e( 'Order By:', 'buddy-classic' ); ?></label>
+					<label for="groups-order-by"><?php esc_html_e( 'Order By:', 'buddy-classic' ); ?></label>
 
 					<select id="groups-order-by">
-						<option value="active"><?php _e( 'Last Active', 'buddy-classic' ); ?></option>
-						<option value="popular"><?php _e( 'Most Members', 'buddy-classic' ); ?></option>
-						<option value="newest"><?php _e( 'Newly Created', 'buddy-classic' ); ?></option>
-						<option value="alphabetical"><?php _e( 'Alphabetical', 'buddy-classic' ); ?></option>
+						<option value="active"><?php esc_html_e( 'Last Active', 'buddy-classic' ); ?></option>
+						<option value="popular"><?php esc_html_e( 'Most Members', 'buddy-classic' ); ?></option>
+						<option value="newest"><?php esc_html_e( 'Newly Created', 'buddy-classic' ); ?></option>
+						<option value="alphabetical"><?php esc_html_e( 'Alphabetical', 'buddy-classic' ); ?></option>
 
 						<?php do_action( 'bp_groups_directory_order_options' ); ?>
 					</select>

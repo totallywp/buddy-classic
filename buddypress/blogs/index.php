@@ -27,11 +27,11 @@
 
 				<li id="blogs-order-select" class="last filter">
 
-					<label for="blogs-order-by"><?php _e( 'Order By:', 'buddy-classic' ); ?></label>
+					<label for="blogs-order-by"><?php esc_html_e( 'Order By:', 'buddy-classic' ); ?></label>
 					<select id="blogs-order-by">
-						<option value="active"><?php _e( 'Last Active', 'buddy-classic' ); ?></option>
-						<option value="newest"><?php _e( 'Newest', 'buddy-classic' ); ?></option>
-						<option value="alphabetical"><?php _e( 'Alphabetical', 'buddy-classic' ); ?></option>
+						<option value="active"><?php esc_html_e( 'Last Active', 'buddy-classic' ); ?></option>
+						<option value="newest"><?php esc_html_e( 'Newest', 'buddy-classic' ); ?></option>
+						<option value="alphabetical"><?php esc_html_e( 'Alphabetical', 'buddy-classic' ); ?></option>
 
 						<?php do_action( 'bp_blogs_directory_order_options' ); ?>
 

@@ -36,7 +36,7 @@
 		<?php if ( 'activity_comment' == bp_get_activity_type() ) : ?>
 
 			<div class="activity-inreplyto">
-				<strong><?php _e( 'In reply to: ', 'buddy-classic' ); ?></strong><?php bp_activity_parent_content(); ?> <a href="<?php bp_activity_thread_permalink(); ?>" class="view" title="<?php _e( 'View Thread / Permalink', 'buddy-classic' ); ?>"><?php _e( 'View', 'buddy-classic' ); ?></a>
+				<strong><?php esc_html_e( 'In reply to: ', 'buddy-classic' ); ?></strong><?php bp_activity_parent_content(); ?> <a href="<?php bp_activity_thread_permalink(); ?>" class="view" title="<?php esc_attr_e( 'View Thread / Permalink', 'buddy-classic' ); ?>"><?php esc_html_e( 'View', 'buddy-classic' ); ?></a>
 			</div>
 
 		<?php endif; ?>
@@ -63,11 +63,11 @@
 
 				<?php if ( ! bp_get_activity_is_favorite() ) : ?>
 
-					<a href="<?php bp_activity_favorite_link(); ?>" class="button fav bp-secondary-action" title="<?php esc_attr_e( 'Like', 'buddy-classic' ); ?>"><?php _e( 'Like', 'buddy-classic' ); ?></a>
+					<a href="<?php bp_activity_favorite_link(); ?>" class="button fav bp-secondary-action" title="<?php esc_attr_e( 'Like', 'buddy-classic' ); ?>"><?php esc_html_e( 'Like', 'buddy-classic' ); ?></a>
 
 				<?php else : ?>
 
-					<a href="<?php bp_activity_unfavorite_link(); ?>" class="button unfav bp-secondary-action" title="<?php esc_attr_e( 'Unlike', 'buddy-classic' ); ?>"><?php _e( 'Unlike', 'buddy-classic' ); ?></a>
+					<a href="<?php bp_activity_unfavorite_link(); ?>" class="button unfav bp-secondary-action" title="<?php esc_attr_e( 'Unlike', 'buddy-classic' ); ?>"><?php esc_html_e( 'Unlike', 'buddy-classic' ); ?></a>
 
 				<?php endif; ?>
 
@@ -115,7 +115,7 @@
 						<div class="ac-textarea">
 							<textarea id="ac-input-<?php bp_activity_id(); ?>" class="ac-input" name="ac_input_<?php bp_activity_id(); ?>"></textarea>
 						</div>
-						<button type="submit" name="ac_form_submit"><?php _e( 'Post', 'buddy-classic' ); ?></button> &nbsp; <a href="#" class="ac-reply-cancel desktop"><?php _e( 'or press esc to cancel', 'buddy-classic' ); ?></a> <a href="#" class="ac-reply-cancel mobile"><?php _e( 'Cancel', 'buddy-classic' ); ?></a>
+						<button type="submit" name="ac_form_submit"><?php esc_html_e( 'Post', 'buddy-classic' ); ?></button> &nbsp; <a href="#" class="ac-reply-cancel desktop"><?php esc_html_e( 'or press esc to cancel', 'buddy-classic' ); ?></a> <a href="#" class="ac-reply-cancel mobile"><?php esc_html_e( 'Cancel', 'buddy-classic' ); ?></a>
 						<input type="hidden" name="comment_form_id" value="<?php bp_activity_id(); ?>" />
 					</div>
 

@@ -27,8 +27,8 @@
 				</div>
 
 				<div class="action">
-					<a class="button accept" href="<?php bp_group_accept_invite_link(); ?>"><?php _e( 'Accept', 'buddy-classic' ); ?></a> &nbsp;
-					<a class="button reject confirm" href="<?php bp_group_reject_invite_link(); ?>"><?php _e( 'Reject', 'buddy-classic' ); ?></a>
+					<a class="button accept" href="<?php bp_group_accept_invite_link(); ?>"><?php esc_html_e( 'Accept', 'buddy-classic' ); ?></a> &nbsp;
+					<a class="button reject confirm" href="<?php bp_group_reject_invite_link(); ?>"><?php esc_html_e( 'Reject', 'buddy-classic' ); ?></a>
 
 					<?php do_action( 'bp_group_invites_item_action' ); ?>
 
@@ -41,7 +41,7 @@
 <?php else : ?>
 
 	<div id="message" class="info" role="main">
-		<p><?php _e( 'You have no outstanding group invites.', 'buddy-classic' ); ?></p>
+		<p><?php esc_html_e( 'You have no outstanding group invites.', 'buddy-classic' ); ?></p>
 	</div>
 
 <?php endif;?>

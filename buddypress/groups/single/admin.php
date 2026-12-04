@@ -13,23 +13,23 @@
 
 	<?php do_action( 'bp_before_group_details_admin' ); ?>
 
-	<label for="group-name"><?php _e( 'Group Name (required)', 'buddy-classic' ); ?></label>
+	<label for="group-name"><?php esc_html_e( 'Group Name (required)', 'buddy-classic' ); ?></label>
 	<input type="text" name="group-name" id="group-name" value="<?php bp_group_name(); ?>" aria-required="true" />
 
-	<label for="group-desc"><?php _e( 'Group Description (required)', 'buddy-classic' ); ?></label>
+	<label for="group-desc"><?php esc_html_e( 'Group Description (required)', 'buddy-classic' ); ?></label>
 	<textarea name="group-desc" id="group-desc" aria-required="true"><?php bp_group_description_editable(); ?></textarea>
 
 	<?php do_action( 'groups_custom_group_fields_editable' ); ?>
 
 	<p>
 		<label for="group-notifiy-members">
-			<input type="checkbox" name="group-notify-members" value="1" /> <?php _e( 'Notify group members of these changes via email', 'buddy-classic' ); ?>
+			<input type="checkbox" name="group-notify-members" value="1" /> <?php esc_html_e( 'Notify group members of these changes via email', 'buddy-classic' ); ?>
 		</label>
 	</p>
 
 	<?php do_action( 'bp_after_group_details_admin' ); ?>
 
-	<p><input type="submit" value="<?php _e( 'Save Changes', 'buddy-classic' ); ?>" id="save" name="save" /></p>
+	<p><input type="submit" value="<?php esc_attr_e( 'Save Changes', 'buddy-classic' ); ?>" id="save" name="save" /></p>
 	<?php wp_nonce_field( 'groups_edit_group_details' ); ?>
 
 <?php endif; ?>
@@ -44,7 +44,7 @@
 		<?php if ( bp_forums_is_installed_correctly() ) : ?>
 
 			<div class="checkbox">
-				<label><input type="checkbox" name="group-show-forum" id="group-show-forum" value="1"<?php bp_group_show_forum_setting(); ?> /> <?php _e( 'Enable discussion forum', 'buddy-classic' ); ?></label>
+				<label><input type="checkbox" name="group-show-forum" id="group-show-forum" value="1"<?php bp_group_show_forum_setting(); ?> /> <?php esc_html_e( 'Enable discussion forum', 'buddy-classic' ); ?></label>
 			</div>
 
 			<hr />
@@ -53,60 +53,60 @@
 
 	<?php endif; ?>
 
-	<h4><?php _e( 'Privacy Options', 'buddy-classic' ); ?></h4>
+	<h4><?php esc_html_e( 'Privacy Options', 'buddy-classic' ); ?></h4>
 
 	<div class="radio">
 		<label>
 			<input type="radio" name="group-status" value="public"<?php bp_group_show_status_setting( 'public' ); ?> />
-			<strong><?php _e( 'This is a public group', 'buddy-classic' ); ?></strong>
+			<strong><?php esc_html_e( 'This is a public group', 'buddy-classic' ); ?></strong>
 			<ul>
-				<li><?php _e( 'Any site member can join this group.', 'buddy-classic' ); ?></li>
-				<li><?php _e( 'This group will be listed in the groups directory and in search results.', 'buddy-classic' ); ?></li>
-				<li><?php _e( 'Group content and activity will be visible to any site member.', 'buddy-classic' ); ?></li>
+				<li><?php esc_html_e( 'Any site member can join this group.', 'buddy-classic' ); ?></li>
+				<li><?php esc_html_e( 'This group will be listed in the groups directory and in search results.', 'buddy-classic' ); ?></li>
+				<li><?php esc_html_e( 'Group content and activity will be visible to any site member.', 'buddy-classic' ); ?></li>
 			</ul>
 		</label>
 
 		<label>
 			<input type="radio" name="group-status" value="private"<?php bp_group_show_status_setting( 'private' ); ?> />
-			<strong><?php _e( 'This is a private group', 'buddy-classic' ); ?></strong>
+			<strong><?php esc_html_e( 'This is a private group', 'buddy-classic' ); ?></strong>
 			<ul>
-				<li><?php _e( 'Only users who request membership and are accepted can join the group.', 'buddy-classic' ); ?></li>
-				<li><?php _e( 'This group will be listed in the groups directory and in search results.', 'buddy-classic' ); ?></li>
-				<li><?php _e( 'Group content and activity will only be visible to members of the group.', 'buddy-classic' ); ?></li>
+				<li><?php esc_html_e( 'Only users who request membership and are accepted can join the group.', 'buddy-classic' ); ?></li>
+				<li><?php esc_html_e( 'This group will be listed in the groups directory and in search results.', 'buddy-classic' ); ?></li>
+				<li><?php esc_html_e( 'Group content and activity will only be visible to members of the group.', 'buddy-classic' ); ?></li>
 			</ul>
 		</label>
 
 		<label>
 			<input type="radio" name="group-status" value="hidden"<?php bp_group_show_status_setting( 'hidden' ); ?> />
-			<strong><?php _e( 'This is a hidden group', 'buddy-classic' ); ?></strong>
+			<strong><?php esc_html_e( 'This is a hidden group', 'buddy-classic' ); ?></strong>
 			<ul>
-				<li><?php _e( 'Only users who are invited can join the group.', 'buddy-classic' ); ?></li>
-				<li><?php _e( 'This group will not be listed in the groups directory or search results.', 'buddy-classic' ); ?></li>
-				<li><?php _e( 'Group content and activity will only be visible to members of the group.', 'buddy-classic' ); ?></li>
+				<li><?php esc_html_e( 'Only users who are invited can join the group.', 'buddy-classic' ); ?></li>
+				<li><?php esc_html_e( 'This group will not be listed in the groups directory or search results.', 'buddy-classic' ); ?></li>
+				<li><?php esc_html_e( 'Group content and activity will only be visible to members of the group.', 'buddy-classic' ); ?></li>
 			</ul>
 		</label>
 	</div>
 
 	<hr /> 
 	 
-	<h4><?php _e( 'Group Invitations', 'buddy-classic' ); ?></h4>
+	<h4><?php esc_html_e( 'Group Invitations', 'buddy-classic' ); ?></h4>
 
-	<p><?php _e( 'Which members of this group are allowed to invite others?', 'buddy-classic' ); ?></p>
+	<p><?php esc_html_e( 'Which members of this group are allowed to invite others?', 'buddy-classic' ); ?></p>
 
 	<div class="radio">
 		<label>
 			<input type="radio" name="group-invite-status" value="members"<?php bp_group_show_invite_status_setting( 'members' ); ?> />
-			<strong><?php _e( 'All group members', 'buddy-classic' ); ?></strong>
+			<strong><?php esc_html_e( 'All group members', 'buddy-classic' ); ?></strong>
 		</label>
 
 		<label>
 			<input type="radio" name="group-invite-status" value="mods"<?php bp_group_show_invite_status_setting( 'mods' ); ?> />
-			<strong><?php _e( 'Group admins and mods only', 'buddy-classic' ); ?></strong>
+			<strong><?php esc_html_e( 'Group admins and mods only', 'buddy-classic' ); ?></strong>
 		</label>
 
 		<label>
 			<input type="radio" name="group-invite-status" value="admins"<?php bp_group_show_invite_status_setting( 'admins' ); ?> />
-			<strong><?php _e( 'Group admins only', 'buddy-classic' ); ?></strong>
+			<strong><?php esc_html_e( 'Group admins only', 'buddy-classic' ); ?></strong>
 		</label>
 	</div>
 
@@ -114,7 +114,7 @@
 
 	<?php do_action( 'bp_after_group_settings_admin' ); ?>
 
-	<input type="submit" value="<?php _e( 'Save Changes', 'buddy-classic' ); ?>" id="save" name="save" />
+	<input type="submit" value="<?php esc_attr_e( 'Save Changes', 'buddy-classic' ); ?>" id="save" name="save" />
 	<?php wp_nonce_field( 'groups_edit_group_settings' ); ?>
 
 <?php endif; ?>
@@ -124,17 +124,17 @@
 
 	<?php if ( 'upload-image' == bp_get_avatar_admin_step() ) : ?>
 
-			<p><?php _e( 'Upload an image to use as an avatar for this group. The image will be shown on the main group page, and in search results.', 'buddy-classic' ); ?></p>
+			<p><?php esc_html_e( 'Upload an image to use as an avatar for this group. The image will be shown on the main group page, and in search results.', 'buddy-classic' ); ?></p>
 
 			<p>
 				<input type="file" name="file" id="file" />
-				<input type="submit" name="upload" id="upload" value="<?php _e( 'Upload Image', 'buddy-classic' ); ?>" />
+				<input type="submit" name="upload" id="upload" value="<?php esc_attr_e( 'Upload Image', 'buddy-classic' ); ?>" />
 				<input type="hidden" name="action" id="action" value="bp_avatar_upload" />
 			</p>
 
 			<?php if ( bp_get_group_has_avatar() ) : ?>
 
-				<p><?php _e( "If you'd like to remove the existing avatar but not upload a new one, please use the delete avatar button.", 'buddy-classic' ); ?></p>
+				<p><?php esc_html_e( "If you'd like to remove the existing avatar but not upload a new one, please use the delete avatar button.", 'buddy-classic' ); ?></p>
 
 				<?php bp_button(
 					array(
@@ -156,15 +156,15 @@
 
 	<?php if ( 'crop-image' == bp_get_avatar_admin_step() ) : ?>
 
-		<h4><?php _e( 'Crop Avatar', 'buddy-classic' ); ?></h4>
+		<h4><?php esc_html_e( 'Crop Avatar', 'buddy-classic' ); ?></h4>
 
-		<img src="<?php bp_avatar_to_crop(); ?>" id="avatar-to-crop" class="avatar" alt="<?php _e( 'Avatar to crop', 'buddy-classic' ); ?>" />
+		<img src="<?php bp_avatar_to_crop(); ?>" id="avatar-to-crop" class="avatar" alt="<?php esc_attr_e( 'Avatar to crop', 'buddy-classic' ); ?>" />
 
 		<div id="avatar-crop-pane">
-			<img src="<?php bp_avatar_to_crop(); ?>" id="avatar-crop-preview" class="avatar" alt="<?php _e( 'Avatar preview', 'buddy-classic' ); ?>" />
+			<img src="<?php bp_avatar_to_crop(); ?>" id="avatar-crop-preview" class="avatar" alt="<?php esc_attr_e( 'Avatar preview', 'buddy-classic' ); ?>" />
 		</div>
 
-		<input type="submit" name="avatar-crop-submit" id="avatar-crop-submit" value="<?php _e( 'Crop Image', 'buddy-classic' ); ?>" />
+		<input type="submit" name="avatar-crop-submit" id="avatar-crop-submit" value="<?php esc_attr_e( 'Crop Image', 'buddy-classic' ); ?>" />
 
 		<input type="hidden" name="image_src" id="image_src" value="<?php bp_avatar_to_crop_src(); ?>" />
 		<input type="hidden" id="x" name="x" />
@@ -184,7 +184,7 @@
 	<?php do_action( 'bp_before_group_manage_members_admin' ); ?>
 	
 	<div class="bp-widget">
-		<h4><?php _e( 'Administrators', 'buddy-classic' ); ?></h4>
+		<h4><?php esc_html_e( 'Administrators', 'buddy-classic' ); ?></h4>
 
 		<?php if ( bp_has_members( '&include=' . bp_group_admin_ids() ) ) : ?>
 		
@@ -207,7 +207,7 @@
 				</h5>		
 				<?php if ( count( bp_group_admin_ids( false, 'array' ) ) > 1 ) : ?>
 				<span class="small">
-					<a class="button confirm admin-demote-to-member" href="<?php bp_group_member_demote_link( bp_get_member_user_id() ); ?>"><?php _e( 'Demote to Member', 'buddy-classic' ); ?></a>
+					<a class="button confirm admin-demote-to-member" href="<?php bp_group_member_demote_link( bp_get_member_user_id() ); ?>"><?php esc_html_e( 'Demote to Member', 'buddy-classic' ); ?></a>
 				</span>			
 				<?php endif; ?>
 			</li>
@@ -221,7 +221,7 @@
 	
 	<?php if ( bp_group_has_moderators() ) : ?>
 		<div class="bp-widget">
-			<h4><?php _e( 'Moderators', 'buddy-classic' ); ?></h4>		
+			<h4><?php esc_html_e( 'Moderators', 'buddy-classic' ); ?></h4>		
 			
 			<?php if ( bp_has_members( '&include=' . bp_group_mod_ids() ) ) : ?>
 				<ul id="mods-list" class="item-list single-line">
@@ -243,8 +243,8 @@
 							
 						</h5>
 						<span class="small">
-							<a href="<?php bp_group_member_promote_admin_link( array( 'user_id' => bp_get_member_user_id() ) ); ?>" class="button confirm mod-promote-to-admin" title="<?php _e( 'Promote to Admin', 'buddy-classic' ); ?>"><?php _e( 'Promote to Admin', 'buddy-classic' ); ?></a>
-							<a class="button confirm mod-demote-to-member" href="<?php bp_group_member_demote_link( bp_get_member_user_id() ); ?>"><?php _e( 'Demote to Member', 'buddy-classic' ); ?></a>
+							<a href="<?php bp_group_member_promote_admin_link( array( 'user_id' => bp_get_member_user_id() ) ); ?>" class="button confirm mod-promote-to-admin" title="<?php esc_attr_e( 'Promote to Admin', 'buddy-classic' ); ?>"><?php esc_html_e( 'Promote to Admin', 'buddy-classic' ); ?></a>
+							<a class="button confirm mod-demote-to-member" href="<?php bp_group_member_demote_link( bp_get_member_user_id() ); ?>"><?php esc_html_e( 'Demote to Member', 'buddy-classic' ); ?></a>
 						</span>				
 					</li>	
 					<?php endwhile; ?>			
@@ -257,7 +257,7 @@
 
 
 	<div class="bp-widget">
-		<h4><?php _e( 'Members', 'buddy-classic' ); ?></h4>
+		<h4><?php esc_html_e( 'Members', 'buddy-classic' ); ?></h4>
 
 		<?php if ( bp_group_has_members( 'per_page=15&exclude_banned=false' ) ) : ?>
 
@@ -288,7 +288,7 @@
 							<?php bp_group_member_link(); ?>
 
 							<?php if ( bp_get_group_member_is_banned() ) {
-								_e( '(banned)', 'buddy-classic' );} ?>
+								esc_html_e( '(banned)', 'buddy-classic' );} ?>
 
 							
 						</h5>
@@ -297,17 +297,17 @@
 
 							<?php if ( bp_get_group_member_is_banned() ) : ?>
 
-								<a href="<?php bp_group_member_unban_link(); ?>" class="button confirm member-unban" title="<?php _e( 'Unban this member', 'buddy-classic' ); ?>"><?php _e( 'Remove Ban', 'buddy-classic' ); ?></a>
+								<a href="<?php bp_group_member_unban_link(); ?>" class="button confirm member-unban" title="<?php esc_attr_e( 'Unban this member', 'buddy-classic' ); ?>"><?php esc_html_e( 'Remove Ban', 'buddy-classic' ); ?></a>
 
 							<?php else : ?>
 
-								<a href="<?php bp_group_member_ban_link(); ?>" class="button confirm member-ban" title="<?php _e( 'Kick and ban this member', 'buddy-classic' ); ?>"><?php _e( 'Kick &amp; Ban', 'buddy-classic' ); ?></a>
-								<a href="<?php bp_group_member_promote_mod_link(); ?>" class="button confirm member-promote-to-mod" title="<?php _e( 'Promote to Mod', 'buddy-classic' ); ?>"><?php _e( 'Promote to Mod', 'buddy-classic' ); ?></a>
-								<a href="<?php bp_group_member_promote_admin_link(); ?>" class="button confirm member-promote-to-admin" title="<?php _e( 'Promote to Admin', 'buddy-classic' ); ?>"><?php _e( 'Promote to Admin', 'buddy-classic' ); ?></a>
+								<a href="<?php bp_group_member_ban_link(); ?>" class="button confirm member-ban" title="<?php esc_attr_e( 'Kick and ban this member', 'buddy-classic' ); ?>"><?php _e( 'Kick &amp; Ban', 'buddy-classic' ); ?></a>
+								<a href="<?php bp_group_member_promote_mod_link(); ?>" class="button confirm member-promote-to-mod" title="<?php esc_attr_e( 'Promote to Mod', 'buddy-classic' ); ?>"><?php esc_html_e( 'Promote to Mod', 'buddy-classic' ); ?></a>
+								<a href="<?php bp_group_member_promote_admin_link(); ?>" class="button confirm member-promote-to-admin" title="<?php esc_attr_e( 'Promote to Admin', 'buddy-classic' ); ?>"><?php esc_html_e( 'Promote to Admin', 'buddy-classic' ); ?></a>
 
 							<?php endif; ?>
 
-								<a href="<?php bp_group_member_remove_link(); ?>" class="button confirm" title="<?php _e( 'Remove this member', 'buddy-classic' ); ?>"><?php _e( 'Remove from group', 'buddy-classic' ); ?></a>
+								<a href="<?php bp_group_member_remove_link(); ?>" class="button confirm" title="<?php esc_attr_e( 'Remove this member', 'buddy-classic' ); ?>"><?php esc_html_e( 'Remove from group', 'buddy-classic' ); ?></a>
 
 								<?php do_action( 'bp_group_manage_members_admin_item' ); ?>
 
@@ -320,7 +320,7 @@
 		<?php else : ?>
 
 			<div id="message" class="info">
-				<p><?php _e( 'This group has no members.', 'buddy-classic' ); ?></p>
+				<p><?php esc_html_e( 'This group has no members.', 'buddy-classic' ); ?></p>
 			</div>
 
 		<?php endif; ?>
@@ -384,7 +384,7 @@
 	<?php else : ?>
 
 		<div id="message" class="info">
-			<p><?php _e( 'There are no pending membership requests.', 'buddy-classic' ); ?></p>
+			<p><?php esc_html_e( 'There are no pending membership requests.', 'buddy-classic' ); ?></p>
 		</div>
 
 	<?php endif; ?>
@@ -401,15 +401,15 @@
 	<?php do_action( 'bp_before_group_delete_admin' ); ?>
 
 	<div id="message" class="info">
-		<p><?php _e( 'WARNING: Deleting this group will completely remove ALL content associated with it. There is no way back, please be careful with this option.', 'buddy-classic' ); ?></p>
+		<p><?php esc_html_e( 'WARNING: Deleting this group will completely remove ALL content associated with it. There is no way back, please be careful with this option.', 'buddy-classic' ); ?></p>
 	</div>
 
-	<label><input type="checkbox" name="delete-group-understand" id="delete-group-understand" value="1" onclick="if(this.checked) { document.getElementById('delete-group-button').disabled = ''; } else { document.getElementById('delete-group-button').disabled = 'disabled'; }" /> <?php _e( 'I understand the consequences of deleting this group.', 'buddy-classic' ); ?></label>
+	<label><input type="checkbox" name="delete-group-understand" id="delete-group-understand" value="1" onclick="if(this.checked) { document.getElementById('delete-group-button').disabled = ''; } else { document.getElementById('delete-group-button').disabled = 'disabled'; }" /> <?php esc_html_e( 'I understand the consequences of deleting this group.', 'buddy-classic' ); ?></label>
 
 	<?php do_action( 'bp_after_group_delete_admin' ); ?>
 
 	<div class="submit">
-		<input type="submit" disabled="disabled" value="<?php _e( 'Delete Group', 'buddy-classic' ); ?>" id="delete-group-button" name="delete-group-button" />
+		<input type="submit" disabled="disabled" value="<?php esc_attr_e( 'Delete Group', 'buddy-classic' ); ?>" id="delete-group-button" name="delete-group-button" />
 	</div>
 
 	<?php wp_nonce_field( 'groups_delete_group' ); ?>

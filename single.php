@@ -18,7 +18,7 @@ get_header(); ?>
 				<?php get_template_part( 'content', get_post_format() ); ?>
 
 				<nav class="nav-single">
-					<h3 class="assistive-text"><?php _e( 'Post navigation', 'buddy-classic' ); ?></h3>
+					<h3 class="assistive-text"><?php esc_html_e( 'Post navigation', 'buddy-classic' ); ?></h3>
 					<span class="nav-previous"><?php previous_post_link( '%link', '<span class="meta-nav">' . _x( '&larr;', 'Previous post link', 'buddy-classic' ) . '</span> %title' ); ?></span>
 					<span class="nav-next"><?php next_post_link( '%link', '%title <span class="meta-nav">' . _x( '&rarr;', 'Next post link', 'buddy-classic' ) . '</span>' ); ?></span>
 				</nav><!-- .nav-single -->

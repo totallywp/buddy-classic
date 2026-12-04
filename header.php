@@ -62,10 +62,10 @@
 
 			<div class="header-account">
 				<?php if ( buddy_classic_is_bp_active() && bp_get_signup_allowed() ) : ?>
-					<a href="<?php echo bp_get_signup_page(); ?>"><?php _e( 'Register', 'buddy-classic' ); ?></a>
+					<a href="<?php echo bp_get_signup_page(); ?>"><?php esc_html_e( 'Register', 'buddy-classic' ); ?></a>
 				<?php endif; ?>
 
-				<a href="<?php echo wp_login_url( $redirect ); ?>" class="button"><?php _e( 'Login', 'buddy-classic' ); ?></a>
+				<a href="<?php echo wp_login_url( $redirect ); ?>" class="button"><?php esc_html_e( 'Login', 'buddy-classic' ); ?></a>
 			</div>
 
 		<?php endif; ?>
@@ -75,7 +75,7 @@
 	<nav id="site-navigation" class="main-navigation" role="navigation">
 		<div class="nav-inner">
 
-			<a class="assistive-text" href="#content" title="<?php esc_attr_e( 'Skip to content', 'buddy-classic' ); ?>"><?php _e( 'Skip to content', 'buddy-classic' ); ?></a>
+			<a class="assistive-text" href="#content" title="<?php esc_attr_e( 'Skip to content', 'buddy-classic' ); ?>"><?php esc_html_e( 'Skip to content', 'buddy-classic' ); ?></a>
 			<?php wp_nav_menu(
 				array(
 					'theme_location' => 'primary-menu',

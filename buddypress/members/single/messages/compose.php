@@ -2,7 +2,7 @@
 
 	<?php do_action( 'bp_before_messages_compose_content' ); ?>
 
-	<label for="send-to-input"><?php _e( "Send To (Username or Friend's Name)", 'buddy-classic' ); ?></label>
+	<label for="send-to-input"><?php esc_html_e( "Send To (Username or Friend's Name)", 'buddy-classic' ); ?></label>
 	<ul class="first acfb-holder">
 		<li>
 			<?php bp_message_get_recipient_tabs(); ?>
@@ -11,13 +11,13 @@
 	</ul>
 
 	<?php if ( bp_current_user_can( 'bp_moderate' ) ) : ?>
-		<label for="send-notice" class="send-notice-label"><span class="btn"><input type="checkbox" id="send-notice" name="send-notice" value="1" /> </span><span class="text"><?php _e( 'This is a notice to all users.', 'buddy-classic' ); ?></span></label> 
+		<label for="send-notice" class="send-notice-label"><span class="btn"><input type="checkbox" id="send-notice" name="send-notice" value="1" /> </span><span class="text"><?php esc_html_e( 'This is a notice to all users.', 'buddy-classic' ); ?></span></label> 
 	<?php endif; ?>
 
-	<label for="subject"><?php _e( 'Subject', 'buddy-classic' ); ?></label>
+	<label for="subject"><?php esc_html_e( 'Subject', 'buddy-classic' ); ?></label>
 	<input type="text" name="subject" id="subject" value="<?php bp_messages_subject_value(); ?>" />
 
-	<label for="content"><?php _e( 'Message', 'buddy-classic' ); ?></label>
+	<label for="content"><?php esc_html_e( 'Message', 'buddy-classic' ); ?></label>
 	<textarea name="content" id="message_content" rows="15" cols="40"><?php bp_messages_content_value(); ?></textarea>
 
 	<input type="hidden" name="send_to_usernames" id="send-to-usernames" value="<?php bp_message_get_recipient_usernames(); ?>" class="<?php bp_message_get_recipient_usernames(); ?>" />
@@ -25,7 +25,7 @@
 	<?php do_action( 'bp_after_messages_compose_content' ); ?>
 
 	<div class="submit">
-		<input type="submit" value="<?php _e( 'Send Message', 'buddy-classic' ); ?>" name="send" id="send" />
+		<input type="submit" value="<?php esc_attr_e( 'Send Message', 'buddy-classic' ); ?>" name="send" id="send" />
 	</div>
 
 	<?php wp_nonce_field( 'messages_send_message' ); ?>

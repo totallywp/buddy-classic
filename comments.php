@@ -50,7 +50,7 @@ if ( post_password_required() ) {
 
 			<?php if ( get_comment_pages_count() > 1 && get_option( 'page_comments' ) ) : // are there comments to navigate through ?>
 			<nav id="comment-nav-below" class="navigation" role="navigation">
-				<h1 class="assistive-text section-heading"><?php _e( 'Comment navigation', 'buddy-classic' ); ?></h1>
+				<h1 class="assistive-text section-heading"><?php esc_html_e( 'Comment navigation', 'buddy-classic' ); ?></h1>
 				<div class="nav-previous"><?php previous_comments_link( __( '&larr; Older Comments', 'buddy-classic' ) ); ?></div>
 				<div class="nav-next"><?php next_comments_link( __( 'Newer Comments &rarr;', 'buddy-classic' ) ); ?></div>
 			</nav>
@@ -62,7 +62,7 @@ if ( post_password_required() ) {
 			 * But we only want the note on posts and pages that had comments in the first place.
 			 */
 			if ( ! comments_open() && get_comments_number() ) : ?>
-			<p class="nocomments"><?php _e( 'Comments are closed.', 'buddy-classic' ); ?></p>
+			<p class="nocomments"><?php esc_html_e( 'Comments are closed.', 'buddy-classic' ); ?></p>
 			<?php endif; ?>
 
 		<?php endif; // have_comments() ?>

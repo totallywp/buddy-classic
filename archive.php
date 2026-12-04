@@ -32,7 +32,7 @@ get_header(); ?>
 					elseif ( is_year() ) :
 						printf( __( 'Yearly Archives: %s', 'buddy-classic' ), '<span>' . get_the_date( _x( 'Y', 'yearly archives date format', 'buddy-classic' ) ) . '</span>' );
 					else :
-						_e( 'Archives', 'buddy-classic' );
+						esc_html_e( 'Archives', 'buddy-classic' );
 					endif;
 					?></h1>
 			</header><!-- .archive-header -->

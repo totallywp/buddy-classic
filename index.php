@@ -65,7 +65,7 @@ endif; ?>
 				// Show a different message to a logged-in user who can add posts.
 				?>
 				<header class="entry-header">
-					<h1 class="entry-title"><?php _e( 'No posts to display', 'buddy-classic' ); ?></h1>
+					<h1 class="entry-title"><?php esc_html_e( 'No posts to display', 'buddy-classic' ); ?></h1>
 				</header>
 
 				<div class="entry-content">
@@ -76,11 +76,11 @@ endif; ?>
 				// Show the default message to everyone else.
 				?>
 				<header class="entry-header">
-					<h1 class="entry-title"><?php _e( 'Nothing Found', 'buddy-classic' ); ?></h1>
+					<h1 class="entry-title"><?php esc_html_e( 'Nothing Found', 'buddy-classic' ); ?></h1>
 				</header>
 
 				<div class="entry-content">
-					<p><?php _e( 'Apologies, but no results were found. Perhaps searching will help find a related post.', 'buddy-classic' ); ?></p>
+					<p><?php esc_html_e( 'Apologies, but no results were found. Perhaps searching will help find a related post.', 'buddy-classic' ); ?></p>
 					<?php get_search_form(); ?>
 				</div><!-- .entry-content -->
 			<?php endif; // end current_user_can() check ?>

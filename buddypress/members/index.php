@@ -27,13 +27,13 @@
 				<?php do_action( 'bp_members_directory_member_sub_types' ); ?>
 
 				<li id="members-order-select" class="last filter">
-					<label for="members-order-by"><?php _e( 'Order By:', 'buddy-classic' ); ?></label>
+					<label for="members-order-by"><?php esc_html_e( 'Order By:', 'buddy-classic' ); ?></label>
 					<select id="members-order-by">
-						<option value="active"><?php _e( 'Last Active', 'buddy-classic' ); ?></option>
-						<option value="newest"><?php _e( 'Newest Registered', 'buddy-classic' ); ?></option>
+						<option value="active"><?php esc_html_e( 'Last Active', 'buddy-classic' ); ?></option>
+						<option value="newest"><?php esc_html_e( 'Newest Registered', 'buddy-classic' ); ?></option>
 
 						<?php if ( bp_is_active( 'xprofile' ) ) : ?>
-							<option value="alphabetical"><?php _e( 'Alphabetical', 'buddy-classic' ); ?></option>
+							<option value="alphabetical"><?php esc_html_e( 'Alphabetical', 'buddy-classic' ); ?></option>
 						<?php endif; ?>
 
 						<?php do_action( 'bp_members_directory_order_options' ); ?>

@@ -87,7 +87,7 @@
 <?php else : ?>
 
 	<div id="message" class="info">
-		<p><?php _e( 'This group has no members.', 'buddy-classic' ); ?></p>
+		<p><?php esc_html_e( 'This group has no members.', 'buddy-classic' ); ?></p>
 	</div>
 
 <?php endif; ?>

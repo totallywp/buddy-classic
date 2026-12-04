@@ -33,14 +33,14 @@
 					<?php if ( bp_messages_is_active_notice() ) : ?>
 						<strong><?php bp_messages_is_active_notice(); ?></strong>
 					<?php endif; ?>
-					<span class="activity"><?php _e( 'Sent:', 'buddy-classic' ); ?> <?php bp_message_notice_post_date(); ?></span>
+					<span class="activity"><?php esc_html_e( 'Sent:', 'buddy-classic' ); ?> <?php bp_message_notice_post_date(); ?></span>
 				</li>
 				
 				<?php do_action( 'bp_notices_list_item' ); ?>
 
 				<li class="thread-options">
 					<a class="button" href="<?php bp_message_activate_deactivate_link(); ?>" class="confirm"><?php bp_message_activate_deactivate_text(); ?></a>
-					<a class="button delete" href="<?php bp_message_notice_delete_link(); ?>" class="confirm" title="<?php _e( 'Delete Message', 'buddy-classic' ); ?>"><?php _e( 'Delete', 'buddy-classic' ); ?></a>
+					<a class="button delete" href="<?php bp_message_notice_delete_link(); ?>" class="confirm" title="<?php esc_attr_e( 'Delete Message', 'buddy-classic' ); ?>"><?php esc_html_e( 'Delete', 'buddy-classic' ); ?></a>
 				</li>
 		</ul>
 		<?php endwhile; ?>
@@ -51,7 +51,7 @@
 <?php else : ?>
 
 	<div id="message" class="info">
-		<p><?php _e( 'Sorry, no notices were found.', 'buddy-classic' ); ?></p>
+		<p><?php esc_html_e( 'Sorry, no notices were found.', 'buddy-classic' ); ?></p>
 	</div>
 
 <?php endif;?>

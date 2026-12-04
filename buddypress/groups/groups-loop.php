@@ -93,7 +93,7 @@
 <?php else : ?>
 
 	<div id="message" class="info">
-		<p><?php _e( 'There were no groups found.', 'buddy-classic' ); ?></p>
+		<p><?php esc_html_e( 'There were no groups found.', 'buddy-classic' ); ?></p>
 	</div>
 
 <?php endif; ?>
