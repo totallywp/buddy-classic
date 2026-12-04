@@ -133,8 +133,8 @@ class Buddy_Classic_Theme {
 		$this->buddypress_active = false;
 		$this->bbpress_active    = false;
 
-		// A variable to hold the event log
-		$buddy_classic_debug_log = '';
+		// Messages collected by buddy_classic_log() when BUDDY_CLASSIC_DEBUG is on.
+		$buddy_classic_debug_log = array();
 
 		// Child themes can add variables to this array for JS on the front end
 		if ( empty( $buddy_classic_js_params ) ) {
@@ -246,10 +246,6 @@ class Buddy_Classic_Theme {
 	 * Actions and filters
 	 */
 	public function actions_filters() {
-		if ( BUDDY_CLASSIC_DEBUG ) {
-			add_action( 'bp_footer', 'buddy_classic_dump_log' );
-		}
-
 		// If BuddyPress or BBPress is active we'll update our
 		// global variable (theme uses this later on)
 		add_action( 'bp_init', array( $this, 'set_buddypress_active' ) );

@@ -301,30 +301,6 @@ parameters:
 			path: inc/customizer/customizer-loader.php
 
 		-
-			message: '#^Default value of the parameter \#1 \$tag \(false\) of function buddy_classic_list_hooked_functions\(\) is incompatible with type string\.$#'
-			identifier: parameter.defaultValue
-			count: 1
-			path: inc/debug.php
-
-		-
-			message: '#^Function buddy_classic_get_current_template\(\) should return string but return statement is missing\.$#'
-			identifier: return.missing
-			count: 1
-			path: inc/debug.php
-
-		-
-			message: '#^Function buddy_classic_get_current_template\(\) should return string but returns false\.$#'
-			identifier: return.type
-			count: 1
-			path: inc/debug.php
-
-		-
-			message: '#^Unreachable statement \- code above always terminates\.$#'
-			identifier: deadCode.unreachable
-			count: 1
-			path: inc/debug.php
-
-		-
 			message: '#^Call to function is_array\(\) with array\{string, int, int, bool\} will always evaluate to true\.$#'
 			identifier: function.alreadyNarrowedType
 			count: 3
