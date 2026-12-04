@@ -9,7 +9,7 @@ Buddy Classic is a community-maintained, GPL fork of the abandoned BuddyBoss 3.x
 - Classic (PHP template) WordPress theme. Requires PHP 7.4+, WordPress 6.4+, BuddyPress 12+ with the **legacy** template pack; bbPress is optional.
 - Distributed through **GitHub releases only** (built so a later WordPress.org submission stays possible). Version stays `0.9.0` until the first public release, `1.0.0`. The version is in `style.css` (`Version:`) and `BUDDY_CLASSIC_VERSION` in `inc/init.php`; keep them equal. The theme's own assets use the constant as their version. The migration has its own schema number (`Buddy_Classic_Migration::DB_VERSION`): raise it, and add the step, when a new release needs to copy more data.
 - No build step: the release zip is the repo minus everything in `.distignore`.
-- Wall, Photos and Slides are moving to the companion plugin **Buddy Classic Extras** (`buddy-classic-extras`). The theme must work, and degrade safely, without it.
+- Wall, Photos and Slides live in the companion plugin **Buddy Classic Extras** (`buddy-classic-extras`, its own git repo in `wp-content/plugins/buddy-classic-extras`, with its own `AGENTS.md`). The theme must work, and degrade safely, without it. See "The plugin split" below.
 
 ## Fixed decisions
 
@@ -27,15 +27,16 @@ Buddy Classic is a community-maintained, GPL fork of the abandoned BuddyBoss 3.x
 | --- | --- |
 | `style.css`, `functions.php`, `*.php` | Theme header, bootstrap and WordPress templates |
 | `readme.txt` | WordPress-format readme with the copyright notice (ships in the zip; `README.md` does not) |
-| `inc/` | Theme code: setup (`init.php`), `theme-functions.php`, admin, Customizer, widgets, BP legacy loader (`bp-legacy/`), and the Wall/Photos/Slides modules (`wall/`, `pics/`, `slides/`). One class per file, named `class-buddy-classic-*.php` and required by the loader next to it (`init.php` loads `class-buddy-classic-theme.php`) |
+| `inc/` | Theme code: setup (`init.php`), `theme-functions.php`, admin, Customizer, widgets, BP legacy loader (`bp-legacy/`), and the Buddy Classic Extras integration (`extras.php`). One class per file, named `class-buddy-classic-*.php` and required by the loader next to it (`init.php` loads `class-buddy-classic-theme.php`) |
 | `inc/deprecated.php` | Back-compat for BuddyBoss 3.x child themes (old hooks, functions, constants, globals). Loaded first |
-| `inc/class-buddy-classic-migration.php`, `inc/class-buddy-classic-cli.php` | Migration of BuddyBoss 3.x settings and content, and the `wp buddy-classic migrate` command |
+| `inc/class-buddy-classic-migration.php`, `inc/class-buddy-classic-cli.php` | Migration of BuddyBoss 3.x theme settings, and the `wp buddy-classic migrate` command |
+| `css/extras.css` | The theme's look for the plugin's Photos button, progress bar, grid, viewer icons and slideshow. Loaded only while the plugin is active |
 | `buddypress/`, `bbpress/` | Template overrides for BuddyPress (legacy pack) and bbPress |
 | `css/`, `js/`, `images/` | Assets. Bundled third-party libraries are excluded from PHPCS |
 | `languages/buddy-classic.pot` | Translation template. Regenerate after changing strings, from the theme folder: `../../../../dev/wp i18n make-pot "$PWD" "$PWD/languages/buddy-classic.pot" --slug=buddy-classic --domain=buddy-classic --exclude=vendor,tests,dev,.phpstan-cache,node_modules,build --headers='{"Report-Msgid-Bugs-To":"https://github.com/aronprins/buddy-classic/issues"}'` |
 | `tests/phpstan/bootstrap.php` | Constants defined at runtime, declared for PHPStan only |
 | `tests/integration/` | WP-CLI integration tests for the migration and back-compat (`composer test`) |
-| `tests/http/` | HTTP tests for the Wall, likes, photo uploads, login redirect and settings page (`composer test-http`) |
+| `tests/http/` | HTTP tests for the login redirect, the settings page and the Buddy Classic Extras notice (`composer test-http`) |
 | `composer.json`, `phpcs.xml.dist`, `phpstan.neon.dist`, `phpstan-baseline.neon` | Dev tooling (not shipped) |
 | `.github/workflows/ci.yml` | CI: lint on PHP 7.4–8.4, PHPCS, PHPStan |
 
@@ -51,7 +52,7 @@ Install the dev tools once with `composer install` (Composer is dev-only; `vendo
 | `composer phpstan` | PHPStan level 5 with the WordPress extension and `phpstan-baseline.neon`; scans BuddyPress and bbPress from `../../plugins/` |
 | `composer check` | lint + phpcs + phpstan. Must pass before every commit |
 | `composer test` | Integration tests, run with `wp eval-file` against the local site (no Docker). Set `WP_CLI_BIN` to the site's wrapper: `WP_CLI_BIN=../../../../dev/wp composer test`. They back up and restore every option they touch. Run them after changing the migration or `inc/deprecated.php`. Not run in CI (no WordPress there yet) |
-| `composer test-http` | HTTP tests with curl against the local site: Wall posts, likes, photo upload/post/delete, upload type checks, login redirect, settings CSRF. Creates the members `bc-sec-a` and `bc-sec-b` and deletes them (and their posts and uploads) at the end; `KEEP=1` keeps them. Same `WP_CLI_BIN` as `composer test`. Run them after changing the Wall, Photos, likes, uploads or the settings page. Not run in CI |
+| `composer test-http` | HTTP tests with curl against the local site: login redirect, settings CSRF, and (while the plugin is inactive) the Buddy Classic Extras notice and its dismissal. Creates the members `bc-sec-a` and `bc-sec-b` and deletes them at the end; `KEEP=1` keeps them. Same `WP_CLI_BIN` as `composer test`. Run them after changing the login, the settings page or `inc/extras.php`. The Wall, likes and photo-upload tests are in the plugin. Not run in CI |
 
 CI runs the same commands on every push and pull request.
 
@@ -64,6 +65,17 @@ Rules for the checks:
 - PHPCS turns off the hook-name prefix check only for the BuddyPress/bbPress template folders, which must fire the plugins' own hooks. Anywhere else, an unprefixed hook, function or global needs a `phpcs:ignore` with a reason.
 - An inline `@phpstan-ignore` needs the identifier and a reason in brackets, like the `phpcs:ignore` rule. WP-CLI classes come from `php-stubs/wp-cli-stubs`.
 - PHPStan reads BuddyPress and bbPress from the plugin folders next to the theme. CI downloads the versions pinned in `ci.yml` (`BP_VERSION`, `BBP_VERSION`); keep them equal to the local ones, or the baseline drifts.
+
+## The plugin split
+
+Phase 05 moved the Wall, Photos and Slides into Buddy Classic Extras. The theme keeps only presentation:
+
+- `inc/extras.php` is the only place that talks to the plugin: `buddy_classic_extras_active( 'wall' | 'photos' | 'slides' )`, `add_theme_support( 'buddy-classic-extras' )` (tells the plugin the theme places the Like buttons, uploader and slideshow), `css/extras.css`, and the dismissible admin notice with a download/activate link (Dashboard, Themes and Plugins screens, only while BuddyPress is active and the plugin is not).
+- Templates call plugin functions only behind `function_exists()` or `buddy_classic_extras_active()`, and offer the `buddy_classic_activity_post_form_icons` action where the plugin prints "Add Photo". Never call a `bc_extras_` function unguarded, and never require a plugin file.
+- The plugin keeps the stored data names (`buddy_classic_wall_action`, `buddy_classic_pics_aid`, `buddy_classic_pic_*` image sizes, post type `buddy_classic_slides`) and the shared CSS classes and ids. A rename in either repo needs a matching change in the other.
+- Data: the theme's migration copies only theme settings (logo, colours, layout, ...). The plugin's migration owns the Wall and Photos switches, the activity meta, the slides and the image sizes; the two must never write the same key. Slides that an earlier theme version migrated are recorded in `buddy_classic_migrated_slide_ids`; the plugin's `wp buddy-classic-extras migrate --revert-slides` includes them.
+- Back-compat: the plugin defines `BUDDYBOSS_WALL_ENABLED`, `BUDDYBOSS_PICS_ENABLED`, `BUDDYBOSS_PICS_SLUG`, their `BUDDY_CLASSIC_` versions and the `$buddyboss_wall` / `$buddyboss_pics` globals, and fires the old Photos hooks. `inc/deprecated.php` defines the constants as `false` (`'pictures'` for the slug) when the plugin did not, so child themes can always read them.
+- Test both states: `dev/smoke.sh -v` and the theme tests with the plugin active and inactive; the plugin's own tests with it active.
 
 ## Commits
 

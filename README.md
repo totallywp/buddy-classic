@@ -14,6 +14,15 @@ Early development (version 0.9.0, based on BuddyBoss 3.1.3). Distributed through
 - WordPress 6.4 or newer
 - BuddyPress 12 or newer, with the "legacy" template pack
 - bbPress (optional)
+- [Buddy Classic Extras](https://github.com/aronprins/buddy-classic-extras) (optional, recommended): member Walls with likes, photo uploads and the homepage slideshow
+
+## Wall, Photos and the slideshow: Buddy Classic Extras
+
+The Wall, Photos and the homepage slideshow of BuddyBoss 3.x moved out of the theme into the companion plugin **Buddy Classic Extras** (`buddy-classic-extras`). The theme keeps their look (`css/extras.css`, the Customizer slideshow colour and font) and the places in its templates where they appear; the plugin holds the features, their settings (Settings > Buddy Classic Extras, replacing the switches that were on Appearance > Buddy Classic) and their data.
+
+- Without the plugin the theme works as a plain BuddyPress theme: no Walls (members' activity, "My Favorites"), no photo uploads, no slideshow. While the plugin is not active, the Dashboard, Themes and Plugins screens show a notice with a link to download or activate it; it can be dismissed.
+- The theme calls the plugin only through `function_exists()`-guarded calls and the `buddy_classic_activity_post_form_icons` action (in `buddypress/activity/post-form.php`, where the plugin prints its "Add Photo" button). `buddy_classic_extras_active( 'wall' | 'photos' | 'slides' )` (in `inc/extras.php`) says whether a module is on.
+- The theme declares `add_theme_support( 'buddy-classic-extras' )`, which tells the plugin that the theme places the Like buttons, the uploader and the slideshow itself.
 
 ## Switching from BuddyBoss 3.x
 
@@ -21,17 +30,16 @@ Activate Buddy Classic (or a child theme of it). On activation, and on the next 
 
 - theme options, Customizer colours, fonts, logo, Toolbar layout and social links;
 - menu locations, widgets in the theme's sidebars, and the login widget;
-- Wall and Photos activity data, and the homepage slides;
-- the metadata of uploaded photos, so existing thumbnails are reused.
+Settings are read from the BuddyBoss theme and from any BuddyBoss child theme you used. The migration only copies: old values are never deleted, and anything already set in Buddy Classic is never overwritten, so it is safe to run more than once and you can switch back.
 
-Settings are read from the BuddyBoss theme and from any BuddyBoss child theme you used. The migration only copies: old values are never deleted, and anything already set in Buddy Classic is never overwritten, so it is safe to run more than once and you can switch back. The one exception is the slides, whose post type is renamed in place (`buddyboss_slides` to `buddy_classic_slides`) so they are not duplicated.
+The Wall and Photos switches, Wall and Photos activity data, the homepage slides and the metadata of uploaded photos are copied by Buddy Classic Extras when you activate it (see its readme); the two never touch each other's data.
 
 With WP-CLI you can preview or rerun it:
 
 ```sh
-wp buddy-classic migrate --dry-run       # show what would be copied
-wp buddy-classic migrate                 # copy
-wp buddy-classic migrate --revert-slides # give the slides their old post type back before switching back to BuddyBoss 3.x
+wp buddy-classic migrate --dry-run         # show what would be copied
+wp buddy-classic migrate                   # copy
+wp buddy-classic-extras migrate --dry-run  # the same for the Wall, Photos and slides (plugin active)
 ```
 
 ## Child themes
@@ -46,10 +54,11 @@ A child theme with `Template: buddyboss` cannot work with Buddy Classic. WordPre
 
 All theme code was renamed to the `buddy_classic_` / `Buddy_Classic_` / `BUDDY_CLASSIC_` prefixes and the `buddy-classic` text domain. To give child themes time to update, the old names keep working for now and emit a deprecation notice when `WP_DEBUG` is on. The back-compat code lives in `inc/deprecated.php`:
 
-- **Hooks:** `buddyboss_before_header`, `buddyboss_after_header`, `buddyboss_inside_wrapper`, `buddyboss_pics_pic_posted`, `buddyboss_add_attachment`, and the filters `buddyboss_author_bio_avatar_size`, `buddyboss_attachment_size` and `buddyboss_pics_pictures` still fire. Their new names start with `buddy_classic_` instead of `buddyboss_`.
+- **Hooks:** `buddyboss_before_header`, `buddyboss_after_header`, `buddyboss_inside_wrapper`, and the filters `buddyboss_author_bio_avatar_size` and `buddyboss_attachment_size` still fire. Their new names start with `buddy_classic_` instead of `buddyboss_`. The Photos hooks (`buddyboss_pics_pic_posted`, `buddyboss_add_attachment`, `buddyboss_pics_pictures`) still fire when Buddy Classic Extras is active; their new names are `bc_extras_photo_posted`, `bc_extras_photo_uploaded` and `bc_extras_photos_template`.
 - **Pluggable functions:** if your child theme defines `buddyboss_entry_meta()`, `buddyboss_comment()`, `buddyboss_content_nav()` or `buddyboss_addgravatar()`, it still overrides the theme's version.
 - **Functions:** `buddyboss()`, `buddyboss_pagination()`, `buddyboss_is_admin()`, `buddyboss_is_bp_active()` and `buddyboss_log()` call their `buddy_classic_` replacements.
-- **Constants and globals:** `BUDDYBOSS_DEBUG`, `BUDDYBOSS_WALL_ENABLED`, `BUDDYBOSS_PICS_ENABLED`, `BUDDYBOSS_PICS_SLUG`, `$buddyboss`, `$buddyboss_wall`, `$buddyboss_pics` and `$buddyboss_js_params` still work. Defining an old constant before the theme loads still sets the new one.
+- **Constants and globals:** `BUDDYBOSS_DEBUG`, `$buddyboss` and `$buddyboss_js_params` still work; a `BUDDYBOSS_DEBUG` defined in `wp-config.php` still sets the new constant. `BUDDYBOSS_WALL_ENABLED`, `BUDDYBOSS_PICS_ENABLED` and `BUDDYBOSS_PICS_SLUG` always exist: Buddy Classic Extras defines them (and the `$buddyboss_wall` and `$buddyboss_pics` globals) when it is active, otherwise the theme defines them as `false` (and `'pictures'`). A `BUDDYBOSS_WALL_ENABLED` or `BUDDYBOSS_PICS_ENABLED` defined in `wp-config.php` still switches the module on or off; one defined in a child theme's `functions.php` comes too late now, because the plugin loads before themes.
+- **Photos and Wall template helpers** of 3.x templates copied into a child theme (`buddyboss_has_pics()`, `buddyboss_the_pic()`, `get_buddyboss_pic_*()`, `buddyboss_pics_pagination()`, `wall_add_likes_comments()`) are kept by Buddy Classic Extras.
 
 Other things to check in a child theme:
 
@@ -72,11 +81,12 @@ Other things to check in a child theme:
   | `.buddyboss-bp-legacy` | `.buddy-classic-bp-legacy` |
   | `.buddyboss-login-widget` (profile login widget) | `.buddy-classic-login-widget` |
 
+- Copies of the old `buddypress/members/single/pictures.php` or `pictures-loop.php` in a child theme: the Photos tab now uses the plugin's `buddypress/members/single/pictures-loop.php` (a child theme can still override it), shown inside the theme's own profile layout. The photo viewer page uses `?bc_extras_photo_page=true` instead of `?buddyboss_ajax_pic_page=true`.
 - JavaScript globals were renamed: `window.BuddyBoss` is now `window.BuddyClassic` and `BuddyBoss_is_mobile` is now `BuddyClassic_is_mobile`. The old names are kept as deprecated aliases for now. `BuddyBossMobileJS` is now `BuddyClassicMobileJS`; the old global `BuddyBossSwiperClass` (Photos lightbox) is no longer global.
 
 ## Development
 
-See `AGENTS.md` for the checks (`composer check`) and the integration and HTTP tests (`composer test`, `composer test-http`).
+See `AGENTS.md` for the checks (`composer check`) and the integration and HTTP tests (`composer test`, `composer test-http`). Buddy Classic Extras is a separate repository with the same tooling.
 
 ## License
 
