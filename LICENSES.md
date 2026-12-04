@@ -12,7 +12,7 @@ This file lists every third-party file in the theme and every remote resource it
 | `buddypress/**`, `css/buddypress.css`, most of `js/buddypress.js` | Based on the BuddyPress legacy template pack and the old bp-default theme (Copyright BuddyPress contributors) | GPLv2 or later | Yes |
 | `bbpress/**`, `css/bbpress.css` | Based on the bbPress default templates (Copyright bbPress contributors) | GPLv2 or later | Yes |
 | `inc/slides/js/slider.js` | Written for Buddy Classic (replaces the earlier third-party slider) | GPLv2 or later | Yes |
-| `screenshot.png` | A screenshot of Buddy Classic itself (a member profile on a test site, taken with Playwright at 1200×900; the avatars are BuddyPress's default "mystery person" image, no photos) | GPLv3 or later, with the theme | Yes |
+| `screenshot.png` | A screenshot of Buddy Classic itself (a member profile on a test site, taken with Playwright at 1200×900; the avatars are BuddyPress's bundled `bp-core/images/mystery-man.jpg`, GPLv2 or later, served in place of Gravatar while taking it; no photos) | GPLv3 or later, with the theme | Yes |
 
 ## Bundled JavaScript libraries
 
