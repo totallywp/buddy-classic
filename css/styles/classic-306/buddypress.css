@@ -1,3 +1,6 @@
+/* Buddy Classic "Classic (3.0)" style: css/buddypress.css from BuddyBoss 3.0.6
+   (GPLv3 or later), adapted to Buddy Classic. See LICENSES.md and classic-306.css. */
+
 /*--------------------------------------------------------------
 This is the BuddyPress stylesheet.
 Only loads if the BuddyPress plugin is activated.
@@ -60,6 +63,8 @@ Only loads if the BuddyPress plugin is activated.
 	13.4 - MINIMUM width of 960 pixels (desktops and laptops)
 14.0 - IE 10
 15.0 - Legacy BuddyPress (below BuddyPress 1.7)
+16.0 - Screen reader text
+17.0 - Message stars
 --------------------------------------------------------------*/
 
 /*--------------------------------------------------------------
@@ -3997,12 +4002,78 @@ div#register-page #signup_form.standard-form div.submit input {
 15.0 - Legacy BuddyPress (below BuddyPress 1.7)
 --------------------------------------------------------------*/
 
-.js #buddypress {
-	-ms-filter:"progid:DXImageTransform.Microsoft.Alpha(Opacity=0)";
-	filter: alpha(opacity=0);
-	opacity: 0;
-}
-.buddyboss-bp-legacy {
+.buddy-classic-bp-legacy {
 	display: none;
 }
 
+
+/*--------------------------------------------------------------
+16.0 - Screen reader text
+From the BuddyPress legacy stylesheet, which this file replaces. Used
+by the labels and headings BuddyPress templates hide visually.
+--------------------------------------------------------------*/
+
+.bp-screen-reader-text {
+	clip: rect(1px, 1px, 1px, 1px);
+	height: 1px;
+	overflow: hidden;
+	position: absolute !important;
+	width: 1px;
+	word-wrap: normal !important; /* Many screen reader and browser combinations announce broken words as they would appear visually. */
+}
+
+.bp-screen-reader-text:focus {
+	background-color: #f1f1f1;
+	border-radius: 3px;
+	box-shadow: 0 0 2px 2px rgba(0, 0, 0, 0.6);
+	clip: auto !important;
+	color: #21759b;
+	display: block;
+	font-size: 14px;
+	font-size: 0.875rem;
+	font-weight: 700;
+	height: auto;
+	left: 5px;
+	line-height: normal;
+	padding: 15px 23px 14px;
+	text-decoration: none;
+	top: 5px;
+	width: auto;
+	z-index: 100000; /* Above WP toolbar. */
+}
+
+/*--------------------------------------------------------------
+17.0 - Message stars
+--------------------------------------------------------------*/
+
+/* From the BuddyPress legacy stylesheet (section 3.9). */
+#buddypress a.message-action-star,
+#buddypress a.message-action-unstar {
+	border-bottom: 0;
+	text-decoration: none;
+	outline: none;
+}
+
+a.message-action-star {
+	opacity: 0.7;
+}
+
+a.message-action-star:hover {
+	opacity: 1;
+}
+
+.message-action-star span.icon:before,
+.message-action-unstar span.icon:before {
+	font-family: dashicons;
+	font-size: 18px;
+}
+
+.message-action-star span.icon:before {
+	color: #767676;
+	content: "\f154";
+}
+
+.message-action-unstar span.icon:before {
+	color: #fcdd77;
+	content: "\f155";
+}

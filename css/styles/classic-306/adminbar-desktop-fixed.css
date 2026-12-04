@@ -1,8 +1,11 @@
+/* Buddy Classic "Classic (3.0)" style: css/adminbar-fixed.css from BuddyBoss 3.0.6
+   (GPLv3 or later), adapted to Buddy Classic. See LICENSES.md and classic-306.css. */
+
 /*--------------------------------------------------------------
 This is the FIXED admin bar stylesheet.
 It resembles the default admin bar fixed to the top of the page.
 On a mobile device, the admin bar is the left sliding panel.
-The default admin-bar.min.css is deregistered via /buddyboss-inc/theme.php.
+The default admin-bar.min.css is deregistered via /inc/theme-functions.php.
 ----------------------------------------------------------------
 >>> TABLE OF CONTENTS:
 ----------------------------------------------------------------
