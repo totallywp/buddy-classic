@@ -17,7 +17,8 @@
 			<?php if ( is_single() ) : ?>
 			
 				<h1 class="entry-title"><?php the_title(); ?></h1>
-	
+
+				<?php if ( ! buddy_classic_is_style( 'classic-306' ) ) : // The Classic (3.0) style shows the meta under the post. ?>
 				<div class="entry-meta">
 					
 					<?php buddy_classic_entry_meta(); ?>
@@ -30,6 +31,7 @@
 					<?php endif; // comments_open() ?>
 
 				</div><!-- .entry-meta -->
+				<?php endif; ?>
 
 			<!-- all other templates -->
 			<?php else : ?>
@@ -56,15 +58,21 @@
 				<?php the_excerpt(); ?>
 
 				<footer class="entry-meta">
-										
-					<?php buddy_classic_entry_meta(); ?>
+
+					<?php if ( buddy_classic_is_style( 'classic-306' ) ) : ?>
+						<?php get_template_part( 'template-parts/classic-306/entry-meta' ); ?>
+					<?php else : ?>
+
+						<?php buddy_classic_entry_meta(); ?>
 					
-					<!-- reply link -->
-					<?php if ( comments_open() ) : ?>
-						<span class="comments-link">
-							<?php comments_popup_link( '<span class="leave-reply">' . __( 'Leave a reply', 'buddy-classic' ) . '</span>', __( '1 Reply', 'buddy-classic' ), __( '% Replies', 'buddy-classic' ) ); ?>
-						</span><!-- .comments-link -->
-					<?php endif; // comments_open() ?>
+						<!-- reply link -->
+						<?php if ( comments_open() ) : ?>
+							<span class="comments-link">
+								<?php comments_popup_link( '<span class="leave-reply">' . __( 'Leave a reply', 'buddy-classic' ) . '</span>', __( '1 Reply', 'buddy-classic' ), __( '% Replies', 'buddy-classic' ) ); ?>
+							</span><!-- .comments-link -->
+						<?php endif; // comments_open() ?>
+
+					<?php endif; ?>
 
 				</footer><!-- .entry-meta -->
 
@@ -86,8 +94,12 @@
 			</div><!-- .entry-content -->
 
 			<footer class="entry-meta">
-								
-				<?php edit_post_link( __( 'Edit', 'buddy-classic' ), '<span class="edit-link">', '</span>' ); ?>
+
+				<?php if ( buddy_classic_is_style( 'classic-306' ) && is_single() ) : ?>
+					<?php get_template_part( 'template-parts/classic-306/entry-meta' ); ?>
+				<?php else : ?>
+					<?php edit_post_link( __( 'Edit', 'buddy-classic' ), '<span class="edit-link">', '</span>' ); ?>
+				<?php endif; ?>
 
 			</footer><!-- .entry-meta -->
 		
