@@ -188,5 +188,5 @@ if ( ! is_admin() ) { // no loading in the dashboard
 
 // Adds JavaScript for the image slider.
 if ( ! is_admin() ) { // no loading in the dashboard
-	wp_enqueue_script( 'buddy_classic_slides_fwslider', get_template_directory_uri() . '/inc/slides/js/fwslider.min.js', array( 'jquery' ), '1.0', true );
+	wp_enqueue_script( 'buddy_classic_slides_fwslider', get_template_directory_uri() . '/inc/slides/js/slider.js', array( 'jquery' ), BUDDY_CLASSIC_VERSION, true );
 }

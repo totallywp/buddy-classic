@@ -16,12 +16,12 @@ if ( $buddy_classic_slides_query->have_posts() ) {
 	?>
 
 	<script type="text/javascript">
-		$(window).load(function(){
-			new fwslider().init({
-				duration: "1000", /* Fade Speed (miliseconds) */
-				pause:    "6000",  /* Autoslide pause between slides (miliseconds)*/
-			});
-		});
+		jQuery( window ).on( 'load', function () {
+			new fwslider().init( {
+				duration: 1000, /* Fade speed (milliseconds) */
+				pause: 6000 /* Pause between slides (milliseconds) */
+			} );
+		} );
 	</script>
 
 	<div class="buddyboss_slides_container">
@@ -57,7 +57,7 @@ if ( $buddy_classic_slides_query->have_posts() ) {
 							<?php $buddy_classic_learnmore_url = get_post_meta( $post->ID, '_url', true ); ?>
 							<?php
 							if ( ! empty( $buddy_classic_learnmore_url ) && ! empty( $buddy_classic_learnmore_text ) ) {
-								echo '<p class="readmore"><a href="' . esc_url( $buddy_classic_learnmore_url ) . '" target="_blank" />' . esc_html( $buddy_classic_learnmore_text ) . '</a></p>';
+								echo '<p class="readmore"><a href="' . esc_url( $buddy_classic_learnmore_url ) . '" target="_blank" rel="noopener">' . esc_html( $buddy_classic_learnmore_text ) . '</a></p>';
 							}
 							?>
 

@@ -117,6 +117,9 @@ function buddy_classic_scripts_styles() {
 
 	global $bp, $buddy_classic, $buddy_classic_js_params;
 
+	// Core jQuery in the head: the inline scripts printed in the header use it.
+	wp_enqueue_script( 'jquery' );
+
 	/*
 	 * Loads JavaScript file to add support for CSS3 media queries elements in older IE versions.
 	 */
