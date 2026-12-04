@@ -1172,10 +1172,13 @@ function buddy_classic_default_group_avatar( $avatar ) {
 	} else {
 		$custom_avatar = get_stylesheet_directory_uri() . '/images/avatar-group.jpg';
 
+		// The group admin screens show the avatar outside the groups loop.
+		$group_name = isset( $groups_template->group->name ) ? $groups_template->group->name : bp_get_current_group_name();
+
 		if ( $bp->current_action == '' ) {
-			return '<img width="' . BP_AVATAR_THUMB_WIDTH . '" height="' . BP_AVATAR_THUMB_HEIGHT . '" src="' . $custom_avatar . '" class="avatar" alt="' . esc_attr( $groups_template->group->name ) . '" />';
+			return '<img width="' . BP_AVATAR_THUMB_WIDTH . '" height="' . BP_AVATAR_THUMB_HEIGHT . '" src="' . $custom_avatar . '" class="avatar" alt="' . esc_attr( $group_name ) . '" />';
 		} else {
-			return '<img width="' . BP_AVATAR_FULL_WIDTH . '" height="' . BP_AVATAR_FULL_HEIGHT . '" src="' . $custom_avatar . '" class="avatar" alt="' . esc_attr( $groups_template->group->name ) . '" />';
+			return '<img width="' . BP_AVATAR_FULL_WIDTH . '" height="' . BP_AVATAR_FULL_HEIGHT . '" src="' . $custom_avatar . '" class="avatar" alt="' . esc_attr( $group_name ) . '" />';
 		}
 	}
 }
