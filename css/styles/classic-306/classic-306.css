@@ -1,0 +1,259 @@
+/*--------------------------------------------------------------
+Buddy Classic: "Classic (3.0)" style, adaptation layer.
+
+The other files in this folder are the BuddyBoss 3.0.6 stylesheets.
+Buddy Classic's templates come from BuddyBoss 3.1 and BuddyPress 12+,
+so a few parts of the page have markup 3.0.6 never styled. This file,
+loaded after all the others, gives those parts the 3.0.6 look.
+
+Every rule is scoped to the style's body class, so a child theme that
+loads this file by accident does not change the default style.
+
+----------------------------------------------------------------
+>>> TABLE OF CONTENTS:
+----------------------------------------------------------------
+1.0 - Header (site title instead of the 3.0.6 logo, login links)
+2.0 - Footer (credits, social icons)
+3.0 - BuddyPress
+	3.1 - Activity filter (moved into the tab bar in 3.1)
+4.0 - Responsive media queries (mobile styles)
+--------------------------------------------------------------*/
+
+/*--------------------------------------------------------------
+1.0 - Header
+3.0.6 always showed an image logo (its default was the BuddyBoss
+logo). Without an uploaded logo Buddy Classic prints the site title,
+styled here like that logo: bold, blue, left of the Toolbar.
+--------------------------------------------------------------*/
+
+.buddy-classic-style-classic-306 .site-header .site-name {
+	float: left;
+	margin: 24px 0 19px;
+	text-align: left;
+}
+.buddy-classic-style-classic-306 .site-header h1.site-title {
+	font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+	font-size: 38px;
+	font-weight: bold;
+	letter-spacing: -1px;
+	line-height: 1.1;
+	margin: 0;
+	text-align: left;
+}
+.buddy-classic-style-classic-306 .site-header h1.site-title a {
+	color: #5b98c7;
+}
+.buddy-classic-style-classic-306 .site-header h1.site-title a:hover {
+	color: #21759b;
+}
+.buddy-classic-style-classic-306 .site-header p.site-description {
+	color: #999;
+	font-size: 13px;
+	margin: 2px 0 0;
+}
+.buddy-classic-style-classic-306 .site-header p.site-description:empty {
+	display: none;
+}
+.buddy-classic-style-classic-306 .site-header #logo {
+	float: left;
+	margin: 24px 0 18px;
+}
+.buddy-classic-style-classic-306 .site-header #logo img {
+	display: block;
+	max-height: 70px;
+	width: auto;
+}
+
+/* Logged-out links. The Toolbar already has "Log In" in 3.0.6, so only
+   "Register" stays, as a Toolbar-like button under it. */
+.buddy-classic-style-classic-306 .site-header .header-account {
+	clear: right;
+	float: right;
+	margin: 66px 0 0;
+}
+.buddy-classic-style-classic-306 .site-header .header-account a.button {
+	display: none;
+}
+.buddy-classic-style-classic-306 .site-header .header-account a {
+	background: #f5f5f5;
+	background-image: linear-gradient(to bottom, #fefefe, #f0f0f0);
+	border: 1px solid #ccc;
+	border-radius: 3px;
+	color: #333;
+	display: inline-block;
+	font-size: 12px;
+	line-height: 26px;
+	padding: 0 12px;
+	text-decoration: none;
+}
+
+/*--------------------------------------------------------------
+2.0 - Footer
+In 3.0.6 the credits sat on the left and the footer menu on the right.
+--------------------------------------------------------------*/
+
+.buddy-classic-style-classic-306 div.footer-inner div#footer-links {
+	float: none;
+	overflow: hidden;
+}
+.buddy-classic-style-classic-306 div.footer-inner p.footer-credits {
+	float: left;
+	margin: 0;
+}
+.buddy-classic-style-classic-306 div.footer-inner ul.footer-menu {
+	float: right;
+	margin: 0;
+}
+
+/* Social icons (Customizer), which 3.0.6 did not have: small grey
+   buttons in the light footer. */
+.buddy-classic-style-classic-306 div.footer-inner div#footer-icons {
+	clear: both;
+}
+.buddy-classic-style-classic-306 div.footer-inner ul.social-icons {
+	margin: 0;
+	text-align: left;
+}
+.buddy-classic-style-classic-306 div.footer-inner ul.social-icons:not(:empty) {
+	margin-top: 14px;
+}
+.buddy-classic-style-classic-306 div.footer-inner ul.social-icons li {
+	display: inline-block;
+	list-style: none;
+	margin: 0 6px 0 0;
+}
+.buddy-classic-style-classic-306 div.footer-inner ul.social-icons li a {
+	background: #f0f0f0;
+	border: 1px solid #ccc;
+	border-radius: 3px;
+	color: #777;
+	display: block;
+	line-height: 28px;
+	min-width: 30px;
+	text-align: center;
+	text-decoration: none;
+}
+.buddy-classic-style-classic-306 div.footer-inner ul.social-icons li a:hover {
+	background: #fff;
+	color: #333;
+}
+.buddy-classic-style-classic-306 div.footer-inner ul.social-icons li span:before {
+	-webkit-font-smoothing: antialiased;
+	font-family: "FontAwesome";
+	font-size: 14px;
+	font-style: normal;
+	font-weight: normal;
+}
+.buddy-classic-style-classic-306 .link-facebook span:before { content: "\f09a"; }
+.buddy-classic-style-classic-306 .link-twitter span:before { content: "\f099"; }
+.buddy-classic-style-classic-306 .link-linkedin span:before { content: "\f0e1"; }
+.buddy-classic-style-classic-306 .link-googleplus span:before { content: "\f0d5"; }
+.buddy-classic-style-classic-306 .link-youtube span:before { content: "\f167"; }
+.buddy-classic-style-classic-306 .link-instagram span:before { content: "\f16d"; }
+.buddy-classic-style-classic-306 .link-pinterest span:before { content: "\f0d2"; }
+.buddy-classic-style-classic-306 .link-email span:before { content: "\f0e0"; }
+
+/*--------------------------------------------------------------
+3.1 - Activity filter
+BuddyPress 12 and Buddy Classic put the "Show:" filter of the activity
+directory inside the tab list. 3.0.6 had it on its own line under the
+tabs, so it is moved there.
+--------------------------------------------------------------*/
+
+.buddy-classic-style-classic-306.directory.activity #buddypress div.activity-type-tabs {
+	overflow: visible;
+	position: relative;
+}
+.buddy-classic-style-classic-306.directory.activity #buddypress div.activity {
+	clear: both;
+	padding-top: 52px;
+}
+.buddy-classic-style-classic-306.directory.activity #buddypress div.activity-type-tabs ul {
+	overflow: visible;
+}
+.buddy-classic-style-classic-306.directory.activity #buddypress div.activity-type-tabs ul li#activity-filter-select {
+	float: none;
+	left: 0;
+	margin-top: 22px !important;
+	top: 100%;
+	margin: 0;
+	position: absolute;
+	text-align: left;
+}
+
+/* Members and groups directories: the order filter on its own line
+   under the tabs, on the right. */
+.buddy-classic-style-classic-306.directory #buddypress .dir-form > div.item-list-tabs:not(.activity-type-tabs) {
+	overflow: visible;
+	position: relative;
+}
+.buddy-classic-style-classic-306.directory #buddypress .dir-form > div.item-list-tabs:not(.activity-type-tabs) ul li.last.filter {
+	float: none;
+	margin-top: 22px !important;
+	position: absolute;
+	right: 0;
+	top: 100%;
+}
+.buddy-classic-style-classic-306.directory #buddypress .dir-form > div.dir-list {
+	clear: both;
+	padding-top: 58px;
+}
+
+/* The tab lists no longer clear their floats with overflow: hidden. */
+.buddy-classic-style-classic-306.directory.activity #buddypress div.activity-type-tabs ul:after,
+.buddy-classic-style-classic-306.single-item.groups #buddypress #item-body div#subnav.item-list-tabs ul:after {
+	clear: both;
+	content: "";
+	display: table;
+}
+
+/* Group home: 3.0.6 had the filter on its own line under the tabs, on the right. */
+.buddy-classic-style-classic-306.single-item.groups #buddypress #item-body div#subnav.item-list-tabs {
+	margin-bottom: 52px;
+	overflow: visible;
+	position: relative;
+}
+.buddy-classic-style-classic-306.single-item.groups #buddypress #item-body div#subnav.item-list-tabs ul {
+	overflow: visible;
+}
+.buddy-classic-style-classic-306.single-item.groups #buddypress #item-body div#subnav.item-list-tabs ul li#activity-filter-select {
+	bottom: -48px;
+	float: none;
+	margin: 0;
+	position: absolute;
+	right: 0;
+}
+
+/*--------------------------------------------------------------
+4.0 - Responsive media queries (mobile styles)
+--------------------------------------------------------------*/
+
+@media screen and (max-width: 720px) {
+
+	/* The filter in its own box under the tabs, as in 3.0.6. On phones
+	   the tabs float with a 15px margin; the stream clears them and its
+	   top padding makes room for the filter. */
+	.buddy-classic-style-classic-306.directory.activity #buddypress div.activity-type-tabs,
+	.buddy-classic-style-classic-306.single-item.groups #buddypress #item-body div#subnav.item-list-tabs {
+		margin-bottom: 15px;
+	}
+	.buddy-classic-style-classic-306.directory.activity #buddypress div.activity-type-tabs ul li#activity-filter-select,
+	.buddy-classic-style-classic-306.single-item.groups #buddypress #item-body div#subnav.item-list-tabs ul li#activity-filter-select {
+		bottom: -51px;
+		left: 0;
+		margin-top: 0 !important;
+		right: 0;
+		top: auto;
+		width: auto;
+	}
+	.buddy-classic-style-classic-306.directory.activity #buddypress div.activity,
+	.buddy-classic-style-classic-306.single-item.groups #buddypress #item-body div.activity {
+		clear: both;
+		padding-top: 51px;
+	}
+
+	.buddy-classic-style-classic-306 div.footer-inner p.footer-credits,
+	.buddy-classic-style-classic-306 div.footer-inner ul.footer-menu {
+		float: none;
+	}
+}
