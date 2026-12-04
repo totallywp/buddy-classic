@@ -198,6 +198,8 @@ function buddy_classic_scripts_styles() {
 			'this_1'              => __( 'this', 'buddy-classic' ),
 			'select_label'        => __( 'Show:', 'buddy-classic' ),
 			'post_in_label'       => __( 'Post in:', 'buddy-classic' ),
+			'star'                => __( 'Star', 'buddy-classic' ),
+			'unstar'              => __( 'Unstar', 'buddy-classic' ),
 			'tpl_url'             => get_template_directory_uri(),
 			'child_url'           => get_stylesheet_directory_uri(),
 			'user_profile'        => $user_profile,

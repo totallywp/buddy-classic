@@ -25,12 +25,6 @@ parameters:
 			path: buddypress/groups/single/members.php
 
 		-
-			message: '#^Function bp_messages_form_action invoked with 1 parameter, 0 required\.$#'
-			identifier: arguments.count
-			count: 1
-			path: buddypress/members/single/messages/compose.php
-
-		-
 			message: '#^Parameter \#1 \$args of function wp_nav_menu expects array\{menu\?\: int\|string\|WP_Term, menu_class\?\: string, menu_id\?\: string, container\?\: string, container_class\?\: string, container_id\?\: string, container_aria_label\?\: string, fallback_cb\?\: \(callable\(\)\: mixed\)\|false, \.\.\.\}, array\{container\: false, theme_location\: ''profile\-menu'', items_wrap\: ''%%3\$s''\} given\.$#'
 			identifier: argument.type
 			count: 1

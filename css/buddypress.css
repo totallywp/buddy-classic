@@ -61,6 +61,7 @@ Only loads if the BuddyPress plugin is activated.
 14.0 - IE 10
 15.0 - Legacy BuddyPress (below BuddyPress 1.7)
 16.0 - Screen reader text
+17.0 - Message stars
 --------------------------------------------------------------*/
 
 /*--------------------------------------------------------------
@@ -3998,4 +3999,40 @@ by the labels and headings BuddyPress templates hide visually.
 	top: 5px;
 	width: auto;
 	z-index: 100000; /* Above WP toolbar. */
+}
+
+/*--------------------------------------------------------------
+17.0 - Message stars
+--------------------------------------------------------------*/
+
+/* From the BuddyPress legacy stylesheet (section 3.9). */
+#buddypress a.message-action-star,
+#buddypress a.message-action-unstar {
+	border-bottom: 0;
+	text-decoration: none;
+	outline: none;
+}
+
+a.message-action-star {
+	opacity: 0.7;
+}
+
+a.message-action-star:hover {
+	opacity: 1;
+}
+
+.message-action-star span.icon:before,
+.message-action-unstar span.icon:before {
+	font-family: dashicons;
+	font-size: 18px;
+}
+
+.message-action-star span.icon:before {
+	color: #767676;
+	content: "\f154";
+}
+
+.message-action-unstar span.icon:before {
+	color: #fcdd77;
+	content: "\f155";
 }

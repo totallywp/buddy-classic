@@ -1653,122 +1653,54 @@ jq( function() {
 		}
 	);
 
-	/* Marking private messages as read and unread */
-	jq("#mark_as_read, #mark_as_unread").on( 'click', function() {
-		var checkboxes_tosend = '';
-		var checkboxes = jq("#message-threads tr td input[type='checkbox']");
+	/* Selecting/Deselecting all messages, notifications and invitations */
+	jq.each( [ 'messages', 'notifications', 'invitations' ], function( i, type ) {
+		var check = { messages: '.message-check', notifications: '.notification-check', invitations: '.invitation-check' }[ type ];
 
-		if ( 'mark_as_unread' == jq(this).attr('id') ) {
-			var currentClass = 'read'
-			var newClass = 'unread'
-			var unreadCount = 1;
-			var inboxCount = 0;
-			var unreadCountDisplay = 'inline';
-			var action = 'messages_markunread';
-		} else {
-			var currentClass = 'unread'
-			var newClass = 'read'
-			var unreadCount = 0;
-			var inboxCount = 1;
-			var unreadCountDisplay = 'none';
-			var action = 'messages_markread';
-		}
+		jq( '#select-all-' + type ).on( 'click', function() {
+			jq( check ).prop( 'checked', this.checked );
+		} );
+	} );
 
-		checkboxes.each( function(i) {
-			if(jq(this).is(':checked')) {
-				if ( jq('#m-' + jq(this).attr('value')).hasClass(currentClass) ) {
-					checkboxes_tosend += jq(this).attr('value');
-					jq('#m-' + jq(this).attr('value')).removeClass(currentClass);
-					jq('#m-' + jq(this).attr('value')).addClass(newClass);
-					var thread_count = jq('#m-' + jq(this).attr('value') + ' td span.unread-count').html();
+	/* Make sure a bulk action is selected before submitting a bulk action form */
+	jq.each( [ 'messages', 'notification', 'invitation' ], function( i, type ) {
+		jq( '#' + type + '-bulk-manage' ).prop( 'disabled', true );
 
-					jq('#m-' + jq(this).attr('value') + ' td span.unread-count').html(unreadCount);
-					jq('#m-' + jq(this).attr('value') + ' td span.unread-count').css('display', unreadCountDisplay);
+		jq( '#' + type + '-select' ).on( 'change', function() {
+			jq( '#' + type + '-bulk-manage' ).prop( 'disabled', jq( this ).val().length <= 0 );
+		} );
+	} );
 
-					var inboxcount = jq('tr.unread').length;
+	/* Star and unstar private messages */
+	var starAction = function() {
+		var link = jq( this );
 
-					jq('#user-messages span').html( inboxcount );
-
-					if ( i != checkboxes.length - 1 ) {
-						checkboxes_tosend += ','
-					}
+		jq.post( ajaxurl, {
+			action: 'messages_star',
+			'message_id': link.data( 'message-id' ),
+			'star_status': link.data( 'star-status' ),
+			'nonce': link.data( 'star-nonce' ),
+			'bulk': link.data( 'star-bulk' )
+		},
+		function( response ) {
+			if ( 1 === parseInt( response, 10 ) ) {
+				if ( 'unstar' === link.data( 'star-status' ) ) {
+					link.data( 'star-status', 'star' );
+					link.removeClass( 'message-action-unstar' ).addClass( 'message-action-star' );
+					link.find( '.bp-screen-reader-text' ).text( BP_DTheme.star );
+				} else {
+					link.data( 'star-status', 'unstar' );
+					link.removeClass( 'message-action-star' ).addClass( 'message-action-unstar' );
+					link.find( '.bp-screen-reader-text' ).text( BP_DTheme.unstar );
 				}
 			}
-		});
-		jq.post( ajaxurl, {
-			action: action,
-			'thread_ids': checkboxes_tosend
-		});
+		} );
+
 		return false;
-	});
+	};
 
-	/* Selecting unread and read messages in inbox */
-	jq("#message-type-select").on( 'change',
-		function() {
-			var selection = jq("#message-type-select").val();
-			var checkboxes = jq("ul input[type='checkbox']");
-			checkboxes.each( function(i) {
-				checkboxes[i].checked = "";
-			});
-
-			switch(selection) {
-				case 'unread':
-					var checkboxes = jq("ul.unread input[type='checkbox']");
-					break;
-				case 'read':
-					var checkboxes = jq("ul.read input[type='checkbox']");
-					break;
-			}
-			if ( selection != '' ) {
-				checkboxes.each( function(i) {
-					checkboxes[i].checked = "checked";
-				});
-			} else {
-				checkboxes.each( function(i) {
-					checkboxes[i].checked = "";
-				});
-			}
-		}
-	);
-
-	/* Bulk delete messages */
-	jq("#delete_inbox_messages, #delete_sentbox_messages").on( 'click', function() {
-		checkboxes_tosend = '';
-		checkboxes = jq("#message-threads ul input[type='checkbox']");
-
-		jq('#message').remove();
-		jq(this).addClass('loading');
-
-		jq(checkboxes).each( function(i) {
-			if( jq(this).is(':checked') )
-				checkboxes_tosend += jq(this).attr('value') + ',';
-		});
-
-		if ( '' == checkboxes_tosend ) {
-			jq(this).removeClass('loading');
-			return false;
-		}
-
-		jq.post( ajaxurl, {
-			action: 'messages_delete',
-			'thread_ids': checkboxes_tosend
-		}, function(response) {
-			if ( response[0] + response[1] == "-1" ) {
-				jq('#message-threads').prepend( response.substr( 2, response.length ) );
-			} else {
-				jq('#message-threads').before( '<div id="message" class="updated"><p>' + response + '</p></div>' );
-
-				jq(checkboxes).each( function(i) {
-					if( jq(this).is(':checked') )
-						jq(this).parent().parent().fadeOut(150);
-				});
-			}
-
-			jq('#message').hide().slideDown(150);
-			jq("#delete_inbox_messages, #delete_sentbox_messages").removeClass('loading');
-		});
-		return false;
-	});
+	jq( '#message-threads' ).on( 'click', '.thread-star a', starAction );
+	jq( '#message-thread' ).on( 'click', '.message-star-actions a', starAction );
 
 	/* Close site wide notices in the sidebar */
 	jq("#close-notice").on( 'click', function() {
