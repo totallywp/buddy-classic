@@ -234,7 +234,7 @@ function buddy_classic_scripts_styles() {
 		if ( $buddy_classic->buddypress_active && ! is_admin() ) {
 			wp_deregister_style( 'bp-child-css' );
 			wp_deregister_style( 'bp-parent-css' );
-			wp_enqueue_style( 'buddy_classic_bp_frontend', get_template_directory_uri() . '/css/buddypress.css', array(), BUDDY_CLASSIC_VERSION, 'all' );
+			wp_enqueue_style( 'buddy_classic_bp_frontend' );
 		}
 
 		/*
@@ -843,6 +843,96 @@ function buddy_classic_body_class( $classes ) {
 if ( buddy_classic_is_bp_active() ) {
 	add_filter( 'body_class', 'buddy_classic_body_class' );
 }
+
+
+/**
+ * Cover images (BuddyPress 2.4+).
+ *
+ * BuddyPress adds the cover image CSS inline to its own stylesheet, which
+ * the theme replaces with css/buddypress.css. Send it to the theme's
+ * stylesheet instead, with the theme's own rules: from tablet width up the
+ * cover is a banner above the usual header, and the title and navigation
+ * move down with it. Phones keep the compact mobile header without it.
+ * Without a cover image nothing is added and the header looks as before.
+ *
+ * @since 0.9.0
+ *
+ * @param array $settings Cover image settings.
+ * @return array
+ */
+function buddy_classic_cover_image_settings( $settings ) {
+	$settings['theme_handle'] = 'buddy_classic_bp_frontend';
+	$settings['callback']     = 'buddy_classic_cover_image_css';
+
+	return $settings;
+}
+add_filter( 'bp_after_members_cover_image_settings_parse_args', 'buddy_classic_cover_image_settings' );
+add_filter( 'bp_after_groups_cover_image_settings_parse_args', 'buddy_classic_cover_image_settings' );
+
+/**
+ * Inline CSS for a member or group cover image.
+ *
+ * @since 0.9.0
+ *
+ * @param array $params Cover image parameters from BuddyPress.
+ * @return string CSS, or an empty string when there is no cover image.
+ */
+function buddy_classic_cover_image_css( $params = array() ) {
+	if ( empty( $params['cover_image'] ) ) {
+		return '';
+	}
+
+	$height = isset( $params['height'] ) ? absint( $params['height'] ) : 225;
+	$offset = $height + 20;
+
+	return '
+		@media screen and (min-width: 721px) {
+			#buddypress #cover-image-container {
+				padding-top: ' . $offset . 'px;
+				position: relative;
+			}
+
+			#buddypress #header-cover-image {
+				background-color: #c5c5c5;
+				background-image: url(' . esc_url_raw( $params['cover_image'] ) . ');
+				background-position: center top;
+				background-repeat: no-repeat;
+				background-size: cover;
+				height: ' . $height . 'px;
+				left: 0;
+				position: absolute;
+				top: 0;
+				width: 100%;
+			}
+
+			body.bp-user .entry-header,
+			body.single-item.groups .entry-header {
+				padding-top: ' . $offset . 'px;
+			}
+
+			#buddypress div#item-nav {
+				top: ' . ( 160 + $offset ) . 'px;
+			}
+		}
+
+		@media screen and (min-width: 1040px) {
+			#buddypress div#item-nav {
+				top: ' . ( 180 + $offset ) . 'px;
+			}
+		}
+	';
+}
+
+/**
+ * Registers the BuddyPress stylesheet before BuddyPress adds inline CSS to
+ * it (cover images, at wp_enqueue_scripts priority 10).
+ *
+ * @since 0.9.0
+ */
+function buddy_classic_register_bp_styles() {
+	wp_register_style( 'buddy_classic_bp_frontend', get_template_directory_uri() . '/css/buddypress.css', array(), BUDDY_CLASSIC_VERSION, 'all' );
+}
+add_action( 'wp_enqueue_scripts', 'buddy_classic_register_bp_styles', 1 );
 
 
 /**
