@@ -37,7 +37,8 @@
             "@phpstan"
         ],
         "test": "sh tests/integration/run.sh",
-        "test-http": "sh tests/http/run.sh"
+        "test-http": "sh tests/http/run.sh",
+        "test-update": "bash tests/update/run.sh"
     },
     "scripts-descriptions": {
         "lint": "Run php -l over every PHP file in the theme.",
@@ -46,6 +47,7 @@
         "phpstan": "Run PHPStan static analysis (phpstan.neon.dist + phpstan-baseline.neon).",
         "check": "Run lint, phpcs and phpstan.",
         "test": "Run the WP-CLI integration tests (migration, back-compat) against the local site. Set WP_CLI_BIN to your wp binary if it is not `wp`.",
-        "test-http": "Run the HTTP tests (login redirect, settings page, Buddy Classic Extras notice) against the local site with curl and WP-CLI. Creates and deletes a test member. Set WP_CLI_BIN as for test."
+        "test-http": "Run the HTTP tests (login redirect, settings page, Buddy Classic Extras notice) against the local site with curl and WP-CLI. Creates and deletes a test member. Set WP_CLI_BIN as for test.",
+        "test-update": "Run the update-path test: builds two releases with .github/scripts/build.sh, serves them on 127.0.0.1:8080 and updates a scratch copy of the theme from one to the other through WordPress. Set WP_CLI_BIN as for test, and PHP to the PHP binary used for the build."
     }
 }
