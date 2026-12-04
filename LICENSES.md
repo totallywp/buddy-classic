@@ -12,7 +12,7 @@ This file lists every third-party file in the theme and every remote resource it
 | `buddypress/**`, `css/buddypress.css`, most of `js/buddypress.js` | Based on the BuddyPress legacy template pack and the old bp-default theme (Copyright BuddyPress contributors) | GPLv2 or later | Yes |
 | `bbpress/**`, `css/bbpress.css` | Based on the bbPress default templates (Copyright bbPress contributors) | GPLv2 or later | Yes |
 | `inc/slides/js/slider.js` | Written for Buddy Classic (replaces the earlier third-party slider) | GPLv2 or later | Yes |
-| `screenshot.png` | Drawn for Buddy Classic (HTML/CSS wireframe, no photos) | GPLv3 or later, with the theme | Yes |
+| `screenshot.png` | A screenshot of Buddy Classic itself (a member profile on a test site, taken with Playwright at 1200×900; the avatars are BuddyPress's default "mystery person" image, no photos) | GPLv3 or later, with the theme | Yes |
 
 ## Bundled JavaScript libraries
 
@@ -59,7 +59,7 @@ These are not in the theme folder; the theme asks WordPress to load them. The th
 | File | Why |
 | --- | --- |
 | `inc/slides/js/fwslider.js`, `fwslider.min.js` ("Full Width Slider 2.0", eightyclouds) | No licence statement, so it could not be shown to be GPL-compatible. Replaced by `inc/slides/js/slider.js`. |
-| `screenshot.png` (BuddyBoss marketing image) | BuddyBoss branding, an iPhone mock-up, a portrait and a flower photo with no known licence or model release. Replaced by a wireframe drawn for Buddy Classic. |
+| `screenshot.png` (BuddyBoss marketing image) | BuddyBoss branding, an iPhone mock-up, a portrait and a flower photo with no known licence or model release. Replaced by a screenshot of Buddy Classic. |
 | `js/jquery.1.10.2.min.js` | MIT, but outdated with known XSS bugs. The theme uses WordPress's jQuery now. |
 | `inc/pics/assets/plupload*` (Plupload 1.5.7 with Flash and Silverlight binaries) | GPLv2, but unused apart from the Flash file, which is the kind WordPress removed for security reasons. The theme uses WordPress's Plupload now. |
 | `js/html5.js` (HTML5 Shiv 3.6), `js/respond.min.js` (Respond.js 1.1.0), `js/modernizr.min.js` (Modernizr 2.6.2) | Only needed by Internet Explorer 8 and older, which WordPress no longer supports. Modernizr was not loaded at all. |
