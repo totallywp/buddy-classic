@@ -11,7 +11,7 @@
  *
  * Nothing is printed for an option without a value, so each style keeps its
  * own look until an option is set. Child themes can use the properties in
- * their own CSS, e.g. `color: var(--buddy-classic-links-color, #1db4da)`.
+ * their own CSS, e.g. `color: var(--buddy-classic-links-color, #137790)`.
  *
  * The rules are defined once, in buddy_classic_customizer_css_rules(). The
  * Customizer preview gets the same table and rebuilds the stylesheet in the

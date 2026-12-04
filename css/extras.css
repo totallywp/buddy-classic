@@ -163,7 +163,7 @@ div.ps-toolbar-next div.ps-toolbar-content:before {
   content: "\f105";
 }
 #fwslider .progress {
-  background-color: #1db4da;
+  background-color: #137790;
 }
 #fwslider .title {
   font-size: 70px;
@@ -184,7 +184,7 @@ div.ps-toolbar-next div.ps-toolbar-content:before {
   margin-top: 14px;
 }
 #fwslider .readmore a {
-  background-color: #1db4da;
+  background-color: #137790;
   border: none;
   color: #fff;
   cursor: pointer;

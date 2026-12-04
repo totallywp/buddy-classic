@@ -18,7 +18,7 @@ Text Domain:  buddy-classic-child
  * The Customizer colours and fonts are available as CSS custom properties,
  * for example:
  *
- *     .my-box { border-color: var(--buddy-classic-links-color, #1db4da); }
+ *     .my-box { border-color: var(--buddy-classic-links-color, #137790); }
  *
  * Rules for one style only: prefix them with its body class,
  * .buddy-classic-style-default or .buddy-classic-style-classic-306.

@@ -228,7 +228,7 @@ textarea {
 a,
 a em,
 a strong {
-	color: #199bbc;
+	color: #137790;
 	outline: none;
 }
 a:focus,
@@ -346,7 +346,7 @@ img.wp-smiley {
 -------------------------------------------------------------- */
 
 .button {
-	background-color: #1db4da;
+	background-color: #137790;
 	border: none;
 	color: #fff;
 	cursor: pointer;
