@@ -484,7 +484,7 @@ function buddy_classic_widgets_init() {
 	// Area 1, located in the pages and posts right column.
 	register_sidebar(
 		array(
-			'name'          => 'Page &rarr; Right Sidebar (default)',
+			'name'          => 'Page → Right Sidebar (default)',
 			'id'            => 'sidebar',
 			'description'   => 'The default Page/Post widget area. Right column is always present.',
 			'before_widget' => '<aside id="%1$s" class="widget %2$s">',
@@ -497,7 +497,7 @@ function buddy_classic_widgets_init() {
 	// Area 2, located in the pages and posts right column.
 	register_sidebar(
 		array(
-			'name'          => 'Page &rarr; Left Sidebar',
+			'name'          => 'Page → Left Sidebar',
 			'id'            => 'sidebar-left',
 			'description'   => 'The Left Sidebar template and Three Column template left widget area. Left column is always present.',
 			'before_widget' => '<aside id="%1$s" class="widget %2$s">',
@@ -510,7 +510,7 @@ function buddy_classic_widgets_init() {
 	// Area 3, located in the homepage right column.
 	register_sidebar(
 		array(
-			'name'          => 'Homepage &rarr; Right Sidebar',
+			'name'          => 'Homepage → Right Sidebar',
 			'id'            => 'home-right',
 			'description'   => 'The Homepage Right widget area. Right column only appears if widgets are added.',
 			'before_widget' => '<aside id="%1$s" class="widget %2$s">',
@@ -523,7 +523,7 @@ function buddy_classic_widgets_init() {
 	// Area 4, located in the homepage left column.
 	register_sidebar(
 		array(
-			'name'          => 'Homepage &rarr; Left Sidebar',
+			'name'          => 'Homepage → Left Sidebar',
 			'id'            => 'home-left',
 			'description'   => 'The Homepage Left widget area. Left column only appears if widgets are added.',
 			'before_widget' => '<aside id="%1$s" class="widget %2$s">',
@@ -536,7 +536,7 @@ function buddy_classic_widgets_init() {
 	// Area 5, located in the Members Directory right column. Right column only appears if widgets are added.
 	register_sidebar(
 		array(
-			'name'          => 'Members &rarr; Directory',
+			'name'          => 'Members → Directory',
 			'id'            => 'members',
 			'description'   => 'The Members Directory widget area. Right column only appears if widgets are added.',
 			'before_widget' => '<aside id="%1$s" class="widget %2$s">',
@@ -548,7 +548,7 @@ function buddy_classic_widgets_init() {
 	// Area 6, located in the Individual Member Profile right column. Right column only appears if widgets are added.
 	register_sidebar(
 		array(
-			'name'          => 'Member &rarr; Single Profile',
+			'name'          => 'Member → Single Profile',
 			'id'            => 'profile',
 			'description'   => 'The Individual Profile widget area. Right column only appears if widgets are added.',
 			'before_widget' => '<aside id="%1$s" class="widget %2$s">',
@@ -560,7 +560,7 @@ function buddy_classic_widgets_init() {
 	// Area 7, located in the Groups Directory right column. Right column only appears if widgets are added.
 	register_sidebar(
 		array(
-			'name'          => 'Groups &rarr; Directory',
+			'name'          => 'Groups → Directory',
 			'id'            => 'groups',
 			'description'   => 'The Groups Directory widget area. Right column only appears if widgets are added.',
 			'before_widget' => '<aside id="%1$s" class="widget %2$s">',
@@ -572,7 +572,7 @@ function buddy_classic_widgets_init() {
 	// Area 8, located in the Individual Group right column. Right column only appears if widgets are added.
 	register_sidebar(
 		array(
-			'name'          => 'Group &rarr; Single Group',
+			'name'          => 'Group → Single Group',
 			'id'            => 'group',
 			'description'   => 'The Individual Group widget area. Right column only appears if widgets are added.',
 			'before_widget' => '<aside id="%1$s" class="widget %2$s">',
@@ -584,7 +584,7 @@ function buddy_classic_widgets_init() {
 	// Area 9, located in the Activity Directory right column. Right column only appears if widgets are added.
 	register_sidebar(
 		array(
-			'name'          => 'Activity &rarr; Directory',
+			'name'          => 'Activity → Directory',
 			'id'            => 'activity',
 			'description'   => 'The Activity Directory widget area. Right column only appears if widgets are added.',
 			'before_widget' => '<aside id="%1$s" class="widget %2$s">',
@@ -596,7 +596,7 @@ function buddy_classic_widgets_init() {
 	// Area 10, located in the Forums Directory right column. Right column only appears if widgets are added.
 	register_sidebar(
 		array(
-			'name'          => 'Forums &rarr; Directory & Single',
+			'name'          => 'Forums → Directory & Single',
 			'id'            => 'forums',
 			'description'   => 'The Forums Directory widget area. Right column only appears if widgets are added.',
 			'before_widget' => '<aside id="%1$s" class="widget %2$s">',
@@ -608,7 +608,7 @@ function buddy_classic_widgets_init() {
 	// Area 11, located in the Members Directory right column. Right column only appears if widgets are added.
 	register_sidebar(
 		array(
-			'name'          => 'Blogs &rarr; Directory (multisite)',
+			'name'          => 'Blogs → Directory (multisite)',
 			'id'            => 'blogs',
 			'description'   => 'The Blogs Directory widget area (only for Multisite). Right column only appears if widgets are added.',
 			'before_widget' => '<aside id="%1$s" class="widget %2$s">',
@@ -1166,6 +1166,24 @@ function buddy_classic_dequeue_admin_bar_styles() {
 	wp_dequeue_style( 'bp-admin-bar' );
 }
 add_action( 'wp_enqueue_scripts', 'buddy_classic_dequeue_admin_bar_styles', 100 );
+
+/**
+ * Keeps BuddyPress's message recipient autocomplete working with jQuery 3.
+ *
+ * The legacy autocomplete BuddyPress loads on Messages > Compose
+ * (bp-jquery-autocomplete) reads jQuery.browser.msie when it shows the
+ * list of names. jQuery 1.9 removed jQuery.browser, so every suggestion
+ * threw "Cannot read properties of undefined". An empty object answers
+ * "not Internet Explorer", which is what the script needs.
+ *
+ * @since 1.0.0
+ */
+function buddy_classic_autocomplete_browser_shim() {
+	if ( wp_script_is( 'bp-jquery-autocomplete', 'enqueued' ) ) {
+		wp_add_inline_script( 'bp-jquery-autocomplete', 'window.jQuery.browser = window.jQuery.browser || {};', 'before' );
+	}
+}
+add_action( 'wp_enqueue_scripts', 'buddy_classic_autocomplete_browser_shim', 100 );
 
 /**
  * Keeps BuddyPress's message recipient autocomplete working with jQuery 3.
