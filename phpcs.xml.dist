@@ -55,17 +55,21 @@
 				<element value="buddy_classic"/>
 				<element value="Buddy_Classic"/>
 				<element value="BUDDY_CLASSIC"/>
-				<!--
-					TEMPORARY: legacy BuddyBoss 3.x prefixes still used by the code.
-					Phase 02 (rename and migration) renames them and removes these entries.
-				-->
-				<element value="buddyboss"/>
-				<element value="BuddyBoss"/>
-				<element value="BUDDYBOSS"/>
-				<element value="boss"/>
-				<element value="bboss"/>
 			</property>
 		</properties>
+	</rule>
+
+	<!--
+	BuddyPress and bbPress template overrides must fire the plugins' own hooks
+	(bp_*, bbp_*, groups_*, template_notices) under their original names, or
+	plugins that hook into the templates stop working. The hook-name check is
+	turned off for those template folders only; it still applies to all other
+	theme code, where the few such calls carry a phpcs:ignore with a reason.
+	-->
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound">
+		<exclude-pattern>/buddypress/*</exclude-pattern>
+		<exclude-pattern>/bbpress/*</exclude-pattern>
+		<exclude-pattern>/inc/bp-legacy/templates/*</exclude-pattern>
 	</rule>
 
 	<!--
@@ -86,13 +90,6 @@
 
 	<!-- Warnings (WordPress-Docs, loose comparisons and the demoted codes below) do not fail the run. -->
 	<config name="ignore_warnings_on_exit" value="1"/>
-
-	<!-- Phase 02 (rename and migration): text domain and prefixes. -->
-	<rule ref="WordPress.WP.I18n.TextDomainMismatch"><type>warning</type></rule><!-- 419 -->
-	<rule ref="WordPress.WP.I18n.MissingArgDomain"><type>warning</type></rule><!-- 6 -->
-	<rule ref="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound"><type>warning</type></rule><!-- 229 -->
-	<rule ref="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound"><type>warning</type></rule><!-- 42 -->
-	<rule ref="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound"><type>warning</type></rule><!-- 32 -->
 
 	<!-- Phase 03 (security): escaping, nonces, SQL, extract(). -->
 	<rule ref="WordPress.Security.EscapeOutput.UnsafePrintingFunction"><type>warning</type></rule><!-- 186 -->

@@ -495,16 +495,16 @@ function buddy_classic_pics_screen_picture_grid() {
 
 	bp_core_load_template( apply_filters( 'buddy_classic_pics_pictures', 'buddypress/members/single/pictures' ) );
 }
-$ii = 0;
+$buddy_classic_ii = 0;
 /**
  * Check if a picture grid has pictures
  *
  * @since BuddyBoss 2.0
  */
 function buddy_classic_has_pics() {
-	global $buddy_classic_pics, $ii;
-	++$ii;
-	if ( $ii > 25 ) {
+	global $buddy_classic_pics, $buddy_classic_ii;
+	++$buddy_classic_ii;
+	if ( $buddy_classic_ii > 25 ) {
 		return false;
 	}
 	if ( $buddy_classic_pics->grid_has_run === false ) {

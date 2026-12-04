@@ -121,7 +121,7 @@
 		</div><!-- .footer-inner -->
 	</div><!-- .footer-inner-bottom -->
 
-	<?php do_action( 'bp_footer' ) ?>
+	<?php do_action( 'bp_footer' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- BuddyPress footer hook. ?>
 
 </footer><!-- #colophon -->
 

@@ -86,7 +86,7 @@ class Buddy_Classic_Login_Widget extends WP_Widget {
 
 				echo "<p class='forgetmenot'><input name='rememberme' type='checkbox' id='sidebar-rememberme' value='forever' tabindex='99' /> " . __( 'Remember Me', 'buddy-classic' ) . '</p>';
 
-				echo do_action( 'bp_sidebar_login_form' );
+				echo do_action( 'bp_sidebar_login_form' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- BuddyPress login-form hook.
 				echo "<input type='submit' name='wp-submit' id='sidebar-wp-submit' value='" . __( 'Log In', 'buddy-classic' ) . "' tabindex='100' />";
 
 				if ( bp_get_signup_allowed() ) {

@@ -74,14 +74,14 @@
 						buddy_classic_the_pic(); ?>
 
 						<?php
-							$image = buddy_classic_get_pic_image();
-							$tn    = buddy_classic_get_pic_tn();
-						if ( is_array( $image ) && ! empty( $image ) && is_array( $tn ) && ! empty( $tn ) ) :
+							$buddy_classic_image = buddy_classic_get_pic_image();
+							$buddy_classic_tn    = buddy_classic_get_pic_tn();
+						if ( is_array( $buddy_classic_image ) && ! empty( $buddy_classic_image ) && is_array( $buddy_classic_tn ) && ! empty( $buddy_classic_tn ) ) :
 							?>
 							<dl class="gallery-item">
 								<dt class="gallery-icon">
 									<a rel="gal_item" href="<?php echo buddy_classic_get_pic_link(); ?>">
-										<img src="<?php echo esc_url( $tn[0] ); ?>" width="<?php echo (int) $tn[1]; ?>" height="<?php echo (int) $tn[2]; ?>" data-permalink="<?php echo buddy_classic_get_pic_permalink(); ?>" />
+										<img src="<?php echo esc_url( $buddy_classic_tn[0] ); ?>" width="<?php echo (int) $buddy_classic_tn[1]; ?>" height="<?php echo (int) $buddy_classic_tn[2]; ?>" data-permalink="<?php echo buddy_classic_get_pic_permalink(); ?>" />
 									</a>
 								<?php echo buddy_classic_get_pic_action(); ?>
 								</dt>

@@ -1,5 +1,6 @@
 <?php if ( ! did_action( 'get_header' ) ) {
-	do_action( 'get_header' );} ?>
+	do_action( 'get_header' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WordPress core hook, fired as get_header() would.
+} ?>
 <!DOCTYPE html>
 <!--[if IE 8]>
 <html class="ie ie8" <?php language_attributes(); ?>>

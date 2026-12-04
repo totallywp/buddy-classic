@@ -23,14 +23,14 @@ get_header(); ?>
 
 						<footer class="entry-meta">
 							<?php
-								$metadata = wp_get_attachment_metadata();
+								$buddy_classic_metadata = wp_get_attachment_metadata();
 								printf(
 									__( '<span class="meta-prep meta-prep-entry-date">Published </span> <span class="entry-date"><time class="entry-date" datetime="%1$s">%2$s</time></span> at <a href="%3$s" title="Link to full-size image">%4$s &times; %5$s</a> in <a href="%6$s" title="Return to %7$s" rel="gallery">%8$s</a>.', 'buddy-classic' ),
 									esc_attr( get_the_date( 'c' ) ),
 									esc_html( get_the_date() ),
 									esc_url( wp_get_attachment_url() ),
-									$metadata['width'],
-									$metadata['height'],
+									$buddy_classic_metadata['width'],
+									$buddy_classic_metadata['height'],
 									esc_url( get_permalink( $post->post_parent ) ),
 									esc_attr( strip_tags( get_the_title( $post->post_parent ) ) ),
 									get_the_title( $post->post_parent )
@@ -54,7 +54,7 @@ get_header(); ?>
 			 * Grab the IDs of all the image attachments in a gallery so we can get the URL of the next adjacent image in a gallery,
 			 * or the first image (if we're looking at the last image in a gallery), or, in a gallery of one, just the link to that image file
 			 */
-			$attachments = array_values(
+			$buddy_classic_attachments = array_values(
 				get_children(
 					array(
 						'post_parent'    => $post->post_parent,
@@ -66,30 +66,30 @@ get_header(); ?>
 					)
 				)
 			);
-			foreach ( $attachments as $k => $attachment ) :
-				if ( $attachment->ID == $post->ID ) {
+			foreach ( $buddy_classic_attachments as $buddy_classic_k => $buddy_classic_attachment ) :
+				if ( $buddy_classic_attachment->ID == $post->ID ) {
 					break;
 				}
 endforeach;
 
-			++$k;
+			++$buddy_classic_k;
 			// If there is more than 1 attachment in a gallery
-			if ( count( $attachments ) > 1 ) :
-				if ( isset( $attachments[ $k ] ) ) :
+			if ( count( $buddy_classic_attachments ) > 1 ) :
+				if ( isset( $buddy_classic_attachments[ $buddy_classic_k ] ) ) :
 					// get the URL of the next image attachment
-					$next_attachment_url = get_attachment_link( $attachments[ $k ]->ID );
+					$buddy_classic_next_attachment_url = get_attachment_link( $buddy_classic_attachments[ $buddy_classic_k ]->ID );
 				else :
 					// or get the URL of the first image attachment
-					$next_attachment_url = get_attachment_link( $attachments[0]->ID );
+					$buddy_classic_next_attachment_url = get_attachment_link( $buddy_classic_attachments[0]->ID );
 				endif;
 else :
 	// or, if there's only 1 image, get the URL of the image
-	$next_attachment_url = wp_get_attachment_url();
+	$buddy_classic_next_attachment_url = wp_get_attachment_url();
 endif;
 ?>
-								<a href="<?php echo esc_url( $next_attachment_url ); ?>" title="<?php the_title_attribute(); ?>" rel="attachment"><?php
-								$attachment_size = apply_filters( 'buddy_classic_attachment_size', array( 960, 960 ) );
-								echo wp_get_attachment_image( $post->ID, $attachment_size );
+								<a href="<?php echo esc_url( $buddy_classic_next_attachment_url ); ?>" title="<?php the_title_attribute(); ?>" rel="attachment"><?php
+								$buddy_classic_attachment_size = apply_filters( 'buddy_classic_attachment_size', array( 960, 960 ) );
+								echo wp_get_attachment_image( $post->ID, $buddy_classic_attachment_size );
 								?></a>
 
 								<?php if ( ! empty( $post->post_excerpt ) ) : ?>

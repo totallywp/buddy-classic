@@ -12,14 +12,14 @@
  * @return string         Current template
  */
 function buddy_classic_get_current_template( $echo = false ) {
-	if ( ! isset( $GLOBALS['current_theme_template'] ) ) {
+	if ( ! isset( $GLOBALS['buddy_classic_current_template'] ) ) {
 		return false;
 	}
 
 	if ( $echo ) {
-		echo $GLOBALS['current_theme_template'];
+		echo $GLOBALS['buddy_classic_current_template'];
 	} else {
-		return $GLOBALS['current_theme_template'];
+		return $GLOBALS['buddy_classic_current_template'];
 	}
 }
 
@@ -27,7 +27,7 @@ function buddy_classic_get_current_template( $echo = false ) {
  * Store the template file that will be called
  */
 function buddy_classic_var_template_include( $t ) {
-	$GLOBALS['current_theme_template'] = basename( $t );
+	$GLOBALS['buddy_classic_current_template'] = basename( $t );
 
 	return $t;
 }

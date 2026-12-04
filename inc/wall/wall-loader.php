@@ -974,7 +974,7 @@ function buddy_classic_wall_post_update() {
 			);
 		}
 	} else {
-		$activity_id = apply_filters( 'bp_activity_custom_update', $_POST['object'], $_POST['item_id'], $_POST['content'] );
+		$activity_id = apply_filters( 'bp_activity_custom_update', $_POST['object'], $_POST['item_id'], $_POST['content'] ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- BuddyPress hook for custom activity objects.
 	}
 
 	if ( ! $activity_id ) {

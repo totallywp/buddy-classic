@@ -1207,11 +1207,13 @@ function buddy_classic_is_plugin_active( $plugin ) {
  */
 
 if ( ! function_exists( 'bp_dtheme_page_on_front' ) ) :
+	// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- Legacy bp-default function name, kept for plugins.
 	function bp_dtheme_page_on_front() {
 		if ( 'page' != get_option( 'show_on_front' ) ) {
 			return false;
 		}
 
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Legacy bp-default hook, kept for plugins.
 		return apply_filters( 'bp_dtheme_page_on_front', get_option( 'page_on_front' ) );
 	}
 endif;

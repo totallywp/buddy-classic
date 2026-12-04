@@ -15,6 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- Polyfills for functions removed from BuddyPress; they must keep BuddyPress's names.
 if ( function_exists( 'buddypress' ) ) :
 
 	if ( ! function_exists( 'bp_is_page' ) ) :
@@ -98,3 +99,4 @@ if ( function_exists( 'buddypress' ) ) :
 	endif;
 
 endif;
+// phpcs:enable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound

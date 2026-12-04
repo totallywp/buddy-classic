@@ -1,5 +1,5 @@
 <!-- replace "My Favorites" text with "My Likes" when Wall is enabled. -->
-<?php $fav_tab_text = BUDDY_CLASSIC_WALL_ENABLED ? __( 'My Likes', 'buddy-classic' ) : __( 'My Favorites', 'buddy-classic' ); ?>
+<?php $buddy_classic_fav_tab_text = BUDDY_CLASSIC_WALL_ENABLED ? __( 'My Likes', 'buddy-classic' ) : __( 'My Favorites', 'buddy-classic' ); ?>
 
 <?php do_action( 'bp_before_directory_activity' ); ?>
 
@@ -51,7 +51,7 @@
 
 				<?php if ( bp_get_total_favorite_count_for_user( bp_loggedin_user_id() ) ) : ?>
 
-				<li id="activity-favorites"><a href="<?php echo bp_loggedin_user_domain() . bp_get_activity_slug() . '/favorites/'; ?>" title="<?php _e( "The activity I've marked as a favorite.", 'buddy-classic' ); ?>"><?php printf( __( $fav_tab_text . ' <span>%s</span>' ), bp_get_total_favorite_count_for_user( bp_loggedin_user_id() ) ); ?></a></li>
+				<li id="activity-favorites"><a href="<?php echo bp_loggedin_user_domain() . bp_get_activity_slug() . '/favorites/'; ?>" title="<?php _e( "The activity I've marked as a favorite.", 'buddy-classic' ); ?>"><?php printf( '%s <span>%s</span>', esc_html( $buddy_classic_fav_tab_text ), bp_get_total_favorite_count_for_user( bp_loggedin_user_id() ) ); ?></a></li>
 
 				<?php endif; ?>
 

@@ -86,7 +86,7 @@ function buddy_classic_customize_register( $wp_customize ) {
 		array(
 			'title'       => __( 'WordPress Toolbar', 'buddy-classic' ),
 			'priority'    => 40,
-			'description' => __( 'Dock a full-width Toolbar to the top of the page, or float it to the right.' ),
+			'description' => __( 'Dock a full-width Toolbar to the top of the page, or float it to the right.', 'buddy-classic' ),
 		)
 	);
 
@@ -125,7 +125,7 @@ function buddy_classic_customize_register( $wp_customize ) {
 		array(
 			'title'       => __( 'Colors &rarr; Layout', 'buddy-classic' ),
 			'priority'    => 50,
-			'description' => __( 'Select your color scheme. To preview in mobile, just collapse the width of this browser window.' ),
+			'description' => __( 'Select your color scheme. To preview in mobile, just collapse the width of this browser window.', 'buddy-classic' ),
 		)
 	);
 
@@ -334,7 +334,7 @@ function buddy_classic_customize_register( $wp_customize ) {
 		array(
 			'title'       => __( 'Colors &rarr; Text', 'buddy-classic' ),
 			'priority'    => 60,
-			'description' => __( 'Text color options. To preview in mobile, just collapse the width of this browser window.' ),
+			'description' => __( 'Text color options. To preview in mobile, just collapse the width of this browser window.', 'buddy-classic' ),
 		)
 	);
 
@@ -448,7 +448,7 @@ function buddy_classic_customize_register( $wp_customize ) {
 		array(
 			'title'       => __( 'Typography', 'buddy-classic' ),
 			'priority'    => 70,
-			'description' => __( 'Select your desired fonts.' ),
+			'description' => __( 'Select your desired fonts.', 'buddy-classic' ),
 		)
 	);
 
@@ -545,7 +545,7 @@ function buddy_classic_customize_register( $wp_customize ) {
 		array(
 			'title'       => __( 'Social Media Links', 'buddy-classic' ),
 			'priority'    => 80,
-			'description' => __( 'Social media links will display in the footer after you click Save &amp; Publish.' ),
+			'description' => __( 'Social media links will display in the footer after you click Save &amp; Publish.', 'buddy-classic' ),
 		)
 	);
 

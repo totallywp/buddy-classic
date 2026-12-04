@@ -24,8 +24,8 @@ get_header(); ?>
 		<?php
 		if ( 'page' == get_option( 'show_on_front' ) && get_option( 'page_for_posts' ) && is_home() ) :
 			the_post();
-			$page_for_posts_id = get_option( 'page_for_posts' );
-			setup_postdata( get_page( $page_for_posts_id ) );
+			$buddy_classic_page_for_posts_id = get_option( 'page_for_posts' );
+			setup_postdata( get_page( $buddy_classic_page_for_posts_id ) );
 			?>
 			
 			<article>
