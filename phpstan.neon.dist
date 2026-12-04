@@ -2,8 +2,8 @@
 #
 # Level 5 is the highest level where findings are about what the code does
 # (wrong argument types, undefined variables, dead code). Level 6 adds ~300
-# "no type specified" findings for the inherited code, tied to function names
-# that phase 02 renames; raise the level once that churn is over (phase 04).
+# "no type specified" findings for the inherited code; raise the level in the
+# phase 04 cleanup.
 #
 # Existing findings are recorded in phpstan-baseline.neon. The baseline may
 # only shrink: fix the code rather than adding entries.
@@ -29,12 +29,16 @@ parameters:
 	scanDirectories:
 		- ../../plugins/buddypress
 		- ../../plugins/bbpress
+	# WP-CLI classes and functions, used by the CLI command and tests/integration.
+	scanFiles:
+		- vendor/php-stubs/wp-cli-stubs/wp-cli-stubs.php
 	bootstrapFiles:
 		- tests/phpstan/bootstrap.php
 	dynamicConstantNames:
 		- BUDDY_CLASSIC_DEBUG
 		- BUDDY_CLASSIC_WALL_ENABLED
 		- BUDDY_CLASSIC_PICS_ENABLED
+		- BUDDY_CLASSIC_PICS_SLUG
 		- BP_PLUGIN_URL
 		- BP_AVATAR_THUMB_WIDTH
 		- BP_AVATAR_THUMB_HEIGHT

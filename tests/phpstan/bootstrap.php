@@ -10,11 +10,12 @@
  * @package Buddy_Classic
  */
 
-// Theme constants, defined in Buddy_Classic_Theme::setup_globals() (inc/init.php).
-// Phase 02 renames these; update this list with them.
+// Theme constants, defined in Buddy_Classic_Theme::globals() and ::options() (inc/init.php),
+// and in inc/pics/pics-loader.php from a function call PHPStan cannot evaluate.
 define( 'BUDDY_CLASSIC_DEBUG', false );
 define( 'BUDDY_CLASSIC_WALL_ENABLED', false );
 define( 'BUDDY_CLASSIC_PICS_ENABLED', false );
+define( 'BUDDY_CLASSIC_PICS_SLUG', 'pictures' );
 
 // BuddyPress constants, defined in BuddyPress::constants() and bp_core_set_avatar_constants().
 // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- BuddyPress's own constants, declared for analysis only.

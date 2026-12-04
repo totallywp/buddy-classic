@@ -105,6 +105,7 @@ if ( isset( $GLOBALS['buddy_classic_wall'] ) ) {
 	d_assert( $GLOBALS['buddyboss_wall'] === $GLOBALS['buddy_classic_wall'], '$buddyboss_wall global aliases the Wall object' );
 }
 
+// @phpstan-ignore if.alwaysFalse ($d_failures is filled by d_assert() through a global.)
 if ( $d_failures ) {
 	WP_CLI::error( sprintf( 'Back-compat tests: %d passed, %d failed.', $d_passes, count( $d_failures ) ) );
 }

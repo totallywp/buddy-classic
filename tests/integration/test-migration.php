@@ -576,6 +576,7 @@ foreach ( $t_created['posts'] as $t_post_id ) {
 t_equals( $t_backup['sidebars_widgets'], t_option( 'sidebars_widgets' ), 'cleanup: sidebars restored' );
 t_equals( $t_backup[ 'theme_mods_' . $stylesheet ], t_option( 'theme_mods_' . $stylesheet ), 'cleanup: theme mods restored' );
 
+// @phpstan-ignore if.alwaysFalse ($t_failures is filled by t_assert() through a global.)
 if ( $t_failures ) {
 	WP_CLI::error( sprintf( 'Migration tests: %d passed, %d failed.', $t_passes, count( $t_failures ) ) );
 }

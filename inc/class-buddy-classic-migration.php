@@ -160,7 +160,7 @@ class Buddy_Classic_Migration {
 				array(
 					'time'       => time(),
 					'db_version' => self::DB_VERSION,
-					'changes'    => array_values( array_filter( $this->log, array( $this, 'is_change' ) ) ),
+					'changes'    => array_values( array_filter( $this->get_log(), array( $this, 'is_change' ) ) ),
 				),
 				false
 			);
@@ -668,6 +668,7 @@ class Buddy_Classic_Migration {
 			update_option( self::SLIDES_OPTION, array_values( array_unique( array_merge( $recorded, $ids ) ) ), false );
 
 			foreach ( $ids as $id ) {
+				// @phpstan-ignore argument.type (the WordPress stubs narrow $post_type to 'page'|'post'; any post type is valid.)
 				set_post_type( $id, self::NEW_SLIDES_TYPE );
 			}
 		}
@@ -693,6 +694,7 @@ class Buddy_Classic_Migration {
 				continue;
 			}
 			if ( ! $this->dry_run ) {
+				// @phpstan-ignore argument.type (the WordPress stubs narrow $post_type to 'page'|'post'; any post type is valid.)
 				set_post_type( $id, self::OLD_SLIDES_TYPE );
 			}
 			++$reverted;
@@ -830,7 +832,7 @@ class Buddy_Classic_Migration {
 	/**
 	 * The sidebar layout saved by the most relevant legacy theme.
 	 *
-	 * @return array<string, string[]>
+	 * @return array<string, mixed> Stored data, not validated: callers check each value.
 	 */
 	protected function legacy_sidebars() {
 		foreach ( $this->legacy_theme_slugs() as $slug ) {
