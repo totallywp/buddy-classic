@@ -1,0 +1,45 @@
+# Files and folders that must not ship in the release zip.
+# The release zip is the repo minus everything listed here (see AGENTS.md).
+
+# Version control and CI
+.git
+.github
+.gitignore
+.gitattributes
+.distignore
+
+# Editor and OS files
+.editorconfig
+.idea
+.vscode
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Agent and contributor docs
+.claude
+AGENTS.md
+CLAUDE.md
+README.md
+
+# Development tools and their config, caches and output
+composer.json
+composer.lock
+vendor
+node_modules
+package.json
+package-lock.json
+phpcs.xml
+phpcs.xml.dist
+.phpcs-cache
+phpstan.neon
+phpstan.neon.dist
+phpstan-baseline.neon
+.phpstan-cache
+phpunit.xml
+phpunit.xml.dist
+.phpunit.result.cache
+tests
+build
+*.log
