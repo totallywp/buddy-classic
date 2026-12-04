@@ -666,11 +666,14 @@ jq(document).ready( function() {
 			document.oldDocumentWrite = document.write;
 			document.write = function () {};
 
+			// The Like/Unlike link carries BuddyPress's mark/unmark nonce.
+			var fav_nonce = ( target.attr('href') || '' ).match( /[?&]_wpnonce=([^&#]+)/ );
+
 			jq.post( ajaxurl, {
 				action: 'activity_mark_' + type,
-				dataType: 'json',
 				'cookie': encodeURIComponent(document.cookie),
-				'id': parent_id
+				'id': parent_id,
+				'nonce': fav_nonce ? fav_nonce[1] : ''
 			},
 			function(response) {
 
@@ -680,9 +683,9 @@ jq(document).ready( function() {
 						num_likes_text = '',
 						bp_default_like_count = 0,
 						remove_comment_ul = false,
-						responseJSON = response.indexOf('{') != -1
-												 ? jQuery.parseJSON( response )
-												 : false;
+						responseJSON = ( response && typeof response === 'object' )
+												 ? response
+												 : ( typeof response === 'string' && response.indexOf('{') != -1 ? jQuery.parseJSON( response ) : false );
 
 				// console.log( response );
 

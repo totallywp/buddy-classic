@@ -336,80 +336,71 @@ class Buddy_Classic_Wall extends BP_Component {
 	}
 
 	/**
+	 * Activity types from the activity filter in the BuddyPress AJAX query string.
+	 *
+	 * The query string comes from the visitor's filter cookie and POST data, so
+	 * every type is reduced to a sanitize_key() value and only ever used as a
+	 * prepared-statement argument.
+	 *
+	 * @return string[]|false The types, or false when no filter is set.
+	 */
+	public function get_filter_types() {
+		global $buddy_classic_ajax_qs;
+
+		$ajax_qs = ! empty( $buddy_classic_ajax_qs ) ? wp_parse_args( $buddy_classic_ajax_qs ) : false;
+
+		if ( ! is_array( $ajax_qs ) || ! isset( $ajax_qs['action'] ) || ! is_string( $ajax_qs['action'] ) ) {
+			return false;
+		}
+
+		$types = array_filter( array_map( 'sanitize_key', explode( ',', $ajax_qs['action'] ) ) );
+
+		return empty( $types ) ? false : array_values( array_unique( $types ) );
+	}
+
+	/**
 	 * GET WALL ACTIVITES
+	 *
+	 * @param int $page     Page number.
+	 * @param int $per_page Items per page (used for the offset; 40 rows are fetched).
+	 * @return string|null Comma-separated activity ids, or null when there are none.
 	 */
 	function get_wall_activities( $page = 0, $per_page = 20 ) {
-		global $bp, $wpdb, $buddy_classic_ajax_qs;
+		global $bp, $wpdb;
 
+		$page     = (int) $page;
+		$per_page = (int) $per_page;
 		$min      = ( $page > 0 ) ? ( $page - 1 ) * $per_page : 0;
-		$max      = ( $page + 1 ) * $per_page;
-		$per_page = bp_get_activity_per_page();
-		buddy_classic_log( " per page $per_page" );
 
-		if ( isset( $bp->loggedin_user ) && isset( $bp->loggedin_user->id ) && $bp->displayed_user->id == $bp->loggedin_user->id ) {
-			$myprofile = true;
-		} else {
-			$myprofile = false;
-		}
 		$wpdb->show_errors = BUDDY_CLASSIC_DEBUG;
-		$user_id           = $bp->displayed_user->id;
+		$user_id           = (int) $bp->displayed_user->id;
 
 		buddy_classic_log( "Looking at $user_id" );
-		$user_filter = $bp->displayed_user->domain;
+		$user_filter = (string) $bp->displayed_user->domain;
 
-		// buddy_classic_log($friend_id_list);
-		$table  = bp_core_get_table_prefix() . 'bp_activity';
-		$table2 = bp_core_get_table_prefix() . 'bp_activity_meta';
+		$table = bp_core_get_table_prefix() . 'bp_activity';
+		$types = $this->get_filter_types();
 
-		// Default WHERE
-		$where = "WHERE ( $table.user_id = $user_id AND $table.type!='activity_comment' AND $table.type!='friends' )";
-
-		// Add @mentions
-		$mentions_modifier = "OR ( $table.content LIKE '%$user_filter%' AND $table.type!='activity_comment' ) ";
-
-		// If we have a filter enabled, let's handle that
-		$ajax_qs = ! empty( $buddy_classic_ajax_qs )
-						? wp_parse_args( $buddy_classic_ajax_qs )
-						: false;
-
-		if ( is_array( $ajax_qs ) && isset( $ajax_qs['action'] ) ) {
-			// Clear the @mentions modifier
-			$mentions_modifier = '';
-
-			$filter_qs = $ajax_qs['action'];
-
-			// Check for commas and adjust
-			if ( strpos( $filter_qs, ',' ) ) {
-				$filters = explode( ',', $filter_qs );
-			} else {
-				$filters = (array) $filter_qs;
-			}
-
-			// Clean each filter
-			$filters_clean = array();
-
-			foreach ( $filters as $filter ) {
-				$filters_clean[] = $wpdb->escape( $filter );
-			}
-
-			$filter_sql = "AND ( $table.type='" . implode( "' OR $table.type='", $filters_clean ) . "' )";
-
-			$where = "WHERE ( $table.user_id = $user_id $filter_sql )";
+		if ( $types ) {
+			// A filter is set: only the displayed user's items of those types.
+			$activities = $wpdb->get_col(
+				$wpdb->prepare(
+					'SELECT DISTINCT id FROM %i WHERE user_id = %d AND type IN (' . implode( ', ', array_fill( 0, count( $types ), '%s' ) ) . ') ORDER BY date_recorded DESC LIMIT %d, 40',
+					array_merge( array( $table, $user_id ), $types, array( $min ) )
+				)
+			);
+		} else {
+			// The displayed user's own items, plus items that mention them (link to their profile).
+			$activities = $wpdb->get_col(
+				$wpdb->prepare(
+					"SELECT DISTINCT id FROM %i WHERE ( user_id = %d AND type != 'activity_comment' AND type != 'friends' ) OR ( content LIKE %s AND type != 'activity_comment' ) ORDER BY date_recorded DESC LIMIT %d, 40",
+					$table,
+					$user_id,
+					'%' . $wpdb->esc_like( $user_filter ) . '%',
+					$min
+				)
+			);
 		}
-
-		// var_dump( $where, $ajax_qs );
-		// var_dump( $mentions_modifier );
-
-		$qry = "SELECT DISTINCT $table.id FROM $table LEFT JOIN $table2 ON $table.id=$table2.activity_id
-		$where
-		$mentions_modifier
-		ORDER BY date_recorded DESC LIMIT $min, 40";
-
-		// echo $qry;
-
-		$activities = $wpdb->get_results( $qry, ARRAY_A );
-		// var_dump($wpdb->print_error());
-		buddy_classic_log( $qry );
 
 		buddy_classic_log( $activities );
 
@@ -417,124 +408,58 @@ class Buddy_Classic_Wall extends BP_Component {
 			return null;
 		}
 
-		$tmp = array();
-
-		foreach ( $activities as $a ) {
-			$tmp[] = $a['id'];
-
-		}
-
-		$activity_list = implode( ',', $tmp );
-		return $activity_list;
+		return implode( ',', array_map( 'intval', $activities ) );
 	}
 
 
 	/**
 	 * GET FEED ACTIVITES
+	 *
+	 * @param int $page     Page number.
+	 * @param int $per_page Items per page (used for the offset; 40 rows are fetched).
+	 * @return string|null Comma-separated activity ids, or null when there are none.
 	 */
 	function get_feed_activities( $page = 0, $per_page = 20 ) {
-		global $bp, $wpdb, $buddy_classic_ajax_qs;
+		global $bp, $wpdb;
 
+		$page     = (int) $page;
+		$per_page = (int) $per_page;
 		$min      = ( $page > 0 ) ? ( $page - 1 ) * $per_page : 0;
-		$max      = ( $page + 1 ) * $per_page;
-		$per_page = bp_get_activity_per_page();
-
-		buddy_classic_log( "per page: $per_page" );
-
-		if ( isset( $bp->loggedin_user ) && isset( $bp->loggedin_user->id )
-				&& $bp->displayed_user->id == $bp->loggedin_user->id ) {
-			$myprofile = true;
-		} else {
-			$myprofile = false;
-		}
 
 		$wpdb->show_errors = BUDDY_CLASSIC_DEBUG;
 
-		$user_id = $bp->displayed_user->id;
-
-		$user_name = $bp->displayed_user->userdata->user_login;
-
-		$filter = $bp->displayed_user->domain;
+		$user_id = (int) $bp->displayed_user->id;
 
 		buddy_classic_log( "Looking at $user_id" );
 
-		// Get friend's user IDs
-		$user_ids = friends_get_friend_user_ids( $user_id, false, false );
+		// Get friend's user IDs.
+		$user_ids = array_filter( array_map( 'intval', (array) friends_get_friend_user_ids( $user_id, false, false ) ) );
 
-		// Add logged in user to news feed results
-		// $user_ids[] = $user_id;
-
-		$user_list = implode( ',', $user_ids );
-
-		buddy_classic_log( $friend_id_list );
-		$table  = bp_core_get_table_prefix() . 'bp_activity';
-		$table2 = bp_core_get_table_prefix() . 'bp_activity_meta';
-
-		// Default WHERE
-		$where = "WHERE ( $table.user_id IN ($user_list) AND $table.type != 'activity_comment' )";
-
-		// Add when user joined a group
-		$group_modifier = "OR ( $table.user_id = $user_id AND $table.component = 'groups' ) ";
-
-		// If we have a filter enabled, let's handle that
-		$ajax_qs = ! empty( $buddy_classic_ajax_qs )
-						? wp_parse_args( $buddy_classic_ajax_qs )
-						: false;
-
-		if ( is_array( $ajax_qs ) && isset( $ajax_qs['action'] ) ) {
-			// Clear group modifier
-			$group_modifier = '';
-
-			$filter_qs = $ajax_qs['action'];
-
-			// Check for commas and adjust
-			if ( strpos( $filter_qs, ',' ) ) {
-				$filters = explode( ',', $filter_qs );
-			} else {
-				$filters = (array) $filter_qs;
-			}
-
-			// Clean each filter
-			$filters_clean = array();
-
-			foreach ( $filters as $filter ) {
-				$filters_clean[] = $wpdb->escape( $filter );
-			}
-
-			$filter_sql = "AND ( $table.type='" . implode( "' OR $table.type='", $filters_clean ) . "' )";
-
-			$where = "WHERE ( $table.user_id IN ($user_list) $filter_sql )";
+		// Without friends there is nothing in the feed (the old query failed on "IN ()" here).
+		if ( empty( $user_ids ) ) {
+			return null;
 		}
 
-		// var_dump( $where, $ajax_qs );
-		// var_dump( $group_modifier );
+		$table = bp_core_get_table_prefix() . 'bp_activity';
+		$types = $this->get_filter_types();
 
-		$qry = "SELECT DISTINCT $table.id FROM $table LEFT JOIN $table2 ON $table.id = $table2.activity_id
-		$where
-		$group_modifier
-		ORDER BY date_recorded DESC LIMIT $min, 40";
-
-		$qry_res = $wpdb->get_results( $qry, ARRAY_A );
-
-		// echo $qry;
-
-		buddy_classic_log( $qry );
-
-		// $qry2 = "SELECT DISTINCT $table.id FROM $table LEFT JOIN $table2 ON $table.id=$table2.activity_id
-		// WHERE ( $table.user_id = $user_id AND $table.type!='activity_comment' AND $table.type!='friends' )
-		// $friends_modifier
-		// $group_modifier
-		// $friendships
-		// $mentions_modifier
-		// ORDER BY date_recorded DESC LIMIT $min, 40";
-
-		// $qry2_res = $wpdb->get_results( $qry, ARRAY_A );
-
-		// buddy_classic_log( $qry2 );
-
-		// $activities = array_merge( $qry_res, $qry2_res );
-
-		$activities = $qry_res;
+		if ( $types ) {
+			// A filter is set: only the friends' items of those types.
+			$activities = $wpdb->get_col(
+				$wpdb->prepare(
+					'SELECT DISTINCT id FROM %i WHERE user_id IN (' . implode( ', ', array_fill( 0, count( $user_ids ), '%d' ) ) . ') AND type IN (' . implode( ', ', array_fill( 0, count( $types ), '%s' ) ) . ') ORDER BY date_recorded DESC LIMIT %d, 40',
+					array_merge( array( $table ), $user_ids, $types, array( $min ) )
+				)
+			);
+		} else {
+			// The friends' items, plus the groups the displayed user joined.
+			$activities = $wpdb->get_col(
+				$wpdb->prepare(
+					'SELECT DISTINCT id FROM %i WHERE ( user_id IN (' . implode( ', ', array_fill( 0, count( $user_ids ), '%d' ) ) . ") AND type != 'activity_comment' ) OR ( user_id = %d AND component = 'groups' ) ORDER BY date_recorded DESC LIMIT %d, 40",
+					array_merge( array( $table ), $user_ids, array( $user_id, $min ) )
+				)
+			);
+		}
 
 		buddy_classic_log( $activities );
 
@@ -542,15 +467,7 @@ class Buddy_Classic_Wall extends BP_Component {
 			return null;
 		}
 
-		$tmp = array();
-
-		foreach ( $activities as $a ) {
-			$tmp[] = $a['id'];
-		}
-
-		$activity_list = implode( ',', $tmp );
-
-		return $activity_list;
+		return implode( ',', array_map( 'intval', $activities ) );
 	}
 
 	/**
@@ -610,7 +527,7 @@ function buddy_classic_format_mention_notification( $notification, $at_mention_l
 	if ( is_array( $notification ) ) {
 		$notification['link'] = $activity_link;
 	} else {
-		$notification = '<a href="' . $activity_link . '" title="' . $at_mention_title . '">' . $text . '</a>';
+		$notification = '<a href="' . esc_url( $activity_link ) . '" title="' . esc_attr( $at_mention_title ) . '">' . esc_html( $text ) . '</a>';
 	}
 
 	return $notification;
@@ -635,7 +552,8 @@ if ( BUDDY_CLASSIC_WALL_ENABLED ) {
 function buddy_classic_wall_add_like_action() {
 	global $buddy_classic_wall;
 
-	if ( isset( $_POST['action'] ) && $_POST['action'] == 'new_activity_comment' ) {
+	// Likes are shown on the parent item, not on a comment that is being posted.
+	if ( doing_action( 'wp_ajax_new_activity_comment' ) ) {
 		return false;
 	}
 
@@ -661,9 +579,7 @@ function buddy_classic_wall_add_like_action() {
 	$verb     = ( $count > 1 ) ? __( 'like', 'buddy-classic' ) : __( 'likes', 'buddy-classic' );
 	$this_txt = __( 'this', 'buddy-classic' );
 
-	$like_html = sprintf( '<li class="activity-like-count">%d %s %s %s.</li>', $count, $subject, $verb, $this_txt );
-
-	echo $like_html;
+	printf( '<li class="activity-like-count">%d %s %s %s.</li>', (int) $count, esc_html( $subject ), esc_html( $verb ), esc_html( $this_txt ) );
 }
 
 /**
@@ -672,7 +588,7 @@ function buddy_classic_wall_add_like_action() {
  * @since BuddyBoss 2.0
  */
 function buddy_classic_wall_add_likes_comments() {
-	echo buddy_classic_get_wall_add_likes_comments( bp_get_activity_id() );
+	echo wp_kses_post( (string) buddy_classic_get_wall_add_likes_comments( bp_get_activity_id() ) );
 }
 function buddy_classic_get_wall_add_likes_comments( $actid ) {
 	global $bp;
@@ -680,7 +596,7 @@ function buddy_classic_get_wall_add_likes_comments( $actid ) {
 
 	// Only get likes for parent comment items, this can be done else where
 	// but let's take care if it at the source of the action
-	if ( isset( $_POST['action'] ) && $_POST['action'] == 'new_activity_comment' ) {
+	if ( doing_action( 'wp_ajax_new_activity_comment' ) ) {
 		return;
 	}
 
@@ -723,16 +639,14 @@ function buddy_classic_get_wall_add_likes_comments( $actid ) {
 			}
 			// If count is > 1, you and $count-1 other people like this
 			else {
-				$others  = $count - 1;
-				$subject = ( $others == 1 )
-								? __( sprintf( 'You and %d other person', number_format_i18n( $others ) ), 'buddy-classic' )
-								: __( sprintf( 'You and %d other people', number_format_i18n( $others ) ), 'buddy-classic' );
+				$others = $count - 1;
+				/* translators: %s: number of other people who like the item. */
+				$subject = sprintf( _n( 'You and %s other person', 'You and %s other people', $others, 'buddy-classic' ), number_format_i18n( $others ) );
 			}
 		}
 	}
 
-	$like_html = "<li class=\"activity-like-count\">$count_txt" .
-							"$subject $verb " . __( 'this', 'buddy-classic' ) . '.</li>';
+	$like_html = '<li class="activity-like-count">' . esc_html( $count_txt . $subject . ' ' . $verb . ' ' . __( 'this', 'buddy-classic' ) ) . '.</li>';
 
 	$wrap_in_ul = false;
 
@@ -782,18 +696,11 @@ function buddy_classic_wall_read_filter( $action ) {
 
 	$bbwall_action = bp_activity_get_meta( $act_id, 'buddy_classic_wall_action' );
 
-	// file_put_contents( ABSPATH . 'lglg.txt', print_r( $bbwall_action, true )."\n", FILE_APPEND );
-	// file_put_contents( ABSPATH . 'lglg.txt', print_r( $curr_id, true )."\n", FILE_APPEND );
-	// file_put_contents( ABSPATH . 'lglg.txt', print_r( $act_id, true )."\n\n", FILE_APPEND );
-
 	if ( $bbwall_action ) {
-		$with_meta = $bbwall_action . ' <a class="activity-time-since"><span class="time-since">' . bp_core_time_since( bp_get_activity_date_recorded() ) . '</span></a>';
-
-		if ( $with_meta ) {
-			return $with_meta;
-		}
-
-		return $bbwall_action;
+		// The stored action is HTML built when the item was saved (also by BuddyBoss
+		// 3.x, whose values the migration copied). BuddyPress's own kses filter on
+		// this hook runs before this one, so filter it here.
+		return wp_kses_post( $bbwall_action ) . ' <a class="activity-time-since"><span class="time-since">' . esc_html( bp_core_time_since( bp_get_activity_date_recorded() ) ) . '</span></a>';
 	}
 
 	return $action;
@@ -846,17 +753,16 @@ function buddy_classic_wall_input_filter( &$activity ) {
 			if ( $len == 1 ) {
 				$user_id  =
 				$tgt      = bp_core_get_core_userdata( (int) $uids[0] );
-				$user_url = '<a href="' . $user->domain . '">' . $user->fullname . '</a>';
-				$tgt_url  = '<a href="' . bp_core_get_userlink( $uids[0], false, true ) . '">@' . $tgt->user_login . '</a>';
+				$user_url = '<a href="' . esc_url( $user->domain ) . '">' . esc_html( $user->fullname ) . '</a>';
+				$tgt_url  = '<a href="' . esc_url( bp_core_get_userlink( $uids[0], false, true ) ) . '">@' . esc_html( $tgt->user_login ) . '</a>';
 
-				$mentions_action = ' ' . __( 'mentioned', 'buddy-classic' ) . ' ' . $tgt_url;
+				$mentions_action = ' ' . esc_html__( 'mentioned', 'buddy-classic' ) . ' ' . $tgt_url;
 			}
 
 			// It's mentioning multiple people
 			elseif ( $len > 1 ) {
-				$user_url        = '<a href="' . $user->domain . '">' . $user->fullname . '</a>';
-				$un              = '@' . join( ',@', $usernames );
-				$mentions_action = $user_url . ' ' . __( 'mentioned', 'buddy-classic' ) . ' ' . $len . ' ' . __( 'people', 'buddy-classic' );
+				$user_url        = '<a href="' . esc_url( $user->domain ) . '">' . esc_html( $user->fullname ) . '</a>';
+				$mentions_action = $user_url . ' ' . esc_html__( 'mentioned', 'buddy-classic' ) . ' ' . (int) $len . ' ' . esc_html__( 'people', 'buddy-classic' );
 			}
 
 			// If it's a forum post let's define some forum topic text
@@ -866,7 +772,7 @@ function buddy_classic_wall_input_filter( &$activity ) {
 
 			// If it's a plublic message let's define that text as well
 			elseif ( $len > 0 ) {
-				$new_action = $user_url . ' ' . $mentions_action . ' ' . __( 'in a public message', 'buddy-classic' );
+				$new_action = $user_url . ' ' . $mentions_action . ' ' . esc_html__( 'in a public message', 'buddy-classic' );
 			}
 
 			// Otherwise it's a normal status update
@@ -877,13 +783,16 @@ function buddy_classic_wall_input_filter( &$activity ) {
 	}
 
 	// It's a normal wall post because the displayed ID doesn't match the logged in ID
-	// And we're on activity page
-	elseif ( $bp->current_action == 'just-me' && $user->id != $tgt->id ) {
-		$user_url = '<a href="' . $user->domain . '">' . $user->fullname . '</a>';
-		$tgt_url  = '<a href="' . $tgt->domain . '">' . $tgt->fullname . '\'s</a>';
+	// And we're on activity page. As in the post form, only friends (and site
+	// admins) write on a Wall; anyone else's post stays a plain @mention.
+	elseif ( $bp->current_action == 'just-me' && $user->id != $tgt->id
+			&& ( buddy_classic_is_my_friend( $tgt->id ) || is_super_admin() || buddy_classic_is_admin() ) ) {
+		$user_url = '<a href="' . esc_url( $user->domain ) . '">' . esc_html( $user->fullname ) . '</a>';
+		$tgt_url  = '<a href="' . esc_url( $tgt->domain ) . '">' . esc_html( $tgt->fullname ) . '\'s</a>';
 
 		// if a user is on his own page it is an update
-		$new_action = sprintf( __( '%1$s wrote on %2$s Wall', 'buddy-classic' ), $user_url, $tgt_url );
+		/* translators: 1: link to the poster's profile, 2: link to the profile owner's profile (with "'s"). */
+		$new_action = sprintf( esc_html__( '%1$s wrote on %2$s Wall', 'buddy-classic' ), $user_url, $tgt_url );
 	}
 
 	if ( $new_action ) {
@@ -942,58 +851,108 @@ function buddy_classic_is_my_friend( $id = null ) {
 
 // AJAX update posting
 // Credt: POST IN WIRE by Brajesh Singh
+// Follows BuddyPress's bp_legacy_theme_post_update(); the difference is that a
+// post on another member's profile mentions that member, so it shows on their Wall.
 function buddy_classic_wall_post_update() {
-	global $bp;
+	if ( ! bp_is_post_request() ) {
+		return;
+	}
 
 	// Check the nonce
 	check_admin_referer( 'post_update', '_wpnonce_post_update' );
 
 	if ( ! is_user_logged_in() ) {
-		echo '-1';
-		return false;
+		exit( '-1' );
 	}
 
-	if ( empty( $_POST['content'] ) ) {
-		echo '-1<div id="message" class="error"><p>' . __( 'Please enter some content to post.', 'buddy-classic' ) . '</p></div>';
-		return false;
+	if ( empty( $_POST['content'] ) || ! is_string( $_POST['content'] ) ) {
+		exit( '-1<div id="message" class="error"><p>' . esc_html__( 'Please enter some content to post.', 'buddy-classic' ) . '</p></div>' );
 	}
 
+	// Passed on as BuddyPress's own handler does: BuddyPress filters activity
+	// content with kses before saving it and strips the slashes on output.
+	$content     = $_POST['content']; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Sanitised by BuddyPress (bp_activity_filter_kses), like bp_legacy_theme_post_update().
+	$object      = isset( $_POST['object'] ) ? sanitize_key( wp_unslash( $_POST['object'] ) ) : '';
+	$item_id     = isset( $_POST['item_id'] ) ? absint( $_POST['item_id'] ) : 0;
 	$activity_id = false;
 
-	if ( empty( $_POST['object'] ) && function_exists( 'bp_activity_post_update' ) ) {
+	if ( '' === $object && function_exists( 'bp_activity_post_update' ) ) {
 		if ( ! bp_is_my_profile() && bp_is_user() ) {
-			$content = '@' . bp_get_displayed_user_username() . ' ' . $_POST['content'];
-		} else {
-			$content = $_POST['content'];
+			$content = '@' . bp_get_displayed_user_username() . ' ' . $content;
 		}
 
-		$activity_id = bp_activity_post_update( array( 'content' => $content ) );
-	} elseif ( $_POST['object'] == 'groups' ) {
-		if ( ! empty( $_POST['item_id'] ) && function_exists( 'groups_post_update' ) ) {
+		$activity_id = bp_activity_post_update(
+			array(
+				'content'    => $content,
+				'error_type' => 'wp_error',
+			)
+		);
+	} elseif ( 'groups' === $object ) {
+		// groups_post_update() checks that the user is a member of the group.
+		if ( $item_id && function_exists( 'groups_post_update' ) ) {
 			$activity_id = groups_post_update(
 				array(
-					'content'  => $_POST['content'],
-					'group_id' => $_POST['item_id'],
+					'content'    => $content,
+					'group_id'   => $item_id,
+					'error_type' => 'wp_error',
 				)
 			);
 		}
 	} else {
-		$activity_id = apply_filters( 'bp_activity_custom_update', $_POST['object'], $_POST['item_id'], $_POST['content'] ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- BuddyPress hook for custom activity objects.
+		/** This filter is documented in bp-activity/actions/post.php (BuddyPress). */
+		$activity_id = apply_filters( 'bp_activity_custom_update', false, $object, $item_id, $content ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- BuddyPress hook for custom activity objects.
+	}
+
+	if ( is_wp_error( $activity_id ) ) {
+		exit( '-1<div id="message" class="error"><p>' . esc_html( $activity_id->get_error_message() ) . '</p></div>' );
 	}
 
 	if ( ! $activity_id ) {
-		echo '-1<div id="message" class="error"><p>' . __( 'There was a problem posting your update, please try again.', 'buddy-classic' ) . '</p></div>';
-		return false;
+		exit( '-1<div id="message" class="error"><p>' . esc_html__( 'There was a problem posting your update, please try again.', 'buddy-classic' ) . '</p></div>' );
 	}
 
-	if ( bp_has_activities( 'include=' . $activity_id ) ) : ?>
-		<?php while ( bp_activities() ) :
-			bp_the_activity(); ?>
-			<?php bp_get_template_part( 'activity/entry' ) ?>
-	<?php endwhile; ?>
-	<?php endif;
+	if ( bp_has_activities( 'include=' . (int) $activity_id ) ) {
+		while ( bp_activities() ) {
+			bp_the_activity();
+			bp_get_template_part( 'activity/entry' );
+		}
+	}
+
+	exit;
 }
 
+/**
+ * Checks a like/unlike request and returns the activity id.
+ *
+ * Same checks as BuddyPress's own handlers: a POST from a logged-in user, a
+ * valid mark/unmark nonce (the one in the Like link), and an item the user
+ * may see. Ends the request with "-1" otherwise.
+ *
+ * @since 0.9.0
+ *
+ * @return int Activity id.
+ */
+function buddy_classic_verify_favorite_request() {
+	if ( ! bp_is_post_request() || ! is_user_logged_in() ) {
+		exit( '-1' );
+	}
+
+	$nonce = isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
+
+	// Either the 'mark' or 'unmark' nonce is accepted, as in BuddyPress.
+	if ( ! wp_verify_nonce( $nonce, 'mark_favorite' ) && ! wp_verify_nonce( $nonce, 'unmark_favorite' ) ) {
+		exit( '-1' );
+	}
+
+	$activity_id = isset( $_POST['id'] ) ? absint( $_POST['id'] ) : 0;
+	$activity    = new BP_Activity_Activity( $activity_id );
+
+	if ( empty( $activity->id ) || ! bp_activity_user_can_read( $activity, bp_loggedin_user_id() ) ) {
+		exit( '-1' );
+	}
+
+	return (int) $activity->id;
+}
 
 /**
  * Mark an activity as a favourite via a POST request.
@@ -1002,23 +961,18 @@ function buddy_classic_wall_post_update() {
  * @since BuddyBoss 3.0
  */
 function buddy_classic_mark_activity_favorite() {
-	// Bail if not a POST action
-	if ( 'POST' !== strtoupper( $_SERVER['REQUEST_METHOD'] ) ) {
-		return;
-	}
+	$activity_id = buddy_classic_verify_favorite_request();
 
-	if ( bp_activity_add_user_favorite( $_POST['id'] ) ) {
+	if ( bp_activity_add_user_favorite( $activity_id ) ) {
 		$resp['but_text'] = __( 'Unlike', 'buddy-classic' );
 	} else {
 		$resp['but_text'] = __( 'Like', 'buddy-classic' );
 	}
 
-	$resp['num_likes']  = buddy_classic_get_wall_add_likes_comments( (int) $_POST['id'] );
-	$resp['like_count'] = (int) bp_activity_get_meta( (int) $_POST['id'], 'favorite_count' );
+	$resp['num_likes']  = buddy_classic_get_wall_add_likes_comments( $activity_id );
+	$resp['like_count'] = (int) bp_activity_get_meta( $activity_id, 'favorite_count' );
 
-	echo json_encode( $resp );
-
-	exit;
+	wp_send_json( $resp );
 }
 
 
@@ -1029,23 +983,18 @@ function buddy_classic_mark_activity_favorite() {
  * @since BuddyBoss 3.0
  */
 function buddy_classic_unmark_activity_favorite() {
-	// Bail if not a POST action
-	if ( 'POST' !== strtoupper( $_SERVER['REQUEST_METHOD'] ) ) {
-		return;
-	}
+	$activity_id = buddy_classic_verify_favorite_request();
 
-	if ( bp_activity_remove_user_favorite( $_POST['id'] ) ) {
+	if ( bp_activity_remove_user_favorite( $activity_id ) ) {
 		$resp['but_text'] = __( 'Like', 'buddy-classic' );
 	} else {
 		$resp['but_text'] = __( 'Unlike', 'buddy-classic' );
 	}
 
-	$resp['num_likes']  = buddy_classic_get_wall_add_likes_comments( (int) $_POST['id'] );
-	$resp['like_count'] = (int) bp_activity_get_meta( (int) $_POST['id'], 'favorite_count' );
+	$resp['num_likes']  = buddy_classic_get_wall_add_likes_comments( $activity_id );
+	$resp['like_count'] = (int) bp_activity_get_meta( $activity_id, 'favorite_count' );
 
-	echo json_encode( $resp );
-
-	exit;
+	wp_send_json( $resp );
 }
 
 function buddy_classic_remove_original_update_functions() {
@@ -1064,4 +1013,3 @@ function buddy_classic_remove_original_update_functions() {
 	}
 }
 add_action( 'after_setup_theme', 'buddy_classic_remove_original_update_functions', 9999 );
-
