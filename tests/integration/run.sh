@@ -1,0 +1,19 @@
+#!/bin/sh
+# Integration tests for the BuddyBoss 3.x migration and the back-compat layer.
+#
+# Runs against a real WordPress site through WP-CLI (no Docker, no test database):
+# Buddy Classic must be the active theme and BuddyPress (activity component) active.
+# The tests seed their own data and restore everything they touch.
+#
+# Usage: tests/integration/run.sh            (uses `wp` from PATH)
+#        WP_CLI_BIN=/path/to/wp tests/integration/run.sh
+#        composer test                        (same, honours WP_CLI_BIN)
+set -e
+DIR=$(cd "$(dirname "$0")" && pwd)
+WP=${WP_CLI_BIN:-wp}
+
+echo "== Migration"
+"$WP" eval-file "$DIR/test-migration.php"
+
+echo "== Back-compat (deprecated.php)"
+"$WP" --require="$DIR/child-theme-stub.php" eval-file "$DIR/test-deprecated.php"

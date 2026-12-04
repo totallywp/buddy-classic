@@ -34,13 +34,15 @@
             "@lint",
             "@phpcs",
             "@phpstan"
-        ]
+        ],
+        "test": "sh tests/integration/run.sh"
     },
     "scripts-descriptions": {
         "lint": "Run php -l over every PHP file in the theme.",
         "phpcs": "Check the code against phpcs.xml.dist (WordPress Coding Standards, PHPCompatibilityWP).",
         "phpcbf": "Fix what PHPCS can fix automatically, except loose comparisons and embedded-PHP layout (those fixes change behaviour or rendered HTML).",
         "phpstan": "Run PHPStan static analysis (phpstan.neon.dist + phpstan-baseline.neon).",
-        "check": "Run lint, phpcs and phpstan."
+        "check": "Run lint, phpcs and phpstan.",
+        "test": "Run the WP-CLI integration tests (migration, back-compat) against the local site. Set WP_CLI_BIN to your wp binary if it is not `wp`."
     }
 }
