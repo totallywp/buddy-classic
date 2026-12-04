@@ -259,8 +259,11 @@ function buddy_classic_scripts_styles() {
 		if ( ! is_admin() ) {
 			// Mobile
 			wp_enqueue_style( 'buddy_classic_wp_adminbar_mobile', get_template_directory_uri() . '/css/adminbar-mobile.css', false, BUDDY_CLASSIC_VERSION, 'all' );
-			// Fixed or Floating (defaults to Fixed)
-			wp_enqueue_style( 'buddy_classic_wp_adminbar_desktop_' . esc_attr( get_theme_mod( 'buddy_classic_adminbar_layout', 'fixed' ) ), get_template_directory_uri() . '/css/adminbar-desktop-' . esc_attr( get_theme_mod( 'buddy_classic_adminbar_layout', 'fixed' ) ) . '.css', false, BUDDY_CLASSIC_VERSION, 'all' );
+			// Fixed or Floating (defaults to Fixed). The value may have been copied
+			// from an old theme by the migration, so only the two known layouts.
+			$adminbar_layout = buddy_classic_sanitize_adminbar_dropdown( get_theme_mod( 'buddy_classic_adminbar_layout', 'fixed' ) );
+			$adminbar_layout = '' === $adminbar_layout ? 'fixed' : $adminbar_layout;
+			wp_enqueue_style( 'buddy_classic_wp_adminbar_desktop_' . $adminbar_layout, get_template_directory_uri() . '/css/adminbar-desktop-' . $adminbar_layout . '.css', false, BUDDY_CLASSIC_VERSION, 'all' );
 		}
 }
 add_action( 'wp_enqueue_scripts', 'buddy_classic_scripts_styles' );
@@ -316,7 +319,7 @@ function buddy_classic_print_html5_js() {
 	?>
 <!-- Loads HTML5 JavaScript file to add support for HTML5 elements in older IE versions. -->
 <!--[if lt IE 9]>
-<script src="https://html5shim.googlecode.com/svn/trunk/html5.js"> </script>
+<script src="<?php echo esc_url( get_template_directory_uri() . '/js/html5.js' ); ?>"> </script>
 <![endif]-->
 
 	<?php
@@ -333,7 +336,7 @@ function buddy_classic_print_respond_js() {
 
 	?>
 <!--[if lt IE 9]>
-<script src="<?php echo get_template_directory_uri(); ?>/js/respond.min.js"></script>
+<script src="<?php echo esc_url( get_template_directory_uri() . '/js/respond.min.js' ); ?>"></script>
 <![endif]-->
 
 	<?php
@@ -772,7 +775,7 @@ if ( ! function_exists( 'buddy_classic_content_nav' ) ) :
 
 		if ( $wp_query->max_num_pages > 1 ) : ?>
 		<nav id="<?php echo esc_attr( $nav_id ); ?>" class="navigation" role="navigation">
-			<h3 class="assistive-text"><?php _e( 'Post navigation', 'buddy-classic' ); ?></h3>
+			<h3 class="assistive-text"><?php esc_html_e( 'Post navigation', 'buddy-classic' ); ?></h3>
 			<div class="nav-previous alignleft"><?php next_posts_link( __( '<span class="meta-nav">&larr;</span> Older posts', 'buddy-classic' ) ); ?></div>
 			<div class="nav-next alignright"><?php previous_posts_link( __( 'Newer posts <span class="meta-nav">&rarr;</span>', 'buddy-classic' ) ); ?></div>
 		</nav><!-- #<?php echo esc_attr( $nav_id ); ?> .navigation -->
@@ -799,7 +802,7 @@ if ( ! function_exists( 'buddy_classic_comment' ) ) :
 				// Display trackbacks differently than normal comments.
 				?>
 	<li <?php comment_class(); ?> id="comment-<?php comment_ID(); ?>">
-		<p><?php _e( 'Pingback:', 'buddy-classic' ); ?> <?php comment_author_link(); ?> <?php edit_comment_link( __( '(Edit)', 'buddy-classic' ), '<span class="edit-link">', '</span>' ); ?></p>
+		<p><?php esc_html_e( 'Pingback:', 'buddy-classic' ); ?> <?php comment_author_link(); ?> <?php edit_comment_link( __( '(Edit)', 'buddy-classic' ), '<span class="edit-link">', '</span>' ); ?></p>
 				<?php
 				break;
 			default:
@@ -813,22 +816,22 @@ if ( ! function_exists( 'buddy_classic_comment' ) ) :
 					echo get_avatar( $comment, 44 );
 					printf(
 						'<cite class="fn">%1$s %2$s</cite>',
-						get_comment_author_link(),
+						wp_kses_post( get_comment_author_link() ),
 						// If current post author is also comment author, make it known visually.
-						( $comment->user_id === $post->post_author ) ? '<span> ' . __( 'Post author', 'buddy-classic' ) . '</span>' : ''
+						( $comment->user_id === $post->post_author ) ? '<span> ' . esc_html__( 'Post author', 'buddy-classic' ) . '</span>' : ''
 					);
 					printf(
 						'<a href="%1$s"><time pubdate datetime="%2$s">%3$s</time></a>',
 						esc_url( get_comment_link( $comment->comment_ID ) ),
-						get_comment_time( 'c' ),
+						esc_attr( get_comment_time( 'c' ) ),
 						/* translators: 1: date, 2: time */
-						sprintf( __( '%1$s at %2$s', 'buddy-classic' ), get_comment_date(), get_comment_time() )
+						esc_html( sprintf( __( '%1$s at %2$s', 'buddy-classic' ), get_comment_date(), get_comment_time() ) )
 					);
 				?>
 			</header><!-- .comment-meta -->
 
 				<?php if ( '0' == $comment->comment_approved ) : ?>
-				<p class="comment-awaiting-moderation"><?php _e( 'Your comment is awaiting moderation.', 'buddy-classic' ); ?></p>
+				<p class="comment-awaiting-moderation"><?php esc_html_e( 'Your comment is awaiting moderation.', 'buddy-classic' ); ?></p>
 			<?php endif; ?>
 
 			<section class="comment-content comment">
@@ -881,8 +884,9 @@ if ( ! function_exists( 'buddy_classic_entry_meta' ) ) :
 		$author = sprintf(
 			'<span class="author vcard"><a class="url fn n" href="%1$s" title="%2$s" rel="author">%3$s</a></span>',
 			esc_url( get_author_posts_url( get_the_author_meta( 'ID' ) ) ),
+			/* translators: %s: author name. */
 			esc_attr( sprintf( __( 'View all posts by %s', 'buddy-classic' ), get_the_author() ) ),
-			get_the_author()
+			esc_html( get_the_author() )
 		);
 
 		// Translators: 3 is the date and 4 is the author's name.
@@ -894,12 +898,15 @@ if ( ! function_exists( 'buddy_classic_entry_meta' ) ) :
 			$utility_text = __( '%3$s <span class="by-author"> by %4$s</span>', 'buddy-classic' );
 		}
 
-		printf(
-			$utility_text,
-			$categories_list,
-			$tag_list,
-			$date,
-			$author
+		// The parts are escaped above (category and tag lists come from core).
+		echo wp_kses_post(
+			sprintf(
+				$utility_text,
+				$categories_list,
+				$tag_list,
+				$date,
+				$author
+			)
 		);
 	}
 endif;
@@ -988,19 +995,18 @@ add_filter( 'login_redirect', 'buddy_classic_redirect_previous_page', 10, 3 );
 
 function buddy_classic_redirect_previous_page( $redirect_to, $request, $user ) {
 	if ( buddy_classic_is_bp_active() ) {
-		$bp_pages           = bp_get_option( 'bp-pages' );
-		$activate_page_id   = $bp_pages['activate'];
-		$activate_page      = get_post( $activate_page_id );
-		$activate_page_slug = $activate_page->post_name;
+		$bp_pages      = bp_get_option( 'bp-pages' );
+		$activate_page = ! empty( $bp_pages['activate'] ) ? get_post( (int) $bp_pages['activate'] ) : null;
 
-		if ( strpos( $request, '/' . $activate_page_slug ) !== false ) {
+		if ( $activate_page && is_string( $request ) && strpos( $request, '/' . $activate_page->post_name ) !== false ) {
 			$redirect_to = home_url();
 		}
 	}
 
-	$request = isset( $_SERVER['HTTP_REFERER'] ) && ! empty( $_SERVER['HTTP_REFERER'] )
-					? $_SERVER['HTTP_REFERER']
-					: false;
+	// The page the visitor logged in from. The Referer header is sent by the
+	// browser, so only a URL on this site is accepted (wp_validate_redirect()),
+	// whatever code later does the redirect.
+	$request = wp_get_raw_referer();
 
 	if ( ! $request ) {
 		return $redirect_to;
@@ -1015,7 +1021,7 @@ function buddy_classic_redirect_previous_page( $redirect_to, $request, $user ) {
 
 	$request = str_replace( array( '?loggedout=true', '&loggedout=true' ), '', $request );
 
-	return $request;
+	return wp_validate_redirect( $request, $redirect_to );
 }
 
 
@@ -1028,10 +1034,21 @@ function buddy_classic_custom_login_logo() {
 	$logo = get_theme_mod( 'buddy_classic_logo', false );
 
 	if ( $logo ) {
-		list( $width, $height ) = getimagesize( $logo );
+		// The size comes from the attachment metadata. getimagesize() on the
+		// URL fetched the image over HTTP on every login page view.
+		$width         = 326;
+		$height        = 87;
+		$attachment_id = attachment_url_to_postid( $logo );
+		$meta          = $attachment_id ? wp_get_attachment_metadata( $attachment_id ) : false;
+
+		if ( is_array( $meta ) && ! empty( $meta['width'] ) && ! empty( $meta['height'] ) ) {
+			$width  = (int) $meta['width'];
+			$height = (int) $meta['height'];
+		}
+
 		echo '<style type="text/css">
 		        #login h1 a {
-		        	background-image: url(' . esc_url( $logo ) . ');
+		        	background-image: url("' . esc_url( $logo ) . '");
 					    background-size: ' . intval( $width ) . 'px ' . intval( $height ) . 'px;
 					    min-height: 87px;
 		        	min-width: 326px;
