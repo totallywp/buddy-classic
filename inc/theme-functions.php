@@ -1113,7 +1113,10 @@ add_action( 'wp_before_admin_bar_render', 'buddy_classic_remove_admin_bar_links'
  */
 function buddy_classic_replace_howdy( $wp_admin_bar ) {
 	$my_account = $wp_admin_bar->get_node( 'my-account' );
-	$newtitle   = str_replace( 'Howdy,', '', $my_account->title );
+	if ( ! $my_account ) {
+		return;
+	}
+	$newtitle = str_replace( 'Howdy,', '', $my_account->title );
 	$wp_admin_bar->add_node(
 		array(
 			'id'    => 'my-account',
