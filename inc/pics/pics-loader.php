@@ -15,299 +15,7 @@ if ( ! defined( 'BUDDY_CLASSIC_PICS_SLUG' ) ) {
 	define( 'BUDDY_CLASSIC_PICS_SLUG', buddy_classic_legacy_constant( 'BUDDYBOSS_PICS_SLUG', 'pictures' ) );
 }
 
-class Buddy_Classic_Pics extends BP_Component {
-
-	/**
-	 * BUDDYPRESS VARIABLES
-	 *
-	 * @since BuddyBoss 2.0
-	 */
-
-	/**
-	 * OPTIONS
-	 *
-	 * @since BuddyBoss 2.0
-	 */
-	private $options;
-
-	/**
-	 * SHOW INLINE COMMENTS PIC PAGE
-	 *
-	 * @since BuddyBoss 2.0
-	 */
-	public $redirect_single = false;
-	public $show_single     = false;
-
-	/**
-	 * PICTURE GRID TEMPLATE VARIABLS
-	 *
-	 * @since BuddyBoss 2.0
-	 */
-	public $grid_has_pics      = false;
-	public $grid_num_pics      = 0;
-	public $grid_current_pic   = null;
-	public $grid_pic_index     = 0;
-	public $grid_data          = array();
-	public $grid_html          = null;
-	public $grid_has_run       = false;
-	public $grid_pagination    = null;
-	public $grid_num_pages     = 0;
-	public $grid_current_page  = 1;
-	public $grid_pics_per_page = 15;
-
-	/**
-	 * STORAGE
-	 *
-	 * @since BuddyBoss 2.0
-	 */
-	public $cache;
-
-	/**
-	 * INITIALIZE CLASS
-	 *
-	 * @since BuddyBoss 2.0
-	 */
-	function __construct( $options = null ) {
-		// The name is translated in setup_globals(): this runs while the theme
-		// loads, and translations must not be loaded before init.
-		parent::start(
-			BUDDY_CLASSIC_PICS_SLUG,
-			'Photos',
-			__DIR__
-		);
-	}
-
-	/**
-	 * SETUP BUDDYPRESS GLOBAL OPTIONS
-	 *
-	 * @since   BuddyBoss 2.0
-	 */
-	public function setup_globals( $args = array() ) {
-		global $activity_template;
-
-		$this->name = __( 'Photos', 'buddy-classic' );
-
-		if ( isset( $options ) && $options != null ) {
-			$this->options = $options;
-		} else {
-			// Default configuration. Built here, not when the file loads, because
-			// translations must not be loaded before init.
-			$this->options = array(
-				'MENU_NAME' => __( 'Photos', 'buddy-classic' ),
-			);
-			buddy_classic_log( 'PICS Using default config' );
-		}
-
-		// Log
-		buddy_classic_log( $this->options );
-
-		parent::setup_globals(
-			array(
-				'has_directory' => false,
-			)
-		);
-	}
-
-	/**
-	 * SETUP ACTIONS
-	 *
-	 * @since  BuddyBoss 3.0
-	 */
-	public function setup_actions() {
-		global $buddy_classic;
-
-		// Add body class
-		add_filter( 'body_class', array( $this, 'add_body_class' ) );
-
-		// Caching
-		$this->cache = get_transient( 'buddy_classic_pics_cache' );
-		add_action( 'wp_shutdown', array( $this, 'shutdown' ) );
-
-		// Globals
-		add_action( 'bp_setup_globals', array( $this, 'setup_globals' ) );
-
-		// Menu
-		add_action( 'bp_setup_nav', array( $this, 'setup_bp_menu' ), 100 );
-		add_action( 'wp_before_admin_bar_render', array( $this, 'setup_wp_menu' ), 100 );
-
-		// Add a query string to show inline content for single pictures.
-		// Read-only view switches (they only pick a template), so no nonce.
-		$this->redirect_single = ( isset( $_GET['buddy_classic_ajax_pic'] ) && 'true' === $_GET['buddy_classic_ajax_pic'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only view switch.
-
-		if ( $this->redirect_single === true ) {
-			add_filter( 'bp_activity_permalink_redirect_url', array( $this, 'single_pic_uri' ) );
-		}
-
-		// Show single picture without header or footer for inline lightbox
-		$this->show_single = ( isset( $_GET['buddy_classic_ajax_pic_page'] ) && 'true' === $_GET['buddy_classic_ajax_pic_page'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only view switch.
-
-		if ( $this->show_single === true ) {
-			add_filter( 'bp_activity_template_profile_activity_permalink', array( $this, 'single_pic_template' ) );
-			add_action( 'after_setup_theme', array( $this, 'single_pic_remove_confirmation_js' ) );
-		}
-
-		// Before the theme's own styles (priority 10), so the stylesheet order stays the same.
-		add_action( 'wp_enqueue_scripts', array( $this, 'assets' ), 5 );
-
-		parent::setup_actions();
-	}
-
-	/**
-	 * LOAD ASSETS
-	 *
-	 * @since  BuddyBoss 3.0
-	 */
-	function assets() {
-		if ( ! is_admin() ) { // no loading in the dashboard
-
-			// Styles
-			wp_enqueue_style( 'buddy_classic_pics_main', get_template_directory_uri() . '/inc/pics/css/pics.css', array(), BUDDY_CLASSIC_VERSION, 'all' );
-
-			// Scripts
-			wp_enqueue_script( 'buddy_classic_pics_klass', get_template_directory_uri() . '/inc/pics/js/klass.min.js', array(), '1.0', false );
-			wp_enqueue_script( 'buddy_classic_pics_popup', get_template_directory_uri() . '/inc/pics/js/code.photoswipe.jquery-3.0.5.min.js', array( 'jquery', 'buddy_classic_pics_klass' ), '3.0.5', false );
-			wp_enqueue_script( 'plupload' );
-		}
-	}
-
-	/**
-	 * SETUP MENU, ADD NAVIGATION OPTIONS
-	 *
-	 * @since   BuddyBoss 2.0
-	 * @todo: cache the amount of pics
-	 */
-	function setup_bp_menu() {
-		global $wpdb, $bp;
-
-		if ( ! isset( $bp->displayed_user->id ) ) {
-			return;
-		}
-		$photos_cnt = buddy_classic_pics_count_user_pictures( (int) $bp->displayed_user->id );
-
-		/* Add 'Photos' to the main user profile navigation */
-		bp_core_new_nav_item(
-			array(
-				/* translators: %d: number of photos. */
-				'name'                => sprintf( __( 'Photos <span>%d</span>', 'buddy-classic' ), $photos_cnt ),
-				'slug'                => BUDDY_CLASSIC_PICS_SLUG,
-				'position'            => 80,
-				'screen_function'     => 'buddy_classic_pics_screen_picture_grid',
-				'default_subnav_slug' => 'my-gallery',
-			)
-		);
-
-		$buddy_classic_pics_link = $bp->displayed_user->domain . BUDDY_CLASSIC_PICS_SLUG . '/';
-
-		bp_core_new_subnav_item(
-			array(
-				'name'            => __( 'Photos', 'buddy-classic' ),
-				'slug'            => 'my-gallery',
-				'parent_slug'     => BUDDY_CLASSIC_PICS_SLUG,
-				'parent_url'      => $buddy_classic_pics_link,
-				'screen_function' => 'buddy_classic_pics_screen_picture_grid',
-				'position'        => 10,
-			)
-		);
-	}
-
-	public function setup_wp_menu() {
-		// Photos
-		if ( is_user_logged_in() ) {
-			global $wp_admin_bar, $bp;
-
-			$buddy_classic_pics_link = $bp->loggedin_user->domain . BUDDY_CLASSIC_PICS_SLUG . '/';
-
-			$wp_admin_bar->add_menu(
-				array(
-					'parent' => 'my-account-buddypress',
-					'id'     => 'my-account-photos',
-					'title'  => __( 'Photos', 'buddy-classic' ),
-					'href'   => $buddy_classic_pics_link,
-				)
-			);
-
-			$wp_admin_bar->add_menu(
-				array(
-					'parent' => 'my-account-photos',
-					'id'     => 'my-account-photos-view',
-					'title'  => __( 'View', 'buddy-classic' ),
-					'href'   => $buddy_classic_pics_link,
-				)
-			);
-		}
-	}
-
-	/**
-	 * SAVES CACHE @ WP SHUTDOWN
-	 *
-	 * @since BuddyBoss 1.5
-	 */
-	function shutdown() {
-		set_transient( 'buddy_classic_pics_cache', $this->cache );
-	}
-
-	/**
-	 * GET OPTION
-	 *
-	 * @since BuddyBoss 1.5
-	 */
-	function get_option( $name ) {
-		if ( isset( $this->options[ $name ] ) ) {
-			return $this->options[ $name ];
-		}
-		return false;
-	}
-
-	/**
-	 * Add active wall class
-	 *
-	 * @since BuddyBoss 2.0
-	 */
-	function add_body_class( $classes ) {
-		$classes[] = 'buddyboss-active-pics';
-		return $classes;
-	}
-
-	/**
-	 * Filter current redirect URL to add single picture comment/view query string
-	 *
-	 * @since BuddyBoss 2.0
-	 */
-	public function single_pic_uri( $orig ) {
-		$parts = parse_url( $orig );
-		$new   = $parts['scheme'] . '://' . $parts['host'] . rtrim( $parts['path'], '/' ) . '/?buddy_classic_ajax_pic_page=true';
-		return $new;
-	}
-
-	/**
-	 * Filter current template file to use header and footer free ajax template
-	 *
-	 * @since BuddyBoss 2.0
-	 */
-	public function single_pic_template( $tpl ) {
-		// With theme compatibility bp_core_load_template() does not look the
-		// template up, so point it at the file directly.
-		add_filter( 'bp_located_template', array( $this, 'locate_single_pic_template' ) );
-
-		return '/inc/pics/templates/single-picture';
-	}
-
-	/**
-	 * Uses the header- and footer-free single picture template for the lightbox.
-	 *
-	 * @since 0.9.0
-	 *
-	 * @param string $located Template BuddyPress found, if any.
-	 * @return string
-	 */
-	public function locate_single_pic_template( $located ) {
-		return $located ? $located : locate_template( array( 'inc/pics/templates/single-picture.php' ) );
-	}
-
-	public function single_pic_remove_confirmation_js() {
-		remove_action( 'wp_head', 'bp_core_confirmation_js', 100 );
-	}
-} // end of BUDDY_CLASSIC_PICS class
+require_once __DIR__ . '/class-buddy-classic-pics.php';
 
 /**
  * Generate content for our picture grid
@@ -420,28 +128,28 @@ function buddy_classic_pics_screen_picture_grid_content() {
 				$is_super_admin       = is_super_admin();
 				$bp_displayed_user_id = bp_displayed_user_id();
 				$bp_loggedin_user_id  = bp_loggedin_user_id();
-				if ( $pic['privacy'] == 'loggedin' && ! $bp_loggedin_user_id ) {
+				if ( 'loggedin' == $pic['privacy'] && ! $bp_loggedin_user_id ) {
 						continue;
 				}
-				if ( $pic['privacy'] == 'friends' && ! friends_check_friendship( $bp_loggedin_user_id, $bp_displayed_user_id ) ) {
+				if ( 'friends' == $pic['privacy'] && ! friends_check_friendship( $bp_loggedin_user_id, $bp_displayed_user_id ) ) {
 						continue;
 				}
-				if ( $pic['privacy'] == 'groupfriends' && ( ! friends_check_friendship( $bp_loggedin_user_id, $bp_displayed_user_id || ! groups_is_user_member( $bp_loggedin_user_id, $bp_displayed_user_id ) ) ) ) {
+				if ( 'groupfriends' == $pic['privacy'] && ( ! friends_check_friendship( $bp_loggedin_user_id, $bp_displayed_user_id || ! groups_is_user_member( $bp_loggedin_user_id, $bp_displayed_user_id ) ) ) ) {
 						continue;
 				}
-				if ( $pic['privacy'] == 'grouponly' && ! groups_is_user_member( $bp_loggedin_user_id, $bp_displayed_user_id ) ) {
+				if ( 'grouponly' == $pic['privacy'] && ! groups_is_user_member( $bp_loggedin_user_id, $bp_displayed_user_id ) ) {
 						continue;
 				}
-				if ( $pic['privacy'] == 'groupmoderators' && ! groups_is_user_mod( $bp_loggedin_user_id, $bp_displayed_user_id ) ) {
+				if ( 'groupmoderators' == $pic['privacy'] && ! groups_is_user_mod( $bp_loggedin_user_id, $bp_displayed_user_id ) ) {
 						continue;
 				}
-				if ( $pic['privacy'] == 'groupadmins' && ! groups_is_user_admin( $bp_loggedin_user_id, $bp_displayed_user_id ) ) {
+				if ( 'groupadmins' == $pic['privacy'] && ! groups_is_user_admin( $bp_loggedin_user_id, $bp_displayed_user_id ) ) {
 						continue;
 				}
-				if ( $pic['privacy'] == 'adminsonly' && ! $is_super_admin ) {
+				if ( 'adminsonly' == $pic['privacy'] && ! $is_super_admin ) {
 						continue;
 				}
-				if ( $pic['privacy'] == 'onlyme' && $bp_loggedin_user_id != $bp_displayed_user_id ) {
+				if ( 'onlyme' == $pic['privacy'] && $bp_loggedin_user_id != $bp_displayed_user_id ) {
 						continue;
 				}
 			}
@@ -468,7 +176,7 @@ function buddy_classic_pics_screen_picture_grid_content() {
 				// grab the thumbnail details
 				$tn = wp_get_attachment_image_src( $attachment_id, 'buddy_classic_pic_tn' );
 
-				if ( is_array( $tn ) && ! empty( $tn ) && isset( $tn[0] ) && $tn[0] != '' ) {
+				if ( is_array( $tn ) && ! empty( $tn ) && isset( $tn[0] ) && '' != $tn[0] ) {
 					$buddy_classic_pics->grid_data[] = array(
 						'attachment' => $attachment_id,
 						'action'     => $action,
@@ -535,22 +243,22 @@ function buddy_classic_has_pics() {
 	if ( $buddy_classic_ii > 25 ) {
 		return false;
 	}
-	if ( $buddy_classic_pics->grid_has_run === false ) {
+	if ( false === $buddy_classic_pics->grid_has_run ) {
 		buddy_classic_pics_screen_picture_grid_content();
 		$buddy_classic_pics->grid_has_run = true;
 		return $buddy_classic_pics->grid_has_pics;
 	}
 
-	if ( $buddy_classic_pics->grid_has_pics === true ) {
-		if ( $buddy_classic_pics->grid_has_run === true ) {
+	if ( true === $buddy_classic_pics->grid_has_pics ) {
+		if ( true === $buddy_classic_pics->grid_has_run ) {
 			if ( $buddy_classic_pics->grid_num_pics < $buddy_classic_pics->grid_pic_index ) {
 				return false;
 			}
 		}
 
-		$buddy_classic_pics->grid_current_pic = $buddy_classic_pics->grid_pagination->fetchPagedRow();
+		$buddy_classic_pics->grid_current_pic = $buddy_classic_pics->grid_pagination->fetch_paged_row();
 
-		if ( $buddy_classic_pics->grid_current_pic === false ) {
+		if ( false === $buddy_classic_pics->grid_current_pic ) {
 			return false;
 		}
 	}
@@ -656,7 +364,7 @@ function buddy_classic_get_pic_action() {
 function buddy_classic_pics_pagination() {
 	global $buddy_classic_pics;
 
-	echo wp_kses_post( (string) $buddy_classic_pics->grid_pagination->fetchPagedNavigation() );
+	echo wp_kses_post( (string) $buddy_classic_pics->grid_pagination->fetch_paged_navigation() );
 }
 function buddy_classic_pics_ajax_picture( $activity_id ) {
 	global $bp, $wpdb, $buddy_classic_pics;
@@ -697,7 +405,7 @@ function buddy_classic_pics_ajax_picture( $activity_id ) {
 		if ( $attachment_id > 0 ) {
 			$img = wp_get_attachment_image_src( $attachment_id, 'buddy_classic_pic_large' );
 
-			if ( is_array( $img ) && ! empty( $img ) && isset( $img[0] ) && $img[0] != '' ) {
+			if ( is_array( $img ) && ! empty( $img ) && isset( $img[0] ) && '' != $img[0] ) {
 				$html = '<img src="' . esc_url( $img[0] ) . '" />';
 			}
 		}
@@ -801,7 +509,7 @@ function buddy_classic_pics_read_content_filter( $filter ) {
 
 	$image = wp_get_attachment_image_src( $buddy_classic_pics_aid, $img_size );
 
-	if ( $image !== false && is_array( $image ) && count( $image ) > 2 ) {
+	if ( false !== $image && is_array( $image ) && count( $image ) > 2 ) {
 		$src = $image[0];
 		$w   = $image[1];
 		$h   = $image[2];
@@ -810,7 +518,7 @@ function buddy_classic_pics_read_content_filter( $filter ) {
 
 		$width_markup = $w > 0 ? ' width="' . (int) $w . '"' : '';
 
-		if ( $full !== false && is_array( $full ) && count( $full ) > 2 ) {
+		if ( false !== $full && is_array( $full ) && count( $full ) > 2 ) {
 			$filter .= '<a class="buddyboss-pics-picture-wrap" href="' . esc_url( $full[0] ) . '">';
 			$filter .= '<img data-permalink="' . esc_url( bp_get_activity_thread_permalink() ) . '" class="buddyboss-pics-picture" src="' . esc_url( $src ) . '"' . $width_markup . ' /></a>';
 		} else {
@@ -837,7 +545,7 @@ function buddy_classic_pics_off_read_content_filter( $filter ) {
 
 	$image = wp_get_attachment_image_src( $buddy_classic_pics_aid, 'full' );
 
-	if ( $image !== false && is_array( $image ) && count( $image ) > 2 ) {
+	if ( false !== $image && is_array( $image ) && count( $image ) > 2 ) {
 		$src     = $image[0];
 		$w       = $image[1];
 		$h       = $image[2];
@@ -896,10 +604,13 @@ function buddy_classic_pics_cleanup_db() {
 	// If we have a result set
 	if ( ! empty( $all_aids ) ) {
 		// Prepare array
-		$attachment_ids = $activity_ids = $aids2activity = array();
+		$attachment_ids = array();
+		$activity_ids   = array();
+		$aids2activity  = array();
 		foreach ( $all_aids as $aid ) {
 			$attachment_ids[]                    = $aid['meta_value'];
-			$aids2activity[ $aid['meta_value'] ] = $activity_ids[] = $aid['activity_id'];
+			$activity_ids[]                      = $aid['activity_id'];
+			$aids2activity[ $aid['meta_value'] ] = $aid['activity_id'];
 		}
 
 		// Lets get the difference of our published vs. orphaned IDs
@@ -1123,9 +834,10 @@ function buddy_classic_post_picture() {
 
 	$attachment = get_post( $aid );
 
-	$name = $url = null;
+	$name = null;
+	$url  = null;
 
-	if ( $attachment !== null ) {
+	if ( null !== $attachment ) {
 		$name = $attachment->post_title;
 
 		$img_size = is_active_sidebar( 'Profile' ) ? 'buddy_classic_pic_med' : 'buddy_classic_pic_wide';
@@ -1138,7 +850,7 @@ function buddy_classic_post_picture() {
 	// The browser script puts these values into HTML, so escape them here.
 	wp_send_json(
 		array(
-			'status'        => ( $attachment !== null ),
+			'status'        => ( null !== $attachment ),
 			'attachment_id' => (int) $aid,
 			'url'           => $url ? esc_url( $url ) : null,
 			'name'          => null !== $name ? esc_attr( $name ) : null,
@@ -1147,151 +859,4 @@ function buddy_classic_post_picture() {
 }
 add_action( 'wp_ajax_buddy_classic_post_picture', 'buddy_classic_post_picture' );
 
-class Buddy_Classic_Paginated {
-
-	private $rs;                                    // result set
-	private $pageSize;                      // number of records to display
-	private $pageNumber;                    // the page to be displayed
-	private $rowNumber;                     // the current row of data which must be less than the pageSize in keeping with the specified size
-	private $offSet;
-	private $layout;
-
-	function __construct( $obj, $displayRows = 10, $pageNum = 1 ) {
-		$this->setRs( $obj );
-		$this->setPageSize( $displayRows );
-		$this->assignPageNumber( $pageNum );
-		$this->setRowNumber( 0 );
-		$this->setOffSet( ( $this->getPageNumber() - 1 ) * ( $this->getPageSize() ) );
-	}
-
-	// implement getters and setters
-	public function setOffSet( $offSet ) {
-		$this->offSet = $offSet;
-	}
-
-	public function getOffSet() {
-		return $this->offSet;
-	}
-
-
-	public function getRs() {
-		return $this->rs;
-	}
-
-	public function setRs( $obj ) {
-		$this->rs = $obj;
-	}
-
-	public function getPageSize() {
-		return $this->pageSize;
-	}
-
-	public function setPageSize( $pages ) {
-		$this->pageSize = $pages;
-	}
-
-	// accessor and mutator for page numbers
-	public function getPageNumber() {
-		return $this->pageNumber;
-	}
-
-	public function setPageNumber( $number ) {
-		$this->pageNumber = $number;
-	}
-
-	// fetches the row number
-	public function getRowNumber() {
-		return $this->rowNumber;
-	}
-
-	public function setRowNumber( $number ) {
-		$this->rowNumber = $number;
-	}
-
-	public function fetchNumberPages() {
-		if ( ! $this->getRs() ) {
-			return false;
-		}
-
-		$pages = ceil( count( $this->getRs() ) / (float) $this->getPageSize() );
-		return $pages;
-	}
-
-	// sets the current page being viewed to the value of the parameter
-	public function assignPageNumber( $page ) {
-		if ( ( $page <= 0 ) || ( $page > $this->fetchNumberPages() ) || ( $page == '' ) ) {
-			$this->setPageNumber( 1 );
-		} else {
-			$this->setPageNumber( $page );
-		}
-		// upon assigning the current page, move the cursor in the result set to (page number minus one) multiply by the page size
-		// example  (2 - 1) * 10
-	}
-
-	public function fetchPagedRow() {
-		if ( ( ! $this->getRs() ) || ( $this->getRowNumber() >= $this->getPageSize() ) ) {
-			return false;
-		}
-
-		$this->setRowNumber( $this->getRowNumber() + 1 );
-		$index = $this->getOffSet();
-		$this->setOffSet( $this->getOffSet() + 1 );
-		return $index;
-	}
-
-	public function isFirstPage() {
-		return ( $this->getPageNumber() <= 1 );
-	}
-
-	public function isLastPage() {
-		return ( $this->getPageNumber() >= $this->fetchNumberPages() );
-	}
-
-	public function fetchPagedLinks( $parent, $queryVars ) {
-		$currentPage = $parent->getPageNumber();
-		$str         = "<div class='pagination'>";
-
-		if ( ! $parent->isFirstPage() ) {
-			if ( $currentPage != 1 && $currentPage != 2 && $currentPage != 3 ) {
-				$str .= "<a href='?page=1$queryVars' title='Start' class='pag-first'>" . __( 'First', 'buddy-classic' ) . ' (1)</a>';
-			}
-		}
-
-		for ( $i = $currentPage - 2; $i <= $currentPage + 2; $i++ ) {
-			// if i is less than one then continue to next iteration
-			if ( $i < 1 ) {
-				continue;
-			}
-
-			if ( $i > $parent->fetchNumberPages() ) {
-				break;
-			}
-
-			if ( $i == $currentPage ) {
-				$str .= "<span class='current'>$i</span>";
-			} else {
-				$str .= "<a class='pag-page' href=\"?page=$i$queryVars\">$i</a>";
-			}
-
-			if ( $currentPage != $parent->fetchNumberPages() || $i != $parent->fetchNumberPages() ) {
-				$str .= '';
-			}
-		}//end for
-
-		if ( ! $parent->isLastPage() ) {
-			if ( $currentPage != $parent->fetchNumberPages() && $currentPage != $parent->fetchNumberPages() - 1 && $currentPage != $parent->fetchNumberPages() - 2 ) {
-				$str .= "<a class='pag-last' href=\"?page=" . $parent->fetchNumberPages() . "$queryVars\" title=\"Last\">" . __( 'Last', 'buddy-classic' ) . ' (' . $parent->fetchNumberPages() . ')</a>';
-			}
-		}
-
-		$str .= '</div>';
-
-		return $str;
-	}
-
-	public function fetchPagedNavigation( $queryVars = '' ) {
-		if ( count( $this->getRs() ) > $this->getPageSize() ) {
-			return $this->fetchPagedLinks( $this, $queryVars );
-		}
-	}
-} //end Buddy_Classic_Paginated
+require_once __DIR__ . '/class-buddy-classic-paginated.php';

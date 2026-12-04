@@ -159,7 +159,7 @@ add_image_size( 'buddy_classic_slides', 1040, 400, true );
 function buddy_classic_hide_view_button() {
 
 	$current_screen = get_current_screen();
-	if ( $current_screen->post_type === 'buddy_classic_slides' ) {
+	if ( 'buddy_classic_slides' === $current_screen->post_type ) {
 		echo '<style type="text/css">div.updated a{display:none;}</style>';
 	}
 	return;

@@ -43,17 +43,17 @@ function buddy_classic_general_settings() {
 		// Based on the state posted and the current state, return error
 		// or success messages and perform required actions
 
-		if ( $state === true && ! function_exists( 'bp_head' ) ) {
+		if ( true === $state && ! function_exists( 'bp_head' ) ) {
 			update_option( 'buddy_classic_wall_on', 0 );
 			$error_messages[] = 'Wall cannot be turned on without BuddyPress activated.';
 			$error            = true;
-		} elseif ( $state === true && ( ! bp_is_active( 'friends' ) || ! bp_is_active( 'activity' ) ) ) {
+		} elseif ( true === $state && ( ! bp_is_active( 'friends' ) || ! bp_is_active( 'activity' ) ) ) {
 			update_option( 'buddy_classic_wall_on', 0 );
 			$error_messages[] = "Wall cannot be turned on without activity and the friend's component activated.";
 			$error            = true;
 		} else {
 			update_option( 'buddy_classic_wall_on', $state );
-			$state_lbl          = ( $state === true ) ? 'enabled' : 'disabled';
+			$state_lbl          = ( true === $state ) ? 'enabled' : 'disabled';
 			$updated_messages[] = "User Wall Posting is <strong>$state_lbl</strong>.";
 			$updated            = true;
 		}
@@ -68,17 +68,17 @@ function buddy_classic_general_settings() {
 		// Based on the state posted and the current state, return error
 		// or success messages and perform required actions
 
-		if ( $state === true && ! function_exists( 'bp_head' ) ) {
+		if ( true === $state && ! function_exists( 'bp_head' ) ) {
 			update_option( 'buddy_classic_pics_on', 0 );
 			$error_messages[] = 'Photo Uploading cannot be turned on without BuddyPress activated.';
 			$error            = true;
-		} elseif ( $state === true && ( ! bp_is_active( 'activity' ) ) ) {
+		} elseif ( true === $state && ( ! bp_is_active( 'activity' ) ) ) {
 			update_option( 'buddy_classic_pics_on', 0 );
 			$error_messages[] = 'Photo Uploading cannot be turned on without the activity component activated.';
 			$error            = true;
 		} else {
 			update_option( 'buddy_classic_pics_on', $state );
-			$state_lbl          = ( $state === true ) ? 'enabled' : 'disabled';
+			$state_lbl          = ( true === $state ) ? 'enabled' : 'disabled';
 			$updated_messages[] = "User Photo Uploading is <strong>$state_lbl</strong>.";
 			$updated            = true;
 

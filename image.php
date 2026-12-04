@@ -25,6 +25,7 @@ get_header(); ?>
 							<?php
 								$buddy_classic_metadata = wp_get_attachment_metadata();
 								printf(
+									/* translators: 1: ISO date, 2: date, 3: image URL, 4: image width, 5: image height, 6: parent post URL, 7: parent post title, 8: parent post title */
 									wp_kses_post( __( '<span class="meta-prep meta-prep-entry-date">Published </span> <span class="entry-date"><time class="entry-date" datetime="%1$s">%2$s</time></span> at <a href="%3$s" title="Link to full-size image">%4$s &times; %5$s</a> in <a href="%6$s" title="Return to %7$s" rel="gallery">%8$s</a>.', 'buddy-classic' ) ),
 									esc_attr( get_the_date( 'c' ) ),
 									esc_html( get_the_date() ),

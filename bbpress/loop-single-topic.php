@@ -75,7 +75,7 @@ defined( 'ABSPATH' ) || exit;
 				<!--
 				<?php do_action( 'bbp_theme_before_topic_started_by' ); ?>
 	
-				<div class="bbp-topic-started-by"><?php printf( esc_html__( 'Started by: %1$s', 'buddy-classic' ), wp_kses_post( bbp_get_topic_author_link( array( 'size' => '14' ) ) ) ); ?></div>
+				<div class="bbp-topic-started-by"><?php printf( /* translators: %1$s: topic author link */ esc_html__( 'Started by: %1$s', 'buddy-classic' ), wp_kses_post( bbp_get_topic_author_link( array( 'size' => '14' ) ) ) ); ?></div>
 	
 				<?php do_action( 'bbp_theme_after_topic_started_by' ); ?>
 				-->
@@ -84,7 +84,7 @@ defined( 'ABSPATH' ) || exit;
 	
 					<?php do_action( 'bbp_theme_before_topic_started_in' ); ?>
 	
-					<div class="bbp-topic-started-in"><?php printf( wp_kses_post( __( 'in: <a href="%1$s">%2$s</a>', 'buddy-classic' ) ), esc_url( bbp_get_forum_permalink( bbp_get_topic_forum_id() ) ), esc_html( bbp_get_forum_title( bbp_get_topic_forum_id() ) ) ); ?></div>
+					<div class="bbp-topic-started-in"><?php printf( wp_kses_post( /* translators: 1: forum URL, 2: forum title */ __( 'in: <a href="%1$s">%2$s</a>', 'buddy-classic' ) ), esc_url( bbp_get_forum_permalink( bbp_get_topic_forum_id() ) ), esc_html( bbp_get_forum_title( bbp_get_topic_forum_id() ) ) ); ?></div>
 	
 					<?php do_action( 'bbp_theme_after_topic_started_in' ); ?>
 	

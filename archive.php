@@ -26,11 +26,11 @@ get_header(); ?>
 			<header class="archive-header">
 				<h1 class="archive-title"><?php
 				if ( is_day() ) :
-					printf( esc_html__( 'Daily Archives: %s', 'buddy-classic' ), '<span>' . esc_html( get_the_date() ) . '</span>' );
+					printf( /* translators: %s: date */ esc_html__( 'Daily Archives: %s', 'buddy-classic' ), '<span>' . esc_html( get_the_date() ) . '</span>' );
 					elseif ( is_month() ) :
-						printf( esc_html__( 'Monthly Archives: %s', 'buddy-classic' ), '<span>' . esc_html( get_the_date( _x( 'F Y', 'monthly archives date format', 'buddy-classic' ) ) ) . '</span>' );
+						printf( /* translators: %s: month and year */ esc_html__( 'Monthly Archives: %s', 'buddy-classic' ), '<span>' . esc_html( get_the_date( _x( 'F Y', 'monthly archives date format', 'buddy-classic' ) ) ) . '</span>' );
 					elseif ( is_year() ) :
-						printf( esc_html__( 'Yearly Archives: %s', 'buddy-classic' ), '<span>' . esc_html( get_the_date( _x( 'Y', 'yearly archives date format', 'buddy-classic' ) ) ) . '</span>' );
+						printf( /* translators: %s: year */ esc_html__( 'Yearly Archives: %s', 'buddy-classic' ), '<span>' . esc_html( get_the_date( _x( 'Y', 'yearly archives date format', 'buddy-classic' ) ) ) . '</span>' );
 					else :
 						esc_html_e( 'Archives', 'buddy-classic' );
 					endif;

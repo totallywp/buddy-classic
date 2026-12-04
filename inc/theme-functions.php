@@ -184,6 +184,7 @@ function buddy_classic_scripts_styles() {
 			'remove_fav'          => __( 'Unlike', 'buddy-classic' ),
 			'show_all'            => __( 'Show all', 'buddy-classic' ),
 			'show_all_comments'   => __( 'Show all comments for this thread', 'buddy-classic' ),
+			/* translators: %d: number of comments */
 			'show_x_comments'     => __( 'Show all %d comments', 'buddy-classic' ),
 			'unsaved_changes'     => __( 'Your profile has unsaved changes. If you leave the page, the changes will be lost.', 'buddy-classic' ),
 			'view'                => __( 'View', 'buddy-classic' ),
@@ -358,12 +359,15 @@ function buddy_classic_get_loop_activity_id() {
 }
 
 /**
- * Determines if the currently logged in user is an admin
- * TODO: This should check in a better way, by capability not role title and
- * this function probably belongs in a functions.php file or utility.php
+ * Determines if the currently logged in user is a site administrator.
+ *
+ * Checks the manage_options capability, which administrators have, instead
+ * of the role name.
+ *
+ * @return bool
  */
 function buddy_classic_is_admin() {
-	return is_user_logged_in() && current_user_can( 'administrator' );
+	return is_user_logged_in() && current_user_can( 'manage_options' );
 }
 
 function buddy_classic_members_latest_update_filter( $latest ) {
@@ -702,7 +706,7 @@ if ( ! function_exists( 'buddy_classic_comment' ) ) :
 	 * @since Twenty Twelve 1.0
 	 */
 	function buddy_classic_comment( $comment, $args, $depth ) {
-		$GLOBALS['comment'] = $comment;
+		$GLOBALS['comment'] = $comment; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- A wp_list_comments() callback sets the current comment for the comment template tags, as Walker_Comment does.
 		switch ( $comment->comment_type ) :
 			case 'pingback':
 			case 'trackback':
@@ -796,12 +800,14 @@ if ( ! function_exists( 'buddy_classic_entry_meta' ) ) :
 			esc_html( get_the_author() )
 		);
 
-		// Translators: 3 is the date and 4 is the author's name.
 		if ( $tag_list ) {
+			/* translators: 3: date, 4: author name */
 			$utility_text = __( '%3$s <span class="by-author"> by %4$s</span>', 'buddy-classic' );
 		} elseif ( $categories_list ) {
+			/* translators: 3: date, 4: author name */
 			$utility_text = __( '%3$s <span class="by-author"> by %4$s</span>', 'buddy-classic' );
 		} else {
+			/* translators: 3: date, 4: author name */
 			$utility_text = __( '%3$s <span class="by-author"> by %4$s</span>', 'buddy-classic' );
 		}
 
@@ -1094,7 +1100,7 @@ function buddy_classic_remove_admin_bar_links() {
 	$wp_admin_bar->remove_menu( 'wp-logo' );
 	$wp_admin_bar->remove_menu( 'search' );
 
-	if ( ! current_user_can( 'administrator' ) ) :
+	if ( ! current_user_can( 'manage_options' ) ) :
 		$wp_admin_bar->remove_menu( 'site-name' );
 	endif;
 }
@@ -1180,7 +1186,7 @@ function buddy_classic_default_group_avatar( $avatar ) {
 		// The group admin screens show the avatar outside the groups loop.
 		$group_name = isset( $groups_template->group->name ) ? $groups_template->group->name : bp_get_current_group_name();
 
-		if ( $bp->current_action == '' ) {
+		if ( '' == $bp->current_action ) {
 			return '<img width="' . BP_AVATAR_THUMB_WIDTH . '" height="' . BP_AVATAR_THUMB_HEIGHT . '" src="' . $custom_avatar . '" class="avatar" alt="' . esc_attr( $group_name ) . '" />';
 		} else {
 			return '<img width="' . BP_AVATAR_FULL_WIDTH . '" height="' . BP_AVATAR_FULL_HEIGHT . '" src="' . $custom_avatar . '" class="avatar" alt="' . esc_attr( $group_name ) . '" />';
@@ -1205,11 +1211,9 @@ function buddy_classic_pagination( $pages = '', $range = 2 ) {
 	$showitems = ( $range * 2 ) + 1;
 
 	global $paged;
-	if ( empty( $paged ) ) {
-		$paged = 1;
-	}
+	$current = empty( $paged ) ? 1 : (int) $paged;
 
-	if ( $pages == '' ) {
+	if ( '' == $pages ) {
 		global $wp_query;
 		$pages = $wp_query->max_num_pages;
 		if ( ! $pages ) {
@@ -1219,23 +1223,23 @@ function buddy_classic_pagination( $pages = '', $range = 2 ) {
 
 	if ( 1 != $pages ) {
 		echo "<div class='pagination'>";
-		if ( $paged > 2 && $paged > $range + 1 && $showitems < $pages ) {
+		if ( $current > 2 && $current > $range + 1 && $showitems < $pages ) {
 			echo "<a href='" . esc_url( get_pagenum_link( 1 ) ) . "'>&laquo;</a>";
 		}
-		if ( $paged > 1 && $showitems < $pages ) {
-			echo "<a href='" . esc_url( get_pagenum_link( $paged - 1 ) ) . "'>&lsaquo;</a>";
+		if ( $current > 1 && $showitems < $pages ) {
+			echo "<a href='" . esc_url( get_pagenum_link( $current - 1 ) ) . "'>&lsaquo;</a>";
 		}
 
 		for ( $i = 1; $i <= $pages; $i++ ) {
-			if ( 1 != $pages && ( ! ( $i >= $paged + $range + 1 || $i <= $paged - $range - 1 ) || $pages <= $showitems ) ) {
-				echo ( $paged == $i ) ? "<span class='current'>" . intval( $i ) . '</span>' : "<a href='" . esc_url( get_pagenum_link( $i ) ) . "' class='inactive' >" . intval( $i ) . '</a>';
+			if ( 1 != $pages && ( ! ( $i >= $current + $range + 1 || $i <= $current - $range - 1 ) || $pages <= $showitems ) ) {
+				echo ( $current == $i ) ? "<span class='current'>" . intval( $i ) . '</span>' : "<a href='" . esc_url( get_pagenum_link( $i ) ) . "' class='inactive' >" . intval( $i ) . '</a>';
 			}
 		}
 
-		if ( $paged < $pages && $showitems < $pages ) {
-			echo "<a href='" . esc_url( get_pagenum_link( $paged + 1 ) ) . "'>&rsaquo;</a>";
+		if ( $current < $pages && $showitems < $pages ) {
+			echo "<a href='" . esc_url( get_pagenum_link( $current + 1 ) ) . "'>&rsaquo;</a>";
 		}
-		if ( $paged < $pages - 1 && $paged + $range - 1 < $pages && $showitems < $pages ) {
+		if ( $current < $pages - 1 && $current + $range - 1 < $pages && $showitems < $pages ) {
 			echo "<a href='" . esc_url( get_pagenum_link( $pages ) ) . "'>&raquo;</a>";
 		}
 		echo "</div>\n";
@@ -1300,25 +1304,3 @@ function buddy_classic_is_bp_active() {
 		return false;
 	}
 }
-
-function buddy_classic_override_page_template( $template ) {
-	global $bp;
-	$id            = get_queried_object_id();
-	$page_template = get_page_template_slug();
-	$pagename      = get_query_var( 'pagename' );
-
-	$bp_pages = buddypress()->pages;
-
-	$bp_page_ids = array();
-
-	foreach ( $bp_pages as $bp_page ) {
-		$bp_page_ids[] = $bp_page->id;
-	}
-
-	if ( in_array( $id, $bp_page_ids ) ) {
-		// locate_template( array( $page_template ), true );
-		// var_dump( $page_template, $id, $template, $pagename, buddypress()->pages );
-	}
-	// die;
-}
-// add_action( 'template_redirect', 'buddy_classic_override_page_template' );

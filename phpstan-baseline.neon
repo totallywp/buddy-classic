@@ -94,37 +94,37 @@ parameters:
 			message: '#^Callback expects 1 parameter, \$accepted_args is set to 2\.$#'
 			identifier: arguments.count
 			count: 1
-			path: inc/bp-legacy/bp-legacy-loader.php
+			path: inc/bp-legacy/class-buddy-classic-bp-legacy.php
 
 		-
 			message: '#^If condition is always true\.$#'
 			identifier: if.alwaysTrue
 			count: 1
-			path: inc/bp-legacy/bp-legacy-loader.php
+			path: inc/bp-legacy/class-buddy-classic-bp-legacy.php
 
 		-
 			message: '#^Left side of && is always true\.$#'
 			identifier: booleanAnd.leftAlwaysTrue
 			count: 1
-			path: inc/bp-legacy/bp-legacy-loader.php
+			path: inc/bp-legacy/class-buddy-classic-bp-legacy.php
 
 		-
 			message: '#^Property Buddy_Classic_BP_Legacy\:\:\$check_legacy is unused\.$#'
 			identifier: property.unused
 			count: 1
-			path: inc/bp-legacy/bp-legacy-loader.php
+			path: inc/bp-legacy/class-buddy-classic-bp-legacy.php
 
 		-
 			message: '#^Property Buddy_Classic_BP_Legacy\:\:\$is_bp is never read, only written\.$#'
 			identifier: property.onlyWritten
 			count: 1
-			path: inc/bp-legacy/bp-legacy-loader.php
+			path: inc/bp-legacy/class-buddy-classic-bp-legacy.php
 
 		-
 			message: '#^Property Buddy_Classic_BP_Legacy\:\:\$is_legacy is never read, only written\.$#'
 			identifier: property.onlyWritten
 			count: 1
-			path: inc/bp-legacy/bp-legacy-loader.php
+			path: inc/bp-legacy/class-buddy-classic-bp-legacy.php
 
 		-
 			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$input \[description\]\)\: Unexpected token "\[", expected type at offset 49 on line 4$#'
@@ -217,6 +217,12 @@ parameters:
 			path: inc/customizer/customizer-loader.php
 
 		-
+			message: '#^Constructor of class Buddy_Classic_Pics has an unused parameter \$options\.$#'
+			identifier: constructor.unusedParameter
+			count: 1
+			path: inc/pics/class-buddy-classic-pics.php
+
+		-
 			message: '#^Call to function is_array\(\) with array\{string, int, int, bool\} will always evaluate to true\.$#'
 			identifier: function.alreadyNarrowedType
 			count: 3
@@ -226,12 +232,6 @@ parameters:
 			message: '#^Comparison operation "\>" between 4 and 2 is always true\.$#'
 			identifier: greater.alwaysTrue
 			count: 3
-			path: inc/pics/pics-loader.php
-
-		-
-			message: '#^Constructor of class Buddy_Classic_Pics has an unused parameter \$options\.$#'
-			identifier: constructor.unusedParameter
-			count: 1
 			path: inc/pics/pics-loader.php
 
 		-
@@ -247,38 +247,14 @@ parameters:
 			path: inc/pics/pics-loader.php
 
 		-
-			message: '#^Property Buddy_Classic_Paginated\:\:\$layout is unused\.$#'
-			identifier: property.unused
-			count: 1
-			path: inc/pics/pics-loader.php
-
-		-
-			message: '#^Result of && is always false\.$#'
-			identifier: booleanAnd.alwaysFalse
-			count: 1
-			path: inc/pics/pics-loader.php
-
-		-
 			message: '#^Undefined variable\: \$buddy_classic_pics$#'
 			identifier: variable.undefined
 			count: 1
 			path: inc/pics/pics-loader.php
 
 		-
-			message: '#^Undefined variable\: \$options$#'
-			identifier: variable.undefined
-			count: 2
-			path: inc/pics/pics-loader.php
-
-		-
 			message: '#^Variable \$img in empty\(\) always exists and is not falsy\.$#'
 			identifier: empty.variable
-			count: 1
-			path: inc/pics/pics-loader.php
-
-		-
-			message: '#^Variable \$options in isset\(\) is never defined\.$#'
-			identifier: isset.variable
 			count: 1
 			path: inc/pics/pics-loader.php
 
@@ -299,12 +275,6 @@ parameters:
 			identifier: booleanNot.alwaysFalse
 			count: 1
 			path: inc/slides/slides-loader.php
-
-		-
-			message: '#^Access to an undefined property BuddyPress\:\:\$pages\.$#'
-			identifier: property.notFound
-			count: 1
-			path: inc/theme-functions.php
 
 		-
 			message: '#^PHPDoc tag @param has invalid value \(array Existing class values\.\)\: Unexpected token "Existing", expected variable at offset 97 on line 6$#'
@@ -331,6 +301,30 @@ parameters:
 			path: inc/theme-functions.php
 
 		-
+			message: '#^Constructor of class Buddy_Classic_Wall has an unused parameter \$options\.$#'
+			identifier: constructor.unusedParameter
+			count: 1
+			path: inc/wall/class-buddy-classic-wall.php
+
+		-
+			message: '#^Loose comparison using \=\= between true and true will always evaluate to true\.$#'
+			identifier: equal.alwaysTrue
+			count: 1
+			path: inc/wall/class-buddy-classic-wall.php
+
+		-
+			message: '#^Offset ''UPDATE_MENUS'' on array\{POST_IN_WIRE_OPTIONS\: array\{\}, UPDATE_MENUS\: true, PERSONAL_TAB_NAME\: string, FEED_TAB_NAME\: string, FAV_TAB_NAME\: string, MENU_NAME\: string\} in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.offset
+			count: 1
+			path: inc/wall/class-buddy-classic-wall.php
+
+		-
+			message: '#^Result of && is always true\.$#'
+			identifier: booleanAnd.alwaysTrue
+			count: 1
+			path: inc/wall/class-buddy-classic-wall.php
+
+		-
 			message: '#^Action callback returns string but should not return anything\.$#'
 			identifier: return.void
 			count: 2
@@ -339,24 +333,6 @@ parameters:
 		-
 			message: '#^Cannot access property \$user_login on array\|bool\.$#'
 			identifier: property.nonObject
-			count: 1
-			path: inc/wall/wall-loader.php
-
-		-
-			message: '#^Constructor of class Buddy_Classic_Wall has an unused parameter \$options\.$#'
-			identifier: constructor.unusedParameter
-			count: 1
-			path: inc/wall/wall-loader.php
-
-		-
-			message: '#^Loose comparison using \=\= between true and true will always evaluate to true\.$#'
-			identifier: equal.alwaysTrue
-			count: 1
-			path: inc/wall/wall-loader.php
-
-		-
-			message: '#^Offset ''UPDATE_MENUS'' on array\{POST_IN_WIRE_OPTIONS\: array\{\}, UPDATE_MENUS\: true, PERSONAL_TAB_NAME\: string, FEED_TAB_NAME\: string, FAV_TAB_NAME\: string, MENU_NAME\: string\} in isset\(\) always exists and is not nullable\.$#'
-			identifier: isset.offset
 			count: 1
 			path: inc/wall/wall-loader.php
 
@@ -371,18 +347,6 @@ parameters:
 			identifier: phpDoc.parseError
 			count: 1
 			path: inc/wall/wall-loader.php
-
-		-
-			message: '#^Result of && is always true\.$#'
-			identifier: booleanAnd.alwaysTrue
-			count: 1
-			path: inc/wall/wall-loader.php
-
-		-
-			message: '#^Method Buddy_Classic_Login_Widget\:\:form\(\) should return string\|null but return statement is missing\.$#'
-			identifier: return.missing
-			count: 1
-			path: inc/widgets/profile-widget-loader.php
 
 		-
 			message: '#^Function woocommerce_content not found\.$#'

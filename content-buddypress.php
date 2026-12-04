@@ -14,7 +14,8 @@
  */
 global $bp;
 
-$buddy_classic_custom_title = $buddy_classic_custom_content = false;
+$buddy_classic_custom_title   = false;
+$buddy_classic_custom_content = false;
 
 $buddy_classic_bp_title = get_the_title();
 
@@ -42,7 +43,7 @@ if ( bp_is_directory() ) {
 	}
 
 	// If we have a custom title and need to grab a BP title button
-	if ( $buddy_classic_custom_title != false && strpos( $buddy_classic_bp_title, '&nbsp;<a' ) != false ) {
+	if ( false != $buddy_classic_custom_title && false != strpos( $buddy_classic_bp_title, '&nbsp;<a' ) ) {
 		$buddy_classic_bp_title_parts = explode( '&nbsp;<a', $buddy_classic_bp_title, 2 );
 
 		$buddy_classic_custom_title .= '&nbsp;<a' . $buddy_classic_bp_title_parts[1];

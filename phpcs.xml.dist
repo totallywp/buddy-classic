@@ -108,30 +108,4 @@
 	<rule ref="Squiz.PHP.EmbeddedPhp.ContentBeforeOpen"><type>warning</type></rule><!-- 14 -->
 	<rule ref="Squiz.PHP.EmbeddedPhp.ContentAfterEnd"><type>warning</type></rule><!-- 13 -->
 	<rule ref="Squiz.PHP.EmbeddedPhp.SpacingBeforeClose"><type>warning</type></rule><!-- 9 -->
-	<rule ref="Squiz.ControlStructures.ControlSignature.SpaceAfterCloseBrace"><type>warning</type></rule><!-- 6 -->
-	<!-- Code style and naming. -->
-	<rule ref="WordPress.PHP.YodaConditions.NotYoda"><type>warning</type></rule><!-- 77 -->
-	<rule ref="WordPress.NamingConventions.ValidVariableName.VariableNotSnakeCase"><type>warning</type></rule><!-- 41 -->
-	<rule ref="WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase"><type>warning</type></rule><!-- 8 -->
-	<rule ref="WordPress.NamingConventions.ValidVariableName.PropertyNotSnakeCase"><type>warning</type></rule><!-- 4 -->
-	<rule ref="WordPress.NamingConventions.ValidVariableName.InterpolatedVariableNotSnakeCase"><type>warning</type></rule><!-- 3 -->
-	<rule ref="WordPress.NamingConventions.ValidFunctionName.MethodNameInvalid"><type>warning</type></rule><!-- 17 -->
-	<rule ref="Squiz.Scope.MethodScope.Missing"><type>warning</type></rule><!-- 24 -->
-	<rule ref="Squiz.PHP.DisallowMultipleAssignments.Found"><type>warning</type></rule><!-- 8 -->
-	<rule ref="Universal.Files.SeparateFunctionsFromOO.Mixed"><type>warning</type></rule><!-- 5 -->
-	<rule ref="WordPress.Files.FileName.InvalidClassFileName"><type>warning</type></rule><!-- 5 -->
-	<rule ref="Generic.Files.OneObjectStructurePerFile.MultipleFound"><type>warning</type></rule><!-- 1 -->
-	<rule ref="Generic.CodeAnalysis.RequireExplicitBooleanOperatorPrecedence.MissingParentheses"><type>warning</type></rule><!-- 3 -->
-	<rule ref="Generic.Strings.UnnecessaryStringConcat.Found"><type>warning</type></rule><!-- 3 -->
-	<rule ref="Generic.CodeAnalysis.EmptyStatement.DetectedIf"><type>warning</type></rule><!-- 1 -->
-	<rule ref="Universal.ControlStructures.DisallowLonelyIf.Found"><type>warning</type></rule><!-- 1 -->
-	<!-- Translations. -->
-	<rule ref="WordPress.WP.I18n.MissingTranslatorsComment"><type>warning</type></rule><!-- 72 -->
-	<rule ref="WordPress.WP.I18n.NonSingularStringLiteralText"><type>warning</type></rule><!-- 3 -->
-	<rule ref="WordPress.WP.I18n.MissingSingularPlaceholder"><type>warning</type></rule><!-- 1 -->
-	<!-- WordPress API usage. -->
-	<rule ref="WordPress.WP.GlobalVariablesOverride.Prohibited"><type>warning</type></rule><!-- 3 -->
-	<rule ref="WordPress.WP.Capabilities.RoleFound"><type>warning</type></rule><!-- 2 -->
-	<rule ref="WordPress.WP.EnqueuedResources.NonEnqueuedScript"><type>warning</type></rule><!-- 2 -->
-	<rule ref="WordPress.DateTime.RestrictedFunctions.date_date"><type>warning</type></rule><!-- 1 -->
 </ruleset>

@@ -20,8 +20,8 @@ $buddy_classic_mention = isset( $_GET['r'] ) ? sanitize_user( wp_unslash( $_GET[
 	<?php if ( ! is_user_logged_in() ) : ?>
 
 		<div id="message">
-			<p><?php printf( wp_kses_post( __( 'You need to <a href="%s" title="Log in">log in</a>', 'buddy-classic' ) ), esc_url( wp_login_url() ) ); ?><?php if ( bp_get_signup_allowed() ) :
-				?><?php printf( wp_kses_post( __( ' or <a class="create-account" href="%s" title="Create an account">create an account</a>', 'buddy-classic' ) ), esc_url( bp_get_signup_page() ) ); ?><?php endif; ?><?php esc_html_e( ' to post to this user\'s Wall.', 'buddy-classic' ); ?></p>
+			<p><?php printf( wp_kses_post( /* translators: %s: login URL */ __( 'You need to <a href="%s" title="Log in">log in</a>', 'buddy-classic' ) ), esc_url( wp_login_url() ) ); ?><?php if ( bp_get_signup_allowed() ) :
+				?><?php printf( wp_kses_post( /* translators: %s: registration URL */ __( ' or <a class="create-account" href="%s" title="Create an account">create an account</a>', 'buddy-classic' ) ), esc_url( bp_get_signup_page() ) ); ?><?php endif; ?><?php esc_html_e( ' to post to this user\'s Wall.', 'buddy-classic' ); ?></p>
 		</div>
 
 	<?php elseif ( ! bp_is_my_profile() && ( ! is_super_admin() && ! buddy_classic_is_admin() ) && ( bp_is_user() && ( BUDDY_CLASSIC_WALL_ENABLED && ! $buddy_classic_wall->is_friend( bp_displayed_user_id() ) ) ) ) : ?>
