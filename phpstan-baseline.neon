@@ -307,12 +307,6 @@ parameters:
 			path: inc/theme-functions.php
 
 		-
-			message: '#^Comparison operation "\>" between int\<1, max\> and 0 is always true\.$#'
-			identifier: greater.alwaysTrue
-			count: 1
-			path: inc/theme-functions.php
-
-		-
 			message: '#^PHPDoc tag @param has invalid value \(array Existing class values\.\)\: Unexpected token "Existing", expected variable at offset 97 on line 6$#'
 			identifier: phpDoc.parseError
 			count: 1
@@ -333,12 +327,6 @@ parameters:
 		-
 			message: '#^Parameter \#1 \$author_id of function get_author_posts_url expects int, string given\.$#'
 			identifier: argument.type
-			count: 1
-			path: inc/theme-functions.php
-
-		-
-			message: '#^Static call to instance method BP_Legacy\:\:sitewide_notices\(\)\.$#'
-			identifier: method.staticCall
 			count: 1
 			path: inc/theme-functions.php
 

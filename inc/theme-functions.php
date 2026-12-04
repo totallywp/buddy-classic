@@ -374,57 +374,62 @@ function buddy_classic_members_latest_update_filter( $latest ) {
 add_filter( 'bp_get_activity_latest_update_excerpt', 'buddy_classic_members_latest_update_filter' );
 
 /**
- * Moves sitewide notices to the header
+ * Moves the BuddyPress sitewide notices from the footer to the header.
  *
- * Since BuddyPress doesn't give us access to BP_Legacy, let
- * us begin the hacking
+ * BuddyPress's legacy template pack prints them in wp_footer (priority
+ * 9999) from a BP_Legacy object that it doesn't keep anywhere else, so the
+ * callback is looked up on the hook.
  *
  * @since BuddyBoss 3.0
  */
 function buddy_classic_fix_sitewide_notices() {
-	// Check if BP_Legacy is being used and messages are active
-	if ( class_exists( 'BP_Legacy' ) && bp_is_active( 'messages' ) ) {
-		remove_action( 'wp_footer', array( 'BP_Legacy', 'sitewide_notices' ), 9999 );
+	global $wp_filter;
 
-		global $wp_filter;
+	if ( ! class_exists( 'BP_Legacy' ) || ! bp_is_active( 'messages' ) || empty( $wp_filter['wp_footer']->callbacks[9999] ) ) {
+		return;
+	}
 
-		// Get the wp_footer callbacks
-		$footer = ! empty( $wp_filter['wp_footer'] ) && is_array( $wp_filter['wp_footer'] )
-						? $wp_filter['wp_footer']
-						: false;
+	foreach ( $wp_filter['wp_footer']->callbacks[9999] as $callback ) {
+		$function = $callback['function'];
 
-		// Make sure we have some
-		if ( is_array( $footer ) && count( $footer ) > 0 ) {
-			$new_footer_cbs = array();
-
-			// Cycle through each callback and remove any with sitewide_notices in it,
-			// then replace and add to the header
-			foreach ( $footer as $priority => $footer_cb ) {
-				if ( is_array( $footer_cb ) && ! empty( $footer_cb ) ) {
-					$keys = array_keys( $footer_cb );
-					$key  = $keys[0];
-
-					if ( stristr( $key, 'sitewide_notices' ) ) {
-						add_action( 'buddy_classic_inside_wrapper', 'buddy_classic_print_sitewide_notices', 9999 );
-					} else {
-						$new_footer_cbs[ $priority ] = $footer_cb;
-					}
-				} else {
-					$new_footer_cbs[ $priority ] = $footer_cb;
-				}
-			}
-
-			$wp_filter['wp_footer'] = $new_footer_cbs;
+		if ( is_array( $function ) && $function[0] instanceof BP_Legacy && 'sitewide_notices' === $function[1] ) {
+			remove_action( 'wp_footer', $function, 9999 );
+			buddy_classic_sitewide_notices_callback( $function );
+			add_action( 'buddy_classic_inside_wrapper', 'buddy_classic_print_sitewide_notices', 9999 );
 		}
 	}
 }
 add_action( 'wp', 'buddy_classic_fix_sitewide_notices' );
 
 /**
- * Prints sitewide notices (used in the header, by default is in footer)
+ * Stores and returns BuddyPress's sitewide notices callback.
+ *
+ * @since 0.9.0
+ *
+ * @param callable|null $callback The callback to store, or null to read it.
+ * @return callable|null
+ */
+function buddy_classic_sitewide_notices_callback( $callback = null ) {
+	static $stored = null;
+
+	if ( null !== $callback ) {
+		$stored = $callback;
+	}
+
+	return $stored;
+}
+
+/**
+ * Prints the BuddyPress sitewide notices.
+ *
+ * @since BuddyBoss 3.0
  */
 function buddy_classic_print_sitewide_notices() {
-	BP_Legacy::sitewide_notices();
+	$callback = buddy_classic_sitewide_notices_callback();
+
+	if ( is_callable( $callback ) ) {
+		call_user_func( $callback );
+	}
 }
 
 /**
