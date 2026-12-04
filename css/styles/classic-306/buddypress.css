@@ -1,5 +1,6 @@
 /* Buddy Classic "Classic (3.0)" style: css/buddypress.css from BuddyBoss 3.0.6
-   (GPLv3 or later), adapted to Buddy Classic. See LICENSES.md and classic-306.css. */
+   (GPLv3 or later), adapted to Buddy Classic. See LICENSES.md and classic-306.css.
+   Its images are Buddy Classic's own SVG drawings (images/*.svg) in place of 3.0.6's. */
 
 /*--------------------------------------------------------------
 This is the BuddyPress stylesheet.
@@ -173,7 +174,7 @@ body.no-js #buddypress form#whats-new-form textarea {
 	font-weight: bold;
 	margin: 0 0 10px;
 	padding-left: 20px;
-	background: url("images/icon-status.gif") no-repeat left center;
+	background: url("images/icon-status.svg") no-repeat left center;
 	min-height: 14px;
 	line-height: 1;
 	float: left;
@@ -1385,7 +1386,7 @@ div#register-page #signup_form.standard-form div.submit input {
 		margin: 0 0 15px 8px;
 		border: 1px solid #ccc;
 		padding: 6px 8px 6px 32px;
-		background: url("images/icon-photo.gif") no-repeat 8px center #f6f6f6;
+		background: url("images/icon-photo.svg") no-repeat 8px center #f6f6f6;
 		color: #555;
 		text-shadow: 0 1px 1px #FFFFFF;
 		font-weight: bold;
@@ -1827,7 +1828,7 @@ div#register-page #signup_form.standard-form div.submit input {
 		right: 0;
 		top: 0;
 		padding: 6px;
-		background: url('images/search-erase-icon.png') no-repeat center center;
+		background: url('images/search-erase-icon.svg') no-repeat center center;
 	}
 
 	#buddypress div.message-search {
@@ -2523,57 +2524,57 @@ div#register-page #signup_form.standard-form div.submit input {
 	/*	Carousel Navigation Icons */
 
 	#mobile-item-nav ul li{ /* Generic Icon */
-		background-image:url('images/carousel/g_generic.png') !important;
+		background-image:url('images/carousel/g_generic.svg') !important;
 		background-repeat: no-repeat !important;
 		-webkit-tap-highlight-color: rgba(0,0,0,0) !important;
 		background-size:70% !important;
 	}
 
 	#mobile-item-nav ul li#activity-personal-li{ /* Wall Icon */
-		background-image:url('images/carousel/g_wall.png') !important;
+		background-image:url('images/carousel/g_wall.svg') !important;
 		background-size:80% !important;
 	}
 
 	#mobile-item-nav ul li#pictures-personal-li{ /* Photos Icon */
-		background-image:url('images/carousel/g_photos.png') !important;
+		background-image:url('images/carousel/g_photos.svg') !important;
 		background-size:80% !important;
 	}
 
 	#mobile-item-nav ul li#xprofile-personal-li{ /* Profile Icon */
-		background-image:url('images/carousel/g_profile.png') !important;
+		background-image:url('images/carousel/g_profile.svg') !important;
 		background-size:75% !important;
 	}
 
 	#mobile-item-nav ul li#messages-personal-li{ /* Messages Icon */
-		background-image:url('images/carousel/g_messages.png') !important;
+		background-image:url('images/carousel/g_messages.svg') !important;
 	}
 
 	#mobile-item-nav ul li#friends-personal-li,
 	#mobile-item-nav ul li#members-groups-li{ /* Friends Icon */
-		background-image:url('images/carousel/g_friends.png') !important;
+		background-image:url('images/carousel/g_friends.svg') !important;
 		background-size:85% !important;
 	}
 
 	#mobile-item-nav ul li#groups-personal-li,
 	#mobile-item-nav ul li#home-groups-li{ /* Groups Icon */
-		background-image:url('images/carousel/g_groups.png') !important;
+		background-image:url('images/carousel/g_groups.svg') !important;
 		background-size:85% !important;
 	}
 
 	#mobile-item-nav ul li#forums-personal-li,
 	#mobile-item-nav ul li#nav-forum-groups-li{ /* Forums Icon */
-		background-image:url('images/carousel/g_forums.png') !important;
+		background-image:url('images/carousel/g_forums.svg') !important;
 		background-size:80% !important;
 	}
 
 	#mobile-item-nav ul li#settings-personal-li,
 	#mobile-item-nav ul li#admin-groups-li{ /* Settings Icon */
-		background-image:url('images/carousel/g_settings.png') !important;
+		background-image:url('images/carousel/g_settings.svg') !important;
 		background-size:70% !important;
 	}
 
 	#mobile-item-nav ul li#invite-groups-li{ /* Invite Icon */
-		background-image:url('images/carousel/g_invite.png') !important;
+		background-image:url('images/carousel/g_invite.svg') !important;
 		background-size:85% !important;
 	}
 
@@ -2702,7 +2703,7 @@ div#register-page #signup_form.standard-form div.submit input {
 		clear: both;
 		text-align: right;
 		margin-top: 10px;
-		background-image: url(images/responsive-dropdown-btn.png);
+		background-image: url(images/responsive-dropdown-btn.svg);
 		background-repeat: no-repeat;
 		background-position: center right;
 		position: relative;
@@ -2807,7 +2808,7 @@ div#register-page #signup_form.standard-form div.submit input {
 		display: inline-block;
 		width: 19px;
 		height: 19px;
-		background: url(images/checkboxes.png) left top no-repeat;
+		background: url(images/checkboxes.svg) left top no-repeat;
 		background-position: -30px 0px;
 		background-size: 50px 20px;
 		margin-right: 2px;
@@ -2815,7 +2816,7 @@ div#register-page #signup_form.standard-form div.submit input {
 
 	}
 	#buddypress div#message-threads ul li.thread-avatar input[type="checkbox"]:checked + label span.btn {
-		background: url(images/checkboxes.png) left top no-repeat;
+		background: url(images/checkboxes.svg) left top no-repeat;
 		background-position: top left;
 		background-size: 50px 20px;
 	}
@@ -2840,7 +2841,7 @@ div#register-page #signup_form.standard-form div.submit input {
 		display: inline-block;
 		width: 19px;
 		height: 19px;
-		background: url(images/checkboxes.png) left top no-repeat;
+		background: url(images/checkboxes.svg) left top no-repeat;
 		background-position: -30px 0px;
 		background-size: 50px 20px;
 		margin-right: 10px;
@@ -2853,7 +2854,7 @@ div#register-page #signup_form.standard-form div.submit input {
 		top: -1px;
 	}
 	#buddypress form#send_message_form input#send-notice: checked + label span.btn {
-		background: url(images/checkboxes.png) left top no-repeat;
+		background: url(images/checkboxes.svg) left top no-repeat;
 		background-position: top left;
 		background-size: 50px 20px;
 	}
@@ -2961,7 +2962,7 @@ div#register-page #signup_form.standard-form div.submit input {
 		display:inline-block;
 		width:19px;
 		height:19px;
-		background:url(images/radio_btns.png) left top no-repeat;
+		background:url(images/radio_btns.svg) left top no-repeat;
 		background-position:-30px 0px;
 		background-size:50px 20px;
 		margin-right:10px;
@@ -2969,7 +2970,7 @@ div#register-page #signup_form.standard-form div.submit input {
 		margin-top:2px;
 	}
 	#buddypress form#group-settings-form input[type="radio"]:checked + label span.btn {
-		background:url(images/radio_btns.png) left top no-repeat;
+		background:url(images/radio_btns.svg) left top no-repeat;
 		background-position:top left;
 		background-size:50px 20px;
 	}
@@ -2989,7 +2990,7 @@ div#register-page #signup_form.standard-form div.submit input {
 		display:inline-block;
 		width:19px;
 		height:19px;
-		background:url(images/checkboxes.png) left top no-repeat;
+		background:url(images/checkboxes.svg) left top no-repeat;
 		background-position:-30px 0px;
 		background-size:50px 20px;
 		margin-right:10px;
@@ -3000,7 +3001,7 @@ div#register-page #signup_form.standard-form div.submit input {
 	}
 
 	#buddypress form#group-settings-form div.mobile-checkbox input[type="checkbox"]:checked + label span.btn {
-		background: url(images/checkboxes.png) left top no-repeat;
+		background: url(images/checkboxes.svg) left top no-repeat;
 		background-position: top left;
 		background-size: 50px 20px;
 	}
@@ -3135,14 +3136,14 @@ div#register-page #signup_form.standard-form div.submit input {
 	#buddypress form#group-settings-form ul#members-list a.show-options {
 		float: right;
 		color: #999;
-		background: url('images/show-options-arrow.png') no-repeat;
+		background: url('images/show-options-arrow.svg') no-repeat;
 		padding-right: 20px;
 		background-position: right;
 		font-size: 12px;
 	}
 
 	#buddypress form#group-settings-form ul#members-list a.show-options.active {
-		background: url('images/show-options-arrow-up.png') no-repeat;
+		background: url('images/show-options-arrow-up.svg') no-repeat;
 		background-position: right;
 	}
 
@@ -3387,7 +3388,7 @@ div#register-page #signup_form.standard-form div.submit input {
 	#buddypress div#subnav.item-list-tabs,
 	#buddypress .dir-form div.item-list-tabs,
 	.bp-legacy div#item-body div.item-list-tabs {
-		background: url("images/item-list-tabs_bottom.gif") repeat-x center bottom #F3F7FA;
+		background: url("images/item-list-tabs_bottom.svg") repeat-x center bottom #F3F7FA;
 		margin: 15px 0 24px;
 		padding: 0 10px;
 		position: relative;
@@ -3718,7 +3719,7 @@ div#register-page #signup_form.standard-form div.submit input {
 		position: relative;
 		width: auto;
 		clear: both;
-		background: url('images/activity-comments-arrow.gif') 19px 9px no-repeat;
+		background: url('images/activity-comments-arrow.svg') 19px 9px no-repeat;
 	}
 	#buddypress div.activity-comments > ul {
 		padding: 0;

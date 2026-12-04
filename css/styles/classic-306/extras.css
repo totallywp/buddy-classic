@@ -27,7 +27,7 @@ Customizer still apply (see inc/customizer/css.php).
 --------------------------------------------------------------*/
 
 #whats-new-pic {
-	background: url(images/icon-photo.gif) no-repeat scroll 0 0 transparent;
+	background: url(images/icon-photo.svg) no-repeat scroll 0 0 transparent;
 	color: #497ea8;
 	cursor: pointer;
 	float: right;

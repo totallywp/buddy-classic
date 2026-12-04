@@ -1,5 +1,6 @@
 /* Buddy Classic "Classic (3.0)" style: css/bbpress.css from BuddyBoss 3.0.6
-   (GPLv3 or later), adapted to Buddy Classic. See LICENSES.md and classic-306.css. */
+   (GPLv3 or later), adapted to Buddy Classic. See LICENSES.md and classic-306.css.
+   Its images are Buddy Classic's own SVG drawings (images/*.svg) in place of 3.0.6's. */
 
 /*--------------------------------------------------------------
 This is the bbPress stylesheet.
@@ -228,7 +229,7 @@ li.bbp-topic-freshness {
 /* Forums */
 
 #bbpress-forums li.bbp-body ul.forum div.bbp-forum-info-content {
-	background-image: url('images/forum.gif');
+	background-image: url('images/forum.svg');
 	background-repeat: no-repeat;
 	background-position: 6px top;
 	padding-left: 58px;
@@ -236,13 +237,13 @@ li.bbp-topic-freshness {
 	min-height: 32px;
 }
 #bbpress-forums li.bbp-body ul.bbp-forum-visibility-private div.bbp-forum-info-content {
-	background-image: url('images/forum-private.gif');
+	background-image: url('images/forum-private.svg');
 }
 #bbpress-forums li.bbp-body ul.bbp-forum-visibility-hidden div.bbp-forum-info-content {
-	background-image: url('images/forum-hidden.gif');
+	background-image: url('images/forum-hidden.svg');
 }
 #bbpress-forums li.bbp-body ul.bbp-forum-status-closed div.bbp-forum-info-content {
-	background-image: url('images/forum-closed.gif');
+	background-image: url('images/forum-closed.svg');
 }
 	#bbpress-forums li.bbp-body ul.bbp-forum-status-closed a {
 		color: #bbb;
@@ -251,7 +252,7 @@ li.bbp-topic-freshness {
 /* Topics */
 
 #bbpress-forums li.bbp-body ul.topic div.bbp-topic-title-content {
-	background-image: url('images/forum-topic.gif');
+	background-image: url('images/forum-topic.svg');
 	background-repeat: no-repeat;
 	background-position: 9px top;
 	padding-left: 54px;
@@ -260,7 +261,7 @@ li.bbp-topic-freshness {
 	word-wrap: break-word;
 }
 #bbpress-forums li.bbp-body ul.status-closed div.bbp-topic-title-content {
-	background-image: url('images/forum-topic-closed.gif');
+	background-image: url('images/forum-topic-closed.svg');
 }
 	#bbpress-forums li.bbp-body ul.status-closed a {
 		color: #bbb;
@@ -849,7 +850,7 @@ div.bbp-template-notice a {
 .bbp-topics ul.super-sticky div.bbp-topic-title-content,
 .bbp-topics ul.sticky div.bbp-topic-title-content,
 .bbp-forum-content ul.sticky {
-	background-image: url("images/forum-topic-sticky.gif") !important;
+	background-image: url("images/forum-topic-sticky.svg") !important;
 }
 
 
@@ -1222,7 +1223,7 @@ body.bbp-search #bbp-search-index-form {
 		right: 8px;
 		top: 8px;
 		padding: 0;
-		background: url('images/search-erase-icon.png') no-repeat;
+		background: url('images/search-erase-icon.svg') no-repeat;
 	}
 	#bbpress-forums div.bbp-search-form input[type=submit],
 	#bbpress-forums form#bbp-search-index-form input[type=submit] {
