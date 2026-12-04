@@ -24,6 +24,22 @@ The Wall, Photos and the homepage slideshow of BuddyBoss 3.x moved out of the th
 - The theme calls the plugin only through `function_exists()`-guarded calls and the `buddy_classic_activity_post_form_icons` action (in `buddypress/activity/post-form.php`, where the plugin prints its "Add Photo" button). `buddy_classic_extras_active( 'wall' | 'photos' | 'slides' )` (in `inc/extras.php`) says whether a module is on.
 - The theme declares `add_theme_support( 'buddy-classic-extras' )`, which tells the plugin that the theme places the Like buttons, the uploader and the slideshow itself.
 
+## Styles: Default and Classic (3.0)
+
+Appearance > Customize > Style offers two looks for the same templates:
+
+- **Default**: the Buddy Classic look, which carries on BuddyBoss 3.1 (dark Toolbar, coloured navigation, Open Sans, flat buttons, dark footer).
+- **Classic (3.0)**: the BuddyBoss 3.0 look (white header with the logo on the left, floating grey Toolbar buttons, dark navigation bar, Helvetica/Arial, grey gradient buttons, a white page box on a light grey background, and the blue header bar on phones).
+
+The colour, font, logo and Toolbar options apply to both styles. In Classic (3.0) the Toolbar is floating unless you chose Fixed, and the colours you leave empty keep 3.0's own. Switching style changes no other setting.
+
+For child themes:
+
+- A style only swaps stylesheets, under the same handles: `css/wordpress.css`, `buddypress.css`, `bbpress.css`, `plugins.css`, `adminbar-*.css` and `extras.css` are loaded from `css/styles/classic-306/` instead, followed by `css/styles/classic-306/classic-306.css` (handle `buddy_classic_style_classic_306`). Dequeueing a handle or depending on one works in both styles.
+- The body gets the class `buddy-classic-style-default` or `buddy-classic-style-classic-306`; scope child-theme CSS for one style with it.
+- The only template difference is the post meta, which Classic (3.0) prints under the post in 3.0's wording (`template-parts/classic-306/entry-meta.php`, which a child theme can override).
+- The `buddy_classic_style` filter forces a style, for example `add_filter( 'buddy_classic_style', fn() => 'classic-306' );`. `buddy_classic_get_style()` and `buddy_classic_is_style( 'classic-306' )` tell which one is active.
+
 ## Switching from BuddyBoss 3.x
 
 Activate Buddy Classic (or a child theme of it). On activation, and on the next page load after an update, the theme copies your BuddyBoss 3.x settings and content to the Buddy Classic names:

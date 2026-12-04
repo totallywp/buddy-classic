@@ -31,13 +31,16 @@ Buddy Classic is a community-maintained, GPL fork of the abandoned BuddyBoss 3.x
 | `inc/deprecated.php` | Back-compat for BuddyBoss 3.x child themes (old hooks, functions, constants, globals). Loaded first |
 | `inc/class-buddy-classic-migration.php`, `inc/class-buddy-classic-cli.php` | Migration of BuddyBoss 3.x theme settings, and the `wp buddy-classic migrate` command |
 | `css/extras.css` | The theme's look for the plugin's Photos button, progress bar, grid, viewer icons and slideshow. Loaded only while the plugin is active |
+| `inc/styles.php`, `css/styles/<style>/` | Styles (Customizer > Style): `default` uses `css/`; `classic-306` ("Classic (3.0)") loads its own copies of the stylesheets from `css/styles/classic-306/` plus `classic-306.css`, the layer that adapts 3.0.6's CSS to the current markup. See "Styles" below |
+| `template-parts/<style>/` | The few template parts where a style's markup must differ (only `classic-306/entry-meta.php`) |
 | `buddypress/`, `bbpress/` | Template overrides for BuddyPress (legacy pack) and bbPress |
 | `css/`, `js/`, `images/` | Assets. Bundled third-party libraries are excluded from PHPCS |
 | `languages/buddy-classic.pot` | Translation template. Regenerate after changing strings, from the theme folder: `../../../../dev/wp i18n make-pot "$PWD" "$PWD/languages/buddy-classic.pot" --slug=buddy-classic --domain=buddy-classic --exclude=vendor,tests,dev,.phpstan-cache,node_modules,build --headers='{"Report-Msgid-Bugs-To":"https://github.com/aronprins/buddy-classic/issues"}'` |
 | `tests/phpstan/bootstrap.php` | Constants defined at runtime, declared for PHPStan only |
 | `tests/integration/` | WP-CLI integration tests for the migration and back-compat (`composer test`) |
 | `tests/http/` | HTTP tests for the login redirect, the settings page and the Buddy Classic Extras notice (`composer test-http`) |
-| `composer.json`, `phpcs.xml.dist`, `phpstan.neon.dist`, `phpstan-baseline.neon` | Dev tooling (not shipped) |
+| `tests/visual/` | Playwright smoke test of every style (`npm run test-visual`) |
+| `composer.json`, `package.json`, `phpcs.xml.dist`, `phpstan.neon.dist`, `phpstan-baseline.neon` | Dev tooling (not shipped) |
 | `.github/workflows/ci.yml` | CI: lint on PHP 7.4–8.4, PHPCS, PHPStan |
 
 ## Checks
@@ -53,8 +56,9 @@ Install the dev tools once with `composer install` (Composer is dev-only; `vendo
 | `composer check` | lint + phpcs + phpstan. Must pass before every commit |
 | `composer test` | Integration tests, run with `wp eval-file` against the local site (no Docker). Set `WP_CLI_BIN` to the site's wrapper: `WP_CLI_BIN=../../../../dev/wp composer test`. They back up and restore every option they touch. Run them after changing the migration or `inc/deprecated.php`. Not run in CI (no WordPress there yet) |
 | `composer test-http` | HTTP tests with curl against the local site: login redirect, settings CSRF, and (while the plugin is inactive) the Buddy Classic Extras notice and its dismissal. Creates the members `bc-sec-a` and `bc-sec-b` and deletes them at the end; `KEEP=1` keeps them. Same `WP_CLI_BIN` as `composer test`. Run them after changing the login, the settings page or `inc/extras.php`. The Wall, likes and photo-upload tests are in the plugin. Not run in CI |
+| `npm run test-visual` | Playwright smoke test of the styles (install once with `npm install && npx playwright install chromium`; `package.json` is dev-only). Sets each style, loads 13 pages at 1440 and 390 px, logged out and as user 1, and fails on JS/console errors, PHP errors (page or `debug.log`), wrong HTTP status or missing style CSS; restores the previous style. `WP_CLI_BIN=../../../../dev/wp npm run test-visual`, `STYLES=classic-306` for one style, `SHOTS=<dir>` for screenshots. Run it after changing templates or CSS. Not run in CI |
 
-CI runs the same commands on every push and pull request.
+CI runs the composer commands on every push and pull request.
 
 Rules for the checks:
 
@@ -66,11 +70,19 @@ Rules for the checks:
 - An inline `@phpstan-ignore` needs the identifier and a reason in brackets, like the `phpcs:ignore` rule. WP-CLI classes come from `php-stubs/wp-cli-stubs`.
 - PHPStan reads BuddyPress and bbPress from the plugin folders next to the theme. CI downloads the versions pinned in `ci.yml` (`BP_VERSION`, `BBP_VERSION`); keep them equal to the local ones, or the baseline drifts.
 
+## Styles
+
+- One set of templates for every style. A style differs in CSS only: `buddy_classic_style_css_uri()` swaps `css/<file>` for `css/styles/<style>/<file>` under the same handle, and `inc/styles.php` adds `<style>.css` last and the body class `buddy-classic-style-<style>`. Markup changes for a style go in a small `template-parts/<style>/` part behind `buddy_classic_is_style()`, only where CSS cannot do it.
+- The default style must stay visually unchanged by work on another style. Scope every rule in `classic-306.css` and in the 3.0 Customizer CSS to `.buddy-classic-style-classic-306`; don't edit `css/*.css` for the 3.0 style.
+- `css/styles/classic-306/*.css` (apart from `classic-306.css` and `extras.css`) are 3.0.6's files with few changes, listed in their headers; prefer overriding in `classic-306.css` to editing them, so they stay comparable with 3.0.6. When a class is renamed in the templates (see "Fixed decisions"), rename it in these copies too.
+- Customizer options apply to every style. A new colour option needs checking in the 3.0 style, where gradients can hide a plain colour (`buddy_classic_customizer_css_classic_306()`).
+- Check both styles: `npm run test-visual` and `dev/smoke.sh -v` with the theme mod `buddy_classic_style` set to each.
+
 ## The plugin split
 
 Phase 05 moved the Wall, Photos and Slides into Buddy Classic Extras. The theme keeps only presentation:
 
-- `inc/extras.php` is the only place that talks to the plugin: `buddy_classic_extras_active( 'wall' | 'photos' | 'slides' )`, `add_theme_support( 'buddy-classic-extras' )` (tells the plugin the theme places the Like buttons, uploader and slideshow), `css/extras.css`, and the dismissible admin notice with a download/activate link (Dashboard, Themes and Plugins screens, only while BuddyPress is active and the plugin is not).
+- `inc/extras.php` is the only place that talks to the plugin: `buddy_classic_extras_active( 'wall' | 'photos' | 'slides' )`, `add_theme_support( 'buddy-classic-extras' )` (tells the plugin the theme places the Like buttons, uploader and slideshow), `css/extras.css` (or the style's `extras.css`), and the dismissible admin notice with a download/activate link (Dashboard, Themes and Plugins screens, only while BuddyPress is active and the plugin is not).
 - Templates call plugin functions only behind `function_exists()` or `buddy_classic_extras_active()`, and offer the `buddy_classic_activity_post_form_icons` action where the plugin prints "Add Photo". Never call a `bc_extras_` function unguarded, and never require a plugin file.
 - The plugin keeps the stored data names (`buddy_classic_wall_action`, `buddy_classic_pics_aid`, `buddy_classic_pic_*` image sizes, post type `buddy_classic_slides`) and the shared CSS classes and ids. A rename in either repo needs a matching change in the other.
 - Data: the theme's migration copies only theme settings (logo, colours, layout, ...). The plugin's migration owns the Wall and Photos switches, the activity meta, the slides and the image sizes; the two must never write the same key. Slides that an earlier theme version migrated are recorded in `buddy_classic_migrated_slide_ids`; the plugin's `wp buddy-classic-extras migrate --revert-slides` includes them.

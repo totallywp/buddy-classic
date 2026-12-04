@@ -15,6 +15,8 @@ Buddy Classic is the BuddyBoss 3.x theme for BuddyPress and bbPress, updated to 
 
 Sites that used BuddyBoss 3.x can switch to Buddy Classic and keep their settings and content: on activation the theme copies them to its own names, without deleting or overwriting anything. Child themes keep working once their `Template:` line is `buddy-classic`.
 
+Two styles are available under Appearance > Customize > Style: "Default", which carries on the 3.1 look, and "Classic (3.0)", the look of BuddyBoss 3.0. The colour, font, logo and Toolbar options work in both.
+
 == Installation ==
 
 1. Install and activate BuddyPress, and choose the "BuddyPress Legacy" template pack under Settings > BuddyPress > Options.
