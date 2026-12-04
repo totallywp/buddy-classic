@@ -1,0 +1,73 @@
+# Builds buddy-classic.zip and update.json and publishes a GitHub release when a version tag is pushed.
+# Sites running the theme read update.json and pick the release up as a normal WordPress theme update.
+#
+#   git tag v1.0.0 && git push origin v1.0.0
+#
+# The release is named exactly after its tag (v1.0.0), nothing else. See AGENTS.md ("Releases").
+#
+# Tags with a hyphen (v1.1.0-beta.1) are published as pre-releases, which sites never see.
+# Nothing is published unless CI (lint on every supported PHP version, PHPCS, PHPStan) passes on the tagged commit.
+
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  ci:
+    name: CI
+    uses: ./.github/workflows/ci.yml
+    permissions:
+      contents: read
+
+  release:
+    name: Build and publish
+    needs: ci
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      # The oldest supported PHP: the build script and the theme must both run on it.
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '7.4'
+          coverage: none
+          tools: composer
+
+      - name: Check PHP syntax
+        run: composer lint
+
+      # Fails when the tag doesn't match every version string (style.css Version, BUDDY_CLASSIC_VERSION,
+      # readme.txt Stable tag), readme.txt has no changelog entry for it, or the zip isn't the theme.
+      - name: Build buddy-classic.zip, update.json and the release notes
+        run: .github/scripts/build.sh "$GITHUB_REF_NAME" "$GITHUB_REPOSITORY"
+
+      - name: Show the release
+        run: |
+          cat build/notes.md
+          cat build/update.json
+          unzip -l build/buddy-classic.zip
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          FLAGS=""
+          if [[ "$GITHUB_REF_NAME" == *-* ]]; then FLAGS="--prerelease"; fi
+          ASSETS="build/buddy-classic.zip build/update.json"
+          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
+            # A release drafted by hand for this tag: keep its notes, attach the files (replacing old ones) and publish it.
+            gh release upload "$GITHUB_REF_NAME" $ASSETS --clobber
+            gh release edit "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --draft=false $FLAGS
+          else
+            # gh uploads the files before publishing, so sites never see a release without its zip.
+            gh release create "$GITHUB_REF_NAME" $ASSETS --title "$GITHUB_REF_NAME" --notes-file build/notes.md --verify-tag $FLAGS
+          fi

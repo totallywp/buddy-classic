@@ -1,11 +1,16 @@
 # Checks every push and pull request: PHP syntax on all supported PHP versions,
 # coding standards (PHPCS) and static analysis (PHPStan). See AGENTS.md.
+#
+# Tags are checked by the Release workflow, which runs this workflow on the
+# tagged commit and publishes nothing unless it passes.
 
 name: CI
 
 on:
   push:
+    branches: ['**']
   pull_request:
+  workflow_call:
 
 permissions:
   contents: read

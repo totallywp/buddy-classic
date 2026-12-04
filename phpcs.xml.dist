@@ -10,6 +10,14 @@
 	<exclude-pattern>/build/*</exclude-pattern>
 	<exclude-pattern>/.phpstan-cache/*</exclude-pattern>
 
+	<!--
+	Release tooling (.github/scripts): a command-line script run by the Release
+	workflow, outside WordPress, that prints to the terminal and is never shipped
+	(.distignore). The WordPress sniffs (escaping, prefixes, WP file functions)
+	don't apply. `composer lint` and PHPStan still check it.
+	-->
+	<exclude-pattern>/.github/*</exclude-pattern>
+
 	<!-- Bundled third-party JS/CSS libraries (not our code). Only PHP is scanned anyway, see "extensions". -->
 	<exclude-pattern>/js/idangerous\.swiper\.js$</exclude-pattern>
 	<exclude-pattern>/js/jquery\.fitvids\.js$</exclude-pattern>
