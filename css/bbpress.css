@@ -220,7 +220,7 @@ li.bbp-topic-freshness {
 	font-size: 12px;
 }
 .bbp-topic-freshness-link a {
-	color: #999;
+	color: #6b6b6b;
 	font-size: 11px;
 }
 
@@ -358,7 +358,7 @@ div.bbp-forum-header {
 span.bbp-author-ip {
 	font-size: 11px;
 	font-weight: 600;
-	color: #aaa;
+	color: #6b6b6b;
 }
 
 
@@ -392,7 +392,7 @@ div.bbp-topic-tags {
 	#bbpress-forums > #subscription-toggle a.subscription-toggle {
 		padding: 4px 8px;
 		background-color: #eef1f1;
-		color: #888;
+		color: #6b6b6b;
 
 		-webkit-border-radius: 2px;
 		-moz-border-radius: 2px;
@@ -424,7 +424,7 @@ span.bbp-admin-links {
 	color: #ddd;
 }
 span.bbp-admin-links a {
-	color: #aaa;
+	color: #6b6b6b;
 	font-weight: 400;
 	font-size: 12px;
 	text-decoration: none;
@@ -448,7 +448,7 @@ td.bbp-topic-counts {
 .bbp-forum-header a.bbp-forum-permalink {
 	float: right;
 	margin-left: 10px;
-	color: #ccc;
+	color: #6b6b6b;
 }
 
 
@@ -837,7 +837,7 @@ div.indicator-hint {
 	font-size: 13px;
 	clear: both;
 	background-color: #f1ebd3;
-	color: #78735e;
+	color: #5e5a49;
 
 	-moz-border-radius: 3px;
 	-webkit-border-radius: 3px;
@@ -855,7 +855,7 @@ div.bbp-template-notice a {
 	}
 		div.bbp-template-notice.info,
 		div.bbp-template-notice.info a {
-			color: #4d7190;
+			color: #35536b;
 		}
 	div.bbp-template-notice.important {
 		background-color: #d7f1d9;
@@ -917,7 +917,7 @@ div.bbp-template-notice a {
 	margin: 0;
 	padding: 8px 0 0 0;
 	font-size: 11px;
-	color: #aaa;
+	color: #6b6b6b;
 }
 
 

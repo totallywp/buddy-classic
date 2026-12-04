@@ -719,7 +719,7 @@ section[role="banner"] {
 	font-weight: 600;
 }
 .widget-area .widget ul.item-list .item .item-meta {
-	color: #999;
+	color: #6b6b6b;
 	font-size: 11px;
 	margin-top: 4px;
 }
@@ -746,7 +746,7 @@ section[role="banner"] {
 }
 .widget_recent_entries .post-date,
 .widget_rss .rss-date {
-	color: #aaa;
+	color: #6b6b6b;
 	font-size: 11px;
 	margin-left: 12px;
 }
@@ -765,7 +765,7 @@ section[role="banner"] {
 	text-align: center;
 }
 #wp-calendar thead td {
-	color: #ccc;
+	color: #6b6b6b;
 }
 #wp-calendar caption {
 	font-weight: 600;
@@ -1032,13 +1032,13 @@ div.footer-inner ul.social-icons li span:before {
 	font-weight: 400;
 }
 .entry-header .entry-meta {
-	color: #999;
+	color: #6b6b6b;
 	clear: left;
 	padding: 24px 0 0;
 	font-size: 14px;
 }
 .entry-meta {
-	color: #999;
+	color: #6b6b6b;
 }
 .entry-meta .comments-link {
 	margin-left: 4px;
@@ -1058,7 +1058,7 @@ div.footer-inner ul.social-icons li span:before {
 }
 .comments-link a,
 .entry-meta a {
-	color: #999;
+	color: #6b6b6b;
 }
 .comments-link a:hover,
 .entry-meta a:hover {
@@ -1075,7 +1075,7 @@ footer.entry-meta {
 article.sticky .featured-post {
 	border-top: 4px double #ededed;
 	border-bottom: 4px double #ededed;
-	color: #999;
+	color: #6b6b6b;
 	font-size: 13px;
 	line-height: 3.692307692;
 	margin-bottom: 24px;
@@ -1304,7 +1304,7 @@ img.aligncenter {
 	line-height: 1.7;
 }
 .mu_register h2 {
-	color: #999;
+	color: #6b6b6b;
 	font-weight: 400;
 }
 
@@ -1521,7 +1521,7 @@ article.format-quote .entry-content blockquote {
 	line-height: 1.7;
 	text-decoration: none;
 	font-size: 12px;
-	color: #999;
+	color: #6b6b6b;
 }
 .comments-area article header a {
 	text-decoration: none;
@@ -1568,7 +1568,7 @@ a.comment-edit-link {
 	line-height: 20px;
 	padding: 4px 8px;
 	background-color: #eef1f1 !important;
-	color: #888;
+	color: #6b6b6b;
 	line-height: 14px;
 	margin-right: 5px;
 

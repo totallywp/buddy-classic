@@ -78,7 +78,7 @@ Only loads if the BuddyPress plugin is activated.
 	float: left;
 	width: 100%;
 	padding: 10px 0;
-	color: #888;
+	color: #6b6b6b;
 }
 #buddypress div.pagination .pag-count {
 	float: left;
@@ -277,7 +277,7 @@ div#sitewide-notice div#message p {
 /* Default alert-message */
 #buddypress div#message p {
 	background-color: #fdf9e0;
-	color: #ab8a61;
+	color: #7a5d35;
 
 	-webkit-border-radius: 3px;
 	-moz-border-radius: 3px;
@@ -404,7 +404,7 @@ div#sitewide-notice div#message.error p:before {
 }
 #buddypress .standard-form div.checkbox label,
 #buddypress .standard-form div.radio label {
-	color: #888;
+	color: #6b6b6b;
 	font-size: 100%;
 	font-weight: 400;
 	margin: 5px 0 0 0;
@@ -455,7 +455,7 @@ div#sitewide-notice div#message.error p:before {
 	width: 97.5%;
 }
 #buddypress .standard-form p.description {
-	color: #888;
+	color: #6b6b6b;
 	font-size: 80%;
 	margin: 5px 0;
 }
@@ -637,7 +637,7 @@ div#sitewide-notice div#message.error p:before {
 	background-color: #F9F9F9;
 }
 #buddypress ul#topic-post-list li div.poster-meta {
-	color: #888;
+	color: #6b6b6b;
 	margin-bottom: 10px;
 }
 #buddypress ul#topic-post-list li div.post-content {
@@ -647,7 +647,7 @@ div#sitewide-notice div#message.error p:before {
 	font-size: 80%;
 }
 #buddypress div.admin-links {
-	color: #888;
+	color: #6b6b6b;
 	font-size: 90%;
 	position: absolute;
 	top: 15px;
@@ -746,7 +746,7 @@ div#sitewide-notice div#message.error p:before {
 	margin: 0;
 }
 #buddypress table tr td.thread-info p.thread-excerpt {
-	color: #888;
+	color: #6b6b6b;
 	margin-top: 3px;
 }
 #buddypress table.forum td {
@@ -800,7 +800,7 @@ div#sitewide-notice div#message.error p:before {
 	padding-left: 35px;
 }
 #buddypress table.forum td p.topic-text {
-	color: #888;
+	color: #6b6b6b;
 	font-size: 100%;
 }
 #buddypress table.forum tr > td:first-child,
@@ -828,7 +828,7 @@ div#sitewide-notice div#message.error p:before {
 	white-space: nowrap;
 }
 #buddypress table.forum td.td-freshness span.time-since {
-	color: #999;
+	color: #6b6b6b;
 }
 #buddypress table.forum td img.avatar {
 	float: none;
@@ -876,7 +876,7 @@ div#sitewide-notice div#message.error p:before {
 }
 #buddypress span.activity {
 	display: inline-block;
-	color: #aaa;
+	color: #6b6b6b;
 	font-size: 12px;
 	padding: 1px 0;
 }
@@ -929,7 +929,7 @@ div#sitewide-notice div#message.error p:before {
 	vertical-align: middle;
 }
 #buddypress div#item-header div#item-meta {
-	color: #aaa;
+	color: #6b6b6b;
 	overflow: hidden;
 	margin: 15px 0 5px 0;
 	padding-bottom: 10px;
@@ -1041,7 +1041,7 @@ body.activity-permalink #buddypress ul.item-list li.activity-item {
 	line-height: 1;
 }
 #buddypress ul.item-list li div.item-title span {
-	color: #999;
+	color: #6b6b6b;
 }
 #buddypress ul.item-list li div.item-desc {
 	margin: 5px 0 0 62px;
@@ -1060,7 +1060,7 @@ body.directory #buddypress ul.item-list li div.item-desc {
 	text-align: right;
 }
 #buddypress ul.item-list li div.meta {
-	color: #888;
+	color: #6b6b6b;
 }
 #buddypress ul.item-list li h5 span.small {
 	float: right;
@@ -1275,7 +1275,7 @@ body.no-js #buddypress .field-visibility-settings {
 #buddypress .field-visibility-settings,
 #buddypress .field-visibility-settings-toggle,
 #buddypress .field-visibility-settings-notoggle {
-	color: #888;
+	color: #6b6b6b;
 }
 #buddypress .field-visibility-settings-toggle a,
 #buddypress .field-visibility-settings a {
@@ -1401,7 +1401,7 @@ div#register-page #signup_form.standard-form div.submit input {
 		font-weight: 400;
 		text-decoration: none;
 		background-color: #fff;
-		color: #aaa;
+		color: #6b6b6b;
 
 		-webkit-border-radius: 3px;
 		-moz-border-radius: 3px;
@@ -1505,7 +1505,7 @@ div#register-page #signup_form.standard-form div.submit input {
 	#buddypress .activity-list .activity-content .activity-header,
 	#buddypress .activity-list .activity-content .comment-header {
 		margin: 10px;
-		color: #888;
+		color: #6b6b6b;
 		line-height: 140% !important;
 	}
 	#buddypress .activity-list .activity-content .activity-header p,
@@ -1518,7 +1518,7 @@ div#register-page #signup_form.standard-form div.submit input {
 	}
 	#buddypress .activity-list .activity-content .activity-header a span,
 	#buddypress .activity-list .activity-content .comment-header a span {
-		color: #888;
+		color: #6b6b6b;
 	}
 	#buddypress .activity-header {
 		margin-right: 20px;
@@ -1542,7 +1542,7 @@ div#register-page #signup_form.standard-form div.submit input {
 		text-decoration: none;
 	}
 	#buddypress div#item-header div#item-header-content span.highlight {
-		background-color: #77a076;
+		background-color: #4f7a4e;
 		color: #fff;
 		font-size: 12px;
 		padding: 4px 7px;
@@ -1621,7 +1621,7 @@ div#register-page #signup_form.standard-form div.submit input {
 		padding: 10px 12px;
 		width: auto;
 		border: none;
-		color: #888;
+		color: #6b6b6b;
 		background: none;
 		box-shadow: none;
 		text-shadow: none;
@@ -1640,11 +1640,11 @@ div#register-page #signup_form.standard-form div.submit input {
 		margin-top: 8px;
 	}
 	#buddypress a.activity-time-since {
-		color: #aaa;
+		color: #6b6b6b;
 		font-weight: 400 !important;
 	}
 	#buddypress a.activity-time-since:hover {
-		color: #888;
+		color: #6b6b6b;
 	}
 	#buddypress a.bp-primary-action,
 	#buddypress #reply-title small a {
@@ -1723,7 +1723,7 @@ div#register-page #signup_form.standard-form div.submit input {
 		display: none;
 	}
 	#buddypress div.activity-comments div.acomment-meta {
-		color: #888;
+		color: #6b6b6b;
 		line-height: 140%;
 		margin: 0 10px 2px 52px;
 	}
@@ -1777,7 +1777,7 @@ div#register-page #signup_form.standard-form div.submit input {
 		margin-top: 5px;
 	}
 	#buddypress div.activity-comments form div.ac-reply-content {
-		color: #888;
+		color: #6b6b6b;
 		float: left;
 		margin: 10px;
 		width: 70%;
@@ -1792,7 +1792,7 @@ div#register-page #signup_form.standard-form div.submit input {
 		margin: 0 10px 10px 52px;
 	}
 	#buddypress .acomment-options a {
-		color: #999;
+		color: #6b6b6b;
 	}
 	#buddypress .acomment-options a:hover {
 		color: inherit;
@@ -2019,7 +2019,7 @@ div#register-page #signup_form.standard-form div.submit input {
 	#buddypress div#item-header span.activity {
 		border: none;
 		background: none;
-		color: #868484;
+		color: #6b6b6b;
 		font-size: 14px;
 		padding: 0;
 		margin: 8px 0 20px;
@@ -2642,7 +2642,7 @@ div#register-page #signup_form.standard-form div.submit input {
 
 	#buddypress div.item-list-tabs ul li a,
 	#buddypress div.item-list-tabs ul li span {
-		color: #aaa;
+		color: #6b6b6b;
 		text-decoration: none;
 		font-weight: 400;
 		padding: 8px 15px !important;
@@ -2942,7 +2942,7 @@ div#register-page #signup_form.standard-form div.submit input {
 	}
 	#buddypress form#group-settings-form div.mobile-radio ul li {
 		list-style: none;
-		color: #999;
+		color: #6b6b6b;
 		font-size: 13px;
 		line-height: 18px;
 	}
@@ -3041,7 +3041,7 @@ div#register-page #signup_form.standard-form div.submit input {
 
 	#buddypress form#group-settings-form ul#members-list a.show-options {
 		float: right;
-		color: #999;
+		color: #6b6b6b;
 		font-size: 12px;
 	}
 	#buddypress form#group-settings-form ul#members-list a.show-options:after {
@@ -3497,7 +3497,7 @@ div#register-page #signup_form.standard-form div.submit input {
 		text-decoration: none;
 	}
 	#buddypress div#item-header div#item-header-content span.highlight {
-		background-color: #77a076;
+		background-color: #4f7a4e;
 		color: #fff;
 		font-size: 11px;
 		padding: 4px 6px;
@@ -3590,7 +3590,7 @@ div#register-page #signup_form.standard-form div.submit input {
 		line-height: 20px;
 		padding: 4px 8px;
 		background-color: #eef1f1;
-		color: #888;
+		color: #6b6b6b;
 
 		-webkit-border-radius: 2px;
 		-moz-border-radius: 2px;
@@ -3604,11 +3604,11 @@ div#register-page #signup_form.standard-form div.submit input {
 		box-shadow: none;
 	}
 	#buddypress a.activity-time-since {
-		color: #aaa;
+		color: #6b6b6b;
 		font-weight: 400;
 	}
 	#buddypress a.activity-time-since:hover {
-		color: #888;
+		color: #6b6b6b;
 	}
 	#buddypress a.bp-primary-action,
 	#buddypress #reply-title small a {
@@ -3721,7 +3721,7 @@ div#register-page #signup_form.standard-form div.submit input {
 	body.activity-permalink #buddypress div.activity-comments div.acomment-content {
 	}
 	#buddypress div.activity-comments div.acomment-meta {
-		color: #888;
+		color: #6b6b6b;
 		margin: 0 0 0 52px;
 		padding-right: 10px;
 	}
@@ -3779,7 +3779,7 @@ div#register-page #signup_form.standard-form div.submit input {
 		height: 30px !important;
 	}
 	#buddypress div.activity-comments form div.ac-reply-content {
-		color: #888;
+		color: #6b6b6b;
 		margin-left: 42px;
 	}
 	#buddypress div.activity-comments form div.ac-reply-content a {
@@ -3790,7 +3790,7 @@ div#register-page #signup_form.standard-form div.submit input {
 		margin: 5px 0 5px 52px;
 	}
 	#buddypress .acomment-options a {
-		color: #999;
+		color: #6b6b6b;
 	}
 	#buddypress .acomment-options a:hover {
 		color: inherit;
