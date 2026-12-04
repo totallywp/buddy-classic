@@ -257,3 +257,28 @@ tabs, so it is moved there.
 		float: none;
 	}
 }
+
+/*
+ * Accessibility: keyboard focus and links in text (3.0's CSS removes the
+ * focus outline of every link).
+ */
+.buddy-classic-style-classic-306 a:focus-visible,
+.buddy-classic-style-classic-306 button:focus-visible,
+.buddy-classic-style-classic-306 input:focus-visible,
+.buddy-classic-style-classic-306 input[type]:focus-visible,
+.buddy-classic-style-classic-306 select:focus-visible,
+.buddy-classic-style-classic-306 textarea:focus-visible,
+.buddy-classic-style-classic-306 [tabindex]:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+
+.buddy-classic-style-classic-306 .entry-content p a,
+.buddy-classic-style-classic-306 .comment-content a,
+.buddy-classic-style-classic-306 .comment-form a,
+.buddy-classic-style-classic-306 .logged-in-as a,
+.buddy-classic-style-classic-306 .comment-notes a,
+.buddy-classic-style-classic-306 .bbp-breadcrumb a,
+.buddy-classic-style-classic-306 #buddypress p a {
+	text-decoration: underline;
+}

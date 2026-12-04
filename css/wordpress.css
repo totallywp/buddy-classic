@@ -2522,3 +2522,30 @@ a.comment-edit-link {
 	}
 
 }
+
+/*--------------------------------------------------------------
+Accessibility: keyboard focus and links in text
+--------------------------------------------------------------*/
+
+/* Links and controls show where the keyboard focus is (mouse clicks don't). */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+input[type]:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+
+/* Links inside running text are underlined, not told apart by colour alone. */
+.entry-content p a,
+.comment-content a,
+.comment-form a,
+.logged-in-as a,
+.comment-notes a,
+.bbp-breadcrumb a,
+#buddypress p a {
+	text-decoration: underline;
+}
