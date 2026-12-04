@@ -24,14 +24,41 @@ The Wall, Photos and the homepage slideshow of BuddyBoss 3.x moved out of the th
 - The theme calls the plugin only through `function_exists()`-guarded calls and the `buddy_classic_activity_post_form_icons` action (in `buddypress/activity/post-form.php`, where the plugin prints its "Add Photo" button). `buddy_classic_extras_active( 'wall' | 'photos' | 'slides' )` (in `inc/extras.php`) says whether a module is on.
 - The theme declares `add_theme_support( 'buddy-classic-extras' )`, which tells the plugin that the theme places the Like buttons, the uploader and the slideshow itself.
 
+## Customizer settings
+
+Everything the theme lets you set is under Appearance > Customize > **Buddy Classic** (Appearance > Buddy Classic links to each section):
+
+| Section | Settings |
+| --- | --- |
+| Style | Default or Classic (3.0), see below |
+| Logo | An image in place of the site title |
+| Layout colours, Text colours | Toolbar, header, navigation, links and buttons, icons, page background, footer top and bottom, site title, slideshow text, headings, body text |
+| Fonts | Site title, slideshow, headings and body text, from a fixed list of system and bundled fonts |
+| Default avatars | The picture for members and groups without one of their own: BuddyPress's default (Gravatar, or its "mystery person"), the bundled silhouette and globe, or your own image |
+| Footer | The footer text (`{year}` and `{site}` are filled in; links and simple formatting are allowed) and whether to show the "Powered by Buddy Classic" credit |
+| Social links | Footer icons for Facebook, X (Twitter), LinkedIn, YouTube, Instagram, Pinterest and an e-mail address |
+| Toolbar | The Toolbar layout on desktop (full width or floating on the right) |
+
+Colours and fonts change the preview as you edit; the logo, footer and social links refresh only their part of the page. A colour or font left empty keeps the style's own, so each style keeps its look until you change something.
+
+The site icon (favicon) is WordPress's Site Icon (Customize > Site Identity), and one-off CSS goes in Customize > **Additional CSS**: neither needs a child theme. This replaces the BuddyBoss 3.x child theme's `images/favicon.ico`, `images/avatar-*.jpg` and `css/custom.css`; Buddy Classic does not read those files.
+
+The colours and fonts end up in one inline stylesheet (handle `buddy_classic_customizer`), printed after the theme's stylesheets. The values are CSS custom properties on `:root`, so child-theme CSS can use them: `--buddy-classic-links-color`, `--buddy-classic-header-bg-color` and so on (one per colour setting, named after it), and `--buddy-classic-body-font`, `--buddy-classic-heading-font`, `--buddy-classic-site-title-font`, `--buddy-classic-slideshow-font`. A property exists only while its setting has a value.
+
+Filters for child themes and plugins:
+
+- `buddy_classic_customizer_css_rules` (rules, style) and `buddy_classic_customizer_css` (CSS, values): change which elements a colour or font applies to, or the finished stylesheet.
+- `buddy_classic_default_avatar_url` (URL, `'member'` or `'group'`, choice): the default avatar picture.
+- `buddy_classic_footer_text` and `buddy_classic_footer_credit` (HTML): the two parts of the footer line; return `''` to hide one.
+
 ## Styles: Default and Classic (3.0)
 
-Appearance > Customize > Style offers two looks for the same templates:
+Appearance > Customize > Buddy Classic > Style offers two looks for the same templates:
 
 - **Default**: the Buddy Classic look, which carries on BuddyBoss 3.1 (dark Toolbar, coloured navigation, Open Sans, flat buttons, dark footer).
 - **Classic (3.0)**: the BuddyBoss 3.0 look (white header with the logo on the left, floating grey Toolbar buttons, dark navigation bar, Helvetica/Arial, grey gradient buttons, a white page box on a light grey background, and the blue header bar on phones).
 
-The colour, font, logo and Toolbar options apply to both styles. In Classic (3.0) the Toolbar is floating unless you chose Fixed, and the colours you leave empty keep 3.0's own. Switching style changes no other setting.
+All the Customizer settings apply to both styles. In Classic (3.0) the Toolbar is floating unless you chose Fixed, and the colours you leave empty keep 3.0's own. Switching style changes no other setting.
 
 For child themes:
 
@@ -59,6 +86,8 @@ wp buddy-classic-extras migrate --dry-run  # the same for the Wall, Photos and s
 ```
 
 ## Child themes
+
+Most sites don't need one: see "Customizer settings" above. For template or PHP changes, start from the starter child theme in `docs/child-theme/` of the git repository (it is not in the release zip): copy the folder to `wp-content/themes/`, and activate it.
 
 A child theme must name Buddy Classic as its parent:
 
@@ -98,11 +127,13 @@ Other things to check in a child theme:
   | `.buddyboss-login-widget` (profile login widget) | `.buddy-classic-login-widget` |
 
 - Copies of the old `buddypress/members/single/pictures.php` or `pictures-loop.php` in a child theme: the Photos tab now uses the plugin's `buddypress/members/single/pictures-loop.php` (a child theme can still override it), shown inside the theme's own profile layout. The photo viewer page uses `?bc_extras_photo_page=true` instead of `?buddyboss_ajax_pic_page=true`.
+- A BuddyBoss 3.x child theme's `images/avatar-member.jpg`, `images/avatar-group.jpg` and `images/favicon.ico` are no longer used: choose the pictures in Customize > Buddy Classic > Default avatars and the icon in Customize > Site Identity. Its `css/custom.css` still loads if its `functions.php` enqueues it, but Additional CSS does the same without a child theme.
+- The footer's "Designed by BuddyBoss" credit is gone. The footer line is `buddy_classic_footer_credits()` now (text and credit, see the filters above) and the social icons `buddy_classic_social_links()`; the header's logo or site title is `buddy_classic_site_branding()`. A child theme's copy of `header.php` or `footer.php` keeps working, but its own markup does not update live in the Customizer.
 - JavaScript globals were renamed: `window.BuddyBoss` is now `window.BuddyClassic` and `BuddyBoss_is_mobile` is now `BuddyClassic_is_mobile`. The old names are kept as deprecated aliases for now. `BuddyBossMobileJS` is now `BuddyClassicMobileJS`; the old global `BuddyBossSwiperClass` (Photos lightbox) is no longer global.
 
 ## Development
 
-See `AGENTS.md` for the checks (`composer check`) and the integration and HTTP tests (`composer test`, `composer test-http`). Buddy Classic Extras is a separate repository with the same tooling.
+See `AGENTS.md` for the checks (`composer check`), the integration and HTTP tests (`composer test`, `composer test-http`) and the Playwright tests of the styles and the Customizer (`npm run test-visual`, `npm run test-customizer`). Buddy Classic Extras is a separate repository with the same tooling.
 
 ## License
 
