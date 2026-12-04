@@ -6,9 +6,13 @@
   "type": "module",
   "scripts": {
     "test-visual": "node tests/visual/styles.mjs",
-    "test-customizer": "node tests/visual/customizer.mjs"
+    "test-customizer": "node tests/visual/customizer.mjs",
+    "test:e2e": "playwright test -c tests/e2e/playwright.config.js",
+    "test:e2e:all": "npm run test:e2e && npm --prefix ../../plugins/buddy-classic-extras run test:e2e"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.58.2",
     "playwright": "1.58.2"
   }
 }

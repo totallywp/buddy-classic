@@ -1,0 +1,73 @@
+// Buddy Classic with BuddyPress and/or bbPress deactivated (Buddy Classic
+// Extras stays active, the worst case): every page must load without a PHP
+// error or a JavaScript error, logged out and as the administrator, and the
+// Customizer must still work. The plugins are reactivated afterwards.
+
+import { test, expect } from '../lib/fixtures.js';
+import { cookiesFor, php, uniq, wp } from '../lib/wp.js';
+import { restoreState } from '../lib/state.js';
+import { createContent, deletePosts } from '../lib/data.js';
+
+const COMBOS = [
+	{ name: 'BuddyPress deactivated', off: ['buddypress'] },
+	{ name: 'bbPress deactivated', off: ['bbpress'] },
+	{ name: 'BuddyPress and bbPress deactivated', off: ['buddypress', 'bbpress'] },
+];
+
+let content;
+
+test.beforeAll(() => {
+	content = createContent(uniq('r'));
+});
+
+test.afterAll(() => {
+	if (content) {
+		deletePosts(content.ids);
+	}
+});
+
+function reactivate() {
+	wp('plugin', 'activate', 'buddypress', 'bbpress');
+	// Activation would send the next admin page to the plugins' welcome screens.
+	php('delete_transient( "_bp_activation_redirect" ); delete_transient( "_bbp_activation_redirect" ); return true;');
+	restoreState();
+}
+
+for (const combo of COMBOS) {
+	test.describe(combo.name, () => {
+		test.beforeAll(() => {
+			wp('plugin', 'deactivate', ...combo.off);
+		});
+		test.afterAll(() => {
+			reactivate();
+		});
+
+		test('front end, logged out and as the administrator', async ({ page, context }) => {
+			const urls = ['/', content.post.url, ...content.pages.map((p) => p.url), '/?s=E2E', '/e2e-not-found/', '/members/', '/groups/', '/activity/', '/forums/', '/wp-login.php'];
+			for (const who of ['visitor', 'admin']) {
+				if (who === 'admin') {
+					await context.addCookies(cookiesFor(1));
+				}
+				for (const url of urls) {
+					const res = await page.goto(url);
+					expect([200, 404], `${who} ${url}: HTTP ${res.status()}`).toContain(res.status());
+					await expect(page.locator('body')).toBeVisible();
+				}
+				await page.goto(content.post.url);
+				await expect(page.locator('.entry-title, h1').first()).toBeVisible();
+			}
+		});
+
+		test('wp-admin and the Customizer', async ({ page, context }) => {
+			await context.addCookies(cookiesFor(1));
+			for (const url of ['/wp-admin/', '/wp-admin/themes.php', '/wp-admin/themes.php?page=buddy_classic_settings_menu', '/wp-admin/widgets.php', '/wp-admin/nav-menus.php', '/wp-admin/plugins.php', '/wp-admin/options-general.php?page=buddy-classic-extras']) {
+				const res = await page.goto(url);
+				expect(res.status(), url).toBe(200);
+			}
+			await page.goto('/wp-admin/customize.php?autofocus[panel]=buddy_classic');
+			await page.waitForFunction(() => window.wp && wp.customize && wp.customize.panel('buddy_classic') && wp.customize.state('previewerAlive').get(), null, { timeout: 60000 });
+			const sections = await page.evaluate(() => wp.customize.panel('buddy_classic').sections().length);
+			expect(sections).toBeGreaterThan(3);
+		});
+	});
+}

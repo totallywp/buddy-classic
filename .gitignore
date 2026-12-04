@@ -22,3 +22,7 @@ Thumbs.db
 /build/
 
 *.log
+
+# End-to-end test output
+/test-results/
+/playwright-report/
