@@ -509,7 +509,6 @@ final class Buddy_Classic_Updater {
 		<head>
 			<meta charset="<?php bloginfo( 'charset' ); ?>">
 			<meta name="viewport" content="width=device-width, initial-scale=1">
-			<title><?php esc_html_e( 'Buddy Classic', 'buddy-classic' ); ?></title>
 			<?php wp_print_styles( array( 'common', 'forms' ) ); ?>
 		</head>
 		<body class="wp-admin wp-core-ui">
