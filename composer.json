@@ -46,6 +46,6 @@
         "phpstan": "Run PHPStan static analysis (phpstan.neon.dist + phpstan-baseline.neon).",
         "check": "Run lint, phpcs and phpstan.",
         "test": "Run the WP-CLI integration tests (migration, back-compat) against the local site. Set WP_CLI_BIN to your wp binary if it is not `wp`.",
-        "test-http": "Run the HTTP tests (Wall, likes, photo uploads, login redirect, settings CSRF) against the local site with curl and WP-CLI. Creates and deletes two test members. Set WP_CLI_BIN as for test."
+        "test-http": "Run the HTTP tests (login redirect, settings page, Buddy Classic Extras notice) against the local site with curl and WP-CLI. Creates and deletes a test member. Set WP_CLI_BIN as for test."
     }
 }

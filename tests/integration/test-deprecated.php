@@ -89,21 +89,27 @@ d_assert( array( 1, 2 ) === apply_filters( 'buddy_classic_attachment_size', arra
 
 $d_args = null;
 add_action(
-	'buddyboss_add_attachment',
-	function ( $aid ) use ( &$d_args ) {
-		$d_args = $aid;
-	}
+	'buddyboss_after_header',
+	function ( ...$args ) use ( &$d_args ) {
+		$d_args = $args;
+	},
+	10,
+	2
 );
-do_action( 'buddy_classic_add_attachment', 42 );
-d_assert( 42 === $d_args, 'old action receives the arguments' );
+do_action( 'buddy_classic_after_header', 42, 'x' );
+d_assert( array( 42, 'x' ) === $d_args, 'old action receives the arguments' );
 
 // Old constants and globals.
 d_assert( defined( 'BUDDYBOSS_DEBUG' ) && BUDDYBOSS_DEBUG === BUDDY_CLASSIC_DEBUG, 'BUDDYBOSS_DEBUG aliases BUDDY_CLASSIC_DEBUG' );
 d_assert( defined( 'BUDDYBOSS_WALL_ENABLED' ) && BUDDYBOSS_WALL_ENABLED === BUDDY_CLASSIC_WALL_ENABLED, 'BUDDYBOSS_WALL_ENABLED aliases the new constant' );
 d_assert( $GLOBALS['buddyboss'] === $GLOBALS['buddy_classic'], '$buddyboss global aliases the theme object' );
-if ( isset( $GLOBALS['buddy_classic_wall'] ) ) {
-	d_assert( $GLOBALS['buddyboss_wall'] === $GLOBALS['buddy_classic_wall'], '$buddyboss_wall global aliases the Wall object' );
-}
+
+// The module constants always exist (defined by Buddy Classic Extras, or false
+// without it), and say whether the module is active.
+d_assert( defined( 'BUDDYBOSS_PICS_ENABLED' ) && defined( 'BUDDYBOSS_PICS_SLUG' ), 'Photos constants defined with or without the plugin' );
+d_assert( defined( 'BUDDYBOSS_WALL_ENABLED' ) && buddy_classic_extras_active( 'wall' ) === constant( 'BUDDYBOSS_WALL_ENABLED' ), 'BUDDYBOSS_WALL_ENABLED matches whether the Wall is active' );
+d_assert( defined( 'BUDDYBOSS_PICS_ENABLED' ) && buddy_classic_extras_active( 'photos' ) === constant( 'BUDDYBOSS_PICS_ENABLED' ), 'BUDDYBOSS_PICS_ENABLED matches whether Photos is active' );
+d_assert( buddy_classic()->is_active( 'wall' ) === buddy_classic_extras_active( 'wall' ), 'buddy_classic()->is_active( \'wall\' ) follows the plugin' );
 
 // @phpstan-ignore if.alwaysFalse ($d_failures is filled by d_assert() through a global.)
 if ( $d_failures ) {
