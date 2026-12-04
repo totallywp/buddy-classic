@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300">
+	<!-- Default member avatar. Drawn for Buddy Classic, GPLv3 or later. -->
+	<rect width="300" height="300" fill="#b7bbbc"/>
+	<ellipse cx="150" cy="118" rx="58" ry="68" fill="#fff"/>
+	<path d="M30 300c4-58 40-88 82-100 12 10 24 15 38 15s26-5 38-15c42 12 78 42 82 100z" fill="#fff"/>
+</svg>

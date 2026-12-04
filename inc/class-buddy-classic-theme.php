@@ -186,6 +186,9 @@ class Buddy_Classic_Theme {
 		// Theme customizer
 		require_once $this->inc_dir . '/customizer/customizer-loader.php';
 
+		// Default member and group avatars (Customizer > Buddy Classic > Default Avatars)
+		require_once $this->inc_dir . '/avatars.php';
+
 		// BuddyPress legacy plugin support
 		require_once $this->inc_dir . '/bp-legacy/bp-legacy-loader.php';
 

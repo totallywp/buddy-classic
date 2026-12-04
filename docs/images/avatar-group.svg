@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300">
+	<!-- Default group avatar. Drawn for Buddy Classic, GPLv3 or later. -->
+	<rect width="300" height="300" fill="#b7bbbc"/>
+	<circle cx="150" cy="150" r="118" fill="#fff"/>
+	<g fill="none" stroke="#b7bbbc" stroke-width="9">
+		<ellipse cx="150" cy="150" rx="52" ry="118"/>
+		<line x1="150" y1="32" x2="150" y2="268"/>
+		<line x1="32" y1="150" x2="268" y2="150"/>
+		<path d="M50 88h200M50 212h200"/>
+	</g>
+</svg>

@@ -1167,48 +1167,7 @@ function buddy_classic_dequeue_admin_bar_styles() {
 }
 add_action( 'wp_enqueue_scripts', 'buddy_classic_dequeue_admin_bar_styles', 100 );
 
-/****************************** AVATAR FUNCTIONS */
-
-
-/**
- * Replace default member avatar
- *
- * @since BuddyBoss 2.0
- */
-if ( ! function_exists( 'buddy_classic_addgravatar' ) ) {
-	function buddy_classic_addgravatar( $avatar_defaults ) {
-		$myavatar                     = get_template_directory_uri() . '/images/avatar-member.jpg';
-		$avatar_defaults[ $myavatar ] = 'Buddy Classic Man';
-		return $avatar_defaults;
-	}
-	add_filter( 'avatar_defaults', 'buddy_classic_addgravatar' );
-}
-
-
-/**
- * Replace default group avatar
- *
- * @since BuddyBoss 1.0
- */
-function buddy_classic_default_group_avatar( $avatar ) {
-	global $bp, $groups_template;
-	if ( strpos( $avatar, 'group-avatars' ) ) {
-		return $avatar;
-	} else {
-		$custom_avatar = get_stylesheet_directory_uri() . '/images/avatar-group.jpg';
-
-		// The group admin screens show the avatar outside the groups loop.
-		$group_name = isset( $groups_template->group->name ) ? $groups_template->group->name : bp_get_current_group_name();
-
-		if ( '' == $bp->current_action ) {
-			return '<img width="' . BP_AVATAR_THUMB_WIDTH . '" height="' . BP_AVATAR_THUMB_HEIGHT . '" src="' . $custom_avatar . '" class="avatar" alt="' . esc_attr( $group_name ) . '" />';
-		} else {
-			return '<img width="' . BP_AVATAR_FULL_WIDTH . '" height="' . BP_AVATAR_FULL_HEIGHT . '" src="' . $custom_avatar . '" class="avatar" alt="' . esc_attr( $group_name ) . '" />';
-		}
-	}
-}
-add_filter( 'bp_get_group_avatar', 'buddy_classic_default_group_avatar' );
-add_filter( 'bp_get_new_group_avatar', 'buddy_classic_default_group_avatar' );
+// Default avatars: inc/avatars.php.
 
 
 /****************************** WordPress FUNCTIONS ******************************/

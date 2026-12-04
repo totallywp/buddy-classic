@@ -43,3 +43,6 @@ phpunit.xml.dist
 tests
 build
 *.log
+
+# Documentation (the starter child theme, image sources)
+docs
