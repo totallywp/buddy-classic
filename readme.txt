@@ -17,13 +17,42 @@ Sites that used BuddyBoss 3.x can switch to Buddy Classic and keep their setting
 
 Two styles are available under Appearance > Customize > Buddy Classic > Style: "Default", which carries on the 3.1 look, and "Classic (3.0)", the look of BuddyBoss 3.0. The other settings in that panel (logo, colours, fonts, default avatars, footer text, social links and Toolbar layout) work in both. For small CSS changes use Customize > Additional CSS; no child theme is needed.
 
+Member Walls with likes, photo uploads and the homepage slideshow are in the companion plugin Buddy Classic Extras, which the theme recommends but does not need.
+
+Buddy Classic is a community-maintained fork. It is not affiliated with or endorsed by BuddyBoss.
+
 == Installation ==
 
 1. Install and activate BuddyPress, and choose the "BuddyPress Legacy" template pack under Settings > BuddyPress > Options.
-2. Upload the `buddy-classic` folder to `/wp-content/themes/`, or upload the zip under Appearance > Themes > Add New.
+2. Download `buddy-classic.zip` from the latest release on GitHub (https://github.com/aronprins/buddy-classic/releases/latest) and upload it under Appearance > Themes > Add New > Upload Theme. Don't use the "Source code" zip GitHub also lists: it has the development files and the wrong folder name.
 3. Activate Buddy Classic under Appearance > Themes. The theme settings are under Appearance > Customize > Buddy Classic; Appearance > Buddy Classic gives an overview.
+4. Optional: install Buddy Classic Extras (https://github.com/aronprins/buddy-classic-extras/releases/latest) for the Wall, Photos and the slideshow.
+
+New versions then show up under Dashboard > Updates like any other theme update.
 
 == Frequently Asked Questions ==
+
+= I use BuddyBoss 3.x. How do I switch? =
+
+Install Buddy Classic next to it and activate it. On activation (and once after each update) the theme copies the BuddyBoss 3.x options, Customizer colours, fonts, logo, Toolbar layout, social links, menu locations, sidebar widgets and the login widget to its own names, from the BuddyBoss theme and from a BuddyBoss child theme. It never deletes the old values or overwrites one you already set in Buddy Classic, so you can switch back. If you had chosen "BuddyBoss Man" under Settings > Discussion > Default Avatar, it becomes the "Buddy Classic silhouette"; the old value is kept in the option `buddy_classic_migrated_avatar_default`.
+
+With WP-CLI, `wp buddy-classic migrate --dry-run` shows what would be copied and `wp buddy-classic migrate` copies it.
+
+= Where did the Wall, Photos and the slideshow go? =
+
+They moved into the companion plugin Buddy Classic Extras. Install and activate it: it copies the Wall and Photos switches, the Wall and photo data of existing posts and the slides, and the theme places and styles them as before. Without the plugin, Buddy Classic works as a plain BuddyPress theme, and the Dashboard shows a dismissible notice with a link to it.
+
+= Does my BuddyBoss 3.x child theme still work? =
+
+Mostly, after one change: its `style.css` must say `Template: buddy-classic`. Old hooks, pluggable functions, helper functions, constants and globals still work and show a deprecation notice when `WP_DEBUG` is on. A few CSS classes and JavaScript globals that carried the BuddyBoss name were renamed; the README on GitHub lists them.
+
+= How do updates work? =
+
+Buddy Classic is distributed through GitHub releases. The theme checks the latest release twice a day, as WordPress does for every theme, and new versions appear under Dashboard > Updates. Appearance > Buddy Classic shows the installed and latest version, a "Check for updates now" button and a switch for automatic updates. A release that needs a newer WordPress or PHP than your site has is not installed. Updates are checked while Buddy Classic, or a child theme of it, is the active theme.
+
+= Which versions of Buddy Classic and Buddy Classic Extras go together? =
+
+Any 1.x of each. If a release of one needs a newer version of the other, its changelog says so.
 
 = Where do I report a problem? =
 
@@ -31,8 +60,18 @@ On GitHub: https://github.com/aronprins/buddy-classic/issues
 
 == Changelog ==
 
-= 0.9.0 =
-* Development version, not released yet.
+= 1.0.0 =
+* First public release of the community-maintained fork of BuddyBoss 3.1.3.
+* New: works with PHP 7.4 and newer, WordPress 6.4 and newer and BuddyPress 12 and newer (legacy template pack), with bbPress 2.6 (tested with WordPress 7.1, BuddyPress 14.5 and PHP 8.2).
+* New: everything is renamed to Buddy Classic. BuddyBoss 3.x settings, widgets and menus are copied on activation and never deleted, and BuddyBoss 3.x child themes keep working through a back-compat layer.
+* New: the Wall, Photos and the slideshow moved to the companion plugin Buddy Classic Extras.
+* New: a "Classic (3.0)" style with the look of BuddyBoss 3.0, next to the 3.1 look.
+* New: all theme settings in Appearance > Customize > Buddy Classic, with live preview: logo, colours, fonts, default member and group avatars, footer text and credit, social links, Toolbar layout.
+* New: updates from GitHub releases through Dashboard > Updates, with optional automatic updates.
+* Security: output escaping, nonce and capability checks, and prepared SQL throughout.
+* Changed: the "BuddyBoss Man" default avatar under Settings > Discussion becomes the Buddy Classic silhouette.
+* Changed: logging out now clears BuddyPress's activity and directory filters, so the next member on the same browser starts with the default views.
+* Removed: the BuddyBoss branding and links, and images and scripts whose origin or licence could not be established (replaced by redrawn or bundled equivalents).
 
 == Copyright ==
 
