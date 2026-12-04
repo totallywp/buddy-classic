@@ -13,6 +13,8 @@
  *
  * Rules:
  * - Copy, never delete. Old keys stay, so switching back to BuddyBoss still works.
+ *   The one exception is core's Settings > Discussion default avatar, which
+ *   has a single option: see migrate_avatar_default().
  * - Never overwrite a value that already exists under the new key, i.e. one the
  *   user set in Buddy Classic.
  * - Idempotent: running it again only copies what is still missing.
@@ -38,7 +40,7 @@ class Buddy_Classic_Migration {
 	/**
 	 * Version of the data layout. Bump it when a new migration step is added.
 	 */
-	const DB_VERSION = 1;
+	const DB_VERSION = 2;
 
 	/**
 	 * Option that stores the migrated data version (the done-flag).
@@ -49,6 +51,11 @@ class Buddy_Classic_Migration {
 	 * Option that stores the summary of the last run.
 	 */
 	const LOG_OPTION = 'buddy_classic_migration_log';
+
+	/**
+	 * Option that keeps the Settings > Discussion default avatar the migration replaced.
+	 */
+	const AVATAR_BACKUP_OPTION = 'buddy_classic_migrated_avatar_default';
 
 	/**
 	 * Old and new login widget id_base.
@@ -139,6 +146,7 @@ class Buddy_Classic_Migration {
 		$this->migrate_theme_mods();
 		$this->migrate_login_widget();
 		$this->migrate_sidebars();
+		$this->migrate_avatar_default();
 
 		if ( ! $this->dry_run ) {
 			update_option( self::VERSION_OPTION, self::DB_VERSION );
@@ -172,7 +180,7 @@ class Buddy_Classic_Migration {
 	 * @return bool
 	 */
 	public function is_change( $row ) {
-		return in_array( $row['result'], array( 'copied', 'would copy', 'renamed', 'would rename', 'placed', 'would place' ), true );
+		return in_array( $row['result'], array( 'copied', 'would copy', 'renamed', 'would rename', 'placed', 'would place', 'replaced', 'would replace' ), true );
 	}
 
 	/*
@@ -549,6 +557,38 @@ class Buddy_Classic_Migration {
 	 * Helpers
 	 * ---------------------------------------------------------------------
 	 */
+
+	/**
+	 * Settings > Discussion > Default Avatar: replaces BuddyBoss 3.x's picture
+	 * with the one Buddy Classic offers there.
+	 *
+	 * BuddyBoss 3.x added "BuddyBoss Man", <its theme folder>/images/avatar-member.jpg,
+	 * to that setting (development copies of Buddy Classic offered the same file
+	 * in their own folder). Buddy Classic has no such file, so a site that chose
+	 * it would show a missing picture, or one from a theme it no longer uses,
+	 * and no choice would be ticked on the settings screen. The URL becomes
+	 * Buddy Classic's images/avatar-member.png, its "Buddy Classic silhouette".
+	 *
+	 * Core keeps this setting in a single option, so this is the theme
+	 * migration's one in-place change. The replaced value is kept in
+	 * AVATAR_BACKUP_OPTION (the first one only), so it can be put back.
+	 */
+	protected function migrate_avatar_default() {
+		$old = $this->get_existing_option( 'avatar_default' );
+		$new = get_template_directory_uri() . '/images/avatar-member.png';
+
+		$path = is_string( $old ) ? (string) wp_parse_url( $old, PHP_URL_PATH ) : '';
+		if ( ! preg_match( '#/themes/([^/]+)/images/avatar-member\.jpg$#i', $path, $m ) || ! ( $this->is_legacy_theme( $m[1] ) || get_template() === $m[1] ) ) {
+			$this->add_log( 'avatar_default', 'avatar_default', 'avatar_default', 'not a BuddyBoss picture' );
+			return;
+		}
+
+		if ( ! $this->dry_run ) {
+			add_option( self::AVATAR_BACKUP_OPTION, $old, '', false );
+			update_option( 'avatar_default', $new );
+		}
+		$this->add_log( 'avatar_default', (string) $old, $new, $this->dry_run ? 'would replace' : 'replaced' );
+	}
 
 	/**
 	 * Legacy theme slugs whose theme mods are copied, most relevant first.

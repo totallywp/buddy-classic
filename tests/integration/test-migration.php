@@ -108,6 +108,8 @@ $touched = array_merge(
 		'buddyboss_custom_logo',
 		'buddyboss_adminbar',
 		'theme_switched',
+		'avatar_default',
+		Buddy_Classic_Migration::AVATAR_BACKUP_OPTION,
 		Buddy_Classic_Migration::VERSION_OPTION,
 		Buddy_Classic_Migration::LOG_OPTION,
 	)
@@ -190,6 +192,11 @@ update_option( 'buddyboss_adminbar', 0 );
 
 // Already set in Buddy Classic: must not be overwritten.
 update_option( 'buddy_classic_icon_color', '#0000ff' );
+
+// Settings > Discussion > Default Avatar: BuddyBoss 3.1.3's "BuddyBoss Man".
+$old_avatar = content_url( 'themes/buddyboss-3.1.3/images/avatar-member.jpg' );
+$new_avatar = get_template_directory_uri() . '/images/avatar-member.png';
+update_option( 'avatar_default', $old_avatar );
 
 // A menu for the menu-location test.
 $menu_id              = wp_create_nav_menu( 'Buddy Classic migration test ' . wp_generate_password( 6, false ) );
@@ -338,6 +345,8 @@ try {
 	t_assert( count( array_filter( $rows, array( $dry, 'is_change' ) ) ) > 0, 'dry run reports changes' );
 	t_assert( ! in_array( 'copied', wp_list_pluck( $rows, 'result' ), true ), 'dry run reports nothing as copied' );
 	t_equals( null, t_option( 'buddy_classic_links_color' ), 'dry run: option not copied' );
+	t_equals( $old_avatar, t_option( 'avatar_default' ), 'dry run: default avatar not replaced' );
+	t_assert( in_array( 'would replace', wp_list_pluck( $rows, 'result' ), true ), 'dry run reports the default avatar' );
 	t_equals( null, t_option( Buddy_Classic_Migration::LOG_OPTION ), 'dry run: no migration log' );
 	t_equals( $meta_rows_seeded, t_meta_rows(), 'dry run: no activity meta added' );
 
@@ -373,6 +382,11 @@ try {
 	t_equals( Buddy_Classic_Migration::DB_VERSION, (int) t_option( Buddy_Classic_Migration::VERSION_OPTION ), 'done-flag recorded' );
 	$log = t_option( Buddy_Classic_Migration::LOG_OPTION );
 	t_assert( is_array( $log ) && ! empty( $log['changes'] ), 'migration log stored' );
+
+	// Default avatar.
+	t_equals( $new_avatar, t_option( 'avatar_default' ), 'BuddyBoss default avatar replaced by the bundled silhouette' );
+	t_assert( array_key_exists( $new_avatar, apply_filters( 'avatar_defaults', array() ) ), 'the new default avatar is a choice on Settings > Discussion' );
+	t_equals( $old_avatar, t_option( Buddy_Classic_Migration::AVATAR_BACKUP_OPTION ), 'replaced default avatar kept for reverting' );
 
 	// Theme mods.
 	$mods = t_option( 'theme_mods_' . $stylesheet );
@@ -427,6 +441,7 @@ try {
 		'sidebars' => t_option( 'sidebars_widgets' ),
 		'widgets'  => t_option( 'widget_buddy_classic_login_widget' ),
 		'links'    => t_option( 'buddy_classic_links_color' ),
+		'avatar'   => t_option( 'avatar_default' ),
 	);
 	$again    = new Buddy_Classic_Migration();
 	$rows     = $again->run();
@@ -435,6 +450,7 @@ try {
 	t_equals( $snapshot['mods'], t_option( 'theme_mods_' . $stylesheet ), 'theme mods unchanged by second run' );
 	t_equals( $snapshot['sidebars'], t_option( 'sidebars_widgets' ), 'sidebars unchanged by second run' );
 	t_equals( $snapshot['widgets'], t_option( 'widget_buddy_classic_login_widget' ), 'widgets unchanged by second run' );
+	t_equals( $snapshot['avatar'], t_option( 'avatar_default' ), 'default avatar unchanged by second run' );
 	t_equals( $rows_after_first, t_meta_rows(), 'no activity meta added by second run' );
 
 	/*
@@ -466,7 +482,45 @@ try {
 	update_option( Buddy_Classic_Migration::VERSION_OPTION, 0 );
 	Buddy_Classic_Migration::maybe_run();
 	t_equals( '#123456', t_option( 'buddy_classic_header_bg_color' ), 'maybe_run() migrates when the version is old' );
-	t_equals( 1, (int) t_option( Buddy_Classic_Migration::VERSION_OPTION ), 'maybe_run() records the version' );
+	t_equals( Buddy_Classic_Migration::DB_VERSION, (int) t_option( Buddy_Classic_Migration::VERSION_OPTION ), 'maybe_run() records the version' );
+
+	/*
+	 * -----------------------------------------------------------------------
+	 * 6. Default avatar: which URLs are replaced, and an update from
+	 *    data version 1 (a site that ran the 0.9.0 migration before this step).
+	 * -----------------------------------------------------------------------
+	 */
+	WP_CLI::log( '6. Default avatar' );
+	$avatar_cases = array(
+		array( 'mystery', false ),
+		array( 'gravatar_default', false ),
+		array( $new_avatar, false ),
+		array( content_url( 'themes/twentytwentyfour/images/avatar-member.jpg' ), false ),
+		array( 'https://example.org/wp-content/uploads/avatar-member.jpg', false ),
+		array( content_url( 'themes/buddyboss-3.0.6/images/avatar-member.jpg' ), true ),
+		array( content_url( 'themes/buddyboss/images/avatar-member.jpg' ), true ),
+		array( 'https://old-domain.example/wp-content/themes/buddyboss/images/avatar-member.jpg', true ),
+		array( get_template_directory_uri() . '/images/avatar-member.jpg', true ),
+	);
+	foreach ( $avatar_cases as list( $avatar, $replaced ) ) {
+		delete_option( Buddy_Classic_Migration::AVATAR_BACKUP_OPTION );
+		update_option( 'avatar_default', $avatar );
+		( new Buddy_Classic_Migration() )->run();
+		t_equals( $replaced ? $new_avatar : $avatar, t_option( 'avatar_default' ), 'default avatar ' . $avatar . ( $replaced ? ' replaced' : ' kept' ) );
+		t_equals( $replaced ? $avatar : null, t_option( Buddy_Classic_Migration::AVATAR_BACKUP_OPTION ), 'backup of ' . $avatar );
+	}
+
+	// The first replaced value is the one kept.
+	update_option( Buddy_Classic_Migration::AVATAR_BACKUP_OPTION, 'first' );
+	update_option( 'avatar_default', $old_avatar );
+	( new Buddy_Classic_Migration() )->run();
+	t_equals( 'first', t_option( Buddy_Classic_Migration::AVATAR_BACKUP_OPTION ), 'an earlier backup is not overwritten' );
+
+	// A site on data version 1 gets the step through the automatic run.
+	update_option( 'avatar_default', $old_avatar );
+	update_option( Buddy_Classic_Migration::VERSION_OPTION, 1 );
+	Buddy_Classic_Migration::maybe_run();
+	t_equals( $new_avatar, t_option( 'avatar_default' ), 'update from data version 1 replaces the default avatar' );
 
 } catch ( Throwable $e ) {
 	t_assert( false, 'exception: ' . $e->getMessage() . ' at ' . $e->getFile() . ':' . $e->getLine() );
