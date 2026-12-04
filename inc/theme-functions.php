@@ -269,29 +269,6 @@ function buddy_classic_scripts_styles() {
 add_action( 'wp_enqueue_scripts', 'buddy_classic_scripts_styles' );
 
 /**
- * We need to enqueue jQuery migrate before anything else for legacy
- * plugin support
- *
- * @package  BuddyPress
- * @since    BuddyPress 3.0
- */
-function buddy_classic_scripts_jquery_migrate() {
-	if ( ! is_admin() ) {
-
-		// Adds jQuery
-		wp_deregister_script( 'jquery' );
-		wp_register_script( 'jquery', get_template_directory_uri() . '/js/jquery.1.10.2.min.js', false, '1.10.2', false );
-		wp_enqueue_script( 'jquery' );
-
-		// jQuery Migrate plugin
-		wp_enqueue_script( 'jquery-migrate', false, array( 'jquery' ) );
-
-	}
-}
-add_action( 'init', 'buddy_classic_scripts_jquery_migrate', 0 );
-
-
-/**
  * Removes CSS in the header so we can control the admin bar and be responsive
  *
  * @package  BuddyPress

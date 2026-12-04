@@ -165,9 +165,7 @@ class Buddy_Classic_Pics extends BP_Component {
 			// Scripts
 			wp_enqueue_script( 'buddy_classic_pics_klass', get_template_directory_uri() . '/inc/pics/js/klass.min.js', array( 'jquery' ), '0.8.7', false );
 			wp_enqueue_script( 'buddy_classic_pics_popup', get_template_directory_uri() . '/inc/pics/js/code.photoswipe.jquery-3.0.5.min.js', array( 'jquery' ), '0.8.7', false );
-			wp_enqueue_script( 'plupload', false, array( 'jquery' ) );
-			wp_enqueue_script( 'plupload-html5', false, array( 'jquery' ) );
-			wp_enqueue_script( 'plupload-flash', false, array( 'jquery' ) );
+			wp_enqueue_script( 'plupload' );
 		}
 	}
 

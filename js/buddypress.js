@@ -355,7 +355,7 @@ jq(document).ready( function() {
 
 	if (jq('#whats-new-pic').length)
 	{
-		var uploader_runtimes = 'html5,flash'; // 'html5,html4,flash'
+		var uploader_runtimes = 'html5';
 		uploader = new plupload.Uploader({
 			runtimes: uploader_runtimes,
 			browse_button: 'whats-new-pic',
@@ -369,7 +369,6 @@ jq(document).ready( function() {
 				'cookie': encodeURIComponent(document.cookie),
 				'_wpnonce_post_update': jq("input#_wpnonce_post_update").val()
 			},
-			flash_swf_url: BP_DTheme.tpl_url + '/inc/pics/assets/plupload.flash.swf',
 			filters: [
 				{title : "Upload a Picture", extensions : "jpg,jpeg,gif,png"},
 			],
@@ -444,7 +443,7 @@ jq(document).ready( function() {
 									picRatio;
 
 							var $img = jq('#whats-new-pic-preview-inner img')
-								.load(function()
+								.on('load', function()
 								{
 									picWidth = this.width;   // Note: $(this).width() will not
 									picHeight = this.height; // work for in memory images.
