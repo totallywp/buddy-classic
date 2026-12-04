@@ -1,0 +1,13 @@
+{
+  "name": "buddy-classic-dev",
+  "private": true,
+  "description": "Development tools for the Buddy Classic theme (not shipped).",
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "scripts": {
+    "test-visual": "node tests/visual/styles.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.58.2"
+  }
+}
