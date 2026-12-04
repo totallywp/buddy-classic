@@ -67,18 +67,6 @@ parameters:
 			path: buddypress/members/single/pictures.php
 
 		-
-			message: '#^Unreachable statement \- code above always terminates\.$#'
-			identifier: deadCode.unreachable
-			count: 1
-			path: buddypress/members/single/pictures.php
-
-		-
-			message: '#^While loop condition is always true\.$#'
-			identifier: while.alwaysTrue
-			count: 1
-			path: buddypress/members/single/pictures.php
-
-		-
 			message: '#^Class WP_Query referenced with incorrect case\: WP_query\.$#'
 			identifier: class.nameCase
 			count: 1
@@ -355,12 +343,6 @@ parameters:
 			path: inc/pics/pics-loader.php
 
 		-
-			message: '#^If condition is always true\.$#'
-			identifier: if.alwaysTrue
-			count: 1
-			path: inc/pics/pics-loader.php
-
-		-
 			message: '#^Offset 0 on array\{string, int, int, bool\} in isset\(\) always exists and is not nullable\.$#'
 			identifier: isset.offset
 			count: 2
@@ -406,12 +388,6 @@ parameters:
 			message: '#^Undefined variable\: \$options$#'
 			identifier: variable.undefined
 			count: 2
-			path: inc/pics/pics-loader.php
-
-		-
-			message: '#^Unreachable statement \- code above always terminates\.$#'
-			identifier: deadCode.unreachable
-			count: 1
 			path: inc/pics/pics-loader.php
 
 		-
@@ -535,24 +511,6 @@ parameters:
 			path: inc/wall/wall-loader.php
 
 		-
-			message: '#^Function buddy_classic_mark_activity_favorite\(\) should return string but empty return statement found\.$#'
-			identifier: return.empty
-			count: 1
-			path: inc/wall/wall-loader.php
-
-		-
-			message: '#^Function buddy_classic_unmark_activity_favorite\(\) should return string but empty return statement found\.$#'
-			identifier: return.empty
-			count: 1
-			path: inc/wall/wall-loader.php
-
-		-
-			message: '#^If condition is always true\.$#'
-			identifier: if.alwaysTrue
-			count: 1
-			path: inc/wall/wall-loader.php
-
-		-
 			message: '#^Loose comparison using \=\= between true and true will always evaluate to true\.$#'
 			identifier: equal.alwaysTrue
 			count: 1
@@ -579,18 +537,6 @@ parameters:
 		-
 			message: '#^Result of && is always true\.$#'
 			identifier: booleanAnd.alwaysTrue
-			count: 1
-			path: inc/wall/wall-loader.php
-
-		-
-			message: '#^Undefined variable\: \$friend_id_list$#'
-			identifier: variable.undefined
-			count: 1
-			path: inc/wall/wall-loader.php
-
-		-
-			message: '#^Unreachable statement \- code above always terminates\.$#'
-			identifier: deadCode.unreachable
 			count: 1
 			path: inc/wall/wall-loader.php
 

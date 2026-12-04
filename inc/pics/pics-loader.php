@@ -524,7 +524,11 @@ $buddy_classic_ii = 0;
 /**
  * Check if a picture grid has pictures
  *
+ * Advances the loop, so it returns a different value on each call.
+ *
  * @since BuddyBoss 2.0
+ *
+ * @phpstan-impure
  */
 function buddy_classic_has_pics() {
 	global $buddy_classic_pics, $buddy_classic_ii;
