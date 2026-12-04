@@ -1,0 +1,43 @@
+# PHPStan configuration for Buddy Classic. Run with `composer phpstan`.
+#
+# Level 5 is the highest level where findings are about what the code does
+# (wrong argument types, undefined variables, dead code). Level 6 adds ~300
+# "no type specified" findings for the inherited code, tied to function names
+# that phase 02 renames; raise the level once that churn is over (phase 04).
+#
+# Existing findings are recorded in phpstan-baseline.neon. The baseline may
+# only shrink: fix the code rather than adding entries.
+#
+# BuddyPress and bbPress are scanned from the plugin folders next to this theme
+# (wp-content/plugins). CI downloads them to the same relative location.
+
+includes:
+	- phpstan-baseline.neon
+
+parameters:
+	level: 5
+	phpVersion:
+		min: 70400
+		max: 80499
+	paths:
+		- .
+	excludePaths:
+		analyseAndScan:
+			- vendor (?)
+			- node_modules (?)
+			- build (?)
+	scanDirectories:
+		- ../../plugins/buddypress
+		- ../../plugins/bbpress
+	bootstrapFiles:
+		- tests/phpstan/bootstrap.php
+	dynamicConstantNames:
+		- BUDDYBOSS_DEBUG
+		- BUDDYBOSS_WALL_ENABLED
+		- BUDDYBOSS_PICS_ENABLED
+		- BP_PLUGIN_URL
+		- BP_AVATAR_THUMB_WIDTH
+		- BP_AVATAR_THUMB_HEIGHT
+		- BP_AVATAR_FULL_WIDTH
+		- BP_AVATAR_FULL_HEIGHT
+	tmpDir: .phpstan-cache

@@ -1,0 +1,751 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Parameter \#1 \$author_id of function get_author_posts_url expects int, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: author.php
+
+		-
+			message: '#^Parameter \#1 \$args of function bbp_author_ip expects array, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: bbpress/loop-single-reply.php
+
+		-
+			message: '#^Undefined variable\: \$bpdisabledhide$#'
+			identifier: variable.undefined
+			count: 1
+			path: buddyboss-inc/admin.php
+
+		-
+			message: '#^Variable \$bpdisabledmessage might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: buddyboss-inc/admin.php
+
+		-
+			message: '#^Access to an undefined property BuddyBoss_BP_Legacy\:\:\$item_header\.$#'
+			identifier: property.notFound
+			count: 1
+			path: buddyboss-inc/buddyboss-bp-legacy/bp-legacy-loader.php
+
+		-
+			message: '#^Access to an undefined property BuddyBoss_BP_Legacy\:\:\$page_title\.$#'
+			identifier: property.notFound
+			count: 1
+			path: buddyboss-inc/buddyboss-bp-legacy/bp-legacy-loader.php
+
+		-
+			message: '#^Callback expects 1 parameter, \$accepted_args is set to 2\.$#'
+			identifier: arguments.count
+			count: 1
+			path: buddyboss-inc/buddyboss-bp-legacy/bp-legacy-loader.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: buddyboss-inc/buddyboss-bp-legacy/bp-legacy-loader.php
+
+		-
+			message: '#^Left side of && is always true\.$#'
+			identifier: booleanAnd.leftAlwaysTrue
+			count: 1
+			path: buddyboss-inc/buddyboss-bp-legacy/bp-legacy-loader.php
+
+		-
+			message: '#^Non\-static access to static property BuddyBoss_BP_Legacy\:\:\$ran\.$#'
+			identifier: staticProperty.nonStaticAccess
+			count: 2
+			path: buddyboss-inc/buddyboss-bp-legacy/bp-legacy-loader.php
+
+		-
+			message: '#^Property BuddyBoss_BP_Legacy\:\:\$check_legacy is unused\.$#'
+			identifier: property.unused
+			count: 1
+			path: buddyboss-inc/buddyboss-bp-legacy/bp-legacy-loader.php
+
+		-
+			message: '#^Property BuddyBoss_BP_Legacy\:\:\$is_bp is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: buddyboss-inc/buddyboss-bp-legacy/bp-legacy-loader.php
+
+		-
+			message: '#^Property BuddyBoss_BP_Legacy\:\:\$is_legacy is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: buddyboss-inc/buddyboss-bp-legacy/bp-legacy-loader.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$fontkey \[description\]\)\: Unexpected token "\[", expected type at offset 66 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: buddyboss-inc/buddyboss-customizer/buddyboss-customizer-loader.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$input \[description\]\)\: Unexpected token "\[", expected type at offset 49 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: buddyboss-inc/buddyboss-customizer/buddyboss-customizer-loader.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$input \[description\]\)\: Unexpected token "\[", expected type at offset 53 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: buddyboss-inc/buddyboss-customizer/buddyboss-customizer-loader.php
+
+		-
+			message: '#^PHPDoc tag @return has invalid value \(\[type\]        \[description\]\)\: Unexpected token "\[", expected type at offset 107 on line 5$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: buddyboss-inc/buddyboss-customizer/buddyboss-customizer-loader.php
+
+		-
+			message: '#^PHPDoc tag @return has invalid value \(\[type\]        \[description\]\)\: Unexpected token "\[", expected type at offset 88 on line 5$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: buddyboss-inc/buddyboss-customizer/buddyboss-customizer-loader.php
+
+		-
+			message: '#^PHPDoc tag @return has invalid value \(\[type\]        \[description\]\)\: Unexpected token "\[", expected type at offset 92 on line 5$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: buddyboss-inc/buddyboss-customizer/buddyboss-customizer-loader.php
+
+		-
+			message: '#^Parameter \#3 \$args of class WP_Customize_Color_Control constructor expects array\{instance_number\?\: int, manager\?\: WP_Customize_Manager, id\?\: string, settings\?\: array, setting\?\: string, capability\?\: string, priority\?\: int, section\?\: string, \.\.\.\}, array\{label\: string, section\: ''boss_colors_layout…'', settings\: ''boss_adminbar_bg…'', priority\: 1\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: buddyboss-inc/buddyboss-customizer/buddyboss-customizer-loader.php
+
+		-
+			message: '#^Parameter \#3 \$args of class WP_Customize_Color_Control constructor expects array\{instance_number\?\: int, manager\?\: WP_Customize_Manager, id\?\: string, settings\?\: array, setting\?\: string, capability\?\: string, priority\?\: int, section\?\: string, \.\.\.\}, array\{label\: string, section\: ''boss_colors_layout…'', settings\: ''boss_body_bg_color'', priority\: 6\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: buddyboss-inc/buddyboss-customizer/buddyboss-customizer-loader.php
+
+		-
+			message: '#^Parameter \#3 \$args of class WP_Customize_Color_Control constructor expects array\{instance_number\?\: int, manager\?\: WP_Customize_Manager, id\?\: string, settings\?\: array, setting\?\: string, capability\?\: string, priority\?\: int, section\?\: string, \.\.\.\}, array\{label\: string, section\: ''boss_colors_layout…'', settings\: ''boss_footer_bottom…'', priority\: 8\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: buddyboss-inc/buddyboss-customizer/buddyboss-customizer-loader.php
+
+		-
+			message: '#^Parameter \#3 \$args of class WP_Customize_Color_Control constructor expects array\{instance_number\?\: int, manager\?\: WP_Customize_Manager, id\?\: string, settings\?\: array, setting\?\: string, capability\?\: string, priority\?\: int, section\?\: string, \.\.\.\}, array\{label\: string, section\: ''boss_colors_layout…'', settings\: ''boss_footer_top_bg…'', priority\: 7\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: buddyboss-inc/buddyboss-customizer/buddyboss-customizer-loader.php
+
+		-
+			message: '#^Parameter \#3 \$args of class WP_Customize_Color_Control constructor expects array\{instance_number\?\: int, manager\?\: WP_Customize_Manager, id\?\: string, settings\?\: array, setting\?\: string, capability\?\: string, priority\?\: int, section\?\: string, \.\.\.\}, array\{label\: string, section\: ''boss_colors_layout…'', settings\: ''boss_header_bg_color'', priority\: 2\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: buddyboss-inc/buddyboss-customizer/buddyboss-customizer-loader.php
+
+		-
+			message: '#^Parameter \#3 \$args of class WP_Customize_Color_Control constructor expects array\{instance_number\?\: int, manager\?\: WP_Customize_Manager, id\?\: string, settings\?\: array, setting\?\: string, capability\?\: string, priority\?\: int, section\?\: string, \.\.\.\}, array\{label\: string, section\: ''boss_colors_layout…'', settings\: ''boss_icon_color'', priority\: 5\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: buddyboss-inc/buddyboss-customizer/buddyboss-customizer-loader.php
+
+		-
+			message: '#^Parameter \#3 \$args of class WP_Customize_Color_Control constructor expects array\{instance_number\?\: int, manager\?\: WP_Customize_Manager, id\?\: string, settings\?\: array, setting\?\: string, capability\?\: string, priority\?\: int, section\?\: string, \.\.\.\}, array\{label\: string, section\: ''boss_colors_layout…'', settings\: ''boss_links_color'', priority\: 4\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: buddyboss-inc/buddyboss-customizer/buddyboss-customizer-loader.php
+
+		-
+			message: '#^Parameter \#3 \$args of class WP_Customize_Color_Control constructor expects array\{instance_number\?\: int, manager\?\: WP_Customize_Manager, id\?\: string, settings\?\: array, setting\?\: string, capability\?\: string, priority\?\: int, section\?\: string, \.\.\.\}, array\{label\: string, section\: ''boss_colors_layout…'', settings\: ''boss_navigation…'', priority\: 3\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: buddyboss-inc/buddyboss-customizer/buddyboss-customizer-loader.php
+
+		-
+			message: '#^Parameter \#3 \$args of class WP_Customize_Color_Control constructor expects array\{instance_number\?\: int, manager\?\: WP_Customize_Manager, id\?\: string, settings\?\: array, setting\?\: string, capability\?\: string, priority\?\: int, section\?\: string, \.\.\.\}, array\{label\: string, section\: ''boss_colors_text…'', settings\: ''boss_body_font_color'', priority\: 4\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: buddyboss-inc/buddyboss-customizer/buddyboss-customizer-loader.php
+
+		-
+			message: '#^Parameter \#3 \$args of class WP_Customize_Color_Control constructor expects array\{instance_number\?\: int, manager\?\: WP_Customize_Manager, id\?\: string, settings\?\: array, setting\?\: string, capability\?\: string, priority\?\: int, section\?\: string, \.\.\.\}, array\{label\: string, section\: ''boss_colors_text…'', settings\: ''boss_heading_font…'', priority\: 3\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: buddyboss-inc/buddyboss-customizer/buddyboss-customizer-loader.php
+
+		-
+			message: '#^Parameter \#3 \$args of class WP_Customize_Color_Control constructor expects array\{instance_number\?\: int, manager\?\: WP_Customize_Manager, id\?\: string, settings\?\: array, setting\?\: string, capability\?\: string, priority\?\: int, section\?\: string, \.\.\.\}, array\{label\: string, section\: ''boss_colors_text…'', settings\: ''boss_site_title…'', priority\: 1\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: buddyboss-inc/buddyboss-customizer/buddyboss-customizer-loader.php
+
+		-
+			message: '#^Parameter \#3 \$args of class WP_Customize_Color_Control constructor expects array\{instance_number\?\: int, manager\?\: WP_Customize_Manager, id\?\: string, settings\?\: array, setting\?\: string, capability\?\: string, priority\?\: int, section\?\: string, \.\.\.\}, array\{label\: string, section\: ''boss_colors_text…'', settings\: ''boss_slideshow_font…'', priority\: 2\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: buddyboss-inc/buddyboss-customizer/buddyboss-customizer-loader.php
+
+		-
+			message: '#^Parameter \#3 \$args of class WP_Customize_Image_Control constructor expects array\{instance_number\?\: int, manager\?\: WP_Customize_Manager, id\?\: string, settings\?\: array, setting\?\: string, capability\?\: string, priority\?\: int, section\?\: string, \.\.\.\}, array\{label\: string, section\: ''buddyboss_logo…'', settings\: ''buddyboss_logo''\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: buddyboss-inc/buddyboss-customizer/buddyboss-customizer-loader.php
+
+		-
+			message: '#^Call to function is_array\(\) with array\{string, int, int, bool\} will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 3
+			path: buddyboss-inc/buddyboss-pics/buddyboss-pics-loader.php
+
+		-
+			message: '#^Comparison operation "\>" between 4 and 2 is always true\.$#'
+			identifier: greater.alwaysTrue
+			count: 3
+			path: buddyboss-inc/buddyboss-pics/buddyboss-pics-loader.php
+
+		-
+			message: '#^Constructor of class BuddyBoss_Pics has an unused parameter \$options\.$#'
+			identifier: constructor.unusedParameter
+			count: 1
+			path: buddyboss-inc/buddyboss-pics/buddyboss-pics-loader.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: buddyboss-inc/buddyboss-pics/buddyboss-pics-loader.php
+
+		-
+			message: '#^Offset 0 on array\{string, int, int, bool\} in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.offset
+			count: 2
+			path: buddyboss-inc/buddyboss-pics/buddyboss-pics-loader.php
+
+		-
+			message: '#^Parameter \#2 \$possible_friend_id of function friends_check_friendship expects int, bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: buddyboss-inc/buddyboss-pics/buddyboss-pics-loader.php
+
+		-
+			message: '#^Parameter \#2 \$src of function wp_enqueue_script expects string, false given\.$#'
+			identifier: argument.type
+			count: 3
+			path: buddyboss-inc/buddyboss-pics/buddyboss-pics-loader.php
+
+		-
+			message: '#^Parameter \#3 \$deps of function wp_enqueue_style expects array\<string\>, false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: buddyboss-inc/buddyboss-pics/buddyboss-pics-loader.php
+
+		-
+			message: '#^Property BuddyBoss_Paginated\:\:\$layout is unused\.$#'
+			identifier: property.unused
+			count: 1
+			path: buddyboss-inc/buddyboss-pics/buddyboss-pics-loader.php
+
+		-
+			message: '#^Result of && is always false\.$#'
+			identifier: booleanAnd.alwaysFalse
+			count: 1
+			path: buddyboss-inc/buddyboss-pics/buddyboss-pics-loader.php
+
+		-
+			message: '#^Undefined variable\: \$buddyboss_pics$#'
+			identifier: variable.undefined
+			count: 1
+			path: buddyboss-inc/buddyboss-pics/buddyboss-pics-loader.php
+
+		-
+			message: '#^Undefined variable\: \$options$#'
+			identifier: variable.undefined
+			count: 2
+			path: buddyboss-inc/buddyboss-pics/buddyboss-pics-loader.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 1
+			path: buddyboss-inc/buddyboss-pics/buddyboss-pics-loader.php
+
+		-
+			message: '#^Variable \$img in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: buddyboss-inc/buddyboss-pics/buddyboss-pics-loader.php
+
+		-
+			message: '#^Variable \$options in isset\(\) is never defined\.$#'
+			identifier: isset.variable
+			count: 1
+			path: buddyboss-inc/buddyboss-pics/buddyboss-pics-loader.php
+
+		-
+			message: '#^Variable \$tn in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: buddyboss-inc/buddyboss-pics/buddyboss-pics-loader.php
+
+		-
+			message: '#^Variable \$url_nfo in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: buddyboss-inc/buddyboss-pics/buddyboss-pics-loader.php
+
+		-
+			message: '#^Cannot access property \$user_email on array\|bool\.$#'
+			identifier: property.nonObject
+			count: 2
+			path: buddyboss-inc/buddyboss-pics/buddyboss-pics-notifications.php
+
+		-
+			message: '#^Comparison operation "\=\=" between 0 and \*NEVER\* results in an error\.$#'
+			identifier: equal.invalid
+			count: 1
+			path: buddyboss-inc/buddyboss-pics/buddyboss-pics-notifications.php
+
+		-
+			message: '#^Loose comparison using \=\= between 0 and \*NEVER\* will always evaluate to false\.$#'
+			identifier: equal.alwaysFalse
+			count: 1
+			path: buddyboss-inc/buddyboss-pics/buddyboss-pics-notifications.php
+
+		-
+			message: '#^Result of \|\| is always true\.$#'
+			identifier: booleanOr.alwaysTrue
+			count: 1
+			path: buddyboss-inc/buddyboss-pics/buddyboss-pics-notifications.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 1
+			path: buddyboss-inc/buddyboss-pics/buddyboss-pics-notifications.php
+
+		-
+			message: '#^Variable \$content might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: buddyboss-inc/buddyboss-pics/buddyboss-pics-notifications.php
+
+		-
+			message: '#^Variable \$parent_id in empty\(\) always exists and is always falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: buddyboss-inc/buddyboss-pics/buddyboss-pics-notifications.php
+
+		-
+			message: '#^Negated boolean expression is always false\.$#'
+			identifier: booleanNot.alwaysFalse
+			count: 1
+			path: buddyboss-inc/buddyboss-slides/buddyboss-slides-loader.php
+
+		-
+			message: '#^Parameter \#3 \$deps of function wp_enqueue_style expects array\<string\>, false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: buddyboss-inc/buddyboss-slides/buddyboss-slides-loader.php
+
+		-
+			message: '#^Action callback returns string but should not return anything\.$#'
+			identifier: return.void
+			count: 2
+			path: buddyboss-inc/buddyboss-wall/buddyboss-wall-loader.php
+
+		-
+			message: '#^Cannot access property \$user_login on array\|bool\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: buddyboss-inc/buddyboss-wall/buddyboss-wall-loader.php
+
+		-
+			message: '#^Constructor of class BuddyBoss_Wall has an unused parameter \$options\.$#'
+			identifier: constructor.unusedParameter
+			count: 1
+			path: buddyboss-inc/buddyboss-wall/buddyboss-wall-loader.php
+
+		-
+			message: '#^Function buddyboss_mark_activity_favorite\(\) should return string but empty return statement found\.$#'
+			identifier: return.empty
+			count: 1
+			path: buddyboss-inc/buddyboss-wall/buddyboss-wall-loader.php
+
+		-
+			message: '#^Function buddyboss_unmark_activity_favorite\(\) should return string but empty return statement found\.$#'
+			identifier: return.empty
+			count: 1
+			path: buddyboss-inc/buddyboss-wall/buddyboss-wall-loader.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: buddyboss-inc/buddyboss-wall/buddyboss-wall-loader.php
+
+		-
+			message: '#^Loose comparison using \=\= between true and true will always evaluate to true\.$#'
+			identifier: equal.alwaysTrue
+			count: 1
+			path: buddyboss-inc/buddyboss-wall/buddyboss-wall-loader.php
+
+		-
+			message: '#^Offset ''UPDATE_MENUS'' on array\{POST_IN_WIRE_OPTIONS\: array\{\}, UPDATE_MENUS\: true, PERSONAL_TAB_NAME\: string, FEED_TAB_NAME\: string, FAV_TAB_NAME\: string, MENU_NAME\: string\} in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.offset
+			count: 1
+			path: buddyboss-inc/buddyboss-wall/buddyboss-wall-loader.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$notification \[description\]\)\: Unexpected token "\[", expected type at offset 75 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: buddyboss-inc/buddyboss-wall/buddyboss-wall-loader.php
+
+		-
+			message: '#^PHPDoc tag @return has invalid value \(\[type\]              \[description\]\)\: Unexpected token "\[", expected type at offset 121 on line 5$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: buddyboss-inc/buddyboss-wall/buddyboss-wall-loader.php
+
+		-
+			message: '#^Result of && is always true\.$#'
+			identifier: booleanAnd.alwaysTrue
+			count: 1
+			path: buddyboss-inc/buddyboss-wall/buddyboss-wall-loader.php
+
+		-
+			message: '#^Undefined variable\: \$friend_id_list$#'
+			identifier: variable.undefined
+			count: 1
+			path: buddyboss-inc/buddyboss-wall/buddyboss-wall-loader.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 1
+			path: buddyboss-inc/buddyboss-wall/buddyboss-wall-loader.php
+
+		-
+			message: '#^Cannot access property \$user_email on array\|bool\.$#'
+			identifier: property.nonObject
+			count: 2
+			path: buddyboss-inc/buddyboss-wall/buddyboss-wall-notifications.php
+
+		-
+			message: '#^Comparison operation "\=\=" between 0 and \*NEVER\* results in an error\.$#'
+			identifier: equal.invalid
+			count: 1
+			path: buddyboss-inc/buddyboss-wall/buddyboss-wall-notifications.php
+
+		-
+			message: '#^Loose comparison using \=\= between 0 and \*NEVER\* will always evaluate to false\.$#'
+			identifier: equal.alwaysFalse
+			count: 1
+			path: buddyboss-inc/buddyboss-wall/buddyboss-wall-notifications.php
+
+		-
+			message: '#^Result of \|\| is always true\.$#'
+			identifier: booleanOr.alwaysTrue
+			count: 1
+			path: buddyboss-inc/buddyboss-wall/buddyboss-wall-notifications.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 1
+			path: buddyboss-inc/buddyboss-wall/buddyboss-wall-notifications.php
+
+		-
+			message: '#^Variable \$content might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: buddyboss-inc/buddyboss-wall/buddyboss-wall-notifications.php
+
+		-
+			message: '#^Variable \$parent_id in empty\(\) always exists and is always falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: buddyboss-inc/buddyboss-wall/buddyboss-wall-notifications.php
+
+		-
+			message: '#^Method BuddyBossLoginWidget\:\:form\(\) should return string\|null but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: buddyboss-inc/buddyboss-widgets/buddyboss-profile-widget-loader.php
+
+		-
+			message: '#^Result of function do_action \(void\) is used\.$#'
+			identifier: function.void
+			count: 1
+			path: buddyboss-inc/buddyboss-widgets/buddyboss-profile-widget-loader.php
+
+		-
+			message: '#^Result of function wp_loginout \(void\) is used\.$#'
+			identifier: function.void
+			count: 1
+			path: buddyboss-inc/buddyboss-widgets/buddyboss-profile-widget-loader.php
+
+		-
+			message: '#^Undefined variable\: \$redirect$#'
+			identifier: variable.undefined
+			count: 1
+			path: buddyboss-inc/buddyboss-widgets/buddyboss-profile-widget-loader.php
+
+		-
+			message: '#^Undefined variable\: \$return$#'
+			identifier: variable.undefined
+			count: 1
+			path: buddyboss-inc/buddyboss-widgets/buddyboss-profile-widget-loader.php
+
+		-
+			message: '#^Undefined variable\: \$user_login$#'
+			identifier: variable.undefined
+			count: 1
+			path: buddyboss-inc/buddyboss-widgets/buddyboss-profile-widget-loader.php
+
+		-
+			message: '#^Variable \$user_login in isset\(\) is never defined\.$#'
+			identifier: isset.variable
+			count: 1
+			path: buddyboss-inc/buddyboss-widgets/buddyboss-profile-widget-loader.php
+
+		-
+			message: '#^Default value of the parameter \#1 \$tag \(false\) of function list_hooked_functions\(\) is incompatible with type string\.$#'
+			identifier: parameter.defaultValue
+			count: 1
+			path: buddyboss-inc/debug.php
+
+		-
+			message: '#^Function get_current_template\(\) should return string but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: buddyboss-inc/debug.php
+
+		-
+			message: '#^Function get_current_template\(\) should return string but returns false\.$#'
+			identifier: return.type
+			count: 1
+			path: buddyboss-inc/debug.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 1
+			path: buddyboss-inc/debug.php
+
+		-
+			message: '#^Comparison operation "\<" between null and 1 is always true\.$#'
+			identifier: smaller.alwaysTrue
+			count: 2
+			path: buddyboss-inc/image-rotation-fixer.php
+
+		-
+			message: '#^Variable \$status in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: buddyboss-inc/image-rotation-fixer.php
+
+		-
+			message: '#^Access to an undefined property BuddyPress\:\:\$pages\.$#'
+			identifier: property.notFound
+			count: 1
+			path: buddyboss-inc/theme-functions.php
+
+		-
+			message: '#^Comparison operation "\>" between int\<1, max\> and 0 is always true\.$#'
+			identifier: greater.alwaysTrue
+			count: 1
+			path: buddyboss-inc/theme-functions.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(array Existing class values\.\)\: Unexpected token "Existing", expected variable at offset 97 on line 6$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: buddyboss-inc/theme-functions.php
+
+		-
+			message: '#^Parameter \#1 \$args of function wp_nav_menu expects array\{menu\?\: int\|string\|WP_Term, menu_class\?\: string, menu_id\?\: string, container\?\: string, container_class\?\: string, container_id\?\: string, container_aria_label\?\: string, fallback_cb\?\: \(callable\(\)\: mixed\)\|false, \.\.\.\}, array\{container\: false, theme_location\: ''group\-menu'', items_wrap\: ''%%3\$s''\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: buddyboss-inc/theme-functions.php
+
+		-
+			message: '#^Parameter \#1 \$args of function wp_nav_menu expects array\{menu\?\: int\|string\|WP_Term, menu_class\?\: string, menu_id\?\: string, container\?\: string, container_class\?\: string, container_id\?\: string, container_aria_label\?\: string, fallback_cb\?\: \(callable\(\)\: mixed\)\|false, \.\.\.\}, array\{container\: false, theme_location\: ''profile\-menu'', items_wrap\: ''%%3\$s''\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: buddyboss-inc/theme-functions.php
+
+		-
+			message: '#^Parameter \#1 \$author_id of function get_author_posts_url expects int, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: buddyboss-inc/theme-functions.php
+
+		-
+			message: '#^Parameter \#2 \$src of function wp_enqueue_script expects string, false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: buddyboss-inc/theme-functions.php
+
+		-
+			message: '#^Parameter \#3 \$deps of function wp_enqueue_script expects array\<non\-empty\-string\>, false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: buddyboss-inc/theme-functions.php
+
+		-
+			message: '#^Parameter \#3 \$deps of function wp_enqueue_style expects array\<string\>, false given\.$#'
+			identifier: argument.type
+			count: 6
+			path: buddyboss-inc/theme-functions.php
+
+		-
+			message: '#^Parameter \#3 \$deps of function wp_register_script expects array\<non\-empty\-string\>, false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: buddyboss-inc/theme-functions.php
+
+		-
+			message: '#^Static call to instance method BP_Legacy\:\:sitewide_notices\(\)\.$#'
+			identifier: method.staticCall
+			count: 1
+			path: buddyboss-inc/theme-functions.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: buddypress/activity/post-form.php
+
+		-
+			message: '#^Function bp_directory_forums_search_form not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: buddypress/forums/index.php
+
+		-
+			message: '#^Function bp_get_forum_topic_count not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: buddypress/forums/index.php
+
+		-
+			message: '#^Function bp_get_forum_topic_count_for_user not found\.$#'
+			identifier: function.notFound
+			count: 2
+			path: buddypress/forums/index.php
+
+		-
+			message: '#^Function bp_get_forums_root_slug not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: buddypress/forums/index.php
+
+		-
+			message: '#^Function bp_get_forums_slug not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: buddypress/forums/index.php
+
+		-
+			message: '#^Parameter \#2 \$friend_status of function bp_add_friend_button expects bool\|int, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: buddypress/groups/single/members.php
+
+		-
+			message: '#^Function bp_messages_form_action invoked with 1 parameter, 0 required\.$#'
+			identifier: arguments.count
+			count: 1
+			path: buddypress/members/single/messages/compose.php
+
+		-
+			message: '#^Parameter \#1 \$args of function wp_nav_menu expects array\{menu\?\: int\|string\|WP_Term, menu_class\?\: string, menu_id\?\: string, container\?\: string, container_class\?\: string, container_id\?\: string, container_aria_label\?\: string, fallback_cb\?\: \(callable\(\)\: mixed\)\|false, \.\.\.\}, array\{container\: false, theme_location\: ''profile\-menu'', items_wrap\: ''%%3\$s''\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: buddypress/members/single/pictures.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 1
+			path: buddypress/members/single/pictures.php
+
+		-
+			message: '#^While loop condition is always true\.$#'
+			identifier: while.alwaysTrue
+			count: 1
+			path: buddypress/members/single/pictures.php
+
+		-
+			message: '#^Class WP_Query referenced with incorrect case\: WP_query\.$#'
+			identifier: class.nameCase
+			count: 1
+			path: content-buddypress.php
+
+		-
+			message: '#^Variable \$post might not be defined\.$#'
+			identifier: variable.undefined
+			count: 3
+			path: content-slides.php
+
+		-
+			message: '#^Parameter \#1 \$args of function the_title_attribute expects array\{before\?\: string, after\?\: string, echo\?\: bool, post\?\: WP_Post\}, ''echo\=0'' given\.$#'
+			identifier: argument.type
+			count: 1
+			path: content.php
+
+		-
+			message: '#^Parameter \#1 \$args of function wp_nav_menu expects array\{menu\?\: int\|string\|WP_Term, menu_class\?\: string, menu_id\?\: string, container\?\: string, container_class\?\: string, container_id\?\: string, container_aria_label\?\: string, fallback_cb\?\: \(callable\(\)\: mixed\)\|false, \.\.\.\}, array\{container\: false, menu_id\: ''nav'', theme_location\: ''secondary\-menu'', items_wrap\: ''%%3\$s''\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: footer.php
+
+		-
+			message: '#^Left side of && is always true\.$#'
+			identifier: booleanAnd.leftAlwaysTrue
+			count: 1
+			path: header.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 1
+			path: header.php
+
+		-
+			message: '#^Variable \$redirect might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: header.php
+
+		-
+			message: '#^Parameter \#1 \$size of function next_image_link expects array\<int\>\|string, false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: image.php
+
+		-
+			message: '#^Parameter \#1 \$size of function previous_image_link expects array\<int\>\|string, false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: image.php
+
+		-
+			message: '#^Variable \$k might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: image.php
+
+		-
+			message: '#^Variable \$post might not be defined\.$#'
+			identifier: variable.undefined
+			count: 6
+			path: image.php
+
+		-
+			message: '#^Function woocommerce_content not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: woocommerce.php
