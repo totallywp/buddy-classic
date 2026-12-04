@@ -15,6 +15,9 @@ require_once __DIR__ . '/deprecated.php';
  */
 define( 'BUDDY_CLASSIC_VERSION', '0.9.0' );
 
+// Buddy Classic Extras (Wall, Photos, Slides): read by the theme options.
+require_once __DIR__ . '/extras.php';
+
 require_once __DIR__ . '/class-buddy-classic-theme.php';
 
 $GLOBALS['buddy_classic'] = new Buddy_Classic_Theme();
