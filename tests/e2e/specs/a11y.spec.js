@@ -18,12 +18,6 @@ import { createForum, createGroup, deleteForum } from '../lib/data.js';
 const KNOWN = [
 	{
 		id: 'color-contrast',
-		styles: ['default'],
-		test: (n) => /^#1[de]b4da$/i.test(n.data.bgColor || '') || /^#1[de]b4da$/i.test(n.data.fgColor || ''),
-		reason: 'The default style\'s cyan brand colour (#1db4da): white text on the navigation bar, phone header and buttons, and cyan links on white or light grey (2.4:1). Changing it changes the theme\'s look, a design decision for the owner. Sites can pick darker colours in Customizer > Buddy Classic (layout and link colours).',
-	},
-	{
-		id: 'color-contrast',
 		styles: 'all',
 		test: (n) => /^#qt_/.test(n.target),
 		reason: 'WordPress core\'s quicktags toolbar of the bbPress editor (core CSS, 4.3:1).',
