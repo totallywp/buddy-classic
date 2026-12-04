@@ -10,8 +10,9 @@
  * @package Buddy_Classic
  */
 
-// Theme constants, defined in Buddy_Classic_Theme::globals() and ::options() (inc/init.php),
-// and in inc/pics/pics-loader.php from a function call PHPStan cannot evaluate.
+// Theme constants, defined in Buddy_Classic_Theme::globals() and, for the modules
+// of Buddy Classic Extras, by that plugin or in buddy_classic_define_legacy_aliases()
+// (inc/deprecated.php) from a loop PHPStan cannot evaluate.
 define( 'BUDDY_CLASSIC_DEBUG', false );
 define( 'BUDDY_CLASSIC_WALL_ENABLED', false );
 define( 'BUDDY_CLASSIC_PICS_ENABLED', false );

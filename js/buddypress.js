@@ -46,165 +46,6 @@ jq( function() {
 		jq('#whats-new').trigger( 'focus' );
 	}
 
-	/**** Photos Picture Grid ********************************************************/
-	window.Code = window.Code || { Util: false, PhotoSwipe: false };
-	var PhotosSwiper = ( function( window, Util, PhotoSwipe ) {
-
-		if ( ! Util || ! PhotoSwipe ) {
-			return false;
-		}
-
-		var
-			$photos_grid = jq('#photos-grid'),
-			photoswipe = false,
-			current_pic_permalink,
-			current_pic_activity_text,
-			$caption,
-			$comment_link,
-			photoswipe_options   = {
-
-				preventSlideshow: true,
-				imageScaleMethod: 'fitNoUpscale',
-				loop: false,
-				captionAndToolbarAutoHideDelay: 0,
-
-				// Toolbar HTML
-				getToolbar: function() {
-					return '<div class="ps-toolbar-close"><div class="ps-toolbar-content"></div></div><div class="ps-toolbar-comments"><div class="ps-toolbar-content"></div></div><div class="ps-toolbar-previous ps-toolbar-previous-disabled"><div class="ps-toolbar-content"></div></div><div class="ps-toolbar-next"><div class="ps-toolbar-content"></div></div>';
-					// NB. Calling PhotoSwipe.Toolbar.getToolbar() wil return the default toolbar HTML
-				},
-
-				// Return the current activity text for the caption
-				getImageCaption: function(el) {
-					var $pic = jq( el );
-
-					current_pic_permalink = '#';
-					current_pic_activity_text = '';
-
-					if ( $pic.find('img').length == 0 )
-						return '';
-
-					current_pic_permalink = $pic.find('img')[0].getAttribute( 'data-permalink' );
-					current_pic_activity_text = $photos_grid.length > 0
-																		? $pic.parents('.gallery-icon').find('.photos-action').text()
-																		: $pic.parents('.activity-content').find('.activity-header').text();
-
-					return current_pic_activity_text;
-				},
-
-				// Store data we need
-				getImageMetaData: function(el) {
-					return {
-						href: current_pic_permalink,
-						caption: current_pic_activity_text
-					}
-				}
-
-			}; // End PhotoSwipe setup
-
-		var PhotosSwiperClass = {
-			reset: function() {
-				// console.log( 'resetting' );
-
-				if ( photoswipe !== false ) {
-					PhotoSwipe.detatch( photoswipe );
-				}
-				PhotosSwiperClass.start();
-			},
-			start: function() {
-				// console.log( 'starting' );
-
-				var $photos;
-
-				if ( $photos_grid.length === 1 )
-				{
-					$photos = jq('.gallery-icon > a');
-				}
-				else {
-					$photos = jq('.photos-picture-wrap');
-				}
-
-				// console.log( $photos );
-
-				if ( $photos.length > 0 ) {
-					// Load PhotoSwipe
-					photoswipe = $photos.photoSwipe( photoswipe_options );
-
-					// Before showing we need to update the comment icon with the
-					// proper permalink
-					photoswipe.addEventHandler(PhotoSwipe.EventTypes.onBeforeShow, function(e){
-						// Prevent scrolling while active
-						jq('html').css({overflow: 'hidden'});
-					});
-
-					// After showing we need to revert any changes we made during the
-					// onBeforeShow event
-					photoswipe.addEventHandler(PhotoSwipe.EventTypes.onHide, function(e){
-						// Allow scrolling again
-						jq('html').css({overflow: 'auto'});
-
-						current_pic_activity_text = null;
-						current_pic_permalink = null;
-
-						$caption.off( 'click' );
-						$caption = null;
-
-						$comment_link = null;
-
-						// console.log( 'Hiding PhotoSwipe' );
-						setTimeout( function() { jq(window).trigger('reset_carousel'); }, 555 );
-					});
-
-					// onCaptionAndToolbarShow
-					photoswipe.addEventHandler( PhotoSwipe.EventTypes.onCaptionAndToolbarShow, function(e) {
-						$caption = jq( '.ps-caption' ).on( 'click', function( e ) {
-							window.location = photoswipe.getCurrentImage().metaData.href;
-						});
-						$comment_link = jq( '.ps-toolbar-comments' );
-					});
-
-					photoswipe.addEventHandler(PhotoSwipe.EventTypes.onToolbarTap, function(e) {
-						if ( e.toolbarAction === PhotoSwipe.Toolbar.ToolbarAction.none ) {
-							if ( e.tapTarget === $comment_link[0] || Util.DOM.isChildOf( e.tapTarget, $comment_link[0] ) ) {
-								window.location = photoswipe.getCurrentImage().metaData.href;
-							}
-						}
-					});
-
-
-				} // End if pics.length > 0
-			}
-		}
-
-		PhotosSwiperClass.start();
-
-		function ajaxSuccessHandler( e, xhr, options ) {
-			var doReset = false;
-			var resetTimeout = 201;
-
-			if ( bp_ajax_request ) {
-				// console.log( '' );
-				// console.log( 'ajaxSuccessHandler()' );
-				// console.log( options );
-				// console.log( '********************' );
-				// console.log( '' );
-				doReset = true;
-			}
-
-			if ( doReset ) {
-				window.setTimeout( PhotosSwiperClass.reset, resetTimeout );
-			}
-		}
-
-		$(document).ajaxSuccess( ajaxSuccessHandler );
-
-		return PhotosSwiperClass;
-
-	}
-	(window, window.Code.Util || false, window.Code.PhotoSwipe || false)
-
-	);
-
 	/**** Activity Posting ********************************************************/
 
 	/* Textarea focus */
@@ -218,29 +59,6 @@ jq( function() {
 			previewInner = jq('#whats-new-pic-preview-inner'),
 			postButton = jq("#aw-whats-new-submit"),
 			maxWidth = jq('#whats-new-options').width();
-
-	/* Pic Uploading */
-	var	progressWrap = jq('.photos-progress').first(),
-			progressBar = progressWrap.find('progress').first(),
-			progressValue = progressWrap.find('.photos-progress-value'),
-			progressPercent = 0,
-			progressAnimation = function() {
-
-				if ( progressBar.val() < progressPercent ) {
-					progressBar.val( progressBar.val() + 1 );
-				}
-
-				if ( progressBar.val() < 100 && progressPercent != 100 ) {
-					progressTimeout = setTimeout( progressAnimation, 1000/60 );
-				}
-				else if ( progressPercent == 100 ) {
-					progressBar.val( 100 );
-				}
-
-			},
-			progressTimeout,
-			has_pic = false,
-			uploader;
 
 	// When a user clicks on the status update box, the form should animate down
 	wnTextArea.on( 'focus', function(){
@@ -353,142 +171,8 @@ jq( function() {
 		});
 	}
 
-	if (jq('#whats-new-pic').length)
-	{
-		var uploader_runtimes = 'html5';
-		uploader = new plupload.Uploader({
-			runtimes: uploader_runtimes,
-			browse_button: 'whats-new-pic',
-			container: 'whats-new-icons',
-			max_file_size: '10mb',
-			multi_selection: false,
-			url: ajaxurl,
-			multipart: true,
-			multipart_params: {
-				action: 'buddy_classic_post_picture',
-				'cookie': encodeURIComponent(document.cookie),
-				'_wpnonce_post_update': jq("input#_wpnonce_post_update").val()
-			},
-			filters: [
-				{title : "Upload a Picture", extensions : "jpg,jpeg,gif,png"},
-			],
-			init: {
-				FilesAdded: function(up, files) {
-					// console.log('////// onsubmit ///////');
-
-					jq('#whats-new-pic-preview').animate({height:'0px'});
-
-					progressWrap.addClass('uploading');
-					postButton.prop('disabled', true);
-
-					progressPercent = 0;
-					progressBar.val(0);
-					progressValue.html(0 + '%');
-					progressTimeout = setTimeout( progressAnimation, 1000/60 );
-
-					up.start();
-				},
-
-				UploadProgress: function(up, file) {
-					if ( file && file.hasOwnProperty( 'percent' ) ) {
-						progressPercent = file.percent;
-						progressValue.html( progressPercent + '%' );
-					}
-
-					if ( file && file.hasOwnProperty( 'percent' ) && file.percent == 100 && window.BuddyClassic && window.BuddyClassic.is_mobile ) {
-						progressValue.html( 'One moment...' );
-					}
-				},
-
-				FileUploaded: function(up, file, info) {
-					var responseJSON;
-					try {
-						responseJSON = JSON.parse( info.response );
-					} catch ( e ) {
-						responseJSON = false;
-					}
-					if ( ! responseJSON || typeof responseJSON !== 'object' ) {
-						responseJSON = false;
-					}
-					// console.log('// ----- upload response ----- //');
-					// console.log(up,file,info,responseJSON);
-
-					if ( ! responseJSON || responseJSON.hasOwnProperty('error') ) {
-						progressWrap.removeClass('uploading');
-						postButton.removeAttr('disabled');
-						alert( responseJSON && responseJSON.message ? responseJSON.message : "Error uploading photo." );
-						return false;
-					}
-
-					if ( window.BuddyClassic && window.BuddyClassic.is_mobile ) {
-						progressValue.html( 'One moment...' );
-					}
-
-					var pic_uri = responseJSON.hasOwnProperty('url') ? responseJSON.url : false;
-
-					previewInner.html('');
-
-					previewPane.animate({height: '0px'}, function()
-					{
-						progressWrap.removeClass('uploading');
-						postButton[0].disabled = false;
-						postButton.removeAttr('disabled');
-
-						if ( pic_uri )
-						{
-							previewInner.html('<img src="'+pic_uri+'" />');
-
-							var picWidth,
-									picHeight,
-									picRatio;
-
-							var $img = jq('#whats-new-pic-preview-inner img')
-								.on('load', function()
-								{
-									picWidth = this.width;   // Note: $(this).width() will not
-									picHeight = this.height; // work for in memory images.
-
-									//console.log( picWidth );
-									//console.log( picHeight );
-									//console.log('// ----- upload success ----- //');
-
-									if ( picWidth > maxWidth )
-									{
-						        picRatio = maxWidth / picWidth;
-						        picWidth = maxWidth;
-						        picHeight = picHeight * picRatio;
-						        jq(this).css("width", picWidth);
-						        jq(this).css("height", picHeight);  // Scale height based on ratio
-									}
-									previewPane.animate({ height: picHeight+10+'px' });
-								});
-
-							has_pic = responseJSON;
-						}
-					});
-
-				},
-
-				Error: function(up, args) {
-					alert( "An error occurred!" );
-
-					progressWrap.removeClass('uploading');
-					postButton.prop('disabled', false);
-				}
-			}
-		});
-
-		uploader.init();
-	}
-
 	/* New posts */
 	jq("#aw-whats-new-submit").on( 'click', function() {
-
-		// Check if we're currently uploading a picture and alert the user
-		if ( progressWrap.hasClass('uploading') ) {
-			alert( "Picture upload currently in progress, please wait until completed." );
-			return false;
-		}
 
 		var button = jq(this);
 		var form = button.parent().parent().parent().parent();
@@ -512,11 +196,6 @@ jq( function() {
 		var visibility = jq("select#activity-privacy").val();
 		}
 		
-		if ( typeof has_pic == 'object' && has_pic.hasOwnProperty('name') )
-		{
-			content += ' <a target="_blank" class="photos-picture-link" href="'+has_pic.url+'" title="'+has_pic.name+'">'+has_pic.name+'</a>';
-		}
-
 		/* Set object for non-profile posts */
 		if ( item_id > 0 ) {
 			object = jq("#whats-new-post-object").val();
@@ -530,7 +209,6 @@ jq( function() {
 			'visibility': visibility,
 			'object': object,
 			'item_id': item_id,
-			'has_pic': has_pic,
 			'_bp_as_nonce': jq('#_bp_as_nonce').val() || ''
 		},
 		function(response) {
@@ -551,11 +229,6 @@ jq( function() {
 					jq("#message").slideUp(100).remove();
 					jq("div.activity").append( '<ul id="activity-stream" class="activity-list item-list">' );
 				}
-
-				/* BuddyBoss: Remove picture preview and animate up */
-				previewInner.html('');
-				previewPane.stop().animate({height:'0px'});
-				has_pic = false;
 
 				jq("#activity-stream").prepend(response);
 				jq("#activity-stream li:first").addClass('new-update');
@@ -578,22 +251,7 @@ jq( function() {
 					});
 				}
 
-				/* BuddyBoss: Check if we're on the pic page and refresh after upload */
-				if ( 0 !== jq( '#is-photos-grid' ).length ) {
-					var refreshUrl = jq( '#is-photos-grid' ).data( 'url' );
-					if ( refreshUrl.length > 6 ) {
-						document.location = refreshUrl;
-					}
-				}
-
 				jq("li.new-update").hide().slideDown( 300 );
-
-				/* BuddyBoss: If we're using pics, we need to attach PhotoSwipe */
-				var $new = jq("li.new-update").find('.photos-picture-wrap');
-				if ( $new.length > 0 && typeof PhotosSwiper == 'object'
-						 && PhotosSwiper.hasOwnProperty( 'reset' ) ) {
-					PhotosSwiper.reset();
-				}
 
 				jq("li.new-update").removeClass( 'new-update' );
 				jq("#whats-new").val('');
@@ -889,11 +547,6 @@ jq( function() {
 					path: '/'
 				} );
 				jq("#content ul.activity-list").append(response.contents);
-
-				/* BuddyBoss: Attach PhotoSwipe */
-				if ( typeof PhotosSwiper == 'object' && PhotosSwiper.hasOwnProperty( 'reset' ) ) {
-					PhotosSwiper.reset();
-				}
 
 				target.parent().hide();
 			}, 'json' );

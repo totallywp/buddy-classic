@@ -71,11 +71,6 @@ function buddy_classic_setup() {
 	// This theme uses a custom image size for featured images, displayed on "standard" posts.
 	add_theme_support( 'post-thumbnails' );
 	set_post_thumbnail_size( 624, 9999 ); // Unlimited height, soft crop
-
-	add_image_size( 'buddy_classic_pic_tn', 150, 150, true );
-	add_image_size( 'buddy_classic_pic_med', 501, 9999 );
-	add_image_size( 'buddy_classic_pic_wide', 750, 9999 );
-	add_image_size( 'buddy_classic_pic_large', 1300, 9999 );
 }
 add_action( 'after_setup_theme', 'buddy_classic_setup' );
 
@@ -188,8 +183,6 @@ function buddy_classic_scripts_styles() {
 			'show_x_comments'     => __( 'Show all %d comments', 'buddy-classic' ),
 			'unsaved_changes'     => __( 'Your profile has unsaved changes. If you leave the page, the changes will be lost.', 'buddy-classic' ),
 			'view'                => __( 'View', 'buddy-classic' ),
-			'add_photo'           => __( 'Add Photo', 'buddy-classic' ),
-			'photo_uploading'     => __( 'Photo is currently uploading, please wait!', 'buddy-classic' ),
 			'cancel'              => __( 'Cancel', 'buddy-classic' ),
 			'failed'              => __( 'Failed', 'buddy-classic' ),
 			'person'              => __( 'person', 'buddy-classic' ),

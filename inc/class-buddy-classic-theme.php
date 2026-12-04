@@ -125,7 +125,7 @@ class Buddy_Classic_Theme {
 		$this->inc_url = $this->tpl_url . '/inc';
 
 		if ( ! defined( 'BUDDY_CLASSIC_DEBUG' ) ) {
-			define( 'BUDDY_CLASSIC_DEBUG', (bool) buddy_classic_legacy_constant( 'BUDDYBOSS_DEBUG', false ) );
+			define( 'BUDDY_CLASSIC_DEBUG', false );
 		}
 
 		// Set BuddyPress and BBPress as inactive by default, then we hook into
@@ -142,32 +142,20 @@ class Buddy_Classic_Theme {
 		}
 
 		// Child themes written for BuddyBoss 3.x use the old global name.
-		if ( ! empty( $GLOBALS['buddyboss_js_params'] ) && is_array( $GLOBALS['buddyboss_js_params'] ) ) {
-			$buddy_classic_js_params = array_merge( $GLOBALS['buddyboss_js_params'], (array) $buddy_classic_js_params );
-		}
+		$buddy_classic_js_params = array_merge( buddy_classic_legacy_js_params(), (array) $buddy_classic_js_params );
 	}
 
 	/**
 	 * Load options
+	 *
+	 * The Wall and Photos are in the Buddy Classic Extras plugin; mod_wall and
+	 * mod_pics say whether they are active, for is_active().
 	 */
 	public function options() {
-		$opt = get_option( 'buddy_classic_theme_options' );
-
-		$old_wall_opt = get_option( 'buddy_classic_wall_on' );
-		$old_pics_opt = get_option( 'buddy_classic_pics_on' );
-
-		$wall_enabled = true == $old_wall_opt || ( isset( $opt['mod_wall'] ) && true == $opt['mod_wall'] );
-		$pics_enabled = true == $old_pics_opt || ( isset( $opt['mod_pics'] ) && true == $opt['mod_pics'] );
-
-		if ( ! defined( 'BUDDY_CLASSIC_WALL_ENABLED' ) ) {
-			define( 'BUDDY_CLASSIC_WALL_ENABLED', (bool) buddy_classic_legacy_constant( 'BUDDYBOSS_WALL_ENABLED', $wall_enabled ) );
-		}
-		if ( ! defined( 'BUDDY_CLASSIC_PICS_ENABLED' ) ) {
-			define( 'BUDDY_CLASSIC_PICS_ENABLED', (bool) buddy_classic_legacy_constant( 'BUDDYBOSS_PICS_ENABLED', $pics_enabled ) );
-		}
-
-		$this->opt['mod_wall'] = $wall_enabled;
-		$this->opt['mod_pics'] = $pics_enabled;
+		$this->opt = array(
+			'mod_wall' => buddy_classic_extras_active( 'wall' ),
+			'mod_pics' => buddy_classic_extras_active( 'photos' ),
+		);
 	}
 
 	/**
@@ -195,9 +183,6 @@ class Buddy_Classic_Theme {
 		// Theme customizer
 		require_once $this->inc_dir . '/customizer/customizer-loader.php';
 
-		// Slides
-		require_once $this->inc_dir . '/slides/slides-loader.php';
-
 		// BuddyPress legacy plugin support
 		require_once $this->inc_dir . '/bp-legacy/bp-legacy-loader.php';
 
@@ -208,38 +193,16 @@ class Buddy_Classic_Theme {
 		if ( class_exists( 'BP_Component' ) ) {
 			// Widgets
 			require_once $this->inc_dir . '/widgets/profile-widget-loader.php';
-
-			// Wall
-			if ( file_exists( $this->inc_dir . '/wall/wall-loader.php' ) ) {
-				require_once $this->inc_dir . '/wall/wall-loader.php';
-			}
-
-			// Photos
-			if ( file_exists( $this->inc_dir . '/pics/pics-loader.php' ) ) {
-				require_once $this->inc_dir . '/pics/pics-loader.php';
-			}
 		}
 	}
 
 	/**
 	 * Load the theme modules
+	 *
+	 * The Wall, Photos and Slides modules moved to the Buddy Classic Extras
+	 * plugin (see inc/extras.php). Kept for child themes that call it.
 	 */
 	public function modules() {
-		global $buddy_classic_wall, $buddy_classic_pics;
-
-		// If Wall module is active instantiate class, only if the theme is still using
-		// the packaged plugin/module
-		if ( $this->opt['mod_wall'] && class_exists( 'Buddy_Classic_Wall' )
-				&& file_exists( $this->inc_dir . '/wall/wall-loader.php' ) ) {
-			$buddy_classic_wall = new Buddy_Classic_Wall();
-		}
-
-		// If Pics module is active instantiate class, only if the theme is still using
-		// the packaged plugin/module
-		if ( $this->opt['mod_pics'] && class_exists( 'Buddy_Classic_Pics' )
-				&& file_exists( $this->inc_dir . '/pics/pics-loader.php' ) ) {
-			$buddy_classic_pics = new Buddy_Classic_Pics();
-		}
 	}
 
 	/**

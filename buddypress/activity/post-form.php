@@ -3,13 +3,12 @@
  * BuddyPress - Activity Post Form
  *
  * Based on bp-legacy activity/post-form.php (BuddyPress 12.0.0), plus the
- * Wall rules (who may post on a profile) and the photo uploader.
+ * Wall rules (who may post on a profile) and a place for the photo uploader,
+ * both from the Buddy Classic Extras plugin when it is active.
  *
  * @package BuddyPress
  * @subpackage Buddy_Classic
  */
-
-global $buddy_classic_wall;
 
 // Read-only prefill of a mention from the "Public message" link; nothing is saved here.
 $buddy_classic_mention = isset( $_GET['r'] ) ? sanitize_user( wp_unslash( $_GET['r'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only prefill, no state change.
@@ -31,7 +30,7 @@ $buddy_classic_mention = isset( $_GET['r'] ) ? sanitize_user( wp_unslash( $_GET[
 			</p>
 		</div>
 
-	<?php elseif ( ! bp_is_my_profile() && ( ! is_super_admin() && ! buddy_classic_is_admin() ) && ( bp_is_user() && ( BUDDY_CLASSIC_WALL_ENABLED && ! $buddy_classic_wall->is_friend( bp_displayed_user_id() ) ) ) ) : ?>
+	<?php elseif ( ! bp_is_my_profile() && ( ! is_super_admin() && ! buddy_classic_is_admin() ) && ( bp_is_user() && ( buddy_classic_extras_active( 'wall' ) && function_exists( 'bc_extras_wall_is_friend' ) && ! bc_extras_wall_is_friend( bp_displayed_user_id() ) ) ) ) : ?>
 
 		<div id="message" class="info">
 			<p>
@@ -103,13 +102,15 @@ $buddy_classic_mention = isset( $_GET['r'] ) ? sanitize_user( wp_unslash( $_GET[
 				</p>
 
 				<div id="whats-new-icons">
-					<?php if ( BUDDY_CLASSIC_PICS_ENABLED ) : ?>
-						<div id="whats-new-pic"><?php esc_html_e( 'Add Photo', 'buddy-classic' ); ?></div>
-						<div class="photos-progress">
-							<div class="photos-progress-value">0%</div>
-							<progress class="photos-progress-bar" value="0" max="100"></progress>
-						</div>
-					<?php endif; ?>
+					<?php
+					/**
+					 * Fires in the icon area of the post form. The Photos module of
+					 * Buddy Classic Extras prints its "Add Photo" button here.
+					 *
+					 * @since 0.9.0
+					 */
+					do_action( 'buddy_classic_activity_post_form_icons' );
+					?>
 					<div id="whats-new-pic-uploader"></div>
 				</div><!-- #whats-new-icons -->
 

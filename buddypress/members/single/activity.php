@@ -17,7 +17,7 @@
 
 		<?php bp_get_options_nav(); ?>
 
-		<?php if ( BUDDY_CLASSIC_WALL_ENABLED ) : ?>
+		<?php if ( buddy_classic_extras_active( 'wall' ) ) : ?>
 
 			<li id="activity-filter-select" class="last">
 				<label for="activity-filter-by"><?php esc_html_e( 'Show:', 'buddy-classic' ); ?></label>
@@ -51,7 +51,7 @@
  */
 do_action( 'bp_before_member_activity_post_form' );
 
-$buddy_classic_show_post_form = BUDDY_CLASSIC_WALL_ENABLED
+$buddy_classic_show_post_form = buddy_classic_extras_active( 'wall' )
 	? ( ! bp_current_action() || bp_is_current_action( 'just-me' ) )
 	: bp_is_my_profile();
 

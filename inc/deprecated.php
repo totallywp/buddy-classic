@@ -15,6 +15,12 @@
  *   (e.g. buddyboss_entry_meta()) still overrides the theme's version;
  * - the old constants and globals stay available as aliases.
  *
+ * The Wall, Photos and Slides moved to the Buddy Classic Extras plugin, which
+ * keeps their old names (hooks, template helpers, BUDDYBOSS_WALL_ENABLED and
+ * the other module constants, $buddyboss_wall, $buddyboss_pics). Without the
+ * plugin this file defines the module constants as false, so old templates
+ * that test them still run.
+ *
  * This file is loaded before the rest of the theme code, so the pluggable
  * overrides below are in place before the theme defines its defaults.
  *
@@ -41,11 +47,8 @@ function buddy_classic_deprecated_hooks() {
 		'buddy_classic_before_header'          => array( 'buddyboss_before_header', 'action' ),
 		'buddy_classic_after_header'           => array( 'buddyboss_after_header', 'action' ),
 		'buddy_classic_inside_wrapper'         => array( 'buddyboss_inside_wrapper', 'action' ),
-		'buddy_classic_pics_pic_posted'        => array( 'buddyboss_pics_pic_posted', 'action' ),
-		'buddy_classic_add_attachment'         => array( 'buddyboss_add_attachment', 'action' ),
 		'buddy_classic_author_bio_avatar_size' => array( 'buddyboss_author_bio_avatar_size', 'filter' ),
 		'buddy_classic_attachment_size'        => array( 'buddyboss_attachment_size', 'filter' ),
-		'buddy_classic_pics_pictures'          => array( 'buddyboss_pics_pictures', 'filter' ),
 	);
 }
 
@@ -297,36 +300,44 @@ if ( ! function_exists( 'buddyboss_log' ) ) {
 /**
  * Defines the old constants and globals as aliases of the new ones.
  *
- * Called right after the theme object is created (inc/init.php), when the
- * Wall/Photos modules already exist. Old constants that a site already
- * defined (e.g. in wp-config.php) were honoured when the new ones were set.
+ * Called right after the theme object is created (inc/init.php). Old
+ * constants that a site already defined (e.g. in wp-config.php) were honoured
+ * when the new ones were set.
  *
  * @since 0.9.0
  */
 function buddy_classic_define_legacy_aliases() {
-	$constants = array(
-		'BUDDYBOSS_DEBUG'        => 'BUDDY_CLASSIC_DEBUG',
-		'BUDDYBOSS_WALL_ENABLED' => 'BUDDY_CLASSIC_WALL_ENABLED',
-		'BUDDYBOSS_PICS_ENABLED' => 'BUDDY_CLASSIC_PICS_ENABLED',
-		'BUDDYBOSS_PICS_SLUG'    => 'BUDDY_CLASSIC_PICS_SLUG',
-	);
+	if ( ! defined( 'BUDDYBOSS_DEBUG' ) && defined( 'BUDDY_CLASSIC_DEBUG' ) ) {
+		define( 'BUDDYBOSS_DEBUG', BUDDY_CLASSIC_DEBUG );
+	}
 
-	foreach ( $constants as $old => $new ) {
-		if ( ! defined( $old ) && defined( $new ) ) {
-			define( $old, constant( $new ) );
+	// The Buddy Classic Extras plugin defines these (on plugins_loaded, so
+	// before the theme loads) when it is active. Without it the modules are off.
+	foreach ( array( 'BUDDYBOSS_WALL_ENABLED', 'BUDDY_CLASSIC_WALL_ENABLED', 'BUDDYBOSS_PICS_ENABLED', 'BUDDY_CLASSIC_PICS_ENABLED' ) as $constant ) {
+		if ( ! defined( $constant ) ) {
+			define( $constant, false );
+		}
+	}
+	foreach ( array( 'BUDDYBOSS_PICS_SLUG', 'BUDDY_CLASSIC_PICS_SLUG' ) as $constant ) {
+		if ( ! defined( $constant ) ) {
+			define( $constant, 'pictures' );
 		}
 	}
 
-	// Child theme templates reference these globals directly.
+	// Child theme templates reference this global directly.
 	$GLOBALS['buddyboss'] = $GLOBALS['buddy_classic'];
+}
 
-	if ( isset( $GLOBALS['buddy_classic_wall'] ) ) {
-		$GLOBALS['buddyboss_wall'] = $GLOBALS['buddy_classic_wall'];
-	}
-
-	if ( isset( $GLOBALS['buddy_classic_pics'] ) ) {
-		$GLOBALS['buddyboss_pics'] = $GLOBALS['buddy_classic_pics'];
-	}
+/**
+ * JavaScript parameters that a BuddyBoss 3.x child theme added to the old
+ * $buddyboss_js_params global.
+ *
+ * @since 0.9.0
+ *
+ * @return array<string, mixed>
+ */
+function buddy_classic_legacy_js_params() {
+	return ! empty( $GLOBALS['buddyboss_js_params'] ) && is_array( $GLOBALS['buddyboss_js_params'] ) ? $GLOBALS['buddyboss_js_params'] : array();
 }
 
 /**
@@ -343,6 +354,11 @@ function buddy_classic_define_legacy_aliases() {
  */
 function buddy_classic_legacy_constant( $old, $fallback ) {
 	return defined( $old ) ? constant( $old ) : $fallback;
+}
+
+// A BUDDYBOSS_DEBUG defined in wp-config.php still turns on debugging.
+if ( ! defined( 'BUDDY_CLASSIC_DEBUG' ) && defined( 'BUDDYBOSS_DEBUG' ) ) {
+	define( 'BUDDY_CLASSIC_DEBUG', (bool) BUDDYBOSS_DEBUG );
 }
 
 // phpcs:enable

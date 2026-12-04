@@ -10,7 +10,7 @@
  * @subpackage Buddy_Classic
  */
 
-$buddy_classic_fav_tab_text = BUDDY_CLASSIC_WALL_ENABLED ? __( 'My Likes', 'buddy-classic' ) : __( 'My Favorites', 'buddy-classic' );
+$buddy_classic_fav_tab_text = buddy_classic_extras_active( 'wall' ) ? __( 'My Likes', 'buddy-classic' ) : __( 'My Favorites', 'buddy-classic' );
 
 /**
  * Fires before the activity directory listing.

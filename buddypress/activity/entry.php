@@ -10,9 +10,9 @@
  * @subpackage Buddy_Classic
  */
 
-if ( BUDDY_CLASSIC_WALL_ENABLED ) :
+if ( buddy_classic_extras_active( 'wall' ) ) :
 
-	// If the Wall is enabled, we need the custom entry-wall.php
+	// With the Wall of Buddy Classic Extras on: Like buttons and the likes list.
 	locate_template( array( 'buddypress/activity/entry-wall.php' ), true, false );
 
 else :
