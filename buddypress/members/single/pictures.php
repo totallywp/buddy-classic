@@ -33,7 +33,13 @@
 
 						<!-- profile nav menu -->
 						<?php if ( has_nav_menu( 'profile-menu' ) ) : ?>
-							<?php wp_nav_menu( array( 'container' => false, 'theme_location' => 'profile-menu', 'items_wrap' => '%3$s' ) ); ?>
+							<?php wp_nav_menu(
+								array(
+									'container'      => false,
+									'theme_location' => 'profile-menu',
+									'items_wrap'     => '%3$s',
+								)
+							); ?>
 						<?php endif; ?>
 
 						<?php do_action( 'bp_member_options_nav' ); ?>
@@ -58,25 +64,26 @@
 
 				<?php if ( bp_is_my_profile() ) : ?>
 
-				<?php bp_get_template_part( 'activity/post-form' ) ?>
+					<?php bp_get_template_part( 'activity/post-form' ) ?>
 
 				<?php endif; ?>
 
 				<?php if ( buddyboss_has_pics() ) : ?>
 					<div class="gallery has-sidebar" id="buddyboss-pics-grid">
-					<?php while ( buddyboss_has_pics() ) : buddyboss_the_pic(); ?>
+					<?php while ( buddyboss_has_pics() ) :
+						buddyboss_the_pic(); ?>
 
 						<?php
 							$image = get_buddyboss_pic_image();
-							$tn = get_buddyboss_pic_tn();
-							if ( is_array( $image ) && !empty( $image ) && is_array( $tn ) && !empty( $tn ) ):
-						?>
+							$tn    = get_buddyboss_pic_tn();
+						if ( is_array( $image ) && ! empty( $image ) && is_array( $tn ) && ! empty( $tn ) ) :
+							?>
 							<dl class="gallery-item">
 								<dt class="gallery-icon">
 									<a rel="gal_item" href="<?php echo get_buddyboss_pic_link(); ?>">
-										<img src="<?php echo esc_url( $tn[0] ); ?>" width="<?php echo (int)$tn[1]; ?>" height="<?php echo (int)$tn[2]; ?>" data-permalink="<?php echo get_buddyboss_pic_permalink(); ?>" />
+										<img src="<?php echo esc_url( $tn[0] ); ?>" width="<?php echo (int) $tn[1]; ?>" height="<?php echo (int) $tn[2]; ?>" data-permalink="<?php echo get_buddyboss_pic_permalink(); ?>" />
 									</a>
-									<?php echo get_buddyboss_pic_action(); ?>
+								<?php echo get_buddyboss_pic_action(); ?>
 								</dt>
 							</dl>
 						<?php endif; ?>
@@ -86,7 +93,7 @@
 
 					<?php buddyboss_pics_pagination(); ?>
 
-				<?php else: ?>
+				<?php else : ?>
 
 					<div class="info" id="message"><p><?php _e( 'There were no photos found.', 'buddyboss' ); ?></p></div>
 
@@ -94,7 +101,8 @@
 
 				<?php do_action( 'bp_after_member_body' ); ?>
 
-				<div id="is-buddyboss-pics-grid" data-url="<?php global $bp; echo $bp->loggedin_user->domain . BUDDYBOSS_PICS_SLUG . '/'; ?>"></div>
+				<div id="is-buddyboss-pics-grid" data-url="<?php global $bp;
+				echo $bp->loggedin_user->domain . BUDDYBOSS_PICS_SLUG . '/'; ?>"></div>
 
 			</div><!-- #item-body -->
 

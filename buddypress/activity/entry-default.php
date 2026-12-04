@@ -16,36 +16,36 @@
 
 <li class="<?php bp_activity_css_class(); ?>" id="activity-<?php bp_activity_id(); ?>">
 
-        <div class="activity-avatar">
-            <a href="<?php bp_activity_user_link(); ?>">
-    
-                <?php bp_activity_avatar(); ?>
-    
-            </a>
-        </div>
-    
-        <div class="activity-content">
-    
-            <div class="activity-header">
-    
-                <?php bp_activity_action(); ?>
-    
-            </div>
-    
-            <?php if ( bp_activity_has_content() ) : ?>
-    
-                <div class="activity-inner">
-    
-                    <?php bp_activity_content_body(); ?>
-    
-                </div>
-    
-            <?php endif; ?>
-    
-            <?php do_action( 'bp_activity_entry_content' ); ?>
-        </div>
+		<div class="activity-avatar">
+			<a href="<?php bp_activity_user_link(); ?>">
+	
+				<?php bp_activity_avatar(); ?>
+	
+			</a>
+		</div>
+	
+		<div class="activity-content">
+	
+			<div class="activity-header">
+	
+				<?php bp_activity_action(); ?>
+	
+			</div>
+	
+			<?php if ( bp_activity_has_content() ) : ?>
+	
+				<div class="activity-inner">
+	
+					<?php bp_activity_content_body(); ?>
+	
+				</div>
+	
+			<?php endif; ?>
+	
+			<?php do_action( 'bp_activity_entry_content' ); ?>
+		</div>
 
-        <?php if ( is_user_logged_in() ) : ?>
+		<?php if ( is_user_logged_in() ) : ?>
 
 			<div class="activity-meta">
 
@@ -57,7 +57,7 @@
 
 				<?php if ( bp_activity_can_favorite() ) : ?>
 
-					<?php if ( !bp_get_activity_is_favorite() ) : ?>
+					<?php if ( ! bp_get_activity_is_favorite() ) : ?>
 
 						<a href="<?php bp_activity_favorite_link(); ?>" class="button fav bp-secondary-action" title="<?php esc_attr_e( 'Mark as Favorite', 'buddyboss' ); ?>"><?php _e( 'Favorite', 'buddyboss' ); ?></a>
 
@@ -69,7 +69,8 @@
 
 				<?php endif; ?>
 
-				<?php if ( bp_activity_user_can_delete() ) bp_activity_delete_link(); ?>
+				<?php if ( bp_activity_user_can_delete() ) {
+					bp_activity_delete_link();} ?>
 
 				<?php do_action( 'bp_activity_entry_meta' ); ?>
 

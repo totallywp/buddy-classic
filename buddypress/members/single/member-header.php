@@ -39,9 +39,9 @@
  * If you'd like to show specific profile fields here use:
  * bp_member_profile_data( 'field=About Me' ); -- Pass the name of the field
  */
- do_action( 'bp_profile_header_meta' );
+do_action( 'bp_profile_header_meta' );
 
- ?>
+?>
 
 <?php do_action( 'bp_after_member_header' ); ?>
 

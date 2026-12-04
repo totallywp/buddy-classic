@@ -14,11 +14,11 @@
 
 get_header(); ?>
 
-<?php if ( is_active_sidebar('home-left') && is_active_sidebar('home-right') ) : ?>
+<?php if ( is_active_sidebar( 'home-left' ) && is_active_sidebar( 'home-right' ) ) : ?>
 	<div class="page-three-columns">
-<?php elseif ( is_active_sidebar('home-left') && !is_active_sidebar('home-right') ) : ?>
+<?php elseif ( is_active_sidebar( 'home-left' ) && ! is_active_sidebar( 'home-right' ) ) : ?>
 	<div class="page-left-sidebar">
-<?php elseif ( !is_active_sidebar('home-left') && is_active_sidebar('home-right') ) : ?>
+<?php elseif ( ! is_active_sidebar( 'home-left' ) && is_active_sidebar( 'home-right' ) ) : ?>
 	<div class="page-right-sidebar">
 <?php else : ?>
 	<div class="page-full-width">
@@ -28,16 +28,17 @@ get_header(); ?>
 		<!-- Frontpage Slider -->
 		<?php get_template_part( 'content', 'slides' ); ?>
 
-	    <!-- Frontpage Content -->
-		<?php get_sidebar('home-left'); ?>
+		<!-- Frontpage Content -->
+		<?php get_sidebar( 'home-left' ); ?>
 
 		<div id="primary" class="site-content">
 		
 			<div id="content" role="main">
 				
-				<?php while ( have_posts() ) : the_post(); ?>
+				<?php while ( have_posts() ) :
+					the_post(); ?>
 					
-					<?php if( is_home() ) : ?>
+					<?php if ( is_home() ) : ?>
 						<?php get_template_part( 'content' ); ?>
 					<?php else : ?>
 						<?php get_template_part( 'content', 'page' ); ?>
@@ -50,7 +51,7 @@ get_header(); ?>
 			</div><!-- #content -->
 		</div><!-- #primary -->
 
-		<?php get_sidebar('home-right'); ?>
+		<?php get_sidebar( 'home-right' ); ?>
 
 	</div><!-- .page-left-sidebar -->
 	

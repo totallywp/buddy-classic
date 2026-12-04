@@ -42,7 +42,13 @@
 
 		<?php do_action( 'bbp_theme_before_reply_author_details' ); ?>
 
-		<?php bbp_reply_author_link( array( 'sep' => '<br />', 'show_role' => true, 'size' => 50 ) ); ?>
+		<?php bbp_reply_author_link(
+			array(
+				'sep'       => '<br />',
+				'show_role' => true,
+				'size'      => 50,
+			)
+		); ?>
 
 		<?php if ( bbp_is_user_keymaster() ) : ?>
 

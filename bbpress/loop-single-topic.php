@@ -23,7 +23,13 @@
 	
 						<?php do_action( 'bbp_theme_before_topic_favorites_action' ); ?>
 	
-						<?php bbp_user_favorites_link( array( 'before' => '', 'favorite' => '+', 'favorited' => '&times;' ) ); ?>
+						<?php bbp_user_favorites_link(
+							array(
+								'before'    => '',
+								'favorite'  => '+',
+								'favorited' => '&times;',
+							)
+						); ?>
 	
 						<?php do_action( 'bbp_theme_after_topic_favorites_action' ); ?>
 	
@@ -35,7 +41,13 @@
 	
 						<?php do_action( 'bbp_theme_before_topic_subscription_action' ); ?>
 	
-						<?php bbp_user_subscribe_link( array( 'before' => '', 'subscribe' => '+', 'unsubscribe' => '&times;' ) ); ?>
+						<?php bbp_user_subscribe_link(
+							array(
+								'before'      => '',
+								'subscribe'   => '+',
+								'unsubscribe' => '&times;',
+							)
+						); ?>
 	
 						<?php do_action( 'bbp_theme_after_topic_subscription_action' ); ?>
 	
@@ -65,7 +77,7 @@
 				<?php do_action( 'bbp_theme_after_topic_started_by' ); ?>
 				-->
 	
-				<?php if ( !bbp_is_single_forum() || ( bbp_get_topic_forum_id() != bbp_get_forum_id() ) ) : ?>
+				<?php if ( ! bbp_is_single_forum() || ( bbp_get_topic_forum_id() != bbp_get_forum_id() ) ) : ?>
 	
 					<?php do_action( 'bbp_theme_before_topic_started_in' ); ?>
 	
@@ -93,11 +105,22 @@
 	
 			<?php do_action( 'bbp_theme_before_topic_freshness_author' ); ?>
 	
-				<?php bbp_author_link( array( 'post_id' => bbp_get_topic_last_active_id(), 'type' => 'avatar', 'size' => 35 ) ); ?>
+				<?php bbp_author_link(
+					array(
+						'post_id' => bbp_get_topic_last_active_id(),
+						'type'    => 'avatar',
+						'size'    => 35,
+					)
+				); ?>
 				
 				<p class="bbp-topic-meta">
 							
-						<span class="bbp-topic-freshness-author"><?php bbp_author_link( array( 'post_id' => bbp_get_topic_last_active_id(), 'type' => 'name' ) ); ?></span>
+						<span class="bbp-topic-freshness-author"><?php bbp_author_link(
+							array(
+								'post_id' => bbp_get_topic_last_active_id(),
+								'type'    => 'name',
+							)
+						); ?></span>
 					
 						<?php do_action( 'bbp_theme_before_topic_freshness_link' ); ?>
 			

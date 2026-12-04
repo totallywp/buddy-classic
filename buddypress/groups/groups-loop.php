@@ -35,7 +35,8 @@
 
 	<ul id="groups-list" class="item-list" role="main">
 
-	<?php while ( bp_groups() ) : bp_the_group(); ?>
+	<?php while ( bp_groups() ) :
+		bp_the_group(); ?>
 
 		<li <?php bp_group_class(); ?>>
 			<div class="item-avatar">
@@ -89,7 +90,7 @@
 
 	</div>
 
-<?php else: ?>
+<?php else : ?>
 
 	<div id="message" class="info">
 		<p><?php _e( 'There were no groups found.', 'buddyboss' ); ?></p>

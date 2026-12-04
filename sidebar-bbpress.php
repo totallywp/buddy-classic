@@ -11,7 +11,7 @@
 ?>
 	
 	<!-- if there are widgets in the Forums sidebar -->	
-	<?php if ( is_active_sidebar('forums') ) : ?>
+	<?php if ( is_active_sidebar( 'forums' ) ) : ?>
 	
 			<div id="secondary" class="widget-area" role="complementary">
 				<?php dynamic_sidebar( 'forums' ); ?>

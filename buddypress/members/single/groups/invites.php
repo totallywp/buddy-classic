@@ -4,26 +4,27 @@
 
 	<ul id="group-list" class="invites item-list" role="main">
 
-		<?php while ( bp_groups() ) : bp_the_group(); ?>
+		<?php while ( bp_groups() ) :
+			bp_the_group(); ?>
 
 			<li>
 				<div class="item-avatar">
 					<a href="<?php bp_group_permalink(); ?>"><?php bp_group_avatar( 'type=thumb&width=50&height=50' ); ?></a>
 				</div>
 				
-                <div class="item">
-                    <div class="item-title">
-                    <a href="<?php bp_group_permalink(); ?>"><?php bp_group_name(); ?></a><span class="small"> - <?php printf( __( '%s members', 'buddyboss' ), bp_group_total_members( false ) ); ?></span>
-                    </div>
-                    
-                    <div class="item-desc">
-                        <p class="desc">
-                            <?php bp_group_description_excerpt(); ?>
-                        </p>
-                    </div>
-    
-                    <?php do_action( 'bp_group_invites_item' ); ?>
-                </div>
+				<div class="item">
+					<div class="item-title">
+					<a href="<?php bp_group_permalink(); ?>"><?php bp_group_name(); ?></a><span class="small"> - <?php printf( __( '%s members', 'buddyboss' ), bp_group_total_members( false ) ); ?></span>
+					</div>
+					
+					<div class="item-desc">
+						<p class="desc">
+							<?php bp_group_description_excerpt(); ?>
+						</p>
+					</div>
+	
+					<?php do_action( 'bp_group_invites_item' ); ?>
+				</div>
 
 				<div class="action">
 					<a class="button accept" href="<?php bp_group_accept_invite_link(); ?>"><?php _e( 'Accept', 'buddyboss' ); ?></a> &nbsp;
@@ -37,7 +38,7 @@
 		<?php endwhile; ?>
 	</ul>
 
-<?php else: ?>
+<?php else : ?>
 
 	<div id="message" class="info" role="main">
 		<p><?php _e( 'You have no outstanding group invites.', 'buddyboss' ); ?></p>

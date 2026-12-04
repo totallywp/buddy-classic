@@ -92,7 +92,8 @@
 
 						<option value=""><?php /* translators: no option picked in select box */ _e( '----', 'buddyboss' ); ?></option>
 
-						<?php while ( bp_groups() ) : bp_the_group(); ?>
+						<?php while ( bp_groups() ) :
+							bp_the_group(); ?>
 
 							<?php if ( bp_group_is_forum_enabled() && ( bp_current_user_can( 'bp_moderate' ) || 'public' == bp_get_group_status() || bp_group_is_member() ) ) : ?>
 

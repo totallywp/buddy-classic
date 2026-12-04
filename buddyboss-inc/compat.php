@@ -11,7 +11,9 @@
  */
 
 // Exit if accessed directly
-if ( ! defined( 'ABSPATH' ) ) exit;
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 if ( function_exists( 'buddypress' ) ) :
 
@@ -81,15 +83,17 @@ if ( function_exists( 'buddypress' ) ) :
 				return false;
 			}
 
-			return bp_notifications_add_notification( array(
-				'item_id'           => $item_id,
-				'user_id'           => $user_id,
-				'component_name'    => $component_name,
-				'component_action'  => $component_action,
-				'secondary_item_id' => $secondary_item_id,
-				'date_notified'     => $date_notified ? $date_notified : bp_core_current_time(),
-				'is_new'            => $is_new,
-			) );
+			return bp_notifications_add_notification(
+				array(
+					'item_id'           => $item_id,
+					'user_id'           => $user_id,
+					'component_name'    => $component_name,
+					'component_action'  => $component_action,
+					'secondary_item_id' => $secondary_item_id,
+					'date_notified'     => $date_notified ? $date_notified : bp_core_current_time(),
+					'is_new'            => $is_new,
+				)
+			);
 		}
 	endif;
 

@@ -47,11 +47,12 @@
 		
 			<?php if ( has_post_thumbnail() ) : ?>
 				<a class="entry-post-thumbnail" href="<?php the_permalink(); ?>">
-					<?php the_post_thumbnail('thumbnail'); ?>
+					<?php the_post_thumbnail( 'thumbnail' ); ?>
 				</a>
 			<?php endif; ?>
 
-			<div class="entry-content entry-summary <?php if ( has_post_thumbnail() ) : ?>entry-summary-thumbnail<?php endif; ?>">
+			<div class="entry-content entry-summary <?php if ( has_post_thumbnail() ) :
+				?>entry-summary-thumbnail<?php endif; ?>">
 				
 				<?php the_excerpt(); ?>
 
@@ -75,7 +76,12 @@
 			
 			<div class="entry-content">
 				<?php the_content( __( 'Continue reading <span class="meta-nav">&rarr;</span>', 'buddyboss' ) ); ?>
-				<?php wp_link_pages( array( 'before' => '<div class="page-links">' . __( 'Pages:', 'buddyboss' ), 'after' => '</div>' ) ); ?>
+				<?php wp_link_pages(
+					array(
+						'before' => '<div class="page-links">' . __( 'Pages:', 'buddyboss' ),
+						'after'  => '</div>',
+					)
+				); ?>
 			</div><!-- .entry-content -->
 
 			<footer class="entry-meta">

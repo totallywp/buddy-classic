@@ -1,4 +1,5 @@
-<?php if (!did_action('get_header')) do_action('get_header'); ?>
+<?php if ( ! did_action( 'get_header' ) ) {
+	do_action( 'get_header' );} ?>
 <!DOCTYPE html>
 <!--[if IE 8]>
 <html class="ie ie8" <?php language_attributes(); ?>>
@@ -18,7 +19,8 @@
 <link rel="shortcut icon" href="<?php echo get_stylesheet_directory_uri(); ?>/images/favicon.ico" type="image/x-icon">
 <!-- BuddyPress and bbPress Stylesheets are called in wp_head, if plugins are activated -->
 <?php wp_head(); ?>
-<?php if ( function_exists( 'bp_head' ) ) bp_head(); ?>
+<?php if ( function_exists( 'bp_head' ) ) {
+	bp_head();} ?>
 
 <style type="text/css">
 html,body {
@@ -59,13 +61,14 @@ body.init-load .buddyboss-popup {
 						<?php echo buddyboss_pics_ajax_picture( bp_current_action() ) ?>
 					<?php endif; ?>
 				</div>
-        <div class="buddyboss-popup-comments buddyboss-popup-height">
+		<div class="buddyboss-popup-comments buddyboss-popup-height">
 					<?php if ( bp_has_activities( 'display_comments=threaded&include=' . bp_current_action() ) ) : ?>
 
 						<div class="activity">
 
 						<ul id="activity-stream" class="activity-list item-list">
-						<?php while ( bp_activities() ) : bp_the_activity(); ?>
+						<?php while ( bp_activities() ) :
+							bp_the_activity(); ?>
 
 							<?php bp_get_template_part( 'activity/entry' ) ?>
 
@@ -123,9 +126,9 @@ body.init-load .buddyboss-popup {
 				else {
 					$div_popup.css({ height: 'auto' });
 				}
-		    $div_height.css({'height': (win_h) + 'px'});
-		    $div_content.css({'line-height': (win_h) + 'px'});
-		    $div_image.css({'max-height': (win_h) + 'px'});
+			$div_height.css({'height': (win_h) + 'px'});
+			$div_content.css({'line-height': (win_h) + 'px'});
+			$div_image.css({'max-height': (win_h) + 'px'});
 			}
 
 			// Checks if the window width/height changed, updates values and calls adjust_sizes()

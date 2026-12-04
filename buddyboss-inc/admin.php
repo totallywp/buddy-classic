@@ -5,61 +5,57 @@
 /**
  * Add BuddyBoss to the Appearance menu
  */
-function buddyboss_admin_menu()
-{
+function buddyboss_admin_menu() {
 	global $wp_admin_bar;
 
 	add_theme_page( 'BuddyBoss Settings', 'BuddyBoss', 'manage_options', 'buddyboss_settings_menu', 'buddyboss_general_settings' );
 }
-add_action('admin_menu', 'buddyboss_admin_menu');
+add_action( 'admin_menu', 'buddyboss_admin_menu' );
 
 /**
  * General Settings Page
  */
-function buddyboss_general_settings()
-{
+function buddyboss_general_settings() {
 	global $buddyboss;
 
-	$error = false;
+	$error          = false;
 	$error_messages = array();
 
-	$updated = false;
+	$updated          = false;
 	$updated_messages = array();
 
 	// Check to see if we're activating the wall component.
 	$wall_activate_log = '';
 
 	// Let's check the state we should enable
-	if (isset($_POST['wall']))
-	{
+	if ( isset( $_POST['wall'] ) ) {
 		// 0 = false = not enabled
 		// 1 = false - enabled
-		$state  = ( intval($_POST["wall"]) === 1 );
+		$state = ( intval( $_POST['wall'] ) === 1 );
 
 		// Based on the state posted and the current state, return error
 		// or success messages and perform required actions
 
-		if ( $state === TRUE && !function_exists( 'bp_head' ) )
-		{
+		if ( $state === true && ! function_exists( 'bp_head' ) ) {
 			update_option( 'buddyboss_wall_on', 0 );
-			$error_messages[] = "Wall cannot be turned on without BuddyPress activated.";
-			$error = true;
-		}
-		elseif ( $state === TRUE && ( !bp_is_active( 'friends' ) || !bp_is_active( 'activity' ) ) )
-		{
+			$error_messages[] = 'Wall cannot be turned on without BuddyPress activated.';
+			$error            = true;
+		} elseif ( $state === true && ( ! bp_is_active( 'friends' ) || ! bp_is_active( 'activity' ) ) ) {
 			update_option( 'buddyboss_wall_on', 0 );
 			$error_messages[] = "Wall cannot be turned on without activity and the friend's component activated.";
-			$error = true;
-		}
-		else {
+			$error            = true;
+		} else {
 			update_option( 'buddyboss_wall_on', $state );
-			$state_lbl = ($state === TRUE)? "enabled": "disabled";
+			$state_lbl          = ( $state === true ) ? 'enabled' : 'disabled';
 			$updated_messages[] = "User Wall Posting is <strong>$state_lbl</strong>.";
-			$updated = true;
+			$updated            = true;
 
-			if ($state == 1) $wall_activate_log = buddyboss_wall_on_activate();
-			if ($state == 0) $wall_activate_log = buddyboss_wall_on_deactivate();
-
+			if ( $state == 1 ) {
+				$wall_activate_log = buddyboss_wall_on_activate();
+			}
+			if ( $state == 0 ) {
+				$wall_activate_log = buddyboss_wall_on_deactivate();
+			}
 		}
 	}
 
@@ -67,64 +63,52 @@ function buddyboss_general_settings()
 	$pics_activate_log = '';
 
 	// Let's check the state we should enable
-	if (isset($_POST['pics']))
-	{
+	if ( isset( $_POST['pics'] ) ) {
 		// 0 = false = not enabled
 		// 1 = false - enabled
-		$state = ( intval($_POST["pics"]) === 1 );
+		$state = ( intval( $_POST['pics'] ) === 1 );
 
 		// Based on the state posted and the current state, return error
 		// or success messages and perform required actions
 
-		if ( $state === TRUE && !function_exists( 'bp_head' ) )
-		{
+		if ( $state === true && ! function_exists( 'bp_head' ) ) {
 			update_option( 'buddyboss_pics_on', 0 );
-			$error_messages[] = "Photo Uploading cannot be turned on without BuddyPress activated.";
-			$error = true;
-		}
-		elseif ( $state === TRUE && ( !bp_is_active( 'activity' ) ) )
-		{
+			$error_messages[] = 'Photo Uploading cannot be turned on without BuddyPress activated.';
+			$error            = true;
+		} elseif ( $state === true && ( ! bp_is_active( 'activity' ) ) ) {
 			update_option( 'buddyboss_pics_on', 0 );
-			$error_messages[] = "Photo Uploading cannot be turned on without the activity component activated.";
-			$error = true;
-		}
-		else {
+			$error_messages[] = 'Photo Uploading cannot be turned on without the activity component activated.';
+			$error            = true;
+		} else {
 			update_option( 'buddyboss_pics_on', $state );
-			$state_lbl = ($state === TRUE)? "enabled": "disabled";
+			$state_lbl          = ( $state === true ) ? 'enabled' : 'disabled';
 			$updated_messages[] = "User Photo Uploading is <strong>$state_lbl</strong>.";
-			$updated = true;
+			$updated            = true;
 
-			if ($state == 1)
-			{
+			if ( $state == 1 ) {
 				$pics_activate_log = function_exists( 'buddyboss_pics_on_activate' )
-													 ? buddyboss_pics_on_activate()
-													 : '';
-			}
-			elseif ( $state == 0 )
-			{
+													? buddyboss_pics_on_activate()
+													: '';
+			} elseif ( $state == 0 ) {
 				$pics_activate_log = function_exists( 'buddyboss_pics_on_deactivate' )
-													 ? buddyboss_pics_on_deactivate()
-													 : '';
+													? buddyboss_pics_on_deactivate()
+													: '';
 			}
-
 		}
 	}
 
 	// Set default message if not already defined
 	$message = '';
 
-	if ( $updated || $error )
-	{
+	if ( $updated || $error ) {
 		$message = '<div id="message">';
 
-		if ( $error && ! empty( $error_messages ) )
-		{
-			$message .= '<div class="error"><p>'.implode( '</p><p>', $error_messages ).'</p></div><!-- /.error -->';
+		if ( $error && ! empty( $error_messages ) ) {
+			$message .= '<div class="error"><p>' . implode( '</p><p>', $error_messages ) . '</p></div><!-- /.error -->';
 		}
 
-		if ( $updated && ! empty( $updated_messages ) )
-		{
-			$message .= '<div class="updated"><p>'.implode( '</p><p>', $updated_messages ).'</p></div><!-- /.updated -->';
+		if ( $updated && ! empty( $updated_messages ) ) {
+			$message .= '<div class="updated"><p>' . implode( '</p><p>', $updated_messages ) . '</p></div><!-- /.updated -->';
 		}
 
 		$message .= '</div> <!-- /#message -->';
@@ -132,17 +116,19 @@ function buddyboss_general_settings()
 
 	// Hide BuddyPress dependant settings (Profile Walls and Photo Uploading) if BuddyPress is disabled
 	$bp_is_enabled = function_exists( 'bp_is_active' );
-	if (!function_exists('bp_is_active'))  $bpdisabledhide = 'style="display:none"';
-	if (!function_exists('bp_is_active'))  $bpdisabledmessage = '<div id="message" class="updated"><p>Install and activate the <a href="'.admin_url().'/plugin-install.php?tab=search&type=term&s=buddypress&plugin-search-input=Search+Plugins">BuddyPress plugin</a> to enable Profile Walls and Photo Uploading.</p></div>';
-
+	if ( ! function_exists( 'bp_is_active' ) ) {
+		$bpdisabledhide = 'style="display:none"';
+	}
+	if ( ! function_exists( 'bp_is_active' ) ) {
+		$bpdisabledmessage = '<div id="message" class="updated"><p>Install and activate the <a href="' . admin_url() . '/plugin-install.php?tab=search&type=term&s=buddypress&plugin-search-input=Search+Plugins">BuddyPress plugin</a> to enable Profile Walls and Photo Uploading.</p></div>';
+	}
 
 	// Prepare HTML for radio button status
-	$wall_on_status = (get_option("buddyboss_wall_on", 0) == 1 && function_exists("friends_get_alphabetically") == TRUE) ? "checked": "";
-	$wall_off_status = (get_option("buddyboss_wall_on", 0) == 0) ? "checked": "";
+	$wall_on_status  = ( get_option( 'buddyboss_wall_on', 0 ) == 1 && function_exists( 'friends_get_alphabetically' ) == true ) ? 'checked' : '';
+	$wall_off_status = ( get_option( 'buddyboss_wall_on', 0 ) == 0 ) ? 'checked' : '';
 
-	$pics_on_status = (get_option("buddyboss_pics_on", 0) == 1) ? "checked": "";
-	$pics_off_status = (get_option("buddyboss_pics_on", 0) == 0) ? "checked": "";
-
+	$pics_on_status  = ( get_option( 'buddyboss_pics_on', 0 ) == 1 ) ? 'checked' : '';
+	$pics_off_status = ( get_option( 'buddyboss_pics_on', 0 ) == 0 ) ? 'checked' : '';
 
 	// Get the URL for the Appearance > Customize screen
 	$customize_url = admin_url( 'customize.php' );
@@ -152,7 +138,6 @@ function buddyboss_general_settings()
 
 	// Get the URL for the Settings > BuddyPress > Components screen
 	$buddypress_components_url = admin_url( 'options-general.php?page=bp-components' );
-
 
 	// Echo the HTML for the admin panel
 	$html = <<<EOF
@@ -225,8 +210,7 @@ function buddyboss_general_settings()
 
 EOF;
 
-	if ( $bp_is_enabled )
-	{
+	if ( $bp_is_enabled ) {
 		$html .= <<<EOF
 
 	<form action="" method="post">
@@ -295,4 +279,3 @@ EOF;
 EOF;
 	echo $html;
 }
-?>

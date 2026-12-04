@@ -47,11 +47,22 @@
 
 			<?php do_action( 'bbp_theme_before_topic_author' ); ?>
 			
-				<?php bbp_author_link( array( 'post_id' => bbp_get_forum_last_active_id(), 'type' => 'avatar', 'size' => 35 ) ); ?>
+				<?php bbp_author_link(
+					array(
+						'post_id' => bbp_get_forum_last_active_id(),
+						'type'    => 'avatar',
+						'size'    => 35,
+					)
+				); ?>
 				
 				<p class="bbp-topic-meta">
 				
-					<span class="bbp-topic-freshness-author"><?php bbp_author_link( array( 'post_id' => bbp_get_forum_last_active_id(), 'type' => 'name' ) ); ?></span>
+					<span class="bbp-topic-freshness-author"><?php bbp_author_link(
+						array(
+							'post_id' => bbp_get_forum_last_active_id(),
+							'type'    => 'name',
+						)
+					); ?></span>
 					
 					<?php do_action( 'bbp_theme_before_forum_freshness_link' ); ?>
 			

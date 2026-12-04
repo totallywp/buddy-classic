@@ -35,11 +35,12 @@
 
 	<ul id="members-list" class="item-list" role="main">
 
-	<?php while ( bp_members() ) : bp_the_member(); ?>
+	<?php while ( bp_members() ) :
+		bp_the_member(); ?>
 
 		<li>
 			<div class="item-avatar">
-				<a href="<?php bp_member_permalink(); ?>"><?php bp_member_avatar('type=full&width=70&height=70'); ?></a>
+				<a href="<?php bp_member_permalink(); ?>"><?php bp_member_avatar( 'type=full&width=70&height=70' ); ?></a>
 			</div>
 
 			<div class="item">
@@ -64,13 +65,13 @@
 				<?php do_action( 'bp_directory_members_item' ); ?>
 
 				<?php
-				 /***
-				  * If you want to show specific profile fields here you can,
-				  * but it'll add an extra query for each member in the loop
-				  * (only one regardless of the number of fields you show):
-				  *
-				  * bp_member_profile_data( 'field=the field name' );
-				  */
+				/***
+				 * If you want to show specific profile fields here you can,
+				 * but it'll add an extra query for each member in the loop
+				 * (only one regardless of the number of fields you show):
+				 *
+				 * bp_member_profile_data( 'field=the field name' );
+				 */
 				?>
 			</div>
 
@@ -107,10 +108,10 @@
 
 	</div>
 
-<?php else: ?>
+<?php else : ?>
 
 	<div id="message" class="info">
-		<p><?php _e( "Sorry, no members were found.", 'buddyboss' ); ?></p>
+		<p><?php _e( 'Sorry, no members were found.', 'buddyboss' ); ?></p>
 	</div>
 
 <?php endif; ?>

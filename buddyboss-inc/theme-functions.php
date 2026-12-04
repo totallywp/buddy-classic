@@ -6,8 +6,9 @@
 /**
  * Sets up the content width value based on the theme's design and stylesheet.
  */
-if ( ! isset( $content_width ) )
+if ( ! isset( $content_width ) ) {
 	$content_width = 625;
+}
 
 /**
  * Sets up theme defaults and registers the various WordPress features that BuddyBoss supports.
@@ -20,8 +21,7 @@ if ( ! isset( $content_width ) )
  *
  * @since BuddyBoss 1.0
  */
-function buddyboss_setup()
-{
+function buddyboss_setup() {
 	/*
 	 * Makes BuddyBoss available for translation.
 	 */
@@ -37,18 +37,21 @@ function buddyboss_setup()
 	add_theme_support( 'woocommerce' );
 
 	// Adds wp_nav_menu() in two locations with BuddyPress deactivated.
-		register_nav_menus( array(
-			'primary-menu'   => __( 'Primary Menu', 'buddyboss' ),
-			'secondary-menu' => __( 'Footer Menu', 'buddyboss' ),
-		) );
+		register_nav_menus(
+			array(
+				'primary-menu'   => __( 'Primary Menu', 'buddyboss' ),
+				'secondary-menu' => __( 'Footer Menu', 'buddyboss' ),
+			)
+		);
 	// Adds wp_nav_menu() in two additional locations with BuddyPress activated.
-	if ( function_exists('bp_is_active') ) {
-		register_nav_menus( array(
-			'profile-menu'   => __( 'Profile: Extra Links', 'buddyboss' ),
-			'group-menu'     => __( 'Group: Extra Links', 'buddyboss' ),
-		) );
+	if ( function_exists( 'bp_is_active' ) ) {
+		register_nav_menus(
+			array(
+				'profile-menu' => __( 'Profile: Extra Links', 'buddyboss' ),
+				'group-menu'   => __( 'Group: Extra Links', 'buddyboss' ),
+			)
+		);
 	}
-
 
 	// This theme uses a custom image size for featured images, displayed on "standard" posts.
 	add_theme_support( 'post-thumbnails' );
@@ -67,30 +70,40 @@ add_action( 'after_setup_theme', 'buddyboss_setup' );
  *
  * @since BuddyBoss 3.1
  */
-function buddyboss_add_profile_menu()
-{
-	if ( function_exists('bp_is_active') ) {
+function buddyboss_add_profile_menu() {
+	if ( function_exists( 'bp_is_active' ) ) {
 		if ( has_nav_menu( 'profile-menu' ) ) {
-			wp_nav_menu( array( 'container' => false, 'theme_location' => 'profile-menu', 'items_wrap' => '%3$s' ) );
+			wp_nav_menu(
+				array(
+					'container'      => false,
+					'theme_location' => 'profile-menu',
+					'items_wrap'     => '%3$s',
+				)
+			);
 		}
 	}
 }
-add_action( 'bp_member_options_nav', 'buddyboss_add_profile_menu');
+add_action( 'bp_member_options_nav', 'buddyboss_add_profile_menu' );
 
 /**
  * Adds Group menu to BuddyPress groups
  *
  * @since BuddyBoss 3.1
  */
-function buddyboss_add_group_menu()
-{
-	if ( function_exists('bp_is_active') ) {
+function buddyboss_add_group_menu() {
+	if ( function_exists( 'bp_is_active' ) ) {
 		if ( has_nav_menu( 'group-menu' ) ) {
-			wp_nav_menu( array( 'container' => false, 'theme_location' => 'group-menu', 'items_wrap' => '%3$s' ) );
+			wp_nav_menu(
+				array(
+					'container'      => false,
+					'theme_location' => 'group-menu',
+					'items_wrap'     => '%3$s',
+				)
+			);
 		}
 	}
 }
-add_action( 'bp_group_options_nav', 'buddyboss_add_group_menu');
+add_action( 'bp_group_options_nav', 'buddyboss_add_group_menu' );
 
 
 /**
@@ -98,10 +111,9 @@ add_action( 'bp_group_options_nav', 'buddyboss_add_group_menu');
  *
  * @since BuddyBoss 1.0
  */
-function buddyboss_scripts_styles()
-{
+function buddyboss_scripts_styles() {
 
-	/****************************** SCRIPTS ******************************/
+	/****************************** SCRIPTS */
 
 	global $bp, $buddyboss, $buddyboss_js_params;
 
@@ -124,11 +136,11 @@ function buddyboss_scripts_styles()
 	/*
 	 * Adds mobile JavaScript functionality.
 	 */
-	if ( !is_admin() ) {
-		wp_enqueue_script( 'touch-swipe', get_template_directory_uri() . '/js/jquery.touchSwipe.min.js', array('jquery'), '1.0', true );
-		wp_enqueue_script( 'idangerous-swiper', get_template_directory_uri() . '/js/idangerous.swiper.js', array('jquery'), '1.9.2', true );
-		wp_enqueue_script( 'fitvids', get_template_directory_uri() . '/js/jquery.fitvids.js', array('jquery'), '1.0', true );
-		wp_enqueue_script( 'buddyboss-mobile-main', get_template_directory_uri() . '/js/mobile-main.js', array('jquery'), '3.1.3', true );
+	if ( ! is_admin() ) {
+		wp_enqueue_script( 'touch-swipe', get_template_directory_uri() . '/js/jquery.touchSwipe.min.js', array( 'jquery' ), '1.0', true );
+		wp_enqueue_script( 'idangerous-swiper', get_template_directory_uri() . '/js/idangerous.swiper.js', array( 'jquery' ), '1.9.2', true );
+		wp_enqueue_script( 'fitvids', get_template_directory_uri() . '/js/jquery.fitvids.js', array( 'jquery' ), '1.0', true );
+		wp_enqueue_script( 'buddyboss-mobile-main', get_template_directory_uri() . '/js/mobile-main.js', array( 'jquery' ), '3.1.3', true );
 	}
 
 	/*
@@ -136,20 +148,18 @@ function buddyboss_scripts_styles()
 	 * We need to deregister the BuddyPress JS first then load our own.
 	 * AJAX will not work without it.
 	 */
-	if ( $buddyboss->buddypress_active && !is_admin() )
-	{
+	if ( $buddyboss->buddypress_active && ! is_admin() ) {
 		wp_dequeue_script( 'bp-legacy-js' );
 		wp_dequeue_script( 'bp-parent-js' );
-		wp_enqueue_script( 'buddyboss-buddypress-js', get_template_directory_uri().'/js/buddypress.js', array( 'jquery' ), '3.1' );
+		wp_enqueue_script( 'buddyboss-buddypress-js', get_template_directory_uri() . '/js/buddypress.js', array( 'jquery' ), '3.1' );
 	}
 
 		$user_profile = null;
 
-		if ( is_object( $bp ) && is_object( $bp->displayed_user )
-			   && ! empty( $bp->displayed_user->domain ) )
-		{
-			$user_profile = $bp->displayed_user->domain;
-		}
+	if ( is_object( $bp ) && is_object( $bp->displayed_user )
+				&& ! empty( $bp->displayed_user->domain ) ) {
+		$user_profile = $bp->displayed_user->domain;
+	}
 
 		// Add words that we need to use in JS to the end of the page
 		// so they can be translated and still used.
@@ -180,80 +190,78 @@ function buddyboss_scripts_styles()
 			'post_in_label'       => __( 'Post in:', 'buddyboss' ),
 			'tpl_url'             => get_template_directory_uri(),
 			'child_url'           => get_stylesheet_directory_uri(),
-			'user_profile'        => $user_profile
+			'user_profile'        => $user_profile,
 		);
 		wp_localize_script( 'buddyboss-buddypress-js', 'BP_DTheme', $params );
 
 		// Child themes can add variables by adding them to $buddyboss_js_params global
-		$js_params = array_merge( $params, (array)$buddyboss_js_params );
+		$js_params = array_merge( $params, (array) $buddyboss_js_params );
 
-	/*
-	 * Adds custom BuddyBoss JavaScript functionality.
-	 */
-	if ( !is_admin() ) {
-		wp_enqueue_script( 'buddyboss-main', get_template_directory_uri().'/js/buddyboss.js', array( 'jquery' ), '3.1' );
-	}
+		/*
+		* Adds custom BuddyBoss JavaScript functionality.
+		*/
+		if ( ! is_admin() ) {
+			wp_enqueue_script( 'buddyboss-main', get_template_directory_uri() . '/js/buddyboss.js', array( 'jquery' ), '3.1' );
+		}
 
-	/**
-	 * If we're on the BuddyPress messages component we need to load jQuery Migrate first
-	 * before bgiframe, so let's take care of that
-	 */
-	if ( function_exists( 'bp_is_messages_component' ) && bp_is_messages_component() && bp_is_current_action( 'compose' ) )
-	{
-		$min = defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ? '' : '.min';
+		/**
+		 * If we're on the BuddyPress messages component we need to load jQuery Migrate first
+		 * before bgiframe, so let's take care of that
+		 */
+		if ( function_exists( 'bp_is_messages_component' ) && bp_is_messages_component() && bp_is_current_action( 'compose' ) ) {
+			$min = defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ? '' : '.min';
 
-		wp_dequeue_script( 'bp-jquery-bgiframe' );
-		wp_enqueue_script( 'bp-jquery-bgiframe', BP_PLUGIN_URL . "bp-messages/js/autocomplete/jquery.bgiframe{$min}.js", array(), bp_get_version() );
-	}
+			wp_dequeue_script( 'bp-jquery-bgiframe' );
+			wp_enqueue_script( 'bp-jquery-bgiframe', BP_PLUGIN_URL . "bp-messages/js/autocomplete/jquery.bgiframe{$min}.js", array(), bp_get_version() );
+		}
 
-	// BuddyPress Activity Privacy plugin compatibility
-	if( function_exists( 'bp_activity_privacy_add_js' ) ) wp_deregister_script( 'bp-activity-privacy-js' );
+		// BuddyPress Activity Privacy plugin compatibility
+		if ( function_exists( 'bp_activity_privacy_add_js' ) ) {
+			wp_deregister_script( 'bp-activity-privacy-js' );
+		}
 
+		/****************************** STYLES */
 
-	/****************************** STYLES ******************************/
+		// Main WordPress stylesheet
+		if ( ! is_admin() ) {
+			wp_enqueue_style( 'buddyboss-wp-frontend', get_template_directory_uri() . '/css/wordpress.css', false, '3.1.3', 'all' );
+		}
 
-	// Main WordPress stylesheet
-	if ( !is_admin() )
-		wp_enqueue_style( 'buddyboss-wp-frontend', get_template_directory_uri().'/css/wordpress.css', false, '3.1.3', 'all' );
+		/*
+		* Load our BuddyPress styles manually if plugin is active.
+		* We need to deregister the BuddyPress styles first then load our own.
+		* We need to do this for proper CSS load order.
+		*/
+		if ( $buddyboss->buddypress_active && ! is_admin() ) {
+			wp_deregister_style( 'bp-child-css' );
+			wp_deregister_style( 'bp-parent-css' );
+			wp_enqueue_style( 'buddyboss-bp-frontend', get_template_directory_uri() . '/css/buddypress.css', false, '3.1.2', 'all' );
+		}
 
-	/*
-	* Load our BuddyPress styles manually if plugin is active.
-	* We need to deregister the BuddyPress styles first then load our own.
-	* We need to do this for proper CSS load order.
-	*/
-	if ( $buddyboss->buddypress_active && !is_admin() )
-	{
-		wp_deregister_style( 'bp-child-css' );
-		wp_deregister_style( 'bp-parent-css' );
-		wp_enqueue_style( 'buddyboss-bp-frontend', get_template_directory_uri().'/css/buddypress.css', false, '3.1.2', 'all' );
-	}
+		/*
+		* Load our bbPress styles manually if plugin is active.
+		* We need to deregister the bbPress style first then load our own.
+		* We need to do this for proper CSS load order.
+		*/
+		if ( $buddyboss->bbpress_active && ! is_admin() ) {
+			wp_deregister_style( 'bbp-child-bbpress' );
+			wp_deregister_style( 'bbp-parent-bbpress' );
+			wp_deregister_style( 'bbp-default' );
+			wp_enqueue_style( 'buddyboss-bbpress-frontend', get_template_directory_uri() . '/css/bbpress.css', false, '3.1.2', 'all' );
+		}
 
-	/*
-	* Load our bbPress styles manually if plugin is active.
-	* We need to deregister the bbPress style first then load our own.
-	* We need to do this for proper CSS load order.
-	*/
-	if ( $buddyboss->bbpress_active && !is_admin() )
-	{
-		wp_deregister_style( 'bbp-child-bbpress' );
-		wp_deregister_style( 'bbp-parent-bbpress' );
-		wp_deregister_style( 'bbp-default' );
-		wp_enqueue_style( 'buddyboss-bbpress-frontend', get_template_directory_uri().'/css/bbpress.css', false, '3.1.2', 'all' );
-	}
+		// Load our CSS support for 3rd party plugins here.
+		if ( ! is_admin() ) {
+			wp_enqueue_style( 'buddyboss-wp-plugins', get_template_directory_uri() . '/css/plugins.css', false, '3.1', 'all' );
+		}
 
-	// Load our CSS support for 3rd party plugins here.
-	if ( !is_admin() ) {
-		wp_enqueue_style( 'buddyboss-wp-plugins', get_template_directory_uri().'/css/plugins.css', false, '3.1', 'all' );
-	}
-
-	// Load our adminbar aka Toolbar styles.
-	if ( !is_admin() ) {
-		// Mobile
-		wp_enqueue_style( 'buddyboss-wp-adminbar-mobile', get_template_directory_uri().'/css/adminbar-mobile.css', false, '3.1.2', 'all' );
-		// Fixed or Floating (defaults to Fixed)
-		wp_enqueue_style( 'buddyboss-wp-adminbar-desktop-'.esc_attr( get_theme_mod( 'boss_adminbar_layout', 'fixed' ) ), get_template_directory_uri().'/css/adminbar-desktop-'.esc_attr( get_theme_mod( 'boss_adminbar_layout', 'fixed' ) ).'.css', false, '3.1.1', 'all' );
-	}
-
+		// Load our adminbar aka Toolbar styles.
+		if ( ! is_admin() ) {
+			// Mobile
+			wp_enqueue_style( 'buddyboss-wp-adminbar-mobile', get_template_directory_uri() . '/css/adminbar-mobile.css', false, '3.1.2', 'all' );
+			// Fixed or Floating (defaults to Fixed)
+			wp_enqueue_style( 'buddyboss-wp-adminbar-desktop-' . esc_attr( get_theme_mod( 'boss_adminbar_layout', 'fixed' ) ), get_template_directory_uri() . '/css/adminbar-desktop-' . esc_attr( get_theme_mod( 'boss_adminbar_layout', 'fixed' ) ) . '.css', false, '3.1.1', 'all' );
+		}
 }
 add_action( 'wp_enqueue_scripts', 'buddyboss_scripts_styles' );
 
@@ -264,13 +272,12 @@ add_action( 'wp_enqueue_scripts', 'buddyboss_scripts_styles' );
  * @package  BuddyPress
  * @since    BuddyPress 3.0
  */
-function buddyboss_scripts_jquery_migrate()
-{
-	if ( !is_admin() ) {
+function buddyboss_scripts_jquery_migrate() {
+	if ( ! is_admin() ) {
 
 		// Adds jQuery
 		wp_deregister_script( 'jquery' );
-		wp_register_script( 'jquery', get_template_directory_uri() . '/js/jquery.1.10.2.min.js', false, '1.10.2', false);
+		wp_register_script( 'jquery', get_template_directory_uri() . '/js/jquery.1.10.2.min.js', false, '1.10.2', false );
 		wp_enqueue_script( 'jquery' );
 
 		// jQuery Migrate plugin
@@ -287,9 +294,8 @@ add_action( 'init', 'buddyboss_scripts_jquery_migrate', 0 );
  * @package  BuddyPress
  * @since    BuddyPress 3.1
  */
-function buddyboss_remove_adminbar_inline_styles()
-{
-	if ( !is_admin() ) {
+function buddyboss_remove_adminbar_inline_styles() {
+	if ( ! is_admin() ) {
 
 		remove_action( 'wp_head', 'wp_admin_bar_header' );
 		remove_action( 'wp_head', '_admin_bar_bump_cb' );
@@ -305,16 +311,15 @@ add_action( 'wp_head', 'buddyboss_remove_adminbar_inline_styles', 9 );
  * @package  BuddyPress
  * @since    BuddyPress 3.0
  */
-function buddyboss_print_html5_js()
-{
+function buddyboss_print_html5_js() {
 
-?>
+	?>
 <!-- Loads HTML5 JavaScript file to add support for HTML5 elements in older IE versions. -->
 <!--[if lt IE 9]>
 <script src="https://html5shim.googlecode.com/svn/trunk/html5.js"> </script>
 <![endif]-->
 
-<?php
+	<?php
 }
 add_action( 'wp_head', 'buddyboss_print_html5_js', -1 );
 
@@ -324,15 +329,14 @@ add_action( 'wp_head', 'buddyboss_print_html5_js', -1 );
  * @package  BuddyPress
  * @since    BuddyPress 3.0
  */
-function buddyboss_print_respond_js()
-{
+function buddyboss_print_respond_js() {
 
-?>
+	?>
 <!--[if lt IE 9]>
 <script src="<?php echo get_template_directory_uri(); ?>/js/respond.min.js"></script>
 <![endif]-->
 
-<?php
+	<?php
 }
 add_action( 'wp_footer', 'buddyboss_print_respond_js', -1 );
 
@@ -343,9 +347,8 @@ add_action( 'wp_footer', 'buddyboss_print_respond_js', -1 );
  * @package  BuddyPress
  * @since    BuddyPress 3.0
  */
-function buddyboss_mobile_js_init()
-{
-?>
+function buddyboss_mobile_js_init() {
+	?>
 <!--
 BuddyBoss Mobile Init
 /////////////////////
@@ -360,23 +363,23 @@ var BuddyBoss_is_mobile = false;
 
 // Check if on a mobile device
 if ($('#mobile-check').is(':visible')){
-    BuddyBoss_is_mobile = true;
+	BuddyBoss_is_mobile = true;
 }
 
 if ( BuddyBoss_is_mobile ) {
-  $(window).on( 'resize', function() {
-    $('body').css({
-        height: $(window).height()-1
-    });
-    $('#main-wrap').css({
-        height: $(window).height()-1
-    });
-  });
+	$(window).on( 'resize', function() {
+	$('body').css({
+		height: $(window).height()-1
+	});
+	$('#main-wrap').css({
+		height: $(window).height()-1
+	});
+	});
 }
 
 }(jQuery, window, undefined));
 </script>
-<?php
+	<?php
 }
 add_action( 'buddyboss_before_header', 'buddyboss_mobile_js_init' );
 
@@ -396,11 +399,11 @@ add_action( 'buddyboss_before_header', 'buddyboss_mobile_js_init' );
  * @see bp_dtheme_add_nojs_body_class()
  */
 function buddyboss_remove_nojs_body_class() {
-?><script type="text/JavaScript">//<![CDATA[
+	?><script type="text/JavaScript">//<![CDATA[
 (function(){var c=document.body.className;c=c.replace(/no-js/,'js');document.body.className=c;})();
 $=jQuery.noConflict();
 //]]></script>
-<?php
+	<?php
 }
 add_action( 'buddyboss_before_header', 'buddyboss_remove_nojs_body_class' );
 
@@ -409,13 +412,11 @@ add_action( 'buddyboss_before_header', 'buddyboss_remove_nojs_body_class' );
  * TODO: This should check in a better way, by capability not role title and
  * this function probably belongs in a functions.php file or utility.php
  */
-function buddyboss_is_admin()
-{
+function buddyboss_is_admin() {
 	return is_user_logged_in() && current_user_can( 'administrator' );
 }
 
-function buddyboss_members_latest_update_filter( $latest )
-{
+function buddyboss_members_latest_update_filter( $latest ) {
 	$latest = str_replace( array( '- &quot;', '&quot;' ), '', $latest );
 
 	return $latest;
@@ -430,11 +431,9 @@ add_filter( 'bp_get_activity_latest_update_excerpt', 'buddyboss_members_latest_u
  *
  * @since BuddyBoss 3.0
  */
-function buddyboss_fix_sitewide_notices()
-{
+function buddyboss_fix_sitewide_notices() {
 	// Check if BP_Legacy is being used and messages are active
-	if ( class_exists( 'BP_Legacy') && bp_is_active( 'messages' ) )
-	{
+	if ( class_exists( 'BP_Legacy' ) && bp_is_active( 'messages' ) ) {
 		remove_action( 'wp_footer', array( 'BP_Legacy', 'sitewide_notices' ), 9999 );
 
 		global $wp_filter;
@@ -445,35 +444,28 @@ function buddyboss_fix_sitewide_notices()
 						: false;
 
 		// Make sure we have some
-		if ( is_array( $footer ) && count( $footer ) > 0 )
-		{
+		if ( is_array( $footer ) && count( $footer ) > 0 ) {
 			$new_footer_cbs = array();
 
 			// Cycle through each callback and remove any with sitewide_notices in it,
 			// then replace and add to the header
-			foreach ( $footer as $priority => $footer_cb )
-			{
-				if ( is_array( $footer_cb ) && !empty( $footer_cb ) )
-				{
+			foreach ( $footer as $priority => $footer_cb ) {
+				if ( is_array( $footer_cb ) && ! empty( $footer_cb ) ) {
 					$keys = array_keys( $footer_cb );
-					$key = $keys[0];
+					$key  = $keys[0];
 
-					if ( stristr( $key, 'sitewide_notices' ) )
-					{
+					if ( stristr( $key, 'sitewide_notices' ) ) {
 						add_action( 'buddyboss_inside_wrapper', 'buddyboss_print_sitewide_notices', 9999 );
-					}
-					else {
+					} else {
 						$new_footer_cbs[ $priority ] = $footer_cb;
 					}
-				}
-				else {
+				} else {
 					$new_footer_cbs[ $priority ] = $footer_cb;
 				}
 			}
 
 			$wp_filter['wp_footer'] = $new_footer_cbs;
 		}
-
 	}
 }
 add_action( 'wp', 'buddyboss_fix_sitewide_notices' );
@@ -481,21 +473,18 @@ add_action( 'wp', 'buddyboss_fix_sitewide_notices' );
 /**
  * Prints sitewide notices (used in the header, by default is in footer)
  */
-function buddyboss_print_sitewide_notices()
-{
+function buddyboss_print_sitewide_notices() {
 	BP_Legacy::sitewide_notices();
 }
 
 /**
  * Load admin bar in header (fixes JetPack chart issue)
  */
-function buddyboss_admin_bar_in_header()
-{
-  if ( !is_admin() )
-  {
-    remove_action( 'wp_footer', 'wp_admin_bar_render', 1000 );
-    add_action( 'buddyboss_before_header', 'wp_admin_bar_render' );
-  }
+function buddyboss_admin_bar_in_header() {
+	if ( ! is_admin() ) {
+		remove_action( 'wp_footer', 'wp_admin_bar_render', 1000 );
+		add_action( 'buddyboss_before_header', 'wp_admin_bar_render' );
+	}
 }
 add_action( 'wp', 'buddyboss_admin_bar_in_header' );
 
@@ -512,20 +501,23 @@ add_action( 'wp', 'buddyboss_admin_bar_in_header' );
 function buddyboss_wp_title( $title, $sep ) {
 	global $paged, $page;
 
-	if ( is_feed() )
+	if ( is_feed() ) {
 		return $title;
+	}
 
 	// Add the site name.
 	$title .= get_bloginfo( 'name' );
 
 	// Add the site description for the home/front page.
 	$site_description = get_bloginfo( 'description', 'display' );
-	if ( $site_description && ( is_home() || is_front_page() ) )
+	if ( $site_description && ( is_home() || is_front_page() ) ) {
 		$title = "$title $sep $site_description";
+	}
 
 	// Add a page number if necessary.
-	if ( $paged >= 2 || $page >= 2 )
+	if ( $paged >= 2 || $page >= 2 ) {
 		$title = "$title $sep " . sprintf( __( 'Page %s', 'buddyboss' ), max( $paged, $page ) );
+	}
 
 	return $title;
 }
@@ -549,228 +541,262 @@ add_filter( 'wp_page_menu_args', 'buddyboss_page_menu_args' );
  */
 function buddyboss_widgets_init() {
 	// Area 1, located in the pages and posts right column.
-	register_sidebar( array(
+	register_sidebar(
+		array(
 			'name'          => 'Page &rarr; Right Sidebar (default)',
-			'id'          	=> 'sidebar',
+			'id'            => 'sidebar',
 			'description'   => 'The default Page/Post widget area. Right column is always present.',
 			'before_widget' => '<aside id="%1$s" class="widget %2$s">',
 			'after_widget'  => '</aside>',
 			'before_title'  => '<h3 class="widgettitle">',
-			'after_title'   => '</h3>'
-		) );
+			'after_title'   => '</h3>',
+		)
+	);
 
 	// Area 2, located in the pages and posts right column.
-	register_sidebar( array(
+	register_sidebar(
+		array(
 			'name'          => 'Page &rarr; Left Sidebar',
-			'id'          	=> 'sidebar-left',
+			'id'            => 'sidebar-left',
 			'description'   => 'The Left Sidebar template and Three Column template left widget area. Left column is always present.',
 			'before_widget' => '<aside id="%1$s" class="widget %2$s">',
 			'after_widget'  => '</aside>',
 			'before_title'  => '<h3 class="widgettitle">',
-			'after_title'   => '</h3>'
-		) );
+			'after_title'   => '</h3>',
+		)
+	);
 
 	// Area 3, located in the homepage right column.
-	register_sidebar( array(
+	register_sidebar(
+		array(
 			'name'          => 'Homepage &rarr; Right Sidebar',
-			'id' 			=> 'home-right',
+			'id'            => 'home-right',
 			'description'   => 'The Homepage Right widget area. Right column only appears if widgets are added.',
 			'before_widget' => '<aside id="%1$s" class="widget %2$s">',
 			'after_widget'  => '</aside>',
 			'before_title'  => '<h3 class="widgettitle">',
-			'after_title'   => '</h3>'
-		) );
+			'after_title'   => '</h3>',
+		)
+	);
 
 	// Area 4, located in the homepage left column.
-	register_sidebar( array(
+	register_sidebar(
+		array(
 			'name'          => 'Homepage &rarr; Left Sidebar',
-			'id' 			=> 'home-left',
+			'id'            => 'home-left',
 			'description'   => 'The Homepage Left widget area. Left column only appears if widgets are added.',
 			'before_widget' => '<aside id="%1$s" class="widget %2$s">',
 			'after_widget'  => '</aside>',
 			'before_title'  => '<h3 class="widgettitle">',
-			'after_title'   => '</h3>'
-		) );
+			'after_title'   => '</h3>',
+		)
+	);
 
 	// Area 5, located in the Members Directory right column. Right column only appears if widgets are added.
-	register_sidebar( array(
+	register_sidebar(
+		array(
 			'name'          => 'Members &rarr; Directory',
-			'id'          	=> 'members',
+			'id'            => 'members',
 			'description'   => 'The Members Directory widget area. Right column only appears if widgets are added.',
 			'before_widget' => '<aside id="%1$s" class="widget %2$s">',
 			'after_widget'  => '</aside>',
 			'before_title'  => '<h3 class="widgettitle">',
-			'after_title'   => '</h3>'
-		) );
+			'after_title'   => '</h3>',
+		)
+	);
 	// Area 6, located in the Individual Member Profile right column. Right column only appears if widgets are added.
-	register_sidebar( array(
+	register_sidebar(
+		array(
 			'name'          => 'Member &rarr; Single Profile',
-			'id'          	=> 'profile',
+			'id'            => 'profile',
 			'description'   => 'The Individual Profile widget area. Right column only appears if widgets are added.',
 			'before_widget' => '<aside id="%1$s" class="widget %2$s">',
 			'after_widget'  => '</aside>',
 			'before_title'  => '<h3 class="widgettitle">',
-			'after_title'   => '</h3>'
-		) );
+			'after_title'   => '</h3>',
+		)
+	);
 	// Area 7, located in the Groups Directory right column. Right column only appears if widgets are added.
-	register_sidebar( array(
+	register_sidebar(
+		array(
 			'name'          => 'Groups &rarr; Directory',
-			'id'          	=> 'groups',
+			'id'            => 'groups',
 			'description'   => 'The Groups Directory widget area. Right column only appears if widgets are added.',
 			'before_widget' => '<aside id="%1$s" class="widget %2$s">',
 			'after_widget'  => '</aside>',
 			'before_title'  => '<h3 class="widgettitle">',
-			'after_title'   => '</h3>'
-		) );
+			'after_title'   => '</h3>',
+		)
+	);
 	// Area 8, located in the Individual Group right column. Right column only appears if widgets are added.
-	register_sidebar( array(
+	register_sidebar(
+		array(
 			'name'          => 'Group &rarr; Single Group',
-			'id'          	=> 'group',
+			'id'            => 'group',
 			'description'   => 'The Individual Group widget area. Right column only appears if widgets are added.',
 			'before_widget' => '<aside id="%1$s" class="widget %2$s">',
 			'after_widget'  => '</aside>',
 			'before_title'  => '<h3 class="widgettitle">',
-			'after_title'   => '</h3>'
-		) );
+			'after_title'   => '</h3>',
+		)
+	);
 	// Area 9, located in the Activity Directory right column. Right column only appears if widgets are added.
-	register_sidebar( array(
+	register_sidebar(
+		array(
 			'name'          => 'Activity &rarr; Directory',
-			'id'          	=> 'activity',
+			'id'            => 'activity',
 			'description'   => 'The Activity Directory widget area. Right column only appears if widgets are added.',
 			'before_widget' => '<aside id="%1$s" class="widget %2$s">',
 			'after_widget'  => '</aside>',
 			'before_title'  => '<h3 class="widgettitle">',
-			'after_title'   => '</h3>'
-		) );
+			'after_title'   => '</h3>',
+		)
+	);
 	// Area 10, located in the Forums Directory right column. Right column only appears if widgets are added.
-	register_sidebar( array(
+	register_sidebar(
+		array(
 			'name'          => 'Forums &rarr; Directory & Single',
-			'id'          	=> 'forums',
+			'id'            => 'forums',
 			'description'   => 'The Forums Directory widget area. Right column only appears if widgets are added.',
 			'before_widget' => '<aside id="%1$s" class="widget %2$s">',
 			'after_widget'  => '</aside>',
 			'before_title'  => '<h3 class="widgettitle">',
-			'after_title'   => '</h3>'
-		) );
+			'after_title'   => '</h3>',
+		)
+	);
 	// Area 11, located in the Members Directory right column. Right column only appears if widgets are added.
-	register_sidebar( array(
+	register_sidebar(
+		array(
 			'name'          => 'Blogs &rarr; Directory (multisite)',
-			'id'          	=> 'blogs',
+			'id'            => 'blogs',
 			'description'   => 'The Blogs Directory widget area (only for Multisite). Right column only appears if widgets are added.',
 			'before_widget' => '<aside id="%1$s" class="widget %2$s">',
 			'after_widget'  => '</aside>',
 			'before_title'  => '<h3 class="widgettitle">',
-			'after_title'   => '</h3>'
-		) );
+			'after_title'   => '</h3>',
+		)
+	);
 	// Area 12, located in the Footer column 1. Only appears if widgets are added.
-	register_sidebar( array(
+	register_sidebar(
+		array(
 			'name'          => 'Footer #1',
-			'id'          	=> 'footer-1',
+			'id'            => 'footer-1',
 			'description'   => 'The first footer widget area. Only appears if widgets are added.',
 			'before_widget' => '<aside id="%1$s" class="widget %2$s">',
-		    'after_widget'  => '</aside>',
-		    'before_title'  => '<h4 class="widgettitle">',
-		    'after_title'   => '</h4>'
-		) );
+			'after_widget'  => '</aside>',
+			'before_title'  => '<h4 class="widgettitle">',
+			'after_title'   => '</h4>',
+		)
+	);
 	// Area 13, located in the Footer column 2. Only appears if widgets are added.
-	register_sidebar( array(
+	register_sidebar(
+		array(
 			'name'          => 'Footer #2',
-			'id'          	=> 'footer-2',
+			'id'            => 'footer-2',
 			'description'   => 'The second footer widget area. Only appears if widgets are added.',
 			'before_widget' => '<aside id="%1$s" class="widget %2$s">',
-		    'after_widget'  => '</aside>',
-		    'before_title'  => '<h4 class="widgettitle">',
-		    'after_title'   => '</h4>'
-		) );
+			'after_widget'  => '</aside>',
+			'before_title'  => '<h4 class="widgettitle">',
+			'after_title'   => '</h4>',
+		)
+	);
 	// Area 14, located in the Footer column 3. Only appears if widgets are added.
-	register_sidebar( array(
+	register_sidebar(
+		array(
 			'name'          => 'Footer #3',
-			'id'          	=> 'footer-3',
+			'id'            => 'footer-3',
 			'description'   => 'The third footer widget area. Only appears if widgets are added.',
 			'before_widget' => '<aside id="%1$s" class="widget %2$s">',
-		    'after_widget'  => '</aside>',
-		    'before_title'  => '<h4 class="widgettitle">',
-		    'after_title'   => '</h4>'
-		) );
+			'after_widget'  => '</aside>',
+			'before_title'  => '<h4 class="widgettitle">',
+			'after_title'   => '</h4>',
+		)
+	);
 	// Area 15, located in the Footer column 4. Only appears if widgets are added.
-	register_sidebar( array(
+	register_sidebar(
+		array(
 			'name'          => 'Footer #4',
-			'id'          	=> 'footer-4',
+			'id'            => 'footer-4',
 			'description'   => 'The fourth footer widget area. Only appears if widgets are added.',
 			'before_widget' => '<aside id="%1$s" class="widget %2$s">',
-		    'after_widget'  => '</aside>',
-		    'before_title'  => '<h4 class="widgettitle">',
-		    'after_title'   => '</h4>'
-		) );
+			'after_widget'  => '</aside>',
+			'before_title'  => '<h4 class="widgettitle">',
+			'after_title'   => '</h4>',
+		)
+	);
 	// Area 16, located in the Footer column 5. Only appears if widgets are added.
-	register_sidebar( array(
+	register_sidebar(
+		array(
 			'name'          => 'Footer #5',
-			'id'          	=> 'footer-5',
+			'id'            => 'footer-5',
 			'description'   => 'The fifth footer widget area. Only appears if widgets are added.',
 			'before_widget' => '<aside id="%1$s" class="widget %2$s">',
-		    'after_widget'  => '</aside>',
-		    'before_title'  => '<h4 class="widgettitle">',
-		    'after_title'   => '</h4>'
-		) );
+			'after_widget'  => '</aside>',
+			'before_title'  => '<h4 class="widgettitle">',
+			'after_title'   => '</h4>',
+		)
+	);
 }
 add_action( 'widgets_init', 'buddyboss_widgets_init' );
 
 if ( ! function_exists( 'buddyboss_content_nav' ) ) :
-/**
- * Displays navigation to next/previous pages when applicable.
- *
- * @since BuddyBoss 1.0
- */
-function buddyboss_content_nav( $nav_id ) {
-	global $wp_query;
+	/**
+	 * Displays navigation to next/previous pages when applicable.
+	 *
+	 * @since BuddyBoss 1.0
+	 */
+	function buddyboss_content_nav( $nav_id ) {
+		global $wp_query;
 
-	if ( $wp_query->max_num_pages > 1 ) : ?>
+		if ( $wp_query->max_num_pages > 1 ) : ?>
 		<nav id="<?php echo esc_attr( $nav_id ); ?>" class="navigation" role="navigation">
 			<h3 class="assistive-text"><?php _e( 'Post navigation', 'buddyboss' ); ?></h3>
 			<div class="nav-previous alignleft"><?php next_posts_link( __( '<span class="meta-nav">&larr;</span> Older posts', 'buddyboss' ) ); ?></div>
 			<div class="nav-next alignright"><?php previous_posts_link( __( 'Newer posts <span class="meta-nav">&rarr;</span>', 'buddyboss' ) ); ?></div>
 		</nav><!-- #<?php echo esc_attr( $nav_id ); ?> .navigation -->
-	<?php endif;
-}
+		<?php endif;
+	}
 endif;
 
 if ( ! function_exists( 'buddyboss_comment' ) ) :
-/**
- * Template for comments and pingbacks.
- *
- * To override this walker in a child theme without modifying the comments template
- * simply create your own buddyboss_comment(), and that function will be used instead.
- *
- * Used as a callback by wp_list_comments() for displaying the comments.
- *
- * @since Twenty Twelve 1.0
- */
-function buddyboss_comment( $comment, $args, $depth ) {
-	$GLOBALS['comment'] = $comment;
-	switch ( $comment->comment_type ) :
-		case 'pingback' :
-		case 'trackback' :
-		// Display trackbacks differently than normal comments.
-	?>
+	/**
+	 * Template for comments and pingbacks.
+	 *
+	 * To override this walker in a child theme without modifying the comments template
+	 * simply create your own buddyboss_comment(), and that function will be used instead.
+	 *
+	 * Used as a callback by wp_list_comments() for displaying the comments.
+	 *
+	 * @since Twenty Twelve 1.0
+	 */
+	function buddyboss_comment( $comment, $args, $depth ) {
+		$GLOBALS['comment'] = $comment;
+		switch ( $comment->comment_type ) :
+			case 'pingback':
+			case 'trackback':
+				// Display trackbacks differently than normal comments.
+				?>
 	<li <?php comment_class(); ?> id="comment-<?php comment_ID(); ?>">
 		<p><?php _e( 'Pingback:', 'buddyboss' ); ?> <?php comment_author_link(); ?> <?php edit_comment_link( __( '(Edit)', 'buddyboss' ), '<span class="edit-link">', '</span>' ); ?></p>
-	<?php
-			break;
-		default :
-		// Proceed with normal comments.
-		global $post;
-	?>
+				<?php
+				break;
+			default:
+				// Proceed with normal comments.
+				global $post;
+				?>
 	<li <?php comment_class(); ?> id="li-comment-<?php comment_ID(); ?>">
 		<article id="comment-<?php comment_ID(); ?>" class="comment">
 			<header class="comment-meta comment-author vcard">
 				<?php
 					echo get_avatar( $comment, 44 );
-					printf( '<cite class="fn">%1$s %2$s</cite>',
+					printf(
+						'<cite class="fn">%1$s %2$s</cite>',
 						get_comment_author_link(),
 						// If current post author is also comment author, make it known visually.
 						( $comment->user_id === $post->post_author ) ? '<span> ' . __( 'Post author', 'buddyboss' ) . '</span>' : ''
 					);
-					printf( '<a href="%1$s"><time pubdate datetime="%2$s">%3$s</time></a>',
+					printf(
+						'<a href="%1$s"><time pubdate datetime="%2$s">%3$s</time></a>',
 						esc_url( get_comment_link( $comment->comment_ID ) ),
 						get_comment_time( 'c' ),
 						/* translators: 1: date, 2: time */
@@ -779,7 +805,7 @@ function buddyboss_comment( $comment, $args, $depth ) {
 				?>
 			</header><!-- .comment-meta -->
 
-			<?php if ( '0' == $comment->comment_approved ) : ?>
+				<?php if ( '0' == $comment->comment_approved ) : ?>
 				<p class="comment-awaiting-moderation"><?php _e( 'Your comment is awaiting moderation.', 'buddyboss' ); ?></p>
 			<?php endif; ?>
 
@@ -789,60 +815,71 @@ function buddyboss_comment( $comment, $args, $depth ) {
 
 			<div class="reply">
 				<?php edit_comment_link( __( 'Edit', 'buddyboss' ), '<span class="edit-link">', '</span>' ); ?>
-				<?php comment_reply_link( array_merge( $args, array( 'reply_text' => __( 'Reply <span>&darr;</span>', 'buddyboss' ), 'depth' => $depth, 'max_depth' => $args['max_depth'] ) ) ); ?>
+				<?php comment_reply_link(
+					array_merge(
+						$args,
+						array(
+							'reply_text' => __( 'Reply <span>&darr;</span>', 'buddyboss' ),
+							'depth'      => $depth,
+							'max_depth'  => $args['max_depth'],
+						)
+					)
+				); ?>
 			</div><!-- .reply -->
 		</article><!-- #comment-## -->
-	<?php
-		break;
-	endswitch; // end comment_type check
-}
+				<?php
+				break;
+		endswitch; // end comment_type check
+	}
 endif;
 
 if ( ! function_exists( 'buddyboss_entry_meta' ) ) :
-/**
- * Prints HTML with meta information for current post: categories, tags, permalink, author, and date.
- *
- * Create your own buddyboss_entry_meta() to override in a child theme.
- *
- * @since BuddyBoss 1.0
- */
-function buddyboss_entry_meta() {
-	// Translators: used between list items, there is a space after the comma.
-	$categories_list = get_the_category_list( __( ', ', 'buddyboss' ) );
+	/**
+	 * Prints HTML with meta information for current post: categories, tags, permalink, author, and date.
+	 *
+	 * Create your own buddyboss_entry_meta() to override in a child theme.
+	 *
+	 * @since BuddyBoss 1.0
+	 */
+	function buddyboss_entry_meta() {
+		// Translators: used between list items, there is a space after the comma.
+		$categories_list = get_the_category_list( __( ', ', 'buddyboss' ) );
 
-	// Translators: used between list items, there is a space after the comma.
-	$tag_list = get_the_tag_list( '', __( ', ', 'buddyboss' ) );
+		// Translators: used between list items, there is a space after the comma.
+		$tag_list = get_the_tag_list( '', __( ', ', 'buddyboss' ) );
 
-	$date = sprintf( '<a href="%1$s" title="%2$s" rel="bookmark"><time class="entry-date" datetime="%3$s" pubdate>%4$s</time></a>',
-		esc_url( get_permalink() ),
-		esc_attr( get_the_time() ),
-		esc_attr( get_the_date( 'c' ) ),
-		esc_html( get_the_date() )
-	);
+		$date = sprintf(
+			'<a href="%1$s" title="%2$s" rel="bookmark"><time class="entry-date" datetime="%3$s" pubdate>%4$s</time></a>',
+			esc_url( get_permalink() ),
+			esc_attr( get_the_time() ),
+			esc_attr( get_the_date( 'c' ) ),
+			esc_html( get_the_date() )
+		);
 
-	$author = sprintf( '<span class="author vcard"><a class="url fn n" href="%1$s" title="%2$s" rel="author">%3$s</a></span>',
-		esc_url( get_author_posts_url( get_the_author_meta( 'ID' ) ) ),
-		esc_attr( sprintf( __( 'View all posts by %s', 'buddyboss' ), get_the_author() ) ),
-		get_the_author()
-	);
+		$author = sprintf(
+			'<span class="author vcard"><a class="url fn n" href="%1$s" title="%2$s" rel="author">%3$s</a></span>',
+			esc_url( get_author_posts_url( get_the_author_meta( 'ID' ) ) ),
+			esc_attr( sprintf( __( 'View all posts by %s', 'buddyboss' ), get_the_author() ) ),
+			get_the_author()
+		);
 
-	// Translators: 3 is the date and 4 is the author's name.
-	if ( $tag_list ) {
-		$utility_text = __( '%3$s <span class="by-author"> by %4$s</span>', 'buddyboss' );
-	} elseif ( $categories_list ) {
-		$utility_text = __( '%3$s <span class="by-author"> by %4$s</span>', 'buddyboss' );
-	} else {
-		$utility_text = __( '%3$s <span class="by-author"> by %4$s</span>', 'buddyboss' );
+		// Translators: 3 is the date and 4 is the author's name.
+		if ( $tag_list ) {
+			$utility_text = __( '%3$s <span class="by-author"> by %4$s</span>', 'buddyboss' );
+		} elseif ( $categories_list ) {
+			$utility_text = __( '%3$s <span class="by-author"> by %4$s</span>', 'buddyboss' );
+		} else {
+			$utility_text = __( '%3$s <span class="by-author"> by %4$s</span>', 'buddyboss' );
+		}
+
+		printf(
+			$utility_text,
+			$categories_list,
+			$tag_list,
+			$date,
+			$author
+		);
 	}
-
-	printf(
-		$utility_text,
-		$categories_list,
-		$tag_list,
-		$date,
-		$author
-	);
-}
 endif;
 
 /**
@@ -857,25 +894,24 @@ function buddyboss_body_class( $classes ) {
 	global $wp_customize;
 
 	if ( ! empty( $wp_customize ) ) {
-	  $classes[] = 'wp-customizer';
+		$classes[] = 'wp-customizer';
 	}
-	if ( ! is_multi_author() )
+	if ( ! is_multi_author() ) {
 		$classes[] = 'single-author';
+	}
 
-	if ( current_user_can('manage_options') )
-	{
+	if ( current_user_can( 'manage_options' ) ) {
 		$classes[] = 'role-admin';
 	}
 
 	if ( bp_is_user_activity() || ( bp_is_group_home() && bp_is_active( 'activity' ) )
-			 || bp_is_group_activity() || bp_is_current_component( 'activity' ) )
-	{
+			|| bp_is_group_activity() || bp_is_current_component( 'activity' ) ) {
 		$classes[] = 'has-activity';
 	}
 
 	return array_unique( $classes );
 }
-if(buddyboss_is_bp_active()){
+if ( buddyboss_is_bp_active() ) {
 	add_filter( 'body_class', 'buddyboss_body_class' );
 }
 
@@ -885,24 +921,22 @@ if(buddyboss_is_bp_active()){
  *
  * @since BuddyBoss 3.1
  */
+function load_fonts() {
+	if ( ! is_admin() ) {
 
-function load_fonts()
-{
-	if ( !is_admin() ) {
+		// Google
+		wp_register_style( 'googleFonts', 'http://fonts.googleapis.com/css?family=Open+Sans:300italic,400italic,600italic,700italic,400,700,600,300' );
+		wp_enqueue_style( 'googleFonts' );
 
-        // Google
-        wp_register_style('googleFonts', 'http://fonts.googleapis.com/css?family=Open+Sans:300italic,400italic,600italic,700italic,400,700,600,300');
-        wp_enqueue_style( 'googleFonts');
+		// FontAwesome
+		wp_register_style( 'fontAwesome', '//netdna.bootstrapcdn.com/font-awesome/4.0.3/css/font-awesome.css' );
+		wp_enqueue_style( 'fontAwesome' );
 
-        // FontAwesome
-        wp_register_style('fontAwesome', '//netdna.bootstrapcdn.com/font-awesome/4.0.3/css/font-awesome.css');
-        wp_enqueue_style( 'fontAwesome');
-
-        // Dashicons (WordPress 3.8+)
-        wp_enqueue_style( 'dashicons' );
-    }
+		// Dashicons (WordPress 3.8+)
+		wp_enqueue_style( 'dashicons' );
+	}
 }
-add_action('wp_print_styles', 'load_fonts');
+add_action( 'wp_print_styles', 'load_fonts' );
 
 
 /**
@@ -922,49 +956,44 @@ add_action( 'template_redirect', 'buddyboss_content_width' );
 
 
 /****************************** LOGIN FUNCTIONS ******************************/
-
-function buddyboss_is_login_page()
-{
-    return in_array($GLOBALS['pagenow'], array('wp-login.php', 'wp-register.php'));
+function buddyboss_is_login_page() {
+	return in_array( $GLOBALS['pagenow'], array( 'wp-login.php', 'wp-register.php' ) );
 }
 
 // remove_all_filters( 'login_redirect', 99 );
 add_filter( 'login_redirect', 'buddyboss_redirect_previous_page', 10, 3 );
 // add_filter( 'bbp_user_login_redirect_to', 'buddyboss_redirect_previous_page', 10, 3 );
 
-function buddyboss_redirect_previous_page( $redirect_to, $request, $user )
-{
-	if(buddyboss_is_bp_active()){
-		$bp_pages = bp_get_option('bp-pages');
-		$activate_page_id = $bp_pages['activate'];
-		$activate_page = get_post($activate_page_id);
+function buddyboss_redirect_previous_page( $redirect_to, $request, $user ) {
+	if ( buddyboss_is_bp_active() ) {
+		$bp_pages           = bp_get_option( 'bp-pages' );
+		$activate_page_id   = $bp_pages['activate'];
+		$activate_page      = get_post( $activate_page_id );
 		$activate_page_slug = $activate_page->post_name;
 
-		if (strpos($request,'/' . $activate_page_slug) !== false) {
+		if ( strpos( $request, '/' . $activate_page_slug ) !== false ) {
 			$redirect_to = home_url();
 		}
 	}
 
-	$request = isset( $_SERVER["HTTP_REFERER"] ) && ! empty( $_SERVER["HTTP_REFERER"] )
-					 ? $_SERVER["HTTP_REFERER"]
-					 : false;
+	$request = isset( $_SERVER['HTTP_REFERER'] ) && ! empty( $_SERVER['HTTP_REFERER'] )
+					? $_SERVER['HTTP_REFERER']
+					: false;
 
-	if ( ! $request )
-	{
+	if ( ! $request ) {
 		return $redirect_to;
 	}
 
 	$req_parts = explode( '/', $request );
-	$req_part = array_pop( $req_parts );
+	$req_part  = array_pop( $req_parts );
 
-	if ( substr( $req_part, 0, 3 ) == 'wp-' )
-	{
+	if ( substr( $req_part, 0, 3 ) == 'wp-' ) {
 		return $redirect_to;
 	}
 
 	$request = str_replace( array( '?loggedout=true', '&loggedout=true' ), '', $request );
 
-  return $request;
+	return $request;
 }
 
 
@@ -973,21 +1002,19 @@ function buddyboss_redirect_previous_page( $redirect_to, $request, $user )
  *
  * @since BuddyBoss 1.0
  */
-
-function buddyboss_custom_login_logo()
-{
-	$logo = get_theme_mod( 'buddyboss_logo', FALSE );
+function buddyboss_custom_login_logo() {
+	$logo = get_theme_mod( 'buddyboss_logo', false );
 
 	if ( $logo ) {
 		list( $width, $height ) = getimagesize( $logo );
 		echo '<style type="text/css">
 		        #login h1 a {
-		        	background-image: url('.esc_url($logo).');
-					    background-size: '.intval($width).'px '.intval($height).'px;
+		        	background-image: url(' . esc_url( $logo ) . ');
+					    background-size: ' . intval( $width ) . 'px ' . intval( $height ) . 'px;
 					    min-height: 87px;
 		        	min-width: 326px;
-		        	width: '.intval($width).'px;
-		        	height: '.intval($height).'px;
+		        	width: ' . intval( $width ) . 'px;
+		        	height: ' . intval( $height ) . 'px;
 		        	overflow: hidden;
 		        }
 		        body.login {
@@ -1009,14 +1036,11 @@ add_action( 'login_head', 'buddyboss_custom_login_logo' );
  *
  * @since BuddyBoss 1.0.8
  */
-
-function change_wp_login_url()
-{
+function change_wp_login_url() {
 	return home_url();
 }
-function change_wp_login_title()
-{
-	get_option('blogname');
+function change_wp_login_title() {
+	get_option( 'blogname' );
 }
 add_filter( 'login_headerurl', 'change_wp_login_url' );
 add_filter( 'login_headertitle', 'change_wp_login_title' );
@@ -1033,11 +1057,11 @@ add_filter( 'login_headertitle', 'change_wp_login_title' );
  */
 function remove_admin_bar_links() {
 	global $wp_admin_bar;
-	$wp_admin_bar->remove_menu('wp-logo');
-	$wp_admin_bar->remove_menu('search');
+	$wp_admin_bar->remove_menu( 'wp-logo' );
+	$wp_admin_bar->remove_menu( 'search' );
 
-	if (!current_user_can('administrator')):
-		$wp_admin_bar->remove_menu('site-name');
+	if ( ! current_user_can( 'administrator' ) ) :
+		$wp_admin_bar->remove_menu( 'site-name' );
 	endif;
 }
 add_action( 'wp_before_admin_bar_render', 'remove_admin_bar_links' );
@@ -1049,14 +1073,16 @@ add_action( 'wp_before_admin_bar_render', 'remove_admin_bar_links' );
  * @since BuddyBoss 2.1.1
  */
 function replace_howdy( $wp_admin_bar ) {
-    $my_account=$wp_admin_bar->get_node('my-account');
-    $newtitle = str_replace( 'Howdy,', '', $my_account->title );
-    $wp_admin_bar->add_node( array(
-        'id' => 'my-account',
-        'title' => $newtitle,
-    ) );
+	$my_account = $wp_admin_bar->get_node( 'my-account' );
+	$newtitle   = str_replace( 'Howdy,', '', $my_account->title );
+	$wp_admin_bar->add_node(
+		array(
+			'id'    => 'my-account',
+			'title' => $newtitle,
+		)
+	);
 }
-add_filter( 'admin_bar_menu', 'replace_howdy',25 );
+add_filter( 'admin_bar_menu', 'replace_howdy', 25 );
 
 
 /**
@@ -1066,10 +1092,11 @@ add_filter( 'admin_bar_menu', 'replace_howdy',25 );
  * @since BuddyBoss 3.0
  */
 
-if ( !is_admin() )
-    wp_deregister_style( 'admin-bar' );
+if ( ! is_admin() ) {
+	wp_deregister_style( 'admin-bar' );
+}
 
-/****************************** AVATAR FUNCTIONS ******************************/
+/****************************** AVATAR FUNCTIONS */
 
 
 /**
@@ -1077,10 +1104,10 @@ if ( !is_admin() )
  *
  * @since BuddyBoss 2.0
  */
-if ( !function_exists('buddyboss_addgravatar') ) {
+if ( ! function_exists( 'buddyboss_addgravatar' ) ) {
 	function buddyboss_addgravatar( $avatar_defaults ) {
-		$myavatar = get_bloginfo('template_directory') . '/images/avatar-member.jpg';
-		$avatar_defaults[$myavatar] = 'BuddyBoss Man';
+		$myavatar                     = get_bloginfo( 'template_directory' ) . '/images/avatar-member.jpg';
+		$avatar_defaults[ $myavatar ] = 'BuddyBoss Man';
 		return $avatar_defaults;
 	}
 	add_filter( 'avatar_defaults', 'buddyboss_addgravatar' );
@@ -1092,53 +1119,46 @@ if ( !function_exists('buddyboss_addgravatar') ) {
  *
  * @since BuddyBoss 1.0
  */
-function buddyboss_default_group_avatar($avatar)
-{
+function buddyboss_default_group_avatar( $avatar ) {
 	global $bp, $groups_template;
-	if ( strpos($avatar,'group-avatars') )
-	{
+	if ( strpos( $avatar, 'group-avatars' ) ) {
 		return $avatar;
-	}
-	else {
-		$custom_avatar = get_stylesheet_directory_uri() .'/images/avatar-group.jpg';
+	} else {
+		$custom_avatar = get_stylesheet_directory_uri() . '/images/avatar-group.jpg';
 
-		if ( $bp->current_action == "" )
-		{
-			return '<img width="'.BP_AVATAR_THUMB_WIDTH.'" height="'.BP_AVATAR_THUMB_HEIGHT.'" src="'.$custom_avatar.'" class="avatar" alt="' . esc_attr( $groups_template->group->name ) . '" />';
-		}
-		else {
-			return '<img width="'.BP_AVATAR_FULL_WIDTH.'" height="'.BP_AVATAR_FULL_HEIGHT.'" src="'.$custom_avatar.'" class="avatar" alt="' . esc_attr( $groups_template->group->name ) . '" />';
+		if ( $bp->current_action == '' ) {
+			return '<img width="' . BP_AVATAR_THUMB_WIDTH . '" height="' . BP_AVATAR_THUMB_HEIGHT . '" src="' . $custom_avatar . '" class="avatar" alt="' . esc_attr( $groups_template->group->name ) . '" />';
+		} else {
+			return '<img width="' . BP_AVATAR_FULL_WIDTH . '" height="' . BP_AVATAR_FULL_HEIGHT . '" src="' . $custom_avatar . '" class="avatar" alt="' . esc_attr( $groups_template->group->name ) . '" />';
 		}
 	}
 }
-add_filter( 'bp_get_group_avatar', 'buddyboss_default_group_avatar');
+add_filter( 'bp_get_group_avatar', 'buddyboss_default_group_avatar' );
 add_filter( 'bp_get_new_group_avatar', 'buddyboss_default_group_avatar' );
 
 
-/****************************** WORDPRESS FUNCTIONS ******************************/
+/****************************** WordPress FUNCTIONS ******************************/
 
 /**
  * BuddyBoss Previous Logo Support
  *
  * @since BuddyBoss 3.1
  */
-
-function buddyboss_set_previous_logo()
-{
+function buddyboss_set_previous_logo() {
 
 	// If there was a logo uploaded prior to upgrading to BuddyBoss 3.1,
 	// set it as the new logo to be used in the Theme Customizer
 
 	$previous_logo = '';
-	$previous_logo = get_option("buddyboss_custom_logo");
+	$previous_logo = get_option( 'buddyboss_custom_logo' );
 
-	if ($previous_logo != ''){
+	if ( $previous_logo != '' ) {
 		set_theme_mod( 'buddyboss_logo', $previous_logo );
 	}
 
 	// Remove the previous logo option afterwards
 
-	delete_option("buddyboss_custom_logo");
+	delete_option( 'buddyboss_custom_logo' );
 }
 
 add_action( 'after_setup_theme', 'buddyboss_set_previous_logo' );
@@ -1150,42 +1170,45 @@ add_action( 'after_setup_theme', 'buddyboss_set_previous_logo' );
  *
  * @since BuddyBoss 3.0
  */
+function buddyboss_pagination( $pages = '', $range = 2 ) {
+	$showitems = ( $range * 2 ) + 1;
 
-function buddyboss_pagination($pages = '', $range = 2)
-{
-     $showitems = ($range * 2)+1;
+	global $paged;
+	if ( empty( $paged ) ) {
+		$paged = 1;
+	}
 
-     global $paged;
-     if(empty($paged)) $paged = 1;
+	if ( $pages == '' ) {
+		global $wp_query;
+		$pages = $wp_query->max_num_pages;
+		if ( ! $pages ) {
+			$pages = 1;
+		}
+	}
 
-     if($pages == '')
-     {
-         global $wp_query;
-         $pages = $wp_query->max_num_pages;
-         if(!$pages)
-         {
-             $pages = 1;
-         }
-     }
+	if ( 1 != $pages ) {
+		echo "<div class='pagination'>";
+		if ( $paged > 2 && $paged > $range + 1 && $showitems < $pages ) {
+			echo "<a href='" . esc_url( get_pagenum_link( 1 ) ) . "'>&laquo;</a>";
+		}
+		if ( $paged > 1 && $showitems < $pages ) {
+			echo "<a href='" . esc_url( get_pagenum_link( $paged - 1 ) ) . "'>&lsaquo;</a>";
+		}
 
-     if(1 != $pages)
-     {
-         echo "<div class='pagination'>";
-         if($paged > 2 && $paged > $range+1 && $showitems < $pages) echo "<a href='".esc_url(get_pagenum_link(1))."'>&laquo;</a>";
-         if($paged > 1 && $showitems < $pages) echo "<a href='".esc_url(get_pagenum_link($paged - 1))."'>&lsaquo;</a>";
+		for ( $i = 1; $i <= $pages; $i++ ) {
+			if ( 1 != $pages && ( ! ( $i >= $paged + $range + 1 || $i <= $paged - $range - 1 ) || $pages <= $showitems ) ) {
+				echo ( $paged == $i ) ? "<span class='current'>" . intval( $i ) . '</span>' : "<a href='" . esc_url( get_pagenum_link( $i ) ) . "' class='inactive' >" . intval( $i ) . '</a>';
+			}
+		}
 
-         for ($i=1; $i <= $pages; $i++)
-         {
-             if (1 != $pages &&( !($i >= $paged+$range+1 || $i <= $paged-$range-1) || $pages <= $showitems ))
-             {
-                 echo ($paged == $i)? "<span class='current'>".intval($i)."</span>":"<a href='".esc_url(get_pagenum_link($i))."' class='inactive' >".intval($i)."</a>";
-             }
-         }
-
-         if ($paged < $pages && $showitems < $pages) echo "<a href='".esc_url(get_pagenum_link($paged + 1))."'>&rsaquo;</a>";
-         if ($paged < $pages-1 &&  $paged+$range-1 < $pages && $showitems < $pages) echo "<a href='".esc_url(get_pagenum_link($pages))."'>&raquo;</a>";
-         echo "</div>\n";
-     }
+		if ( $paged < $pages && $showitems < $pages ) {
+			echo "<a href='" . esc_url( get_pagenum_link( $paged + 1 ) ) . "'>&rsaquo;</a>";
+		}
+		if ( $paged < $pages - 1 && $paged + $range - 1 < $pages && $showitems < $pages ) {
+			echo "<a href='" . esc_url( get_pagenum_link( $pages ) ) . "'>&raquo;</a>";
+		}
+		echo "</div>\n";
+	}
 }
 
 
@@ -1195,7 +1218,7 @@ function buddyboss_pagination($pages = '', $range = 2)
  * @since BuddyBoss 2.0
  */
 function buddyboss_is_plugin_active( $plugin ) {
-    return in_array( $plugin, (array) get_option( 'active_plugins', array() ) );
+	return in_array( $plugin, (array) get_option( 'active_plugins', array() ) );
 }
 
 
@@ -1206,13 +1229,14 @@ function buddyboss_is_plugin_active( $plugin ) {
  * @since BuddyBoss 3.0
  */
 
-if ( !function_exists( 'bp_dtheme_page_on_front' ) ) :
-function bp_dtheme_page_on_front() {
-	if ( 'page' != get_option( 'show_on_front' ) )
-		return false;
+if ( ! function_exists( 'bp_dtheme_page_on_front' ) ) :
+	function bp_dtheme_page_on_front() {
+		if ( 'page' != get_option( 'show_on_front' ) ) {
+			return false;
+		}
 
-	return apply_filters( 'bp_dtheme_page_on_front', get_option( 'page_on_front' ) );
-}
+		return apply_filters( 'bp_dtheme_page_on_front', get_option( 'page_on_front' ) );
+	}
 endif;
 
 
@@ -1221,17 +1245,15 @@ endif;
  *
  * @since BuddyBoss 2.0
  */
+function user_row_actions_bp_view( $actions, $user_object ) {
+	if ( function_exists( 'bp_is_active' ) ) {
 
-function user_row_actions_bp_view( $actions, $user_object )
-{
-	if ( function_exists('bp_is_active') ){
-
-	$actions['view'] = '<a href="' . bp_core_get_user_domain($user_object->ID) . '">' . __( 'View Profile', 'buddyboss' ) . '</a>';
-	return $actions;
+		$actions['view'] = '<a href="' . bp_core_get_user_domain( $user_object->ID ) . '">' . __( 'View Profile', 'buddyboss' ) . '</a>';
+		return $actions;
 
 	}
 }
-add_filter('user_row_actions', 'user_row_actions_bp_view', 10, 2);
+add_filter( 'user_row_actions', 'user_row_actions_bp_view', 10, 2 );
 
 
 /**
@@ -1239,34 +1261,29 @@ add_filter('user_row_actions', 'user_row_actions_bp_view', 10, 2);
  *
  * @since BuddyBoss 3.0
  */
-
-function buddyboss_is_bp_active(){
-	if(function_exists('bp_is_active')){
+function buddyboss_is_bp_active() {
+	if ( function_exists( 'bp_is_active' ) ) {
 		return true;
-	}
-	else{
+	} else {
 		return false;
 	}
 }
 
-function buddyboss_override_page_template( $template )
-{
+function buddyboss_override_page_template( $template ) {
 	global $bp;
-	$id = get_queried_object_id();
+	$id            = get_queried_object_id();
 	$page_template = get_page_template_slug();
-	$pagename = get_query_var('pagename');
+	$pagename      = get_query_var( 'pagename' );
 
 	$bp_pages = buddypress()->pages;
 
 	$bp_page_ids = array();
 
-	foreach( $bp_pages as $bp_page )
-	{
+	foreach ( $bp_pages as $bp_page ) {
 		$bp_page_ids[] = $bp_page->id;
 	}
 
-	if ( in_array( $id, $bp_page_ids ) )
-	{
+	if ( in_array( $id, $bp_page_ids ) ) {
 		// locate_template( array( $page_template ), true );
 		// var_dump( $page_template, $id, $template, $pagename, buddypress()->pages );
 	}

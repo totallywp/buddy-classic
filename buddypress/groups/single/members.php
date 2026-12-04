@@ -30,7 +30,8 @@
 
 	<ul id="member-list" class="item-list" role="main">
 
-		<?php while ( bp_group_members() ) : bp_group_the_member(); ?>
+		<?php while ( bp_group_members() ) :
+			bp_group_the_member(); ?>
 
 			<li>
 				<a href="<?php bp_group_member_domain(); ?>">
@@ -39,14 +40,14 @@
 
 				</a>
 				<div id="item-content" class="groups">
-                    <h5><?php bp_group_member_link(); ?></h5>
-                    <span class="activity"><?php bp_group_member_joined_since(); ?></span>
-                
+					<h5><?php bp_group_member_link(); ?></h5>
+					<span class="activity"><?php bp_group_member_joined_since(); ?></span>
+				
 
 				<?php do_action( 'bp_group_members_list_item' ); ?>
 
-                </div>
-                <?php if ( bp_is_active( 'friends' ) ) : ?>
+				</div>
+				<?php if ( bp_is_active( 'friends' ) ) : ?>
 
 					<div class="action">
 
@@ -83,7 +84,7 @@
 
 	<?php do_action( 'bp_after_group_members_content' ); ?>
 
-<?php else: ?>
+<?php else : ?>
 
 	<div id="message" class="info">
 		<p><?php _e( 'This group has no members.', 'buddyboss' ); ?></p>

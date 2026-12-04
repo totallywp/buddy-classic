@@ -22,10 +22,11 @@ get_header(); ?>
 		<!-- Display page title and content -->
 	
 		<?php
-		if ( 'page' == get_option('show_on_front') && get_option('page_for_posts') && is_home() ) : the_post();
-			$page_for_posts_id = get_option('page_for_posts');
-			setup_postdata(get_page($page_for_posts_id));
-		?>
+		if ( 'page' == get_option( 'show_on_front' ) && get_option( 'page_for_posts' ) && is_home() ) :
+			the_post();
+			$page_for_posts_id = get_option( 'page_for_posts' );
+			setup_postdata( get_page( $page_for_posts_id ) );
+			?>
 			
 			<article>
 
@@ -39,14 +40,16 @@ get_header(); ?>
 
 			</article>
 		
-		<?php rewind_posts(); endif; ?>
+			<?php rewind_posts();
+endif; ?>
 					
 		<!-- Display blog posts -->
 		
 		<?php if ( have_posts() ) : ?>
 
 			<?php /* Start the Loop */ ?>
-			<?php while ( have_posts() ) : the_post(); ?>
+			<?php while ( have_posts() ) :
+				the_post(); ?>
 				<?php get_template_part( 'content', get_post_format() ); ?>
 			<?php endwhile; ?>
 
@@ -60,7 +63,7 @@ get_header(); ?>
 
 			<?php if ( current_user_can( 'edit_posts' ) ) :
 				// Show a different message to a logged-in user who can add posts.
-			?>
+				?>
 				<header class="entry-header">
 					<h1 class="entry-title"><?php _e( 'No posts to display', 'buddyboss' ); ?></h1>
 				</header>
@@ -71,7 +74,7 @@ get_header(); ?>
 
 			<?php else :
 				// Show the default message to everyone else.
-			?>
+				?>
 				<header class="entry-header">
 					<h1 class="entry-title"><?php _e( 'Nothing Found', 'buddyboss' ); ?></h1>
 				</header>

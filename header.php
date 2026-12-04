@@ -30,7 +30,8 @@
 <?php wp_head(); ?>
 </head>
 
-<body <?php if ( current_user_can('manage_options') ) : ?>id="role-admin"<?php endif; ?> <?php body_class(); ?>>
+<body <?php if ( current_user_can( 'manage_options' ) ) :
+	?>id="role-admin"<?php endif; ?> <?php body_class(); ?>>
 
 <?php do_action( 'buddyboss_before_header' ); ?>
 
@@ -38,36 +39,36 @@
 
 	<div class="header-inner">
 
-        <!-- Look for uploaded logo -->
-        <?php if ( get_theme_mod( 'buddyboss_logo' ) ) : ?>           
-            <div id="logo">
-                <a href="<?php echo esc_url( home_url( '/' ) ); ?>" title="<?php echo esc_attr( get_bloginfo( 'name', 'display' ) ); ?>" rel="home"><img src="<?php echo esc_url( get_theme_mod( 'buddyboss_logo' ) ); ?>" alt="<?php echo esc_attr( get_bloginfo( 'name', 'display' ) ); ?>"></a>
-            </div>
+		<!-- Look for uploaded logo -->
+		<?php if ( get_theme_mod( 'buddyboss_logo' ) ) : ?>           
+			<div id="logo">
+				<a href="<?php echo esc_url( home_url( '/' ) ); ?>" title="<?php echo esc_attr( get_bloginfo( 'name', 'display' ) ); ?>" rel="home"><img src="<?php echo esc_url( get_theme_mod( 'buddyboss_logo' ) ); ?>" alt="<?php echo esc_attr( get_bloginfo( 'name', 'display' ) ); ?>"></a>
+			</div>
 
-        <!-- If no logo, display site title and description -->
-        <?php else: ?>          
-            <div class="site-name">
-                <h1 class="site-title">
-                    <a href="<?php echo esc_url( home_url( '/' ) ); ?>" title="<?php echo esc_attr( get_bloginfo( 'name', 'display' ) ); ?>">
-                        <?php bloginfo( 'name' ); ?>
-                    </a>
-                </h1>
-                <p class="site-description"><?php bloginfo( 'description' ); ?></p>
-            </div>
-        <?php endif; ?>
+		<!-- If no logo, display site title and description -->
+		<?php else : ?>          
+			<div class="site-name">
+				<h1 class="site-title">
+					<a href="<?php echo esc_url( home_url( '/' ) ); ?>" title="<?php echo esc_attr( get_bloginfo( 'name', 'display' ) ); ?>">
+						<?php bloginfo( 'name' ); ?>
+					</a>
+				</h1>
+				<p class="site-description"><?php bloginfo( 'description' ); ?></p>
+			</div>
+		<?php endif; ?>
 
-        <!-- Register/Login links for logged out users -->
-        <?php if ( !is_user_logged_in() && buddyboss_is_bp_active() && !bp_hide_loggedout_adminbar( false ) ) : ?>
+		<!-- Register/Login links for logged out users -->
+		<?php if ( ! is_user_logged_in() && buddyboss_is_bp_active() && ! bp_hide_loggedout_adminbar( false ) ) : ?>
 
-            <div class="header-account">
-                <?php if ( buddyboss_is_bp_active() && bp_get_signup_allowed() ) : ?>
-                    <a href="<?php echo bp_get_signup_page(); ?>"><?php _e( 'Register', 'buddyboss' ); ?></a>
-                <?php endif; ?>
+			<div class="header-account">
+				<?php if ( buddyboss_is_bp_active() && bp_get_signup_allowed() ) : ?>
+					<a href="<?php echo bp_get_signup_page(); ?>"><?php _e( 'Register', 'buddyboss' ); ?></a>
+				<?php endif; ?>
 
-                <a href="<?php echo wp_login_url( $redirect ); ?>" class="button"><?php _e( 'Login', 'buddyboss' ); ?></a>
-            </div>
+				<a href="<?php echo wp_login_url( $redirect ); ?>" class="button"><?php _e( 'Login', 'buddyboss' ); ?></a>
+			</div>
 
-        <?php endif; ?>
+		<?php endif; ?>
 
 	</div>
 
@@ -75,7 +76,12 @@
 		<div class="nav-inner">
 
 			<a class="assistive-text" href="#content" title="<?php esc_attr_e( 'Skip to content', 'buddyboss' ); ?>"><?php _e( 'Skip to content', 'buddyboss' ); ?></a>
-			<?php wp_nav_menu( array( 'theme_location' => 'primary-menu', 'menu_class' => 'nav-menu clearfix' ) ); ?>
+			<?php wp_nav_menu(
+				array(
+					'theme_location' => 'primary-menu',
+					'menu_class'     => 'nav-menu clearfix',
+				)
+			); ?>
 		</div>
 	</nav><!-- #site-navigation -->
 </header><!-- #masthead -->
@@ -83,29 +89,29 @@
 <?php do_action( 'buddyboss_after_header' ); ?>
 
 <div id="main-wrap"> <!-- Wrap for Mobile -->
-    <div id="mobile-header">
-    	<div class="mobile-header-inner">
-        	<div class="left-btn">
+	<div id="mobile-header">
+		<div class="mobile-header-inner">
+			<div class="left-btn">
 				<?php if ( is_user_logged_in() ) : ?>
-                    <a href="#" id="user-nav" class="closed "></a>
-                <?php elseif ( !is_user_logged_in() && buddyboss_is_bp_active() && !bp_hide_loggedout_adminbar( false ) ) : ?>
-                    <a href="#" id="user-nav" class="closed "></a>
-                <?php endif; ?>
-            </div>
+					<a href="#" id="user-nav" class="closed "></a>
+				<?php elseif ( ! is_user_logged_in() && buddyboss_is_bp_active() && ! bp_hide_loggedout_adminbar( false ) ) : ?>
+					<a href="#" id="user-nav" class="closed "></a>
+				<?php endif; ?>
+			</div>
 
-            <div class="mobile-header-content">
-            	<a class="mobile-site-title" href="<?php echo esc_url( home_url( '/' ) ); ?>" title="<?php echo esc_attr( get_bloginfo( 'name', 'display' ) ); ?>" rel="home"><?php bloginfo( 'name' ); ?></a>
-            </div>
+			<div class="mobile-header-content">
+				<a class="mobile-site-title" href="<?php echo esc_url( home_url( '/' ) ); ?>" title="<?php echo esc_attr( get_bloginfo( 'name', 'display' ) ); ?>" rel="home"><?php bloginfo( 'name' ); ?></a>
+			</div>
 
-            <div class="right-btn">
-                <a href="#" id="main-nav" class="closed"></a>
-            </div>
-        </div>
-    </div><!-- #mobile-header -->
+			<div class="right-btn">
+				<a href="#" id="main-nav" class="closed"></a>
+			</div>
+		</div>
+	</div><!-- #mobile-header -->
 
-    <div id="inner-wrap"> <!-- Inner Wrap for Mobile -->
-    	<?php do_action( 'buddyboss_inside_wrapper' ); ?>
-        <div id="page" class="hfeed site">
+	<div id="inner-wrap"> <!-- Inner Wrap for Mobile -->
+		<?php do_action( 'buddyboss_inside_wrapper' ); ?>
+		<div id="page" class="hfeed site">
 			<div id="swipe-area">
-            </div>
-            <div id="main" class="wrapper">
+			</div>
+			<div id="main" class="wrapper">

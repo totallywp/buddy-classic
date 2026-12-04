@@ -24,7 +24,7 @@
 		if ( bp_group_has_moderators() ) :
 			do_action( 'bp_before_group_menu_mods' ); ?>
 
-			<h3><?php _e( 'Group Mods' , 'buddyboss' ); ?></h3>
+			<h3><?php _e( 'Group Mods', 'buddyboss' ); ?></h3>
 
 			<?php bp_group_list_mods();
 

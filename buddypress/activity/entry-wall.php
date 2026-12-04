@@ -55,41 +55,41 @@
 
 	</div>
 
-    <?php if ( is_user_logged_in() ) : ?>
+	<?php if ( is_user_logged_in() ) : ?>
 
-        <div class="activity-meta">
+		<div class="activity-meta">
 
-            <?php if ( bp_activity_can_favorite() ) : ?>
+			<?php if ( bp_activity_can_favorite() ) : ?>
 
-                <?php if ( !bp_get_activity_is_favorite() ) : ?>
+				<?php if ( ! bp_get_activity_is_favorite() ) : ?>
 
-                    <a href="<?php bp_activity_favorite_link(); ?>" class="button fav bp-secondary-action" title="<?php esc_attr_e( 'Like', 'buddyboss' ); ?>"><?php _e( 'Like', 'buddyboss' ); ?></a>
+					<a href="<?php bp_activity_favorite_link(); ?>" class="button fav bp-secondary-action" title="<?php esc_attr_e( 'Like', 'buddyboss' ); ?>"><?php _e( 'Like', 'buddyboss' ); ?></a>
 
-                <?php else : ?>
+				<?php else : ?>
 
-                    <a href="<?php bp_activity_unfavorite_link(); ?>" class="button unfav bp-secondary-action" title="<?php esc_attr_e( 'Unlike', 'buddyboss' ); ?>"><?php _e( 'Unlike', 'buddyboss' ); ?></a>
+					<a href="<?php bp_activity_unfavorite_link(); ?>" class="button unfav bp-secondary-action" title="<?php esc_attr_e( 'Unlike', 'buddyboss' ); ?>"><?php _e( 'Unlike', 'buddyboss' ); ?></a>
 
-                <?php endif; ?>
+				<?php endif; ?>
 
-            <?php endif; ?>
+			<?php endif; ?>
 
-            <?php if ( bp_activity_user_can_delete() ): ?>
+			<?php if ( bp_activity_user_can_delete() ) : ?>
 
-              <?php bp_activity_delete_link(); ?>
+				<?php bp_activity_delete_link(); ?>
 
-            <?php endif; ?>
+			<?php endif; ?>
 
-            <?php if ( bp_activity_can_comment() ) : ?>
+			<?php if ( bp_activity_can_comment() ) : ?>
 
-                <a href="<?php bp_get_activity_comment_link(); ?>" class="button acomment-reply bp-primary-action" id="acomment-comment-<?php bp_activity_id(); ?>"><?php printf( __( 'Comment <span>%s</span>', 'buddyboss' ), bp_activity_get_comment_count() ); ?></a>
+				<a href="<?php bp_get_activity_comment_link(); ?>" class="button acomment-reply bp-primary-action" id="acomment-comment-<?php bp_activity_id(); ?>"><?php printf( __( 'Comment <span>%s</span>', 'buddyboss' ), bp_activity_get_comment_count() ); ?></a>
 
-            <?php endif; ?>
+			<?php endif; ?>
 
-            <?php do_action( 'bp_activity_entry_meta' ); ?>
+			<?php do_action( 'bp_activity_entry_meta' ); ?>
 
-        </div>
+		</div>
 
-    <?php endif; ?>
+	<?php endif; ?>
 
 	<?php do_action( 'bp_before_activity_entry_comments' ); ?>
 
@@ -97,11 +97,11 @@
 
 		<div class="activity-comments">
 
-			<?php if ( !( bp_activity_can_comment() ) || !bp_activity_get_comment_count() ) : ?>
+			<?php if ( ! ( bp_activity_can_comment() ) || ! bp_activity_get_comment_count() ) : ?>
 
 				<?php wall_add_likes_comments(); ?>
 
-			<?php else: ?>
+			<?php else : ?>
 
 				<?php bp_activity_comments(); ?>
 

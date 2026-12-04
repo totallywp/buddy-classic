@@ -108,7 +108,7 @@
 			<input type="radio" name="group-invite-status" value="admins"<?php bp_group_show_invite_status_setting( 'admins' ); ?> />
 			<strong><?php _e( 'Group admins only', 'buddyboss' ); ?></strong>
 		</label>
- 	</div>
+	</div>
 
 	<hr /> 
 
@@ -124,7 +124,7 @@
 
 	<?php if ( 'upload-image' == bp_get_avatar_admin_step() ) : ?>
 
-			<p><?php _e("Upload an image to use as an avatar for this group. The image will be shown on the main group page, and in search results.", 'buddyboss' ); ?></p>
+			<p><?php _e( 'Upload an image to use as an avatar for this group. The image will be shown on the main group page, and in search results.', 'buddyboss' ); ?></p>
 
 			<p>
 				<input type="file" name="file" id="file" />
@@ -136,7 +136,17 @@
 
 				<p><?php _e( "If you'd like to remove the existing avatar but not upload a new one, please use the delete avatar button.", 'buddyboss' ); ?></p>
 
-				<?php bp_button( array( 'id' => 'delete_group_avatar', 'component' => 'groups', 'wrapper_id' => 'delete-group-avatar-button', 'link_class' => 'edit', 'link_href' => bp_get_group_avatar_delete_link(), 'link_title' => __( 'Delete Avatar', 'buddyboss' ), 'link_text' => __( 'Delete Avatar', 'buddyboss' ) ) ); ?>
+				<?php bp_button(
+					array(
+						'id'         => 'delete_group_avatar',
+						'component'  => 'groups',
+						'wrapper_id' => 'delete-group-avatar-button',
+						'link_class' => 'edit',
+						'link_href'  => bp_get_group_avatar_delete_link(),
+						'link_title' => __( 'Delete Avatar', 'buddyboss' ),
+						'link_text'  => __( 'Delete Avatar', 'buddyboss' ),
+					)
+				); ?>
 
 			<?php endif; ?>
 
@@ -176,21 +186,30 @@
 	<div class="bp-widget">
 		<h4><?php _e( 'Administrators', 'buddyboss' ); ?></h4>
 
-		<?php if ( bp_has_members( '&include='. bp_group_admin_ids() ) ) : ?>
+		<?php if ( bp_has_members( '&include=' . bp_group_admin_ids() ) ) : ?>
 		
 		<ul id="admins-list" class="item-list single-line">
 			
-			<?php while ( bp_members() ) : bp_the_member(); ?>
+			<?php while ( bp_members() ) :
+				bp_the_member(); ?>
 			<li>
-				<?php echo bp_core_fetch_avatar( array( 'item_id' => bp_get_member_user_id(), 'type' => 'thumb', 'width' => 30, 'height' => 30, 'alt' => sprintf( __( 'Profile picture of %s', 'buddyboss' ), bp_get_member_name() ) ) ); ?>
+				<?php echo bp_core_fetch_avatar(
+					array(
+						'item_id' => bp_get_member_user_id(),
+						'type'    => 'thumb',
+						'width'   => 30,
+						'height'  => 30,
+						'alt'     => sprintf( __( 'Profile picture of %s', 'buddyboss' ), bp_get_member_name() ),
+					)
+				); ?>
 				<h5>
 					<a href="<?php bp_member_permalink(); ?>"> <?php bp_member_name(); ?></a>
 				</h5>		
-                <?php if ( count( bp_group_admin_ids( false, 'array' ) ) > 1 ) : ?>
-                <span class="small">
-                    <a class="button confirm admin-demote-to-member" href="<?php bp_group_member_demote_link( bp_get_member_user_id() ); ?>"><?php _e( 'Demote to Member', 'buddyboss' ); ?></a>
-                </span>			
-                <?php endif; ?>
+				<?php if ( count( bp_group_admin_ids( false, 'array' ) ) > 1 ) : ?>
+				<span class="small">
+					<a class="button confirm admin-demote-to-member" href="<?php bp_group_member_demote_link( bp_get_member_user_id() ); ?>"><?php _e( 'Demote to Member', 'buddyboss' ); ?></a>
+				</span>			
+				<?php endif; ?>
 			</li>
 			<?php endwhile; ?>
 		
@@ -207,17 +226,26 @@
 			<?php if ( bp_has_members( '&include=' . bp_group_mod_ids() ) ) : ?>
 				<ul id="mods-list" class="item-list single-line">
 				
-					<?php while ( bp_members() ) : bp_the_member(); ?>					
+					<?php while ( bp_members() ) :
+						bp_the_member(); ?>					
 					<li>
-						<?php echo bp_core_fetch_avatar( array( 'item_id' => bp_get_member_user_id(), 'type' => 'thumb', 'width' => 30, 'height' => 30, 'alt' => sprintf( __( 'Profile picture of %s', 'buddyboss' ), bp_get_member_name() ) ) ); ?>
+						<?php echo bp_core_fetch_avatar(
+							array(
+								'item_id' => bp_get_member_user_id(),
+								'type'    => 'thumb',
+								'width'   => 30,
+								'height'  => 30,
+								'alt'     => sprintf( __( 'Profile picture of %s', 'buddyboss' ), bp_get_member_name() ),
+							)
+						); ?>
 						<h5>
 							<a href="<?php bp_member_permalink(); ?>"> <?php bp_member_name(); ?></a>
 							
 						</h5>
-                        <span class="small">
-                            <a href="<?php bp_group_member_promote_admin_link( array( 'user_id' => bp_get_member_user_id() ) ); ?>" class="button confirm mod-promote-to-admin" title="<?php _e( 'Promote to Admin', 'buddyboss' ); ?>"><?php _e( 'Promote to Admin', 'buddyboss' ); ?></a>
-                            <a class="button confirm mod-demote-to-member" href="<?php bp_group_member_demote_link( bp_get_member_user_id() ); ?>"><?php _e( 'Demote to Member', 'buddyboss' ); ?></a>
-                        </span>				
+						<span class="small">
+							<a href="<?php bp_group_member_promote_admin_link( array( 'user_id' => bp_get_member_user_id() ) ); ?>" class="button confirm mod-promote-to-admin" title="<?php _e( 'Promote to Admin', 'buddyboss' ); ?>"><?php _e( 'Promote to Admin', 'buddyboss' ); ?></a>
+							<a class="button confirm mod-demote-to-member" href="<?php bp_group_member_demote_link( bp_get_member_user_id() ); ?>"><?php _e( 'Demote to Member', 'buddyboss' ); ?></a>
+						</span>				
 					</li>	
 					<?php endwhile; ?>			
 				
@@ -229,7 +257,7 @@
 
 
 	<div class="bp-widget">
-		<h4><?php _e("Members", "buddyboss"); ?></h4>
+		<h4><?php _e( 'Members', 'buddyboss' ); ?></h4>
 
 		<?php if ( bp_group_has_members( 'per_page=15&exclude_banned=false' ) ) : ?>
 
@@ -250,7 +278,8 @@
 			<?php endif; ?>
 
 			<ul id="members-list" class="item-list single-line">
-				<?php while ( bp_group_members() ) : bp_group_the_member(); ?>
+				<?php while ( bp_group_members() ) :
+					bp_group_the_member(); ?>
 
 					<li class="<?php bp_group_member_css_class(); ?>">
 						<?php bp_group_member_avatar_mini(); ?>
@@ -258,12 +287,13 @@
 						<h5>
 							<?php bp_group_member_link(); ?>
 
-							<?php if ( bp_get_group_member_is_banned() ) _e( '(banned)', 'buddyboss' ); ?>
+							<?php if ( bp_get_group_member_is_banned() ) {
+								_e( '(banned)', 'buddyboss' );} ?>
 
 							
 						</h5>
-                        <a class="show-options" href="#">Show Options</a>
-                        <span class="small inactive">
+						<a class="show-options" href="#">Show Options</a>
+						<span class="small inactive">
 
 							<?php if ( bp_get_group_member_is_banned() ) : ?>
 
@@ -287,7 +317,7 @@
 				<?php endwhile; ?>
 			</ul>
 
-		<?php else: ?>
+		<?php else : ?>
 
 			<div id="message" class="info">
 				<p><?php _e( 'This group has no members.', 'buddyboss' ); ?></p>
@@ -309,7 +339,8 @@
 	<?php if ( bp_group_has_membership_requests() ) : ?>
 
 		<ul id="request-list" class="item-list">
-			<?php while ( bp_group_membership_requests() ) : bp_group_the_membership_request(); ?>
+			<?php while ( bp_group_membership_requests() ) :
+				bp_group_the_membership_request(); ?>
 
 				<li>
 					<?php bp_group_request_user_avatar_thumb(); ?>
@@ -320,9 +351,27 @@
 
 					<div class="action">
 
-						<?php bp_button( array( 'id' => 'group_membership_accept', 'component' => 'groups', 'wrapper_class' => 'accept', 'link_href' => bp_get_group_request_accept_link(), 'link_title' => __( 'Accept', 'buddyboss' ), 'link_text' => __( 'Accept', 'buddyboss' ) ) ); ?>
+						<?php bp_button(
+							array(
+								'id'            => 'group_membership_accept',
+								'component'     => 'groups',
+								'wrapper_class' => 'accept',
+								'link_href'     => bp_get_group_request_accept_link(),
+								'link_title'    => __( 'Accept', 'buddyboss' ),
+								'link_text'     => __( 'Accept', 'buddyboss' ),
+							)
+						); ?>
 
-						<?php bp_button( array( 'id' => 'group_membership_reject', 'component' => 'groups', 'wrapper_class' => 'reject', 'link_href' => bp_get_group_request_reject_link(), 'link_title' => __( 'Reject', 'buddyboss' ), 'link_text' => __( 'Reject', 'buddyboss' ) ) ); ?>
+						<?php bp_button(
+							array(
+								'id'            => 'group_membership_reject',
+								'component'     => 'groups',
+								'wrapper_class' => 'reject',
+								'link_href'     => bp_get_group_request_reject_link(),
+								'link_title'    => __( 'Reject', 'buddyboss' ),
+								'link_text'     => __( 'Reject', 'buddyboss' ),
+							)
+						); ?>
 
 						<?php do_action( 'bp_group_membership_requests_admin_item_action' ); ?>
 
@@ -332,7 +381,7 @@
 			<?php endwhile; ?>
 		</ul>
 
-	<?php else: ?>
+	<?php else : ?>
 
 		<div id="message" class="info">
 			<p><?php _e( 'There are no pending membership requests.', 'buddyboss' ); ?></p>

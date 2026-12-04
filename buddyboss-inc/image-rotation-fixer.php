@@ -1,53 +1,51 @@
 <?php
 /*
- Plugin Name: Image Rotation Fixer
- Plugin URI: http://www.mertyazicioglu.com/image-rotation-fixer/
- Description: Automatically fixes the rotation of JPEG images using PHP's EXIF extension, immediately after they are uploaded to the server.
- Version: 1.0
- Author: Mert Yazicioglu
- Author URI: http://www.mertyazicioglu.com/
+Plugin Name: Image Rotation Fixer
+Plugin URI: http://www.mertyazicioglu.com/image-rotation-fixer/
+Description: Automatically fixes the rotation of JPEG images using PHP's EXIF extension, immediately after they are uploaded to the server.
+Version: 1.0
+Author: Mert Yazicioglu
+Author URI: http://www.mertyazicioglu.com/
 */
 
-/*  Copyright 2012 Mert Yazicioglu  (email : mert@mertyazicioglu.com)
+/*
+	Copyright 2012 Mert Yazicioglu  (email : mert@mertyazicioglu.com)
 
- This program is free software; you can redistribute it and/or modify
- it under the terms of the GNU General Public License as published by
- the Free Software Foundation; either version 2 of the License, or
- (at your option) any later version.
+This program is free software; you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation; either version 2 of the License, or
+(at your option) any later version.
 
- This program is distributed in the hope that it will be useful,
- but WITHOUT ANY WARRANTY; without even the implied warranty of
- MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- GNU General Public License for more details.
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
 
- You should have received a copy of the GNU General Public License
- along with this program; if not, write to the Free Software
- Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
+You should have received a copy of the GNU General Public License
+along with this program; if not, write to the Free Software
+Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
  */
 
-function merty_attachment_uploaded( $id )
-{
+function merty_attachment_uploaded( $id ) {
 	$attachment = get_post( $id );
-  $path = get_attached_file( $id );
+	$path       = get_attached_file( $id );
 
-	if ( 'image/jpeg' == $attachment->post_mime_type && !empty( $path ) && file_exists( $path ) )
-  {
-    $status = merty_fix_rotation( $path );
+	if ( 'image/jpeg' == $attachment->post_mime_type && ! empty( $path ) && file_exists( $path ) ) {
+		$status = merty_fix_rotation( $path );
 
-    if ( $status != false && ! empty( $status ) )
-    {
-      $attachment_meta = wp_generate_attachment_metadata( $id, $path );
+		if ( $status != false && ! empty( $status ) ) {
+			$attachment_meta = wp_generate_attachment_metadata( $id, $path );
 
-      wp_update_attachment_metadata( $id, $attachment_meta );
-    }
-  }
+			wp_update_attachment_metadata( $id, $attachment_meta );
+		}
+	}
 }
 add_action( 'buddyboss_add_attachment', 'merty_attachment_uploaded' );
 
-function merty_fix_rotation( $source )
-{
-  if ( ! file_exists( $source ) )
-    return false;
+function merty_fix_rotation( $source ) {
+	if ( ! file_exists( $source ) ) {
+		return false;
+	}
 
 	$filename = basename( $source );
 
@@ -55,7 +53,7 @@ function merty_fix_rotation( $source )
 
 	$size = getimagesize( $source );
 
-	$width = $size[0];
+	$width  = $size[0];
 	$height = $size[1];
 
 	$sourceImage = imagecreatefromjpeg( $source );
@@ -98,33 +96,35 @@ function merty_fix_rotation( $source )
 	return imagejpeg( $destinationImage, $destination, 100 );
 }
 
-function merty_flip_image( &$image )
-{
-	$x = 0;
-	$y = 0;
+function merty_flip_image( &$image ) {
+	$x      = 0;
+	$y      = 0;
 	$height = null;
-	$width = null;
+	$width  = null;
 
-  if ( $width  < 1 )
-  	$width  = imagesx( $image );
+	if ( $width < 1 ) {
+		$width = imagesx( $image );
+	}
 
-  if ( $height < 1 )
-  	$height = imagesy( $image );
+	if ( $height < 1 ) {
+		$height = imagesy( $image );
+	}
 
-  if ( function_exists('imageistruecolor') && imageistruecolor( $image ) )
-      $tmp = imagecreatetruecolor( 1, $height );
-  else
-      $tmp = imagecreate( 1, $height );
+	if ( function_exists( 'imageistruecolor' ) && imageistruecolor( $image ) ) {
+		$tmp = imagecreatetruecolor( 1, $height );
+	} else {
+		$tmp = imagecreate( 1, $height );
+	}
 
-  $x2 = $x + $width - 1;
+	$x2 = $x + $width - 1;
 
-  for ( $i = (int)floor( ( $width - 1 ) / 2 ); $i >= 0; $i-- ) {
-      imagecopy( $tmp, $image, 0, 0, $x2 - $i, $y, 1, $height );
-      imagecopy( $image, $image, $x2 - $i, $y, $x + $i, $y, 1, $height );
-      imagecopy( $image, $tmp, $x + $i,  $y, 0, 0, 1, $height );
-  }
+	for ( $i = (int) floor( ( $width - 1 ) / 2 ); $i >= 0; $i-- ) {
+		imagecopy( $tmp, $image, 0, 0, $x2 - $i, $y, 1, $height );
+		imagecopy( $image, $image, $x2 - $i, $y, $x + $i, $y, 1, $height );
+		imagecopy( $image, $tmp, $x + $i, $y, 0, 0, 1, $height );
+	}
 
-  imagedestroy( $tmp );
+	imagedestroy( $tmp );
 
-  return true;
+	return true;
 }

@@ -12,7 +12,7 @@
 	
 <!-- Homepage Right Sidebar -->
 <div id="secondary" class="widget-area" role="complementary">
-	<?php if ( is_active_sidebar('home-right') ) : ?>
+	<?php if ( is_active_sidebar( 'home-right' ) ) : ?>
 		<?php dynamic_sidebar( 'home-right' ); ?>
 	<?php endif; ?>
 </div><!-- #secondary -->

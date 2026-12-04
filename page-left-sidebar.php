@@ -16,7 +16,8 @@ get_header(); ?>
 	
 		<div id="content" role="main">
 
-			<?php while ( have_posts() ) : the_post(); ?>
+			<?php while ( have_posts() ) :
+				the_post(); ?>
 				<?php get_template_part( 'content', 'page' ); ?>
 				<?php comments_template( '', true ); ?>
 			<?php endwhile; // end of the loop. ?>
@@ -24,7 +25,7 @@ get_header(); ?>
 		</div><!-- #content -->
 	</div><!-- #primary -->
 
-	<?php get_sidebar('left'); ?>
+	<?php get_sidebar( 'left' ); ?>
 
 </div><!-- .page-left-sidebar -->
 <?php get_footer(); ?>

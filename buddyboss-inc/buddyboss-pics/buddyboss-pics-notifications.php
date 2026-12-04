@@ -8,7 +8,9 @@
  */
 
 // Exit if accessed directly
-if ( !defined( 'ABSPATH' ) ) exit;
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 /**
  * Sends an email notification and a BP notification when someone posts on a wall
@@ -42,7 +44,7 @@ function bp_activity_at_message_notification( $activity_id, $receiver_user_id ) 
 	// Don't leave multiple notifications for the same activity item
 	$notifications = BP_Core_Notification::get_all_for_user( $receiver_user_id, 'all' );
 
-	foreach( $notifications as $notification ) {
+	foreach ( $notifications as $notification ) {
 		if ( $activity_id == $notification->item_id ) {
 			return;
 		}
@@ -66,33 +68,48 @@ function bp_activity_at_message_notification( $activity_id, $receiver_user_id ) 
 		$settings_link = bp_core_get_user_domain( $receiver_user_id ) . $settings_slug . '/notifications/';
 
 		$poster_name = stripslashes( $poster_name );
-		$content = bp_activity_filter_kses( strip_tags( stripslashes( $activity->content ) ) );
+		$content     = bp_activity_filter_kses( strip_tags( stripslashes( $activity->content ) ) );
 
 		// Set up and send the message
-		$ud       = bp_core_get_core_userdata( $receiver_user_id );
-		$to       = $ud->user_email;
-		$subject  = bp_get_email_subject( array( 'text' => sprintf( __( '%s mentioned you in an update', 'buddyboss' ), $poster_name ) ) );
+		$ud      = bp_core_get_core_userdata( $receiver_user_id );
+		$to      = $ud->user_email;
+		$subject = bp_get_email_subject( array( 'text' => sprintf( __( '%s mentioned you in an update', 'buddyboss' ), $poster_name ) ) );
 
 		if ( bp_is_active( 'groups' ) && bp_is_group() ) {
-			$message = sprintf( __(
-'%1$s mentioned you in the group "%2$s":
+			$message = sprintf(
+				__(
+					'%1$s mentioned you in the group "%2$s":
 
 "%3$s"
 
 To view and respond to the message, log in and visit: %4$s
 
 ---------------------
-', 'buddyboss' ), $poster_name, bp_get_current_group_name(), $content, $message_link );
+',
+					'buddyboss'
+				),
+				$poster_name,
+				bp_get_current_group_name(),
+				$content,
+				$message_link
+			);
 		} else {
-			$message = sprintf( __(
-'%1$s mentioned you in an update:
+			$message = sprintf(
+				__(
+					'%1$s mentioned you in an update:
 
 "%2$s"
 
 To view and respond to the message, log in and visit: %3$s
 
 ---------------------
-', 'buddyboss' ), $poster_name, $content, $message_link );
+',
+					'buddyboss'
+				),
+				$poster_name,
+				$content,
+				$message_link
+			);
 		}
 
 		// Only show the disable notifications line if the settings component is enabled
@@ -101,7 +118,7 @@ To view and respond to the message, log in and visit: %3$s
 		}
 
 		/* Send the message */
-		$to 	 = apply_filters( 'bp_activity_at_message_notification_to', $to );
+		$to      = apply_filters( 'bp_activity_at_message_notification_to', $to );
 		$subject = apply_filters( 'bp_activity_at_message_notification_subject', $subject, $poster_name );
 		$message = apply_filters( 'bp_activity_at_message_notification_message', $message, $poster_name, $content, $message_link, $settings_link );
 
@@ -116,8 +133,8 @@ To view and respond to the message, log in and visit: %3$s
  *
  * @since BuddyPress (1.2)
  *
- * @param int $comment_id The comment id
- * @param int $commenter_id The unique user_id of the user who posted the comment
+ * @param int   $comment_id The comment id
+ * @param int   $commenter_id The unique user_id of the user who posted the comment
  * @param array $params {@link bp_activity_new_comment()}
  *
  * @uses bp_get_user_meta()
@@ -157,21 +174,28 @@ function bp_activity_new_comment_notification( $comment_id, $commenter_id, $para
 		$settings_link = bp_core_get_user_domain( $original_activity->user_id ) . $settings_slug . '/notifications/';
 
 		$poster_name = stripslashes( $poster_name );
-		$content = bp_activity_filter_kses( stripslashes($content) );
+		$content     = bp_activity_filter_kses( stripslashes( $content ) );
 
 		// Set up and send the message
 		$ud      = bp_core_get_core_userdata( $original_activity->user_id );
 		$to      = $ud->user_email;
 		$subject = bp_get_email_subject( array( 'text' => sprintf( __( '%s replied to one of your updates', 'buddyboss' ), $poster_name ) ) );
-		$message = sprintf( __(
-'%1$s replied to one of your updates:
+		$message = sprintf(
+			__(
+				'%1$s replied to one of your updates:
 
 "%2$s"
 
 To view your original update and all comments, log in and visit: %3$s
 
 ---------------------
-', 'buddyboss' ), $poster_name, $content, $thread_link );
+',
+				'buddyboss'
+			),
+			$poster_name,
+			$content,
+			$thread_link
+		);
 
 		// Only show the disable notifications line if the settings component is enabled
 		if ( bp_is_active( 'settings' ) ) {
@@ -179,7 +203,7 @@ To view your original update and all comments, log in and visit: %3$s
 		}
 
 		/* Send the message */
-		$to = apply_filters( 'bp_activity_new_comment_notification_to', $to );
+		$to      = apply_filters( 'bp_activity_new_comment_notification_to', $to );
 		$subject = apply_filters( 'bp_activity_new_comment_notification_subject', $subject, $poster_name );
 		$message = apply_filters( 'bp_activity_new_comment_notification_message', $message, $poster_name, $content, $thread_link, $settings_link );
 
@@ -192,8 +216,9 @@ To view your original update and all comments, log in and visit: %3$s
 	 * If this is a reply to another comment, send an email notification to the
 	 * author of the immediate parent comment.
 	 */
-	if ( empty( $parent_id ) || ( $activity_id == $parent_id ) )
+	if ( empty( $parent_id ) || ( $activity_id == $parent_id ) ) {
 		return false;
+	}
 
 	$parent_comment = new BP_Activity_Activity( $parent_id );
 
@@ -204,22 +229,29 @@ To view your original update and all comments, log in and visit: %3$s
 		$settings_link = bp_core_get_user_domain( $parent_comment->user_id ) . $settings_slug . '/notifications/';
 
 		// Set up and send the message
-		$ud       = bp_core_get_core_userdata( $parent_comment->user_id );
-		$to       = $ud->user_email;
+		$ud      = bp_core_get_core_userdata( $parent_comment->user_id );
+		$to      = $ud->user_email;
 		$subject = bp_get_email_subject( array( 'text' => sprintf( __( '%s replied to one of your comments', 'buddyboss' ), $poster_name ) ) );
 
 		$poster_name = stripslashes( $poster_name );
-		$content = bp_activity_filter_kses( stripslashes( $content ) );
+		$content     = bp_activity_filter_kses( stripslashes( $content ) );
 
-$message = sprintf( __(
-'%1$s replied to one of your comments:
+		$message = sprintf(
+			__(
+				'%1$s replied to one of your comments:
 
 "%2$s"
 
 To view the original activity, your comment and all replies, log in and visit: %3$s
 
 ---------------------
-', 'buddyboss' ), $poster_name, $content, $thread_link );
+',
+				'buddyboss'
+			),
+			$poster_name,
+			$content,
+			$thread_link
+		);
 
 		// Only show the disable notifications line if the settings component is enabled
 		if ( bp_is_active( 'settings' ) ) {
@@ -227,7 +259,7 @@ To view the original activity, your comment and all replies, log in and visit: %
 		}
 
 		/* Send the message */
-		$to = apply_filters( 'bp_activity_new_comment_notification_comment_author_to', $to );
+		$to      = apply_filters( 'bp_activity_new_comment_notification_comment_author_to', $to );
 		$subject = apply_filters( 'bp_activity_new_comment_notification_comment_author_subject', $subject, $poster_name );
 		$message = apply_filters( 'bp_activity_new_comment_notification_comment_author_message', $message, $poster_name, $content, $settings_link, $thread_link );
 
