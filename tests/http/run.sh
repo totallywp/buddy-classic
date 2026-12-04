@@ -141,19 +141,19 @@ R=$(curl -s -m 60 -F action=buddy_classic_post_picture -F "file=@$TMP/photo.jpg"
 
 echo "== Photo post"
 LINK=$(ev 'echo wp_get_attachment_url( (int) $args[0] );' "$AID")
-R=$(ajax "$CA" "$PA/" -d action=post_update --data-urlencode "_wpnonce_post_update=$NONCE" --data-urlencode "content=My photo <a target=\"_blank\" class=\"buddyboss-pics-picture-link\" href=\"$LINK\" title=\"photo\">photo</a>" -d "has_pic[attachment_id]=$AID")
+R=$(ajax "$CA" "$PA/" -d action=post_update --data-urlencode "_wpnonce_post_update=$NONCE" --data-urlencode "content=My photo <a target=\"_blank\" class=\"photos-picture-link\" href=\"$LINK\" title=\"photo\">photo</a>" -d "has_pic[attachment_id]=$AID")
 PACT=$(last_activity "$A")
 [ -n "$AID" ] && [ "$(ameta "$PACT" buddy_classic_pics_aid)" = "$AID" ]; check $? "posting with an own photo stores it"
 ameta "$PACT" buddy_classic_pics_action | grep -q '<script'; [ $? = 1 ]; check $? "the photo action escapes the display name"
 NB=$(get "$CB" "$PB/" | field _wpnonce_post_update)
-ajax "$CB" "$PB/" -d action=post_update --data-urlencode "_wpnonce_post_update=$NB" --data-urlencode "content=Stolen <a class=\"buddyboss-pics-picture-link\" href=\"$LINK\">x</a>" -d "has_pic[attachment_id]=$AID" > /dev/null
+ajax "$CB" "$PB/" -d action=post_update --data-urlencode "_wpnonce_post_update=$NB" --data-urlencode "content=Stolen <a class=\"photos-picture-link\" href=\"$LINK\">x</a>" -d "has_pic[attachment_id]=$AID" > /dev/null
 BACT=$(last_activity "$B")
 [ "$BACT" -gt 0 ] && [ -z "$(ameta "$BACT" buddy_classic_pics_aid)" ]; check $? "someone else's photo cannot be attached"
 G=$(get "$CB" "$PA/pictures/")
-has "$G" | grep -q 'buddyboss-pics-grid'; check $? "the Pictures tab lists the photo"
+has "$G" | grep -q 'id="photos-grid"'; check $? "the Pictures tab lists the photo"
 has "$G" | grep -q 'Photos <span>1</span>'; check $? "the Photos tab counts 1 photo"
 SP=$(get "$CB" "$PA/activity/$PACT/?buddy_classic_ajax_pic_page=true")
-has "$SP" | grep -q 'buddyboss-popup-content'; check $? "the photo page loads"
+has "$SP" | grep -q 'photos-popup-content'; check $? "the photo page loads"
 has "$SP" | grep -q '<img src="http'; check $? "the photo page shows the image"
 
 echo "== Photo delete"
@@ -162,7 +162,7 @@ R=$(ajax "$CB" "$PA/" -d action=delete_activity -d "id=$PACT" -d "_wpnonce=$DN")
 [ -n "$(ameta "$PACT" buddy_classic_pics_aid)" ]; check $? "another member cannot delete the photo post"
 R=$(ajax "$CA" "$PA/" -d action=delete_activity -d "id=$PACT" -d "_wpnonce=$DN")
 get "$CB" "$PA/pictures/" | grep -q 'Photos <span>0</span>'; check $? "deleting the post removes the photo from the Pictures tab"
-ajax "$CA" "$PA/" -d action=post_update --data-urlencode "_wpnonce_post_update=$NONCE" --data-urlencode "content=Again <a class=\"buddyboss-pics-picture-link\" href=\"$LINK\">x</a>" -d "has_pic[attachment_id]=$AID" > /dev/null
+ajax "$CA" "$PA/" -d action=post_update --data-urlencode "_wpnonce_post_update=$NONCE" --data-urlencode "content=Again <a class=\"photos-picture-link\" href=\"$LINK\">x</a>" -d "has_pic[attachment_id]=$AID" > /dev/null
 PACT=$(last_activity "$A")
 wpq post delete "$AID" --force > /dev/null
 [ -z "$(ev 'echo (int) bp_activity_get( array( "in" => (int) $args[0], "show_hidden" => true ) )["total"];' "$PACT" | grep -v '^0$')" ]; check $? "deleting the attachment removes its activity post"
