@@ -7,7 +7,7 @@ var bp_ajax_request = null;
 /* BuddyBoss Fix: Add friend buttons don't work after pagination */
 var attachFriendshipButtonHandlers;
 
-jq(document).ready( function() {
+jq( function() {
 
 	/**** Buddypress **************************************************************/
 
@@ -43,7 +43,7 @@ jq(document).ready( function() {
 			offset:-125,
 			easing:'easeOutQuad'
 		} );
-		jq('#whats-new').focus();
+		jq('#whats-new').trigger( 'focus' );
 	}
 
 	/**** Buddyboss Picture Grid ********************************************************/
@@ -243,7 +243,7 @@ jq(document).ready( function() {
 			uploader;
 
 	// When a user clicks on the status update box, the form should animate down
-	wnTextArea.focus( function(){
+	wnTextArea.on( 'focus', function(){
 		wnTextArea.animate({height:'75px'}, function(){
 			textAreaExpanded = true;
 		});
@@ -280,7 +280,7 @@ jq(document).ready( function() {
 		wnSubmit.prop("disabled", false);
 	} );
 
-	jq('#whats-new').focusout( function(e){
+	jq('#whats-new').on( 'focusout', function(e){
 		setTimeout(function(){
 			textAreaTyping = false;
 			textAreaAnimating = true;
@@ -292,7 +292,7 @@ jq(document).ready( function() {
 		}, 111);
 	});
 
-	wnTextArea.keyup(function(e){
+	wnTextArea.on( 'keyup', function(e){
 		if (textAreaTyping == false)
 		{
 			textAreaTyping = true;
@@ -311,12 +311,12 @@ jq(document).ready( function() {
 		})
 
 		wnSubmit.prop("disabled", true).removeClass('loading');
-		jq("form#whats-new-form").focus();
+		jq("form#whats-new-form").trigger( 'focus' );
 	}
 
 	if ( wnTextArea.length > 0 )
 	{
-		jq(document).click( function(e){
+		jq(document).on( 'click', function(e){
 			if (textAreaExpanded == false || textAreaAnimating == true)
 				return;
 
@@ -343,7 +343,7 @@ jq(document).ready( function() {
 			}
 		});
 
-		jq(document).keyup(function(e) {
+		jq(document).on( 'keyup', function(e) {
 	  	if (e.keyCode == 27) {
 				setTimeout(function(){
 	  			textAreaTyping = false;
@@ -379,7 +379,7 @@ jq(document).ready( function() {
 					jq('#whats-new-pic-preview').animate({height:'0px'});
 
 					progressWrap.addClass('uploading');
-					postButton.attr('disabled','disabled');
+					postButton.prop('disabled', true);
 
 					progressPercent = 0;
 					progressBar.val(0);
@@ -403,7 +403,7 @@ jq(document).ready( function() {
 				FileUploaded: function(up, file, info) {
 					var responseJSON;
 					try {
-						responseJSON = $.parseJSON( info.response );
+						responseJSON = JSON.parse( info.response );
 					} catch ( e ) {
 						responseJSON = false;
 					}
@@ -473,7 +473,7 @@ jq(document).ready( function() {
 					alert( "An error occurred!" );
 
 					progressWrap.removeClass('uploading');
-					postButton.attr('disabled','');
+					postButton.prop('disabled', false);
 				}
 			}
 		});
@@ -636,7 +636,7 @@ jq(document).ready( function() {
 	});
 
 	/* Activity filter select */
-	jq('#activity-filter-select select').change( function() {
+	jq('#activity-filter-select select').on( 'change', function() {
 		var selected_tab = jq( 'div.activity-type-tabs li.selected' );
 
 		if ( !selected_tab.length )
@@ -689,7 +689,7 @@ jq(document).ready( function() {
 						remove_comment_ul = false,
 						responseJSON = ( response && typeof response === 'object' )
 												 ? response
-												 : ( typeof response === 'string' && response.indexOf('{') != -1 ? jQuery.parseJSON( response ) : false );
+												 : ( typeof response === 'string' && response.indexOf('{') != -1 ? JSON.parse( response ) : false );
 
 				// console.log( response );
 
@@ -981,7 +981,7 @@ jq(document).ready( function() {
 				offset:-100,
 				easing:'easeOutQuad'
 			} );
-			jq('#ac-form-' + ids[2] + ' textarea').focus();
+			jq('#ac-form-' + ids[2] + ' textarea').trigger( 'focus' );
 
 			return false;
 		}
@@ -1039,7 +1039,7 @@ jq(document).ready( function() {
 						}
 
 						/* Preceeding whitespace breaks output with jQuery 1.9.0 */
-						var the_comment = jq.trim( response );
+						var the_comment = String( response ).trim();
 
 						form.parent().children('ul').append( jq( the_comment ).hide().fadeIn( 200 ) );
 						form.children('textarea').val('');
@@ -1172,7 +1172,7 @@ jq(document).ready( function() {
 	});
 
 	/* Escape Key Press for cancelling comment forms + activity text area */
-	jq(document).keydown( function(e) {
+	jq(document).on( 'keydown', function(e) {
 		e = e || window.event;
 		if (e.target)
 			element = e.target;
@@ -1195,7 +1195,7 @@ jq(document).ready( function() {
 
 			jq("#whats-new-form textarea").animate({
 				height:'20px'
-			}).blur();
+			}).trigger( 'blur' );
 			jq("#aw-whats-new-submit").prop("disabled", true).removeClass('loading');
 		}
 	});
@@ -1253,7 +1253,7 @@ jq(document).ready( function() {
 	});
 
 	/* When the filter select box is changed re-query */
-	jq('li.filter select').change( function() {
+	jq('li.filter select').on( 'change', function() {
 		if ( jq('.item-list-tabs li.selected').length )
 			var el = jq('.item-list-tabs li.selected');
 		else
@@ -1325,7 +1325,7 @@ jq(document).ready( function() {
 			jq('#new-topic-post').slideUp(200);
 		else
 			jq('#new-topic-post').slideDown(200, function() {
-				jq('#topic_title').focus();
+				jq('#topic_title').trigger( 'focus' );
 			} );
 
 		return false;
@@ -1585,7 +1585,7 @@ jq(document).ready( function() {
 
 	/** Button disabling ************************************************/
 
-	jq('.pending').click(function() {
+	jq('.pending').on( 'click', function() {
 		return false;
 	});
 
@@ -1609,7 +1609,7 @@ jq(document).ready( function() {
 	});
 
 	/* AJAX send reply functionality */
-	jq("#send_reply_button").click(
+	jq("#send_reply_button").on( 'click',
 		function() {
 			var order = jq('#messages_order').val() || 'ASC',
 			offset = jq('#message-recipients').offset();
@@ -1654,7 +1654,7 @@ jq(document).ready( function() {
 	);
 
 	/* Marking private messages as read and unread */
-	jq("#mark_as_read, #mark_as_unread").click(function() {
+	jq("#mark_as_read, #mark_as_unread").on( 'click', function() {
 		var checkboxes_tosend = '';
 		var checkboxes = jq("#message-threads tr td input[type='checkbox']");
 
@@ -1703,7 +1703,7 @@ jq(document).ready( function() {
 	});
 
 	/* Selecting unread and read messages in inbox */
-	jq("#message-type-select").change(
+	jq("#message-type-select").on( 'change',
 		function() {
 			var selection = jq("#message-type-select").val();
 			var checkboxes = jq("ul input[type='checkbox']");
@@ -1793,11 +1793,11 @@ jq(document).ready( function() {
 	});
 
 	/* Toolbar & wp_list_pages Javascript IE6 hover class */
-	jq("#wp-admin-bar ul.main-nav li, #nav li").mouseover( function() {
+	jq("#wp-admin-bar ul.main-nav li, #nav li").on( 'mouseover', function() {
 		jq(this).addClass('sfhover');
 	});
 
-	jq("#wp-admin-bar ul.main-nav li, #nav li").mouseout( function() {
+	jq("#wp-admin-bar ul.main-nav li, #nav li").on( 'mouseout', function() {
 		jq(this).removeClass('sfhover');
 	});
 
@@ -2081,7 +2081,7 @@ jQuery.fn.style = function(styleName, value, priority) {
 jQuery.easing.jswing=jQuery.easing.swing;jQuery.extend(jQuery.easing,{def:"easeOutQuad",swing:function(e,f,a,h,g){return jQuery.easing[jQuery.easing.def](e,f,a,h,g)},easeInQuad:function(e,f,a,h,g){return h*(f/=g)*f+a},easeOutQuad:function(e,f,a,h,g){return -h*(f/=g)*(f-2)+a},easeInOutQuad:function(e,f,a,h,g){if((f/=g/2)<1){return h/2*f*f+a}return -h/2*((--f)*(f-2)-1)+a},easeInCubic:function(e,f,a,h,g){return h*(f/=g)*f*f+a},easeOutCubic:function(e,f,a,h,g){return h*((f=f/g-1)*f*f+1)+a},easeInOutCubic:function(e,f,a,h,g){if((f/=g/2)<1){return h/2*f*f*f+a}return h/2*((f-=2)*f*f+2)+a},easeInQuart:function(e,f,a,h,g){return h*(f/=g)*f*f*f+a},easeOutQuart:function(e,f,a,h,g){return -h*((f=f/g-1)*f*f*f-1)+a},easeInOutQuart:function(e,f,a,h,g){if((f/=g/2)<1){return h/2*f*f*f*f+a}return -h/2*((f-=2)*f*f*f-2)+a},easeInQuint:function(e,f,a,h,g){return h*(f/=g)*f*f*f*f+a},easeOutQuint:function(e,f,a,h,g){return h*((f=f/g-1)*f*f*f*f+1)+a},easeInOutQuint:function(e,f,a,h,g){if((f/=g/2)<1){return h/2*f*f*f*f*f+a}return h/2*((f-=2)*f*f*f*f+2)+a},easeInSine:function(e,f,a,h,g){return -h*Math.cos(f/g*(Math.PI/2))+h+a},easeOutSine:function(e,f,a,h,g){return h*Math.sin(f/g*(Math.PI/2))+a},easeInOutSine:function(e,f,a,h,g){return -h/2*(Math.cos(Math.PI*f/g)-1)+a},easeInExpo:function(e,f,a,h,g){return(f==0)?a:h*Math.pow(2,10*(f/g-1))+a},easeOutExpo:function(e,f,a,h,g){return(f==g)?a+h:h*(-Math.pow(2,-10*f/g)+1)+a},easeInOutExpo:function(e,f,a,h,g){if(f==0){return a}if(f==g){return a+h}if((f/=g/2)<1){return h/2*Math.pow(2,10*(f-1))+a}return h/2*(-Math.pow(2,-10*--f)+2)+a},easeInCirc:function(e,f,a,h,g){return -h*(Math.sqrt(1-(f/=g)*f)-1)+a},easeOutCirc:function(e,f,a,h,g){return h*Math.sqrt(1-(f=f/g-1)*f)+a},easeInOutCirc:function(e,f,a,h,g){if((f/=g/2)<1){return -h/2*(Math.sqrt(1-f*f)-1)+a}return h/2*(Math.sqrt(1-(f-=2)*f)+1)+a},easeInElastic:function(f,h,e,l,k){var i=1.70158;var j=0;var g=l;if(h==0){return e}if((h/=k)==1){return e+l}if(!j){j=k*0.3}if(g<Math.abs(l)){g=l;var i=j/4}else{var i=j/(2*Math.PI)*Math.asin(l/g)}return -(g*Math.pow(2,10*(h-=1))*Math.sin((h*k-i)*(2*Math.PI)/j))+e},easeOutElastic:function(f,h,e,l,k){var i=1.70158;var j=0;var g=l;if(h==0){return e}if((h/=k)==1){return e+l}if(!j){j=k*0.3}if(g<Math.abs(l)){g=l;var i=j/4}else{var i=j/(2*Math.PI)*Math.asin(l/g)}return g*Math.pow(2,-10*h)*Math.sin((h*k-i)*(2*Math.PI)/j)+l+e},easeInOutElastic:function(f,h,e,l,k){var i=1.70158;var j=0;var g=l;if(h==0){return e}if((h/=k/2)==2){return e+l}if(!j){j=k*(0.3*1.5)}if(g<Math.abs(l)){g=l;var i=j/4}else{var i=j/(2*Math.PI)*Math.asin(l/g)}if(h<1){return -0.5*(g*Math.pow(2,10*(h-=1))*Math.sin((h*k-i)*(2*Math.PI)/j))+e}return g*Math.pow(2,-10*(h-=1))*Math.sin((h*k-i)*(2*Math.PI)/j)*0.5+l+e},easeInBack:function(e,f,a,i,h,g){if(g==undefined){g=1.70158}return i*(f/=h)*f*((g+1)*f-g)+a},easeOutBack:function(e,f,a,i,h,g){if(g==undefined){g=1.70158}return i*((f=f/h-1)*f*((g+1)*f+g)+1)+a},easeInOutBack:function(e,f,a,i,h,g){if(g==undefined){g=1.70158}if((f/=h/2)<1){return i/2*(f*f*(((g*=(1.525))+1)*f-g))+a}return i/2*((f-=2)*f*(((g*=(1.525))+1)*f+g)+2)+a},easeInBounce:function(e,f,a,h,g){return h-jQuery.easing.easeOutBounce(e,g-f,0,h,g)+a},easeOutBounce:function(e,f,a,h,g){if((f/=g)<(1/2.75)){return h*(7.5625*f*f)+a}else{if(f<(2/2.75)){return h*(7.5625*(f-=(1.5/2.75))*f+0.75)+a}else{if(f<(2.5/2.75)){return h*(7.5625*(f-=(2.25/2.75))*f+0.9375)+a}else{return h*(7.5625*(f-=(2.625/2.75))*f+0.984375)+a}}}},easeInOutBounce:function(e,f,a,h,g){if(f<g/2){return jQuery.easing.easeInBounce(e,f*2,0,h,g)*0.5+a}return jQuery.easing.easeOutBounce(e,f*2-g,0,h,g)*0.5+h*0.5+a}});
 
 /* jQuery Cookie plugin */
-jQuery.cookie=function(name,value,options){if(typeof value!='undefined'){options=options||{};if(value===null){value='';options.expires=-1;}var expires='';if(options.expires&&(typeof options.expires=='number'||options.expires.toUTCString)){var date;if(typeof options.expires=='number'){date=new Date();date.setTime(date.getTime()+(options.expires*24*60*60*1000));}else{date=options.expires;}expires='; expires='+date.toUTCString();}var path=options.path?'; path='+(options.path):'';var domain=options.domain?'; domain='+(options.domain):'';var secure=options.secure?'; secure':'';document.cookie=[name,'=',encodeURIComponent(value),expires,path,domain,secure].join('');}else{var cookieValue=null;if(document.cookie&&document.cookie!=''){var cookies=document.cookie.split(';');for(var i=0;i<cookies.length;i++){var cookie=jQuery.trim(cookies[i]);if(cookie.substring(0,name.length+1)==(name+'=')){cookieValue=decodeURIComponent(cookie.substring(name.length+1));break;}}}return cookieValue;}};
+jQuery.cookie=function(name,value,options){if(typeof value!='undefined'){options=options||{};if(value===null){value='';options.expires=-1;}var expires='';if(options.expires&&(typeof options.expires=='number'||options.expires.toUTCString)){var date;if(typeof options.expires=='number'){date=new Date();date.setTime(date.getTime()+(options.expires*24*60*60*1000));}else{date=options.expires;}expires='; expires='+date.toUTCString();}var path=options.path?'; path='+(options.path):'';var domain=options.domain?'; domain='+(options.domain):'';var secure=options.secure?'; secure':'';document.cookie=[name,'=',encodeURIComponent(value),expires,path,domain,secure].join('');}else{var cookieValue=null;if(document.cookie&&document.cookie!=''){var cookies=document.cookie.split(';');for(var i=0;i<cookies.length;i++){var cookie=String(cookies[i]).trim();if(cookie.substring(0,name.length+1)==(name+'=')){cookieValue=decodeURIComponent(cookie.substring(name.length+1));break;}}}return cookieValue;}};
 
 /* jQuery querystring plugin */
 eval(function(p,a,c,k,e,d){e=function(c){return(c<a?'':e(parseInt(c/a)))+((c=c%a)>35?String.fromCharCode(c+29):c.toString(36))};if(!''.replace(/^/,String)){while(c--){d[e(c)]=k[c]||e(c)}k=[function(e){return d[e]}];e=function(){return'\\w+'};c=1};while(c--){if(k[c]){p=p.replace(new RegExp('\\b'+e(c)+'\\b','g'),k[c])}}return p}('M 6(A){4 $11=A.11||\'&\';4 $V=A.V===r?r:j;4 $1p=A.1p===r?\'\':\'[]\';4 $13=A.13===r?r:j;4 $D=$13?A.D===j?"#":"?":"";4 $15=A.15===r?r:j;v.1o=M 6(){4 f=6(o,t){8 o!=1v&&o!==x&&(!!t?o.1t==t:j)};4 14=6(1m){4 m,1l=/\\[([^[]*)\\]/g,T=/^([^[]+)(\\[.*\\])?$/.1r(1m),k=T[1],e=[];19(m=1l.1r(T[2]))e.u(m[1]);8[k,e]};4 w=6(3,e,7){4 o,y=e.1b();b(I 3!=\'X\')3=x;b(y===""){b(!3)3=[];b(f(3,L)){3.u(e.h==0?7:w(x,e.z(0),7))}n b(f(3,1a)){4 i=0;19(3[i++]!=x);3[--i]=e.h==0?7:w(3[i],e.z(0),7)}n{3=[];3.u(e.h==0?7:w(x,e.z(0),7))}}n b(y&&y.T(/^\\s*[0-9]+\\s*$/)){4 H=1c(y,10);b(!3)3=[];3[H]=e.h==0?7:w(3[H],e.z(0),7)}n b(y){4 H=y.B(/^\\s*|\\s*$/g,"");b(!3)3={};b(f(3,L)){4 18={};1w(4 i=0;i<3.h;++i){18[i]=3[i]}3=18}3[H]=e.h==0?7:w(3[H],e.z(0),7)}n{8 7}8 3};4 C=6(a){4 p=d;p.l={};b(a.C){v.J(a.Z(),6(5,c){p.O(5,c)})}n{v.J(1u,6(){4 q=""+d;q=q.B(/^[?#]/,\'\');q=q.B(/[;&]$/,\'\');b($V)q=q.B(/[+]/g,\' \');v.J(q.Y(/[&;]/),6(){4 5=1e(d.Y(\'=\')[0]||"");4 c=1e(d.Y(\'=\')[1]||"");b(!5)8;b($15){b(/^[+-]?[0-9]+\\.[0-9]*$/.1d(c))c=1A(c);n b(/^[+-]?[0-9]+$/.1d(c))c=1c(c,10)}c=(!c&&c!==0)?j:c;b(c!==r&&c!==j&&I c!=\'1g\')c=c;p.O(5,c)})})}8 p};C.1H={C:j,1G:6(5,1f){4 7=d.Z(5);8 f(7,1f)},1h:6(5){b(!f(5))8 d.l;4 K=14(5),k=K[0],e=K[1];4 3=d.l[k];19(3!=x&&e.h!=0){3=3[e.1b()]}8 I 3==\'1g\'?3:3||""},Z:6(5){4 3=d.1h(5);b(f(3,1a))8 v.1E(j,{},3);n b(f(3,L))8 3.z(0);8 3},O:6(5,c){4 7=!f(c)?x:c;4 K=14(5),k=K[0],e=K[1];4 3=d.l[k];d.l[k]=w(3,e.z(0),7);8 d},w:6(5,c){8 d.N().O(5,c)},1s:6(5){8 d.O(5,x).17()},1z:6(5){8 d.N().1s(5)},1j:6(){4 p=d;v.J(p.l,6(5,7){1y p.l[5]});8 p},1F:6(Q){4 D=Q.B(/^.*?[#](.+?)(?:\\?.+)?$/,"$1");4 S=Q.B(/^.*?[?](.+?)(?:#.+)?$/,"$1");8 M C(Q.h==S.h?\'\':S,Q.h==D.h?\'\':D)},1x:6(){8 d.N().1j()},N:6(){8 M C(d)},17:6(){6 F(G){4 R=I G=="X"?f(G,L)?[]:{}:G;b(I G==\'X\'){6 1k(o,5,7){b(f(o,L))o.u(7);n o[5]=7}v.J(G,6(5,7){b(!f(7))8 j;1k(R,5,F(7))})}8 R}d.l=F(d.l);8 d},1B:6(){8 d.N().17()},1D:6(){4 i=0,U=[],W=[],p=d;4 16=6(E){E=E+"";b($V)E=E.B(/ /g,"+");8 1C(E)};4 1n=6(1i,5,7){b(!f(7)||7===r)8;4 o=[16(5)];b(7!==j){o.u("=");o.u(16(7))}1i.u(o.P(""))};4 F=6(R,k){4 12=6(5){8!k||k==""?[5].P(""):[k,"[",5,"]"].P("")};v.J(R,6(5,7){b(I 7==\'X\')F(7,12(5));n 1n(W,12(5),7)})};F(d.l);b(W.h>0)U.u($D);U.u(W.P($11));8 U.P("")}};8 M C(1q.S,1q.D)}}(v.1o||{});',62,106,'|||target|var|key|function|value|return|||if|val|this|tokens|is||length||true|base|keys||else||self||false|||push|jQuery|set|null|token|slice|settings|replace|queryObject|hash|str|build|orig|index|typeof|each|parsed|Array|new|copy|SET|join|url|obj|search|match|queryString|spaces|chunks|object|split|get||separator|newKey|prefix|parse|numbers|encode|COMPACT|temp|while|Object|shift|parseInt|test|decodeURIComponent|type|number|GET|arr|EMPTY|add|rx|path|addFields|query|suffix|location|exec|REMOVE|constructor|arguments|undefined|for|empty|delete|remove|parseFloat|compact|encodeURIComponent|toString|extend|load|has|prototype'.split('|'),0,{}))

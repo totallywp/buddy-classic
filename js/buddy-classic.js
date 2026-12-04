@@ -35,7 +35,7 @@ var BuddyBoss = ( function( $, window, undefined ) {
 
 	// Initialize, runs when script is procesed/loaded
 	App.init = function() {
-		$(document).ready( App.domReady );
+		$( App.domReady );
 
 		BP_Legacy.init();
 		Responsive.init();
@@ -67,7 +67,7 @@ var BuddyBoss = ( function( $, window, undefined ) {
 	// Initialize
 	BP_Legacy.init = function() {
 		BP_Legacy.injected = false;
-		$(document).ready( BP_Legacy.domReady );
+		$( BP_Legacy.domReady );
 	}
 
 	// On dom ready we'll check if we need legacy BP support

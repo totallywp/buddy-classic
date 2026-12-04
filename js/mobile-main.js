@@ -75,7 +75,7 @@ var BuddyBossMobileJS = function( $, window, undefined ) {
 			}
 
 			// We need to manually trigger window scroll events
-			$inner.scroll(function(e){
+			$inner.on( 'scroll', function(e){
 				$window.trigger('scroll', e);
 			});
 
@@ -160,11 +160,17 @@ var BuddyBossMobileJS = function( $, window, undefined ) {
 				// }
 			}
 
-			$window.bind("load", function() {
+			// jQuery 3 runs ready handlers asynchronously, so the page may
+			// already be loaded here.
+			if ( 'complete' === document.readyState ) {
 				bb_trigger_mobile_repaint();
-			});
+			} else {
+				$window.on( 'load', function() {
+					bb_trigger_mobile_repaint();
+				});
+			}
 
-			$window.resize(function() {
+			$window.on( 'resize', function() {
 				bb_trigger_mobile_repaint();
 			});
 
@@ -316,7 +322,7 @@ var BuddyBossMobileJS = function( $, window, undefined ) {
 		2.1 - Header Buttons
 		--------------------------------------------------------------------------------------------------------*/
 
-			$('a#user-nav').click(function(event) { // User Menu
+			$('a#user-nav').on( 'click', function(event) { // User Menu
 				// console.log( 'userMenu link clicked' );
 				if($('a#user-nav').hasClass('closed')){
 					// Open User Menu
@@ -330,7 +336,7 @@ var BuddyBossMobileJS = function( $, window, undefined ) {
 				return false;
 			});
 
-			$('a#main-nav').click(function(event) { // Navigation Menu
+			$('a#main-nav').on( 'click', function(event) { // Navigation Menu
 				// console.log( 'navigationPanel link clicked' );
 				if($('a#main-nav').hasClass('closed')){
 					// Open Navigation Menu
@@ -523,7 +529,7 @@ var BuddyBossMobileJS = function( $, window, undefined ) {
 		--------------------------------------------------------------------------------------------------------*/
 
 		// Hide/Reveal action buttons
-		$('a.show-options').click(function(event){
+		$('a.show-options').on( 'click', function(event){
 			event.preventDefault;
 
 			parent_li = $(this).parent('li');
@@ -543,7 +549,7 @@ var BuddyBossMobileJS = function( $, window, undefined ) {
 		3.2 - Search Input Field
 		--------------------------------------------------------------------------------------------------------*/
 		$('#buddypress div.dir-search form, #buddypress div.message-search form, div.bbp-search-form form, form#bbp-search-form').append('<a href="#" id="clear-input"> </a>');
-		$('a#clear-input').click(function(){
+		$('a#clear-input').on( 'click', function(){
 			jQuery("#buddypress div.dir-search form input[type=text], #buddypress div.message-search form input[type=text], div.bbp-search-form form input[type=text], form#bbp-search-form input[type=text]").val("");
 		});
 
@@ -583,7 +589,7 @@ var BuddyBossMobileJS = function( $, window, undefined ) {
 } // End BuddyBossMobileJS() Mega Function
 
 		// We need to make sure the document is ready
-		jQuery( document ).ready( function( $ ) {
+		jQuery( function( $ ) {
 			BuddyBossMobileJS( $, window );
 		});
 
