@@ -6,7 +6,10 @@
  */
 
 
-/****************************** MAIN BUDDYBOSS THEME CLASS ******************************/
+// Back-compat for child themes written for BuddyBoss 3.x. Loaded first: see the file header.
+require_once __DIR__ . '/deprecated.php';
+
+/****************************** MAIN BUDDY CLASSIC THEME CLASS ******************************/
 
 class Buddy_Classic_Theme {
 
@@ -116,7 +119,7 @@ class Buddy_Classic_Theme {
 		$this->inc_url = $this->tpl_url . '/inc';
 
 		if ( ! defined( 'BUDDY_CLASSIC_DEBUG' ) ) {
-			define( 'BUDDY_CLASSIC_DEBUG', false );
+			define( 'BUDDY_CLASSIC_DEBUG', (bool) buddy_classic_legacy_constant( 'BUDDYBOSS_DEBUG', false ) );
 		}
 
 		// Set BuddyPress and BBPress as inactive by default, then we hook into
@@ -130,6 +133,11 @@ class Buddy_Classic_Theme {
 		// Child themes can add variables to this array for JS on the front end
 		if ( empty( $buddy_classic_js_params ) ) {
 			$buddy_classic_js_params = array();
+		}
+
+		// Child themes written for BuddyBoss 3.x use the old global name.
+		if ( ! empty( $GLOBALS['buddyboss_js_params'] ) && is_array( $GLOBALS['buddyboss_js_params'] ) ) {
+			$buddy_classic_js_params = array_merge( $GLOBALS['buddyboss_js_params'], (array) $buddy_classic_js_params );
 		}
 	}
 
@@ -146,10 +154,10 @@ class Buddy_Classic_Theme {
 		$pics_enabled = $old_pics_opt == true || ( isset( $opt['mod_pics'] ) && $opt['mod_pics'] == true );
 
 		if ( ! defined( 'BUDDY_CLASSIC_WALL_ENABLED' ) ) {
-			define( 'BUDDY_CLASSIC_WALL_ENABLED', $wall_enabled );
+			define( 'BUDDY_CLASSIC_WALL_ENABLED', (bool) buddy_classic_legacy_constant( 'BUDDYBOSS_WALL_ENABLED', $wall_enabled ) );
 		}
 		if ( ! defined( 'BUDDY_CLASSIC_PICS_ENABLED' ) ) {
-			define( 'BUDDY_CLASSIC_PICS_ENABLED', $pics_enabled );
+			define( 'BUDDY_CLASSIC_PICS_ENABLED', (bool) buddy_classic_legacy_constant( 'BUDDYBOSS_PICS_ENABLED', $pics_enabled ) );
 		}
 
 		$this->opt['mod_wall'] = $wall_enabled;
@@ -295,6 +303,7 @@ class Buddy_Classic_Theme {
 }
 
 $GLOBALS['buddy_classic'] = new Buddy_Classic_Theme();
+buddy_classic_define_legacy_aliases();
 
 function buddy_classic() {
 	return $GLOBALS['buddy_classic'];

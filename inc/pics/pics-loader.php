@@ -12,7 +12,7 @@
 
 // Indicate whether to show debug msgs on screen
 if ( ! defined( 'BUDDY_CLASSIC_PICS_SLUG' ) ) {
-	define( 'BUDDY_CLASSIC_PICS_SLUG', 'pictures' );
+	define( 'BUDDY_CLASSIC_PICS_SLUG', buddy_classic_legacy_constant( 'BUDDYBOSS_PICS_SLUG', 'pictures' ) );
 }
 
 // DEFAULT CONFIGURATION OPTIONS
