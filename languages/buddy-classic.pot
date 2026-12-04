@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-04T11:53:49+00:00\n"
+"POT-Creation-Date: 2026-12-04T12:56:27+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: buddy-classic\n"
@@ -128,7 +128,6 @@ msgstr ""
 
 #: buddypress/activity/entry-default.php:97
 #: buddypress/activity/entry-wall.php:118
-#: buddypress/forums/index.php:112
 #: inc/theme-functions.php:182
 msgid "Cancel"
 msgstr ""
@@ -142,28 +141,28 @@ msgid "View Thread / Permalink"
 msgstr ""
 
 #: buddypress/activity/entry-wall.php:39
-#: inc/pics/pics-loader.php:243
+#: inc/pics/pics-loader.php:234
 #: inc/theme-functions.php:179
 msgid "View"
 msgstr ""
 
 #: buddypress/activity/entry-wall.php:66
 #: inc/theme-functions.php:171
-#: inc/wall/wall-loader.php:1009
-#: inc/wall/wall-loader.php:1034
+#: inc/wall/wall-loader.php:969
+#: inc/wall/wall-loader.php:989
 msgid "Like"
 msgstr ""
 
 #: buddypress/activity/entry-wall.php:70
 #: inc/theme-functions.php:174
-#: inc/wall/wall-loader.php:1007
-#: inc/wall/wall-loader.php:1036
+#: inc/wall/wall-loader.php:967
+#: inc/wall/wall-loader.php:991
 msgid "Unlike"
 msgstr ""
 
 #: buddypress/activity/index.php:2
 #: inc/theme-functions.php:172
-#: inc/wall/wall-loader.php:79
+#: inc/wall/wall-loader.php:83
 msgid "My Likes"
 msgstr ""
 
@@ -284,65 +283,65 @@ msgstr ""
 msgid "New Members"
 msgstr ""
 
-#: buddypress/activity/post-form.php:19
+#: buddypress/activity/post-form.php:24
 #, php-format
 msgid "You need to <a href=\"%s\" title=\"Log in\">log in</a>"
 msgstr ""
 
-#: buddypress/activity/post-form.php:20
+#: buddypress/activity/post-form.php:25
 #, php-format
 msgid " or <a class=\"create-account\" href=\"%s\" title=\"Create an account\">create an account</a>"
 msgstr ""
 
-#: buddypress/activity/post-form.php:20
+#: buddypress/activity/post-form.php:25
 msgid " to post to this user's Wall."
 msgstr ""
 
-#: buddypress/activity/post-form.php:26
+#: buddypress/activity/post-form.php:31
 #, php-format
 msgid "You and %s are not friends. Request friendship to post to their Wall."
 msgstr ""
 
-#: buddypress/activity/post-form.php:35
+#: buddypress/activity/post-form.php:40
 #, php-format
 msgid "You are mentioning %s in a new update, this user will be sent a notification of your message."
 msgstr ""
 
-#: buddypress/activity/post-form.php:47
+#: buddypress/activity/post-form.php:52
 #, php-format
 msgid "What's new in %1$s, %2$s?"
 msgstr ""
 
-#: buddypress/activity/post-form.php:51
+#: buddypress/activity/post-form.php:56
 #, php-format
 msgid "What's new, %s?"
 msgstr ""
 
-#: buddypress/activity/post-form.php:55
+#: buddypress/activity/post-form.php:60
 #, php-format
 msgid "Write something to %s?"
 msgstr ""
 
-#: buddypress/activity/post-form.php:59
+#: buddypress/activity/post-form.php:64
 #, php-format
 msgid "Add a photo, %s"
 msgstr ""
 
-#: buddypress/activity/post-form.php:67
+#: buddypress/activity/post-form.php:72
 #: inc/theme-functions.php:180
 msgid "Add Photo"
 msgstr ""
 
-#: buddypress/activity/post-form.php:84
+#: buddypress/activity/post-form.php:89
 msgid "Post Update"
 msgstr ""
 
-#: buddypress/activity/post-form.php:94
+#: buddypress/activity/post-form.php:99
 #: inc/theme-functions.php:190
 msgid "Post in:"
 msgstr ""
 
-#: buddypress/activity/post-form.php:96
+#: buddypress/activity/post-form.php:101
 msgid "My Profile"
 msgstr ""
 
@@ -357,14 +356,12 @@ msgid "My Sites <span>%s</span>"
 msgstr ""
 
 #: buddypress/blogs/index.php:30
-#: buddypress/forums/index.php:36
 #: buddypress/groups/index.php:31
 #: buddypress/members/index.php:30
 msgid "Order By:"
 msgstr ""
 
 #: buddypress/blogs/index.php:32
-#: buddypress/forums/index.php:38
 #: buddypress/groups/index.php:34
 #: buddypress/members/index.php:32
 msgid "Last Active"
@@ -378,58 +375,6 @@ msgstr ""
 #: buddypress/groups/index.php:37
 #: buddypress/members/index.php:36
 msgid "Alphabetical"
-msgstr ""
-
-#: buddypress/forums/index.php:22
-#, php-format
-msgid "All Topics <span>%s</span>"
-msgstr ""
-
-#: buddypress/forums/index.php:26
-#, php-format
-msgid "My Topics <span>%s</span>"
-msgstr ""
-
-#: buddypress/forums/index.php:39
-msgid "Most Posts"
-msgstr ""
-
-#: buddypress/forums/index.php:40
-msgid "Unreplied"
-msgstr ""
-
-#: buddypress/forums/index.php:77
-msgid "Create New Topic:"
-msgstr ""
-
-#: buddypress/forums/index.php:81
-msgid "Title:"
-msgstr ""
-
-#: buddypress/forums/index.php:84
-msgid "Content:"
-msgstr ""
-
-#: buddypress/forums/index.php:87
-msgid "Tags (comma separated):"
-msgstr ""
-
-#: buddypress/forums/index.php:90
-msgid "Post In Group Forum:"
-msgstr ""
-
-#. translators: no option picked in select box
-#: buddypress/forums/index.php:93
-msgid "----"
-msgstr ""
-
-#: buddypress/forums/index.php:111
-msgid "Post Topic"
-msgstr ""
-
-#: buddypress/forums/index.php:123
-#, php-format
-msgid "You are not a member of any groups so you don't have any group forums you can post in. To start posting, first find a group that matches the topic subject you'd like to start. If this group does not exist, why not <a href='%s'>create a new group</a>? Once you have joined or created the group you can post your topic in that group's forum."
 msgstr ""
 
 #: buddypress/groups/groups-loop.php:48
@@ -763,7 +708,7 @@ msgstr ""
 msgid "Sorry, no notices were found."
 msgstr ""
 
-#: buddypress/members/single/pictures.php:98
+#: buddypress/members/single/pictures-loop.php:45
 msgid "There were no photos found."
 msgstr ""
 
@@ -799,7 +744,7 @@ msgstr ""
 #: content-page.php:28
 #: content.php:89
 #: image.php:39
-#: inc/theme-functions.php:817
+#: inc/theme-functions.php:842
 msgid "Edit"
 msgstr ""
 
@@ -853,37 +798,37 @@ msgid "&nbsp;&middot;&nbsp; Designed by <a href=\"http://www.buddyboss.com/\" ta
 msgstr ""
 
 #: footer.php:88
-#: inc/customizer/customizer-loader.php:563
+#: inc/customizer/customizer-loader.php:569
 msgid "Facebook"
 msgstr ""
 
 #: footer.php:92
-#: inc/customizer/customizer-loader.php:581
+#: inc/customizer/customizer-loader.php:587
 msgid "Twitter"
 msgstr ""
 
 #: footer.php:96
-#: inc/customizer/customizer-loader.php:599
+#: inc/customizer/customizer-loader.php:605
 msgid "LinkedIn"
 msgstr ""
 
 #: footer.php:100
-#: inc/customizer/customizer-loader.php:617
+#: inc/customizer/customizer-loader.php:623
 msgid "Google+"
 msgstr ""
 
 #: footer.php:104
-#: inc/customizer/customizer-loader.php:635
+#: inc/customizer/customizer-loader.php:641
 msgid "Youtube"
 msgstr ""
 
 #: footer.php:108
-#: inc/customizer/customizer-loader.php:653
+#: inc/customizer/customizer-loader.php:659
 msgid "Instagram"
 msgstr ""
 
 #: footer.php:112
-#: inc/customizer/customizer-loader.php:671
+#: inc/customizer/customizer-loader.php:677
 msgid "Pinterest"
 msgstr ""
 
@@ -900,7 +845,7 @@ msgid "Buddy Classic cannot find the starter file, should be located at: *wp roo
 msgstr ""
 
 #: header.php:65
-#: inc/widgets/profile-widget-loader.php:93
+#: inc/widgets/profile-widget-loader.php:87
 msgid "Register"
 msgstr ""
 
@@ -925,140 +870,161 @@ msgstr ""
 msgid "Next &rarr;"
 msgstr ""
 
+#: inc/admin.php:33
+msgid "Sorry, you are not allowed to manage these options."
+msgstr ""
+
 #: inc/customizer/customizer-loader.php:56
-#: inc/customizer/customizer-loader.php:69
+#: inc/customizer/customizer-loader.php:75
 msgid "Logo"
 msgstr ""
 
-#: inc/customizer/customizer-loader.php:87
-#: inc/customizer/customizer-loader.php:148
+#: inc/customizer/customizer-loader.php:93
+#: inc/customizer/customizer-loader.php:154
 msgid "WordPress Toolbar"
 msgstr ""
 
-#: inc/customizer/customizer-loader.php:89
+#: inc/customizer/customizer-loader.php:95
 msgid "Dock a full-width Toolbar to the top of the page, or float it to the right."
 msgstr ""
 
-#: inc/customizer/customizer-loader.php:104
+#: inc/customizer/customizer-loader.php:110
 msgid "Toolbar Layout"
 msgstr ""
 
-#: inc/customizer/customizer-loader.php:126
+#: inc/customizer/customizer-loader.php:132
 msgid "Colors &rarr; Layout"
 msgstr ""
 
-#: inc/customizer/customizer-loader.php:128
+#: inc/customizer/customizer-loader.php:134
 msgid "Select your color scheme. To preview in mobile, just collapse the width of this browser window."
 msgstr ""
 
-#: inc/customizer/customizer-loader.php:172
+#: inc/customizer/customizer-loader.php:178
 msgid "Header"
 msgstr ""
 
-#: inc/customizer/customizer-loader.php:196
+#: inc/customizer/customizer-loader.php:202
 msgid "Navigation"
 msgstr ""
 
-#: inc/customizer/customizer-loader.php:220
+#: inc/customizer/customizer-loader.php:226
 msgid "Links &amp; Buttons"
 msgstr ""
 
-#: inc/customizer/customizer-loader.php:244
+#: inc/customizer/customizer-loader.php:250
 msgid "Icons & Indicators"
 msgstr ""
 
-#: inc/customizer/customizer-loader.php:268
+#: inc/customizer/customizer-loader.php:274
 msgid "Background (large screens)"
 msgstr ""
 
-#: inc/customizer/customizer-loader.php:292
+#: inc/customizer/customizer-loader.php:298
 msgid "Footer #1 (widget area)"
 msgstr ""
 
-#: inc/customizer/customizer-loader.php:316
+#: inc/customizer/customizer-loader.php:322
 msgid "Footer #2"
 msgstr ""
 
-#: inc/customizer/customizer-loader.php:335
+#: inc/customizer/customizer-loader.php:341
 msgid "Colors &rarr; Text"
 msgstr ""
 
-#: inc/customizer/customizer-loader.php:337
+#: inc/customizer/customizer-loader.php:343
 msgid "Text color options. To preview in mobile, just collapse the width of this browser window."
 msgstr ""
 
-#: inc/customizer/customizer-loader.php:357
+#: inc/customizer/customizer-loader.php:363
 msgid "Site Title &amp; Tagline"
 msgstr ""
 
-#: inc/customizer/customizer-loader.php:381
-#: inc/customizer/customizer-loader.php:487
+#: inc/customizer/customizer-loader.php:387
+#: inc/customizer/customizer-loader.php:493
 msgid "Slide Titles"
 msgstr ""
 
-#: inc/customizer/customizer-loader.php:406
-#: inc/customizer/customizer-loader.php:507
+#: inc/customizer/customizer-loader.php:412
+#: inc/customizer/customizer-loader.php:513
 msgid "Headings"
 msgstr ""
 
-#: inc/customizer/customizer-loader.php:430
-#: inc/customizer/customizer-loader.php:527
+#: inc/customizer/customizer-loader.php:436
+#: inc/customizer/customizer-loader.php:533
 msgid "Body Content"
 msgstr ""
 
-#: inc/customizer/customizer-loader.php:449
+#: inc/customizer/customizer-loader.php:455
 msgid "Typography"
 msgstr ""
 
-#: inc/customizer/customizer-loader.php:451
+#: inc/customizer/customizer-loader.php:457
 msgid "Select your desired fonts."
 msgstr ""
 
-#: inc/customizer/customizer-loader.php:467
+#: inc/customizer/customizer-loader.php:473
 msgid "Site Title"
 msgstr ""
 
-#: inc/customizer/customizer-loader.php:546
+#: inc/customizer/customizer-loader.php:552
 msgid "Social Media Links"
 msgstr ""
 
-#: inc/customizer/customizer-loader.php:548
+#: inc/customizer/customizer-loader.php:554
 msgid "Social media links will display in the footer after you click Save &amp; Publish."
 msgstr ""
 
-#: inc/customizer/customizer-loader.php:689
+#: inc/customizer/customizer-loader.php:695
 msgid "Email Address"
 msgstr ""
 
-#: inc/init.php:290
+#: inc/init.php:283
 msgid "Module does not have the proper info array"
 msgstr ""
 
-#: inc/pics/pics-loader.php:20
-#: inc/pics/pics-loader.php:78
-#: inc/pics/pics-loader.php:213
-#: inc/pics/pics-loader.php:234
+#: inc/pics/pics-loader.php:88
+#: inc/pics/pics-loader.php:96
+#: inc/pics/pics-loader.php:204
+#: inc/pics/pics-loader.php:225
 msgid "Photos"
 msgstr ""
 
-#: inc/pics/pics-loader.php:201
+#. translators: %d: number of photos.
+#: inc/pics/pics-loader.php:192
 #, php-format
 msgid "Photos <span>%d</span>"
 msgstr ""
 
-#: inc/pics/pics-loader.php:702
+#: inc/pics/pics-loader.php:751
 msgid "posted a new picture"
 msgstr ""
 
-#: inc/pics/pics-loader.php:1078
+#: inc/pics/pics-loader.php:1080
+msgid "Your session has expired. Please reload the page and try again."
+msgstr ""
+
+#: inc/pics/pics-loader.php:1084
+msgid "You are not allowed to upload photos."
+msgstr ""
+
+#: inc/pics/pics-loader.php:1088
+msgid "No file was uploaded."
+msgstr ""
+
+#: inc/pics/pics-loader.php:1119
+msgid "Sorry, this file type is not permitted. Please upload a photo."
+msgstr ""
+
+#: inc/pics/pics-loader.php:1257
 msgid "First"
 msgstr ""
 
-#: inc/pics/pics-loader.php:1105
+#: inc/pics/pics-loader.php:1284
 msgid "Last"
 msgstr ""
 
-#: inc/pics/templates/single-picture.php:91
+#: inc/pics/templates/single-picture.php:92
 msgid "Are you sure?"
 msgstr ""
 
@@ -1161,171 +1127,181 @@ msgid "Failed"
 msgstr ""
 
 #: inc/theme-functions.php:184
-#: inc/wall/wall-loader.php:656
-#: inc/wall/wall-loader.php:702
+#: inc/wall/wall-loader.php:578
+#: inc/wall/wall-loader.php:622
 msgid "person"
 msgstr ""
 
 #: inc/theme-functions.php:185
-#: inc/wall/wall-loader.php:656
-#: inc/wall/wall-loader.php:702
-#: inc/wall/wall-loader.php:855
+#: inc/wall/wall-loader.php:578
+#: inc/wall/wall-loader.php:622
+#: inc/wall/wall-loader.php:765
 msgid "people"
 msgstr ""
 
 #: inc/theme-functions.php:186
-#: inc/wall/wall-loader.php:657
-#: inc/wall/wall-loader.php:703
-#: inc/wall/wall-loader.php:714
+#: inc/wall/wall-loader.php:579
+#: inc/wall/wall-loader.php:623
+#: inc/wall/wall-loader.php:634
 msgid "like"
 msgstr ""
 
 #: inc/theme-functions.php:187
-#: inc/wall/wall-loader.php:657
-#: inc/wall/wall-loader.php:703
+#: inc/wall/wall-loader.php:579
+#: inc/wall/wall-loader.php:623
 msgid "likes"
 msgstr ""
 
 #: inc/theme-functions.php:188
-#: inc/wall/wall-loader.php:658
-#: inc/wall/wall-loader.php:731
+#: inc/wall/wall-loader.php:580
+#: inc/wall/wall-loader.php:649
 msgid "this"
 msgstr ""
 
-#: inc/theme-functions.php:519
+#: inc/theme-functions.php:544
 #, php-format
 msgid "Page %s"
 msgstr ""
 
-#: inc/theme-functions.php:753
+#: inc/theme-functions.php:778
 #: single.php:21
 msgid "Post navigation"
 msgstr ""
 
-#: inc/theme-functions.php:754
+#: inc/theme-functions.php:779
 msgid "<span class=\"meta-nav\">&larr;</span> Older posts"
 msgstr ""
 
-#: inc/theme-functions.php:755
+#: inc/theme-functions.php:780
 msgid "Newer posts <span class=\"meta-nav\">&rarr;</span>"
 msgstr ""
 
-#: inc/theme-functions.php:780
+#: inc/theme-functions.php:805
 msgid "Pingback:"
 msgstr ""
 
-#: inc/theme-functions.php:780
+#: inc/theme-functions.php:805
 msgid "(Edit)"
 msgstr ""
 
-#: inc/theme-functions.php:796
+#: inc/theme-functions.php:821
 msgid "Post author"
 msgstr ""
 
 #. translators: 1: date, 2: time
-#: inc/theme-functions.php:803
+#: inc/theme-functions.php:828
 #, php-format
 msgid "%1$s at %2$s"
 msgstr ""
 
-#: inc/theme-functions.php:809
+#: inc/theme-functions.php:834
 msgid "Your comment is awaiting moderation."
 msgstr ""
 
-#: inc/theme-functions.php:822
+#: inc/theme-functions.php:847
 msgid "Reply <span>&darr;</span>"
 msgstr ""
 
 #. Translators: used between list items, there is a space after the comma.
-#: inc/theme-functions.php:846
-#: inc/theme-functions.php:849
+#: inc/theme-functions.php:871
+#: inc/theme-functions.php:874
 msgid ", "
 msgstr ""
 
-#: inc/theme-functions.php:862
+#. translators: %s: author name.
+#: inc/theme-functions.php:888
 #, php-format
 msgid "View all posts by %s"
 msgstr ""
 
-#: inc/theme-functions.php:868
-#: inc/theme-functions.php:870
-#: inc/theme-functions.php:872
+#: inc/theme-functions.php:894
+#: inc/theme-functions.php:896
+#: inc/theme-functions.php:898
 #, php-format
 msgid "%3$s <span class=\"by-author\"> by %4$s</span>"
 msgstr ""
 
-#: inc/theme-functions.php:1230
+#: inc/theme-functions.php:1272
 msgid "View Profile"
 msgstr ""
 
-#: inc/wall/wall-loader.php:60
-#: inc/wall/wall-loader.php:77
-#: inc/wall/wall-loader.php:80
+#: inc/wall/wall-loader.php:75
+#: inc/wall/wall-loader.php:81
+#: inc/wall/wall-loader.php:84
 msgid "Wall"
 msgstr ""
 
-#: inc/wall/wall-loader.php:78
+#: inc/wall/wall-loader.php:82
 msgid "News Feed"
 msgstr ""
 
-#: inc/wall/wall-loader.php:597
+#: inc/wall/wall-loader.php:518
 #, php-format
 msgid "@%s Mentions"
 msgstr ""
 
-#: inc/wall/wall-loader.php:600
+#: inc/wall/wall-loader.php:521
 #, php-format
 msgid "You have %1$d new mentions"
 msgstr ""
 
-#: inc/wall/wall-loader.php:603
+#: inc/wall/wall-loader.php:524
 #, php-format
 msgid "%1$s mentioned you"
 msgstr ""
 
-#: inc/wall/wall-loader.php:718
+#: inc/wall/wall-loader.php:638
 msgid "You"
 msgstr ""
 
-#: inc/wall/wall-loader.php:848
-#: inc/wall/wall-loader.php:855
+#. translators: %s: number of other people who like the item.
+#: inc/wall/wall-loader.php:644
+#, php-format
+msgid "You and %s other person"
+msgid_plural "You and %s other people"
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/wall/wall-loader.php:759
+#: inc/wall/wall-loader.php:765
 msgid "mentioned"
 msgstr ""
 
-#: inc/wall/wall-loader.php:865
+#: inc/wall/wall-loader.php:775
 msgid "in a public message"
 msgstr ""
 
-#: inc/wall/wall-loader.php:882
+#. translators: 1: link to the poster's profile, 2: link to the profile owner's profile (with "'s").
+#: inc/wall/wall-loader.php:795
 #, php-format
 msgid "%1$s wrote on %2$s Wall"
 msgstr ""
 
-#: inc/wall/wall-loader.php:953
+#: inc/wall/wall-loader.php:869
 msgid "Please enter some content to post."
 msgstr ""
 
-#: inc/wall/wall-loader.php:981
+#: inc/wall/wall-loader.php:911
 msgid "There was a problem posting your update, please try again."
 msgstr ""
 
-#: inc/widgets/profile-widget-loader.php:65
+#: inc/widgets/profile-widget-loader.php:64
 msgid "Edit Profile"
 msgstr ""
 
-#: inc/widgets/profile-widget-loader.php:76
+#: inc/widgets/profile-widget-loader.php:75
 msgid "Username"
 msgstr ""
 
-#: inc/widgets/profile-widget-loader.php:84
+#: inc/widgets/profile-widget-loader.php:78
 msgid "Password"
 msgstr ""
 
-#: inc/widgets/profile-widget-loader.php:87
+#: inc/widgets/profile-widget-loader.php:81
 msgid "Remember Me"
 msgstr ""
 
-#: inc/widgets/profile-widget-loader.php:90
+#: inc/widgets/profile-widget-loader.php:84
 msgid "Log In"
 msgstr ""
 
