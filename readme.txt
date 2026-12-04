@@ -69,6 +69,7 @@ On GitHub: https://github.com/aronprins/buddy-classic/issues
 * New: all theme settings in Appearance > Customize > Buddy Classic, with live preview: logo, colours, fonts, default member and group avatars, footer text and credit, social links, Toolbar layout.
 * New: updates from GitHub releases through Dashboard > Updates, with optional automatic updates.
 * New: accessibility improvements: stronger text contrast in the default style, visible keyboard focus, underlined links in text, labels for the menus, search and forum editors, and pinch zoom on phones.
+* Changed: the default style's cyan for links, buttons and the menu bar is a darker teal (#137790) that meets WCAG AA contrast, with white text on it and as link text on white. Colours you chose in the Customizer stay as they are; a BuddyBoss 3.x link, menu or icon colour that was still the old default cyan is not copied, so the site gets the new default.
 * Security: output escaping, nonce and capability checks, and prepared SQL throughout.
 * Fix: picking a recipient while writing a private message no longer stops with a script error.
 * Fix: the Edit, Close and other topic and reply links of the forums now show on phones.
