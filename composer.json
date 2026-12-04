@@ -36,7 +36,8 @@
             "@phpcs",
             "@phpstan"
         ],
-        "test": "sh tests/integration/run.sh"
+        "test": "sh tests/integration/run.sh",
+        "test-http": "sh tests/http/run.sh"
     },
     "scripts-descriptions": {
         "lint": "Run php -l over every PHP file in the theme.",
@@ -44,6 +45,7 @@
         "phpcbf": "Fix what PHPCS can fix automatically, except loose comparisons and embedded-PHP layout (those fixes change behaviour or rendered HTML).",
         "phpstan": "Run PHPStan static analysis (phpstan.neon.dist + phpstan-baseline.neon).",
         "check": "Run lint, phpcs and phpstan.",
-        "test": "Run the WP-CLI integration tests (migration, back-compat) against the local site. Set WP_CLI_BIN to your wp binary if it is not `wp`."
+        "test": "Run the WP-CLI integration tests (migration, back-compat) against the local site. Set WP_CLI_BIN to your wp binary if it is not `wp`.",
+        "test-http": "Run the HTTP tests (Wall, likes, photo uploads, login redirect, settings CSRF) against the local site with curl and WP-CLI. Creates and deletes two test members. Set WP_CLI_BIN as for test."
     }
 }

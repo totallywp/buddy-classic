@@ -33,6 +33,7 @@ Buddy Classic is a community-maintained, GPL fork of the abandoned BuddyBoss 3.x
 | `languages/buddy-classic.pot` | Translation template. Regenerate after changing strings, from the theme folder: `../../../../dev/wp i18n make-pot "$PWD" "$PWD/languages/buddy-classic.pot" --slug=buddy-classic --domain=buddy-classic --exclude=vendor,tests,dev,.phpstan-cache,node_modules,build --headers='{"Report-Msgid-Bugs-To":"https://github.com/aronprins/buddy-classic/issues"}'` |
 | `tests/phpstan/bootstrap.php` | Constants defined at runtime, declared for PHPStan only |
 | `tests/integration/` | WP-CLI integration tests for the migration and back-compat (`composer test`) |
+| `tests/http/` | HTTP tests for the Wall, likes, photo uploads, login redirect and settings page (`composer test-http`) |
 | `composer.json`, `phpcs.xml.dist`, `phpstan.neon.dist`, `phpstan-baseline.neon` | Dev tooling (not shipped) |
 | `.github/workflows/ci.yml` | CI: lint on PHP 7.4–8.4, PHPCS, PHPStan |
 
@@ -48,11 +49,13 @@ Install the dev tools once with `composer install` (Composer is dev-only; `vendo
 | `composer phpstan` | PHPStan level 5 with the WordPress extension and `phpstan-baseline.neon`; scans BuddyPress and bbPress from `../../plugins/` |
 | `composer check` | lint + phpcs + phpstan. Must pass before every commit |
 | `composer test` | Integration tests, run with `wp eval-file` against the local site (no Docker). Set `WP_CLI_BIN` to the site's wrapper: `WP_CLI_BIN=../../../../dev/wp composer test`. They back up and restore every option they touch. Run them after changing the migration or `inc/deprecated.php`. Not run in CI (no WordPress there yet) |
+| `composer test-http` | HTTP tests with curl against the local site: Wall posts, likes, photo upload/post/delete, upload type checks, login redirect, settings CSRF. Creates the members `bc-sec-a` and `bc-sec-b` and deletes them (and their posts and uploads) at the end; `KEEP=1` keeps them. Same `WP_CLI_BIN` as `composer test`. Run them after changing the Wall, Photos, likes, uploads or the settings page. Not run in CI |
 
 CI runs the same commands on every push and pull request.
 
 Rules for the checks:
 
+- `WordPress.Security.*` (including `ValidatedSanitizedInput` and `NonceVerification.Recommended`) and `WordPress.DB.PreparedSQL*` are errors and at zero. Escape late, check a nonce and a capability on every request that changes something, and build SQL with `$wpdb->prepare()` (`%i` for identifiers).
 - Don't weaken a check to make it pass. No blanket ignores. A `phpcs:ignore` needs the exact sniff code and a one-line reason.
 - `phpcs.xml.dist` has a **temporary relaxations** block: inherited error codes demoted to warnings, each with its starting count and the phase that removes it. Only ever remove lines from that block.
 - The PHPStan baseline may only shrink. Fix the code instead of adding entries. When fixes remove entries, regenerate it with `vendor/bin/phpstan analyse --generate-baseline phpstan-baseline.neon --memory-limit=2G`.

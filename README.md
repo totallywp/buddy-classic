@@ -59,7 +59,7 @@ Other things to check in a child theme:
 
 ## Development
 
-See `AGENTS.md` for the checks (`composer check`) and the integration tests (`composer test`).
+See `AGENTS.md` for the checks (`composer check`) and the integration and HTTP tests (`composer test`, `composer test-http`).
 
 ## License
 
