@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-04T17:04:31+00:00\n"
+"POT-Creation-Date: 2026-12-04T17:45:26+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: buddy-classic\n"
@@ -22,6 +22,11 @@ msgstr ""
 #: inc/customizer/customizer-loader.php:75
 #: inc/theme-functions.php:1370
 msgid "Buddy Classic"
+msgstr ""
+
+#. Theme URI of the theme
+#: style.css
+msgid "https://github.com/aronprins/buddy-classic"
 msgstr ""
 
 #. Description of the theme
@@ -925,6 +930,171 @@ msgstr ""
 
 #: inc/class-buddy-classic-theme.php:252
 msgid "Module does not have the proper info array"
+msgstr ""
+
+#: inc/class-buddy-classic-updater.php:254
+msgid "No published release with update information found on GitHub yet."
+msgstr ""
+
+#. translators: %d: HTTP status code.
+#: inc/class-buddy-classic-updater.php:258
+#, php-format
+msgid "GitHub answered with HTTP %d."
+msgstr ""
+
+#: inc/class-buddy-classic-updater.php:263
+msgid "The latest release has no valid update information."
+msgstr ""
+
+#. translators: %s: Git tag name.
+#: inc/class-buddy-classic-updater.php:272
+#, php-format
+msgid "The latest release \"%s\" is not a stable version."
+msgstr ""
+
+#: inc/class-buddy-classic-updater.php:501
+#: inc/class-buddy-classic-updater.php:651
+#: inc/class-buddy-classic-updater.php:740
+msgid "You are not allowed to do this."
+msgstr ""
+
+#. translators: %s: version number.
+#: inc/class-buddy-classic-updater.php:533
+#, php-format
+msgid "Buddy Classic %s"
+msgstr ""
+
+#. translators: 1: WordPress version, 2: PHP version, 3: installed version.
+#: inc/class-buddy-classic-updater.php:539
+#, php-format
+msgid "Requires WordPress %1$s and PHP %2$s or newer. You have Buddy Classic %3$s."
+msgstr ""
+
+#: inc/class-buddy-classic-updater.php:544
+msgid "Release on GitHub"
+msgstr ""
+
+#: inc/class-buddy-classic-updater.php:546
+msgid "This release does not work with the WordPress or PHP version of this site, so it will not be installed."
+msgstr ""
+
+#: inc/class-buddy-classic-updater.php:551
+msgid "Changelog"
+msgstr ""
+
+#: inc/class-buddy-classic-updater.php:552
+msgid "Description"
+msgstr ""
+
+#: inc/class-buddy-classic-updater.php:553
+msgid "Frequently Asked Questions"
+msgstr ""
+
+#: inc/class-buddy-classic-updater.php:598
+msgid "The update package does not contain the Buddy Classic theme."
+msgstr ""
+
+#: inc/class-buddy-classic-updater.php:609
+msgid "Could not prepare the Buddy Classic update folder."
+msgstr ""
+
+#: inc/class-buddy-classic-updater.php:680
+msgid "Buddy Classic: this copy is a version-control checkout, so updates are not offered. Update it with git."
+msgstr ""
+
+#: inc/class-buddy-classic-updater.php:685
+msgid "Buddy Classic could not check for updates."
+msgstr ""
+
+#. translators: 1: new version number, 2: installed version number.
+#: inc/class-buddy-classic-updater.php:694
+#, php-format
+msgid "Buddy Classic %1$s is available (you have %2$s)."
+msgstr ""
+
+#: inc/class-buddy-classic-updater.php:700
+#: inc/class-buddy-classic-updater.php:785
+msgid "Go to Updates"
+msgstr ""
+
+#. translators: %s: version number.
+#: inc/class-buddy-classic-updater.php:708
+#, php-format
+msgid "Buddy Classic is up to date (version %s)."
+msgstr ""
+
+#: inc/class-buddy-classic-updater.php:766
+msgid "Updates"
+msgstr ""
+
+#: inc/class-buddy-classic-updater.php:769
+msgid "Installed version"
+msgstr ""
+
+#: inc/class-buddy-classic-updater.php:773
+msgid "Latest release"
+msgstr ""
+
+#: inc/class-buddy-classic-updater.php:776
+msgid "This copy is a version-control checkout, so updates are not offered. Update it with git."
+msgstr ""
+
+#. translators: 1: WordPress version, 2: PHP version.
+#: inc/class-buddy-classic-updater.php:782
+#, php-format
+msgid "This release needs WordPress %1$s and PHP %2$s or newer, so it will not be installed here."
+msgstr ""
+
+#: inc/class-buddy-classic-updater.php:785
+msgid "Update available."
+msgstr ""
+
+#: inc/class-buddy-classic-updater.php:787
+msgid "You are up to date."
+msgstr ""
+
+#: inc/class-buddy-classic-updater.php:792
+msgid "Not checked yet."
+msgstr ""
+
+#. translators: %s: time span, e.g. "5 mins".
+#: inc/class-buddy-classic-updater.php:797
+#, php-format
+msgid "(checked %s ago)"
+msgstr ""
+
+#: inc/class-buddy-classic-updater.php:801
+msgid "Check for updates now"
+msgstr ""
+
+#: inc/class-buddy-classic-updater.php:802
+msgid "Releases on GitHub"
+msgstr ""
+
+#. translators: %s: link to the GitHub repository.
+#: inc/class-buddy-classic-updater.php:808
+#, php-format
+msgid "Updates come from %s. WordPress checks twice a day and shows new versions under Dashboard > Updates like any other theme."
+msgstr ""
+
+#: inc/class-buddy-classic-updater.php:817
+msgid "Automatic updates"
+msgstr ""
+
+#: inc/class-buddy-classic-updater.php:820
+msgid "On. New releases install automatically in the background."
+msgstr ""
+
+#: inc/class-buddy-classic-updater.php:821
+msgid "Turn off"
+msgstr ""
+
+#: inc/class-buddy-classic-updater.php:823
+msgid "Off. You install new releases yourself from Dashboard > Updates."
+msgstr ""
+
+#: inc/class-buddy-classic-updater.php:824
+msgid "Turn on"
 msgstr ""
 
 #: inc/customizer/customizer-loader.php:76
