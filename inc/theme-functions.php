@@ -1167,6 +1167,24 @@ function buddy_classic_dequeue_admin_bar_styles() {
 }
 add_action( 'wp_enqueue_scripts', 'buddy_classic_dequeue_admin_bar_styles', 100 );
 
+/**
+ * Keeps BuddyPress's message recipient autocomplete working with jQuery 3.
+ *
+ * The legacy autocomplete BuddyPress loads on Messages > Compose
+ * (bp-jquery-autocomplete) reads jQuery.browser.msie when it shows the
+ * list of names. jQuery 1.9 removed jQuery.browser, so every suggestion
+ * threw "Cannot read properties of undefined". An empty object answers
+ * "not Internet Explorer", which is what the script needs.
+ *
+ * @since 1.0.0
+ */
+function buddy_classic_autocomplete_browser_shim() {
+	if ( wp_script_is( 'bp-jquery-autocomplete', 'enqueued' ) ) {
+		wp_add_inline_script( 'bp-jquery-autocomplete', 'window.jQuery.browser = window.jQuery.browser || {};', 'before' );
+	}
+}
+add_action( 'wp_enqueue_scripts', 'buddy_classic_autocomplete_browser_shim', 100 );
+
 // Default avatars: inc/avatars.php.
 
 
