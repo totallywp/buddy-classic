@@ -1387,8 +1387,14 @@ jq( function() {
 		jq(this).removeClass('sfhover');
 	});
 
-	/* Clear BP cookies on logout */
-	jq('a.logout').on( 'click', function() {
+	/*
+	 * Clear the BP filter and scope cookies on logout, so the next member to log
+	 * in on this browser starts with the default activity and directory views.
+	 * Delegated, so it covers every logout link: the Toolbar's, BuddyPress's
+	 * login widget/block (a.logout), bbPress's (a.logout-link) and menu or
+	 * widget links to wp-login.php?action=logout.
+	 */
+	jq(document).on( 'click', '#wp-admin-bar-logout a, a.logout, a.logout-link, a[href*="wp-login.php?action=logout"]', function() {
 		jq.removeCookie('bp-activity-scope', {
 			path: '/'
 		});
