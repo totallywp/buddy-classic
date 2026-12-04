@@ -2,23 +2,24 @@
 /**
  * Migration from BuddyBoss 3.x (and older Buddy Classic data) to Buddy Classic.
  *
- * Buddy Classic 0.9.0 renamed every stored key (options, theme mods, activity
- * meta, the slides post type, image sizes, the login widget). This class copies
- * the old values to the new keys so a site that switches from BuddyBoss 3.x keeps
- * its settings and content.
+ * Buddy Classic 0.9.0 renamed every stored key (options, theme mods, the login
+ * widget). This class copies the old values to the new keys so a site that
+ * switches from BuddyBoss 3.x keeps its settings.
+ *
+ * The Wall, Photos and Slides data (module switches, activity meta, the slides
+ * post type, image sizes) is copied by the Buddy Classic Extras plugin, which
+ * owns those modules (BC_Extras_Migration). The two never touch each other's
+ * keys.
  *
  * Rules:
  * - Copy, never delete. Old keys stay, so switching back to BuddyBoss still works.
  * - Never overwrite a value that already exists under the new key, i.e. one the
  *   user set in Buddy Classic.
  * - Idempotent: running it again only copies what is still missing.
- * - The one in-place change is the slides post type (copying posts would
- *   duplicate them). Migrated slide ids are recorded and revert_slides() undoes it.
  *
  * Runs on `after_switch_theme` and, via a stored version number, once after an
  * update. `wp buddy-classic migrate [--dry-run]` runs it by hand and reports.
- * The full list of keys is in the phase 02 inventory; Wall/Photos/Slides keys
- * move to the companion plugin later.
+ * The full list of keys is in the phase 02 inventory.
  *
  * @package Buddy_Classic
  * @since 0.9.0
@@ -48,17 +49,6 @@ class Buddy_Classic_Migration {
 	 * Option that stores the summary of the last run.
 	 */
 	const LOG_OPTION = 'buddy_classic_migration_log';
-
-	/**
-	 * Option that stores the ids of slides whose post type was renamed.
-	 */
-	const SLIDES_OPTION = 'buddy_classic_migrated_slide_ids';
-
-	/**
-	 * Old and new slides post type.
-	 */
-	const OLD_SLIDES_TYPE = 'buddyboss_slides';
-	const NEW_SLIDES_TYPE = 'buddy_classic_slides';
 
 	/**
 	 * Old and new login widget id_base.
@@ -149,9 +139,6 @@ class Buddy_Classic_Migration {
 		$this->migrate_theme_mods();
 		$this->migrate_login_widget();
 		$this->migrate_sidebars();
-		$this->migrate_activity_meta();
-		$this->migrate_slides();
-		$this->migrate_image_sizes();
 
 		if ( ! $this->dry_run ) {
 			update_option( self::VERSION_OPTION, self::DB_VERSION );
@@ -185,7 +172,7 @@ class Buddy_Classic_Migration {
 	 * @return bool
 	 */
 	public function is_change( $row ) {
-		return in_array( $row['result'], array( 'copied', 'would copy', 'renamed', 'would rename', 'placed', 'would place', 'reverted', 'would revert' ), true );
+		return in_array( $row['result'], array( 'copied', 'would copy', 'renamed', 'would rename', 'placed', 'would place' ), true );
 	}
 
 	/*
@@ -200,11 +187,7 @@ class Buddy_Classic_Migration {
 	 * @return array<string, string> Old option => new option.
 	 */
 	public static function option_map() {
-		$map = array(
-			'buddyboss_wall_on'       => 'buddy_classic_wall_on',
-			'buddyboss_pics_on'       => 'buddy_classic_pics_on',
-			'buddyboss_theme_options' => 'buddy_classic_theme_options',
-		);
+		$map = array();
 
 		// Customizer colours, stored as options ('type' => 'option').
 		foreach ( self::color_setting_suffixes() as $suffix ) {
@@ -256,37 +239,6 @@ class Buddy_Classic_Migration {
 		}
 
 		return $map;
-	}
-
-	/**
-	 * Activity meta keys, copied per activity. Earlier entries win.
-	 *
-	 * @return array<int, array{0: string, 1: string}> List of array( old key, new key ).
-	 */
-	public static function activity_meta_map() {
-		return array(
-			array( 'buddyboss_wall_action', 'buddy_classic_wall_action' ),
-			array( 'buddyboss_pics_action', 'buddy_classic_pics_action' ),
-			array( 'buddyboss_pics_aid', 'buddy_classic_pics_aid' ),
-			// Pre-3.0 keys, which BuddyBoss 3.x still read as a fallback.
-			array( 'bboss_pics_action', 'buddy_classic_pics_action' ),
-			array( 'bboss_pics_aid', 'buddy_classic_pics_aid' ),
-		);
-	}
-
-	/**
-	 * Image sizes, stored by name in attachment metadata.
-	 *
-	 * @return array<string, string> Old size => new size.
-	 */
-	public static function image_size_map() {
-		return array(
-			'buddyboss_pic_tn'    => 'buddy_classic_pic_tn',
-			'buddyboss_pic_med'   => 'buddy_classic_pic_med',
-			'buddyboss_pic_wide'  => 'buddy_classic_pic_wide',
-			'buddyboss_pic_large' => 'buddy_classic_pic_large',
-			'buddyboss_slides'    => 'buddy_classic_slides',
-		);
 	}
 
 	/**
@@ -592,162 +544,6 @@ class Buddy_Classic_Migration {
 		}
 	}
 
-	/**
-	 * Copies Wall/Photos activity meta to the new keys.
-	 */
-	protected function migrate_activity_meta() {
-		global $wpdb;
-
-		$table = $this->activity_meta_table();
-		if ( '' === $table ) {
-			$this->add_log( 'activity_meta', '*', '*', 'skipped (no BuddyPress activity table)' );
-			return;
-		}
-
-		$copied_any = false;
-		foreach ( self::activity_meta_map() as $keys ) {
-			list( $old, $new ) = $keys;
-
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- One-off migration over all activities; no API copies meta in bulk.
-			$count = (int) $wpdb->get_var(
-				$wpdb->prepare(
-					'SELECT COUNT(*) FROM %i o WHERE o.meta_key = %s AND NOT EXISTS ( SELECT 1 FROM %i n WHERE n.activity_id = o.activity_id AND n.meta_key = %s )',
-					$table,
-					$old,
-					$table,
-					$new
-				)
-			);
-
-			if ( 0 === $count ) {
-				$this->add_log( 'activity_meta', $old, $new, 'nothing to copy' );
-				continue;
-			}
-
-			if ( ! $this->dry_run ) {
-				$copied_any = true;
-
-				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Bulk copy, see above; the cache is flushed below.
-				$count = (int) $wpdb->query(
-					$wpdb->prepare(
-						'INSERT INTO %i ( activity_id, meta_key, meta_value ) SELECT o.activity_id, %s, o.meta_value FROM %i o WHERE o.meta_key = %s AND NOT EXISTS ( SELECT 1 FROM %i n WHERE n.activity_id = o.activity_id AND n.meta_key = %s )',
-						$table,
-						$new,
-						$table,
-						$old,
-						$table,
-						$new
-					)
-				);
-			}
-			$this->add_log( 'activity_meta', $old, $new, $this->dry_run ? 'would copy' : 'copied', $count );
-		}
-
-		if ( $copied_any ) {
-			$this->flush_cache_group( 'activity_meta' );
-		}
-	}
-
-	/**
-	 * Renames the slides post type (in place, recorded for revert_slides()).
-	 */
-	protected function migrate_slides() {
-		global $wpdb;
-
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- One-off migration; the post type may not be registered, so WP_Query cannot find these posts.
-		$ids = array_map( 'intval', $wpdb->get_col( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE post_type = %s", self::OLD_SLIDES_TYPE ) ) );
-
-		if ( empty( $ids ) ) {
-			$this->add_log( 'post_type', self::OLD_SLIDES_TYPE, self::NEW_SLIDES_TYPE, 'nothing to rename' );
-			return;
-		}
-
-		if ( ! $this->dry_run ) {
-			$recorded = get_option( self::SLIDES_OPTION, array() );
-			$recorded = is_array( $recorded ) ? array_map( 'intval', $recorded ) : array();
-			update_option( self::SLIDES_OPTION, array_values( array_unique( array_merge( $recorded, $ids ) ) ), false );
-
-			foreach ( $ids as $id ) {
-				// @phpstan-ignore argument.type (the WordPress stubs narrow $post_type to 'page'|'post'; any post type is valid.)
-				set_post_type( $id, self::NEW_SLIDES_TYPE );
-			}
-		}
-		$this->add_log( 'post_type', self::OLD_SLIDES_TYPE, self::NEW_SLIDES_TYPE, $this->dry_run ? 'would rename' : 'renamed', count( $ids ) );
-	}
-
-	/**
-	 * Puts the migrated slides back to the old post type.
-	 *
-	 * Only slides recorded by migrate_slides() are changed, so slides created
-	 * in Buddy Classic stay. Run it before switching back to BuddyBoss 3.x.
-	 *
-	 * @return array<int, array<string, string|int>> Report rows.
-	 */
-	public function revert_slides() {
-		$this->log = array();
-		$recorded  = get_option( self::SLIDES_OPTION, array() );
-		$recorded  = is_array( $recorded ) ? array_map( 'intval', $recorded ) : array();
-		$reverted  = 0;
-
-		foreach ( $recorded as $id ) {
-			if ( self::NEW_SLIDES_TYPE !== get_post_type( $id ) ) {
-				continue;
-			}
-			if ( ! $this->dry_run ) {
-				// @phpstan-ignore argument.type (the WordPress stubs narrow $post_type to 'page'|'post'; any post type is valid.)
-				set_post_type( $id, self::OLD_SLIDES_TYPE );
-			}
-			++$reverted;
-		}
-
-		if ( ! $this->dry_run ) {
-			delete_option( self::SLIDES_OPTION );
-		}
-		$this->add_log( 'post_type', self::NEW_SLIDES_TYPE, self::OLD_SLIDES_TYPE, $reverted ? ( $this->dry_run ? 'would revert' : 'reverted' ) : 'nothing to revert', $reverted );
-
-		return $this->log;
-	}
-
-	/**
-	 * Adds the new image size names to attachment metadata, pointing at the same files.
-	 */
-	protected function migrate_image_sizes() {
-		global $wpdb;
-
-		$likes = array();
-		foreach ( array_keys( self::image_size_map() ) as $old ) {
-			$likes[] = $wpdb->prepare( 'meta_value LIKE %s', '%' . $wpdb->esc_like( '"' . $old . '"' ) . '%' );
-		}
-
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared -- One-off migration; each LIKE clause is prepared above.
-		$ids = $wpdb->get_col( "SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = '_wp_attachment_metadata' AND ( " . implode( ' OR ', $likes ) . ' )' );
-
-		$updated = 0;
-		foreach ( $ids as $id ) {
-			$meta = get_post_meta( (int) $id, '_wp_attachment_metadata', true );
-			if ( ! is_array( $meta ) || empty( $meta['sizes'] ) || ! is_array( $meta['sizes'] ) ) {
-				continue;
-			}
-
-			$changed = false;
-			foreach ( self::image_size_map() as $old => $new ) {
-				if ( isset( $meta['sizes'][ $old ] ) && ! isset( $meta['sizes'][ $new ] ) ) {
-					$meta['sizes'][ $new ] = $meta['sizes'][ $old ];
-					$changed               = true;
-				}
-			}
-
-			if ( $changed ) {
-				if ( ! $this->dry_run ) {
-					update_post_meta( (int) $id, '_wp_attachment_metadata', $meta );
-				}
-				++$updated;
-			}
-		}
-
-		$this->add_log( 'image_sizes', 'buddyboss_pic_*, buddyboss_slides', 'buddy_classic_*', $updated ? ( $this->dry_run ? 'would copy' : 'copied' ) : 'nothing to copy', $updated );
-	}
-
 	/*
 	 * ---------------------------------------------------------------------
 	 * Helpers
@@ -899,23 +695,6 @@ class Buddy_Classic_Migration {
 	}
 
 	/**
-	 * The BuddyPress activity meta table, or '' if it does not exist.
-	 *
-	 * @return string
-	 */
-	protected function activity_meta_table() {
-		global $wpdb;
-
-		$prefix = function_exists( 'bp_core_get_table_prefix' ) ? bp_core_get_table_prefix() : $wpdb->base_prefix;
-		$table  = $prefix . 'bp_activity_meta';
-
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Checks whether BuddyPress created its table.
-		$found = $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $table ) ) );
-
-		return $found === $table ? $table : '';
-	}
-
-	/**
 	 * Returns an option's value, or null if the option does not exist.
 	 *
 	 * @param string $name Option name.
@@ -926,19 +705,6 @@ class Buddy_Classic_Migration {
 		$value   = get_option( $name, $missing );
 
 		return $missing === $value ? null : $value;
-	}
-
-	/**
-	 * Flushes one object cache group, or the whole cache if groups are not supported.
-	 *
-	 * @param string $group Cache group.
-	 */
-	protected function flush_cache_group( $group ) {
-		if ( function_exists( 'wp_cache_supports' ) && wp_cache_supports( 'flush_group' ) ) {
-			wp_cache_flush_group( $group );
-		} else {
-			wp_cache_flush();
-		}
 	}
 
 	/**

@@ -9,10 +9,14 @@
  * the result, idempotency and that values set in Buddy Classic are never
  * overwritten. Everything it seeds or changes is restored afterwards.
  *
+ * Wall, Photos and Slides data belongs to the Buddy Classic Extras plugin,
+ * which has its own migration and tests; this test checks that the theme
+ * leaves it alone.
+ *
  * Seeded value shapes follow wp-content/themes/buddyboss-3.1.3: colours are
  * Customizer options holding hex strings, fonts/links/logo/toolbar layout are
  * theme mods, wall/pics switches are '1' options, Wall/Photos data is activity
- * meta, slides are buddyboss_slides posts with _subtitle/_text/_url meta.
+ * meta, slides are buddyboss_slides posts.
  *
  * @package Buddy_Classic
  */
@@ -91,6 +95,12 @@ $touched = array_merge(
 	array_keys( Buddy_Classic_Migration::option_map() ),
 	array_values( Buddy_Classic_Migration::option_map() ),
 	array(
+		'buddyboss_wall_on',
+		'buddyboss_pics_on',
+		'buddyboss_theme_options',
+		'buddy_classic_wall_on',
+		'buddy_classic_pics_on',
+		'buddy_classic_theme_options',
 		'theme_mods_' . $stylesheet,
 		'sidebars_widgets',
 		'widget_buddybossloginwidget',
@@ -100,7 +110,6 @@ $touched = array_merge(
 		'theme_switched',
 		Buddy_Classic_Migration::VERSION_OPTION,
 		Buddy_Classic_Migration::LOG_OPTION,
-		Buddy_Classic_Migration::SLIDES_OPTION,
 	)
 );
 foreach ( $legacy as $slug ) {
@@ -265,83 +274,28 @@ update_option(
 	)
 );
 
-// Activities with Wall/Photos meta.
-$user_id = 1;
-$act     = array();
-foreach ( array( 'wall', 'pics', 'bboss', 'both', 'preset' ) as $name ) {
-	$act[ $name ]              = bp_activity_add(
-		array(
-			'user_id'   => $user_id,
-			'component' => 'activity',
-			'type'      => 'activity_update',
-			'action'    => 'migration test ' . $name,
-			'content'   => 'migration test ' . $name,
-		)
-	);
-	$t_created['activities'][] = $act[ $name ];
-}
-bp_activity_update_meta( $act['wall'], 'buddyboss_wall_action', '<a>A</a> wrote on <a>B\'s</a> Wall' );
-bp_activity_update_meta( $act['pics'], 'buddyboss_pics_aid', 101 );
-bp_activity_update_meta( $act['pics'], 'buddyboss_pics_action', '<a>A</a> posted a photo' );
-bp_activity_update_meta( $act['bboss'], 'bboss_pics_aid', 202 );
-bp_activity_update_meta( $act['bboss'], 'bboss_pics_action', 'old-style action' );
-bp_activity_update_meta( $act['both'], 'buddyboss_pics_aid', 303 );
-bp_activity_update_meta( $act['both'], 'bboss_pics_aid', 304 );
-bp_activity_update_meta( $act['preset'], 'buddyboss_pics_aid', 405 );
-bp_activity_update_meta( $act['preset'], 'buddy_classic_pics_aid', 499 );
-
-// Slides (post type not registered any more, as after the rename).
-$slides = array();
-foreach ( array( 'First slide', 'Second slide' ) as $slide_title ) {
-	$slide_id = wp_insert_post(
-		array(
-			'post_type'   => 'buddyboss_slides',
-			'post_status' => 'publish',
-			'post_title'  => $slide_title,
-		)
-	);
-	update_post_meta( $slide_id, '_subtitle', $slide_title . ' subtitle' );
-	$slides[]             = $slide_id;
-	$t_created['posts'][] = $slide_id;
-}
-
-// A photo attachment with BuddyBoss image sizes in its metadata.
-$attachment           = wp_insert_post(
+// Plugin-owned data (Wall/Photos activity meta, a slide): the theme must leave it alone.
+$act                       = bp_activity_add(
 	array(
-		'post_type'      => 'attachment',
-		'post_status'    => 'inherit',
-		'post_title'     => 'migration test photo',
-		'post_mime_type' => 'image/jpeg',
+		'user_id'   => 1,
+		'component' => 'activity',
+		'type'      => 'activity_update',
+		'action'    => 'migration test wall',
+		'content'   => 'migration test wall',
 	)
 );
-$t_created['posts'][] = $attachment;
-$tn                   = array(
-	'file'      => 'photo-150x150.jpg',
-	'width'     => 150,
-	'height'    => 150,
-	'mime-type' => 'image/jpeg',
-);
-update_post_meta( $attachment, '_wp_attached_file', '2014/02/photo.jpg' );
-update_post_meta(
-	$attachment,
-	'_wp_attachment_metadata',
+$t_created['activities'][] = $act;
+bp_activity_update_meta( $act, 'buddyboss_wall_action', '<a>A</a> wrote on <a>B\'s</a> Wall' );
+bp_activity_update_meta( $act, 'buddyboss_pics_aid', 101 );
+
+$slide                = wp_insert_post(
 	array(
-		'width'  => 1600,
-		'height' => 1200,
-		'file'   => '2014/02/photo.jpg',
-		'sizes'  => array(
-			'buddyboss_pic_tn'   => $tn,
-			'buddyboss_pic_wide' => array_merge(
-				$tn,
-				array(
-					'file'   => 'photo-750x563.jpg',
-					'width'  => 750,
-					'height' => 563,
-				)
-			),
-		),
+		'post_type'   => 'buddyboss_slides',
+		'post_status' => 'publish',
+		'post_title'  => 'First slide',
 	)
 );
+$t_created['posts'][] = $slide;
 
 wp_cache_flush();
 
@@ -385,7 +339,6 @@ try {
 	t_assert( ! in_array( 'copied', wp_list_pluck( $rows, 'result' ), true ), 'dry run reports nothing as copied' );
 	t_equals( null, t_option( 'buddy_classic_links_color' ), 'dry run: option not copied' );
 	t_equals( null, t_option( Buddy_Classic_Migration::LOG_OPTION ), 'dry run: no migration log' );
-	t_equals( 'buddyboss_slides', get_post_type( $slides[0] ), 'dry run: slide post type unchanged' );
 	t_equals( $meta_rows_seeded, t_meta_rows(), 'dry run: no activity meta added' );
 
 	// The CLI command is registered and reports in JSON.
@@ -412,16 +365,6 @@ try {
 	wp_cache_flush();
 
 	// Options.
-	t_equals( '1', t_option( 'buddy_classic_wall_on' ), 'wall switch copied' );
-	t_equals( '1', t_option( 'buddy_classic_pics_on' ), 'pics switch copied' );
-	t_equals(
-		array(
-			'mod_wall' => true,
-			'mod_pics' => false,
-		),
-		t_option( 'buddy_classic_theme_options' ),
-		'theme options array copied'
-	);
 	t_equals( '#ff0000', t_option( 'buddy_classic_links_color' ), 'colour option copied' );
 	t_equals( '#123456', t_option( 'buddy_classic_header_bg_color' ), 'second colour option copied' );
 	t_equals( '#0000ff', t_option( 'buddy_classic_icon_color' ), 'existing Buddy Classic colour not overwritten' );
@@ -463,29 +406,15 @@ try {
 	t_equals( array( 'buddy_classic_login_widget-4' ), $sidebars['footer-2'] ?? null, 'empty sidebar filled from the legacy layout' );
 	t_equals( array( 'buddy_classic_login_widget-999' ), $sidebars['footer-3'] ?? null, 'id of a missing instance renamed, nothing added' );
 
-	// Activity meta.
-	t_equals( '<a>A</a> wrote on <a>B\'s</a> Wall', t_ameta( $act['wall'], 'buddy_classic_wall_action' ), 'wall action copied' );
-	t_equals( '101', (string) t_ameta( $act['pics'], 'buddy_classic_pics_aid' ), 'photo attachment id copied' );
-	t_equals( '<a>A</a> posted a photo', t_ameta( $act['pics'], 'buddy_classic_pics_action' ), 'photo action copied' );
-	t_equals( '202', (string) t_ameta( $act['bboss'], 'buddy_classic_pics_aid' ), 'pre-3.0 bboss_ id copied' );
-	t_equals( 'old-style action', t_ameta( $act['bboss'], 'buddy_classic_pics_action' ), 'pre-3.0 bboss_ action copied' );
-	t_equals( '303', (string) t_ameta( $act['both'], 'buddy_classic_pics_aid' ), 'buddyboss_ key wins over bboss_' );
-	t_equals( '499', (string) t_ameta( $act['preset'], 'buddy_classic_pics_aid' ), 'existing new meta not overwritten' );
-	t_equals( '101', (string) t_ameta( $act['pics'], 'buddyboss_pics_aid' ), 'old meta kept' );
+	// Wall, Photos and Slides data is the plugin's: not touched by the theme.
+	t_equals( null, t_option( 'buddy_classic_wall_on' ), 'wall switch left to the plugin' );
+	t_equals( null, t_option( 'buddy_classic_pics_on' ), 'photos switch left to the plugin' );
+	t_equals( null, t_option( 'buddy_classic_theme_options' ), 'module options left to the plugin' );
+	t_equals( '', (string) t_ameta( $act, 'buddy_classic_wall_action' ), 'wall activity meta left to the plugin' );
+	t_equals( '', (string) t_ameta( $act, 'buddy_classic_pics_aid' ), 'photo activity meta left to the plugin' );
+	t_equals( $meta_rows_seeded, t_meta_rows(), 'no activity meta added' );
+	t_equals( 'buddyboss_slides', get_post_type( $slide ), 'slide post type left to the plugin' );
 	$rows_after_first = t_meta_rows();
-	t_equals( $meta_rows_seeded + 6, $rows_after_first, 'exactly six meta rows added' );
-
-	// Slides.
-	t_equals( 'buddy_classic_slides', get_post_type( $slides[0] ), 'slide post type renamed' );
-	t_equals( 'First slide subtitle', get_post_meta( $slides[0], '_subtitle', true ), 'slide meta untouched' );
-	t_equals( $slides, array_map( 'intval', (array) t_option( Buddy_Classic_Migration::SLIDES_OPTION ) ), 'migrated slide ids recorded' );
-
-	// Image sizes.
-	$meta = get_post_meta( $attachment, '_wp_attachment_metadata', true );
-	t_equals( $tn, $meta['sizes']['buddy_classic_pic_tn'] ?? null, 'new thumbnail size points at the old file' );
-	t_assert( isset( $meta['sizes']['buddy_classic_pic_wide'], $meta['sizes']['buddyboss_pic_tn'] ), 'all sizes copied, old ones kept' );
-	$src = wp_get_attachment_image_src( $attachment, 'buddy_classic_pic_tn' );
-	t_assert( is_array( $src ) && false !== strpos( $src[0], 'photo-150x150.jpg' ), 'wp_get_attachment_image_src() finds the migrated size' );
 
 	/*
 	 * -----------------------------------------------------------------------
@@ -520,12 +449,10 @@ try {
 	$mods['buddy_classic_body_font_family'] = 'courier';
 	update_option( 'theme_mods_' . $stylesheet, $mods );
 	update_option( 'boss_links_color', '#999999' ); // Changed in BuddyBoss meanwhile.
-	bp_activity_update_meta( $act['wall'], 'buddy_classic_wall_action', 'edited' );
 	( new Buddy_Classic_Migration() )->run();
 	wp_cache_flush();
 	t_equals( '#abcdef', t_option( 'buddy_classic_links_color' ), 'user colour kept' );
 	t_equals( 'courier', t_option( 'theme_mods_' . $stylesheet )['buddy_classic_body_font_family'] ?? null, 'user font kept' );
-	t_equals( 'edited', t_ameta( $act['wall'], 'buddy_classic_wall_action' ), 'user-changed activity meta kept' );
 
 	/*
 	 * -----------------------------------------------------------------------
@@ -533,33 +460,14 @@ try {
 	 * -----------------------------------------------------------------------
 	 */
 	WP_CLI::log( '5. Version check' );
-	delete_option( 'buddy_classic_pics_on' );
+	delete_option( 'buddy_classic_header_bg_color' );
 	Buddy_Classic_Migration::maybe_run();
-	t_equals( null, t_option( 'buddy_classic_pics_on' ), 'maybe_run() does nothing when the version is current' );
+	t_equals( null, t_option( 'buddy_classic_header_bg_color' ), 'maybe_run() does nothing when the version is current' );
 	update_option( Buddy_Classic_Migration::VERSION_OPTION, 0 );
 	Buddy_Classic_Migration::maybe_run();
-	t_equals( '1', t_option( 'buddy_classic_pics_on' ), 'maybe_run() migrates when the version is old' );
+	t_equals( '#123456', t_option( 'buddy_classic_header_bg_color' ), 'maybe_run() migrates when the version is old' );
 	t_equals( 1, (int) t_option( Buddy_Classic_Migration::VERSION_OPTION ), 'maybe_run() records the version' );
 
-	/*
-	 * -----------------------------------------------------------------------
-	 * 6. Reverting the slides.
-	 * -----------------------------------------------------------------------
-	 */
-	WP_CLI::log( '6. Revert slides' );
-	$new_slide            = wp_insert_post(
-		array(
-			'post_type'   => 'buddy_classic_slides',
-			'post_status' => 'publish',
-			'post_title'  => 'Created in Buddy Classic',
-		)
-	);
-	$t_created['posts'][] = $new_slide;
-	( new Buddy_Classic_Migration() )->revert_slides();
-	clean_post_cache( $slides[0] );
-	t_equals( 'buddyboss_slides', get_post_type( $slides[0] ), 'migrated slide reverted' );
-	t_equals( 'buddy_classic_slides', get_post_type( $new_slide ), 'slide created in Buddy Classic left alone' );
-	t_equals( null, t_option( Buddy_Classic_Migration::SLIDES_OPTION ), 'revert clears the record' );
 } catch ( Throwable $e ) {
 	t_assert( false, 'exception: ' . $e->getMessage() . ' at ' . $e->getFile() . ':' . $e->getLine() );
 }
