@@ -1169,7 +1169,7 @@ add_action( 'wp_enqueue_scripts', 'buddy_classic_dequeue_admin_bar_styles', 100 
  */
 if ( ! function_exists( 'buddy_classic_addgravatar' ) ) {
 	function buddy_classic_addgravatar( $avatar_defaults ) {
-		$myavatar                     = get_bloginfo( 'template_directory' ) . '/images/avatar-member.jpg';
+		$myavatar                     = get_template_directory_uri() . '/images/avatar-member.jpg';
 		$avatar_defaults[ $myavatar ] = 'Buddy Classic Man';
 		return $avatar_defaults;
 	}
