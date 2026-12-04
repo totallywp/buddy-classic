@@ -28,13 +28,21 @@ function testUpdate(dir) {
 
 test.describe.configure({ timeout: 900000 });
 
-test('theme: update from one GitHub release to the next (composer test-update)', async () => {
+// The update checks also make WordPress core ask WordPress.org about every
+// other installed theme and plugin. When that request fails (network), core
+// logs this warning; it says nothing about Buddy Classic's updater, whose own
+// checks run against the local server.
+const WPORG_DOWN = /wp_update_(plugins|themes)\(\): An unexpected error occurred\..*WordPress could not establish a secure connection to WordPress\.org/;
+
+test('theme: update from one GitHub release to the next (composer test-update)', async ({ guard }) => {
+	guard.allow(WPORG_DOWN);
 	const { status, out } = testUpdate(THEME_DIR);
 	expect(status, out).toBe(0);
 	expect(out).toMatch(/All update-path checks passed/);
 });
 
-test('plugin: update from one GitHub release to the next (composer test-update)', async () => {
+test('plugin: update from one GitHub release to the next (composer test-update)', async ({ guard }) => {
+	guard.allow(WPORG_DOWN);
 	test.skip(!fs.existsSync(path.join(PLUGIN_DIR, 'composer.json')), 'Buddy Classic Extras repo not found next to the theme');
 	const { status, out } = testUpdate(PLUGIN_DIR);
 	expect(status, out).toBe(0);
