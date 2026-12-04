@@ -3,9 +3,22 @@
 // tests may change, so global teardown can restore it.
 
 import { php } from './lib/wp.js';
-import { saveState } from './lib/state.js';
+import fs from 'node:fs';
+import { STATE_FILE, restoreState, saveState } from './lib/state.js';
+import { sweepTestData } from './lib/data.js';
 
 export default async function globalSetup() {
+	// A state file left behind means the previous run was killed before its
+	// teardown: put the site back first, so its leftovers are not saved as
+	// the normal state.
+	if (fs.existsSync(STATE_FILE)) {
+		console.log('The previous run did not finish; restoring the state it saved.');
+		restoreState();
+	}
+	const removed = sweepTestData();
+	if (Object.values(removed).some(Boolean)) {
+		console.log('Removed leftover test data: ' + JSON.stringify(removed));
+	}
 	const env = php(
 		`return array(
 			'template' => get_template(),

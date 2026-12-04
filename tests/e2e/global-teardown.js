@@ -2,12 +2,15 @@
 // settings, registration, BuddyPress pages) and removes leftover test data,
 // whatever happened in the run.
 
-import { restoreState } from './lib/state.js';
+import fs from 'node:fs';
+import { STATE_FILE, restoreState } from './lib/state.js';
 import { sweepTestData } from './lib/data.js';
 
 export default async function globalTeardown() {
 	try {
 		restoreState();
+		// Done: the next run's setup must not restore this state again.
+		fs.rmSync(STATE_FILE, { force: true });
 	} finally {
 		const removed = sweepTestData();
 		if (Object.values(removed).some(Boolean)) {

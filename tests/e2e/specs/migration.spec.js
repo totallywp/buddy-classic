@@ -67,11 +67,11 @@ test('switch from BuddyBoss 3.1.3 to Buddy Classic on the Themes screen, with Bu
 			update_option( 'boss_links_color', '#654321' );
 			update_option( 'theme_mods_' . $args['old'], array( 'buddyboss_logo' => $args['logo'], 'boss_link_facebook' => 'https://example.com/e2e-facebook' ) );
 			register_post_type( 'buddyboss_slides' );
-			$slide = wp_insert_post( array( 'post_type' => 'buddyboss_slides', 'post_status' => 'publish', 'post_title' => 'Old BuddyBoss slide' ) );
+			$slide = wp_insert_post( array( 'post_type' => 'buddyboss_slides', 'post_status' => 'publish', 'post_title' => 'E2E Old BuddyBoss slide' ) );
 			$tmp = wp_tempnam( 'e2e.jpg' ); copy( $args['photo'], $tmp );
 			$att = media_handle_sideload( array( 'name' => 'e2e-old-slide.jpg', 'tmp_name' => $tmp ), $slide );
 			set_post_thumbnail( $slide, $att );
-			$act = bp_activity_add( array( 'user_id' => 1, 'component' => 'activity', 'type' => 'activity_update', 'content' => 'Old wall post', 'item_id' => 1, 'secondary_item_id' => 0 ) );
+			$act = bp_activity_add( array( 'user_id' => 1, 'component' => 'activity', 'type' => 'activity_update', 'content' => 'E2E Old wall post', 'item_id' => 1, 'secondary_item_id' => 0 ) );
 			bp_activity_update_meta( $act, 'buddyboss_wall_action', 'aronprins wrote on the Wall (old)' );
 			return array( 'slide' => $slide, 'attachment' => $att, 'activity' => $act );`,
 			{ old: OLD, logo: LOGO, photo: PHOTO }

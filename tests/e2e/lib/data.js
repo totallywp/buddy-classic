@@ -178,7 +178,10 @@ export function deleteSlide(slide) {
  * Removes everything the tests create that a stopped or failed run may have
  * left behind: members whose login starts with "e2e" (with what they posted),
  * pending sign-ups, groups with an "e2e-group-" slug and posts of any type
- * whose title starts with "E2E ". Global teardown calls it after every run.
+ * whose title starts with "E2E " (attachments: "e2e-"), activity starting with "E2E ", and the
+ * BuddyBoss 3.x values migration.spec.js seeds (only while they still hold
+ * its values). Global setup calls it before saving the state, and global
+ * teardown after every run.
  * Returns what it removed, by kind.
  */
 export function sweepTestData() {
@@ -207,7 +210,7 @@ export function sweepTestData() {
 			$table = buddypress()->groups->table_name;
 			foreach ( $wpdb->get_col( $wpdb->prepare( 'SELECT id FROM %i WHERE slug LIKE %s', $table, $wpdb->esc_like( 'e2e-group-' ) . '%' ) ) as $gid ) { groups_delete_group( (int) $gid ); $done['groups']++; }
 		}
-		$posts = $wpdb->get_results( $wpdb->prepare( "SELECT ID, post_type FROM {$wpdb->posts} WHERE post_title LIKE %s AND post_type NOT IN ( 'revision' )", $wpdb->esc_like( 'E2E ' ) . '%' ) );
+		$posts = $wpdb->get_results( $wpdb->prepare( "SELECT ID, post_type FROM {$wpdb->posts} WHERE ( post_title LIKE %s AND post_type <> 'revision' ) OR ( post_type = 'attachment' AND post_title LIKE %s )", $wpdb->esc_like( 'E2E ' ) . '%', $wpdb->esc_like( 'e2e-' ) . '%' ) );
 		foreach ( $posts as $p ) {
 			if ( 'attachment' === $p->post_type ) { wp_delete_attachment( (int) $p->ID, true ); }
 			else {
@@ -216,6 +219,25 @@ export function sweepTestData() {
 				wp_delete_post( (int) $p->ID, true );
 			}
 			$done['posts']++;
+		}
+		// What migration.spec.js seeds as BuddyBoss 3.x data and what the
+		// migration copies from it, removed only where it still holds the
+		// spec's own values.
+		$markers = array( 'boss_header_bg_color' => '#123456', 'buddy_classic_header_bg_color' => '#123456', 'boss_links_color' => '#654321', 'buddy_classic_links_color' => '#654321' );
+		foreach ( $markers as $k => $v ) { if ( get_option( $k ) === $v ) { delete_option( $k ); $done['options'] = ( isset( $done['options'] ) ? $done['options'] : 0 ) + 1; } }
+		$old = get_option( 'theme_mods_buddyboss-3.1.3' );
+		if ( is_array( $old ) && isset( $old['boss_link_facebook'] ) && 'https://example.com/e2e-facebook' === $old['boss_link_facebook'] ) { delete_option( 'theme_mods_buddyboss-3.1.3' ); $done['options'] = ( isset( $done['options'] ) ? $done['options'] : 0 ) + 1; }
+		$mods = get_option( 'theme_mods_buddy-classic' );
+		if ( is_array( $mods ) && isset( $mods['buddy_classic_link_facebook'] ) && 'https://example.com/e2e-facebook' === $mods['buddy_classic_link_facebook'] ) {
+			unset( $mods['buddy_classic_link_facebook'] );
+			if ( isset( $mods['buddy_classic_logo'] ) && false !== strpos( $mods['buddy_classic_logo'], '/images/avatar-group.png' ) ) { unset( $mods['buddy_classic_logo'] ); }
+			update_option( 'theme_mods_buddy-classic', $mods );
+			$done['options'] = ( isset( $done['options'] ) ? $done['options'] : 0 ) + 1;
+		}
+		if ( function_exists( 'bp_activity_delete' ) ) {
+			$acts = $wpdb->get_col( $wpdb->prepare( 'SELECT id FROM %i WHERE content LIKE %s', buddypress()->activity->table_name, $wpdb->esc_like( 'E2E ' ) . '%' ) );
+			foreach ( $acts as $aid ) { bp_activity_delete( array( 'id' => (int) $aid ) ); }
+			$done['activity'] = count( $acts );
 		}
 		wp_cache_flush();
 		return $done;`
