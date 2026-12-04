@@ -371,7 +371,7 @@ jq(document).ready( function() {
 			},
 			flash_swf_url: BP_DTheme.tpl_url + '/inc/pics/assets/plupload.flash.swf',
 			filters: [
-				{title : "Upload a Picture", extensions : "jpg,jpeg,gif,png,bmp"},
+				{title : "Upload a Picture", extensions : "jpg,jpeg,gif,png"},
 			],
 			init: {
 				FilesAdded: function(up, files) {
@@ -402,17 +402,22 @@ jq(document).ready( function() {
 				},
 
 				FileUploaded: function(up, file, info) {
-					var responseJSON = $.parseJSON( info.response );
+					var responseJSON;
+					try {
+						responseJSON = $.parseJSON( info.response );
+					} catch ( e ) {
+						responseJSON = false;
+					}
+					if ( ! responseJSON || typeof responseJSON !== 'object' ) {
+						responseJSON = false;
+					}
 					// console.log('// ----- upload response ----- //');
 					// console.log(up,file,info,responseJSON);
 
-					if ( ! responseJSON ) {
-						alert("Error uploading photo.");
-					}
-
-					if (responseJSON.hasOwnProperty('error'))
-					{
-						alert(responseJSON.message);
+					if ( ! responseJSON || responseJSON.hasOwnProperty('error') ) {
+						progressWrap.removeClass('uploading');
+						postButton.removeAttr('disabled');
+						alert( responseJSON && responseJSON.message ? responseJSON.message : "Error uploading photo." );
 						return false;
 					}
 

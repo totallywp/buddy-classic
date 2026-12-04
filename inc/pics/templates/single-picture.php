@@ -17,7 +17,7 @@
 <title><?php wp_title( '|', true, 'right' ); ?></title>
 <link rel="profile" href="http://gmpg.org/xfn/11" />
 <link rel="pingback" href="<?php bloginfo( 'pingback_url' ); ?>" />
-<link rel="shortcut icon" href="<?php echo get_stylesheet_directory_uri(); ?>/images/favicon.ico" type="image/x-icon">
+<link rel="shortcut icon" href="<?php echo esc_url( get_stylesheet_directory_uri() . '/images/favicon.ico' ); ?>" type="image/x-icon">
 <!-- BuddyPress and bbPress Stylesheets are called in wp_head, if plugins are activated -->
 <?php wp_head(); ?>
 <?php if ( function_exists( 'bp_head' ) ) {
@@ -58,12 +58,13 @@ body.init-load .buddyboss-popup {
 
 			<div id="buddypress" class="mfp-figure">
 				<div class="buddyboss-popup-content buddyboss-popup-height">
-					<?php if ( bp_has_activities( 'display_comments=stream&include=' . bp_current_action() ) ) : ?>
-						<?php echo buddy_classic_pics_ajax_picture( bp_current_action() ) ?>
+					<?php $buddy_classic_pic_activity_id = (int) bp_current_action(); ?>
+					<?php if ( $buddy_classic_pic_activity_id && bp_has_activities( 'display_comments=stream&include=' . $buddy_classic_pic_activity_id ) ) : ?>
+						<?php echo wp_kses_post( buddy_classic_pics_ajax_picture( $buddy_classic_pic_activity_id ) ); ?>
 					<?php endif; ?>
 				</div>
 		<div class="buddyboss-popup-comments buddyboss-popup-height">
-					<?php if ( bp_has_activities( 'display_comments=threaded&include=' . bp_current_action() ) ) : ?>
+					<?php if ( $buddy_classic_pic_activity_id && bp_has_activities( 'display_comments=threaded&include=' . $buddy_classic_pic_activity_id ) ) : ?>
 
 						<div class="activity">
 
@@ -88,7 +89,7 @@ body.init-load .buddyboss-popup {
 		jQuery( document ).ready( function($) {
 			jQuery( 'a.confirm').click( function(e) {
 				e.preventDefault();
-				if ( confirm( '<?php _e( 'Are you sure?', 'buddy-classic' ) ?>' ) ) {
+				if ( confirm( '<?php echo esc_js( __( 'Are you sure?', 'buddy-classic' ) ); ?>' ) ) {
 					top.location = $(this).attr('href');
 				}
 			});

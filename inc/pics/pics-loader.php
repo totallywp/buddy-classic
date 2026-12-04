@@ -130,15 +130,16 @@ class Buddy_Classic_Pics extends BP_Component {
 		add_action( 'bp_setup_nav', array( $this, 'setup_bp_menu' ), 100 );
 		add_action( 'wp_before_admin_bar_render', array( $this, 'setup_wp_menu' ), 100 );
 
-		// Add a query string to show inline content for single pictures
-		$this->redirect_single = ( ( isset( $_GET['buddy_classic_ajax_pic'] ) && $_GET['buddy_classic_ajax_pic'] === 'true' ) );
+		// Add a query string to show inline content for single pictures.
+		// Read-only view switches (they only pick a template), so no nonce.
+		$this->redirect_single = ( isset( $_GET['buddy_classic_ajax_pic'] ) && 'true' === $_GET['buddy_classic_ajax_pic'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only view switch.
 
 		if ( $this->redirect_single === true ) {
 			add_filter( 'bp_activity_permalink_redirect_url', array( $this, 'single_pic_uri' ) );
 		}
 
 		// Show single picture without header or footer for inline lightbox
-		$this->show_single = ( ( isset( $_GET['buddy_classic_ajax_pic_page'] ) && $_GET['buddy_classic_ajax_pic_page'] === 'true' ) );
+		$this->show_single = ( isset( $_GET['buddy_classic_ajax_pic_page'] ) && 'true' === $_GET['buddy_classic_ajax_pic_page'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only view switch.
 
 		if ( $this->show_single === true ) {
 			add_filter( 'bp_activity_template_profile_activity_permalink', array( $this, 'single_pic_template' ) );
@@ -182,25 +183,12 @@ class Buddy_Classic_Pics extends BP_Component {
 		if ( ! isset( $bp->displayed_user->id ) ) {
 			return;
 		}
-		$photos_user_id      = $bp->displayed_user->id;
-		$activity_table      = bp_core_get_table_prefix() . 'bp_activity';
-		$activity_meta_table = bp_core_get_table_prefix() . 'bp_activity_meta';
-
-		// Prepare a SQL query to retrieve the activity posts
-		// that have pictures associated with them
-		$sql = "SELECT COUNT(*) as photo_count FROM $activity_table a
-						INNER JOIN $activity_meta_table am ON a.id = am.activity_id
-						WHERE a.user_id = %d
-						AND meta_key = 'buddy_classic_pics_aid'";
-		$sql = $wpdb->prepare( $sql, $photos_user_id );
-
-		buddy_classic_log( ' MENU PHOTO COUNT SQL ' );
-		buddy_classic_log( $sql );
-		$photos_cnt = $wpdb->get_var( $sql );
+		$photos_cnt = buddy_classic_pics_count_user_pictures( (int) $bp->displayed_user->id );
 
 		/* Add 'Photos' to the main user profile navigation */
 		bp_core_new_nav_item(
 			array(
+				/* translators: %d: number of photos. */
 				'name'                => sprintf( __( 'Photos <span>%d</span>', 'buddy-classic' ), $photos_cnt ),
 				'slug'                => BUDDY_CLASSIC_PICS_SLUG,
 				'position'            => 80,
@@ -351,36 +339,42 @@ function buddy_classic_pics_screen_picture_grid_content() {
 
 	$gallery_class = is_active_sidebar( 'Profile' ) ? 'gallery has-sidebar' : 'gallery';
 
-	$user_id             = $bp->displayed_user->id;
+	$user_id             = (int) $bp->displayed_user->id;
 	$activity_table      = bp_core_get_table_prefix() . 'bp_activity';
 	$activity_meta_table = bp_core_get_table_prefix() . 'bp_activity_meta';
 
-	$pages_sql = "SELECT COUNT(*) FROM $activity_table a
-								INNER JOIN $activity_meta_table am ON a.id = am.activity_id
-								WHERE a.user_id = $user_id
-								AND meta_key = 'buddy_classic_pics_aid'";
+	$buddy_classic_pics->grid_num_pics = buddy_classic_pics_count_user_pictures( $user_id );
 
-	$buddy_classic_pics->grid_num_pics = $wpdb->get_var( $pages_sql );
+	// Page number of the grid: a read-only listing parameter.
+	$buddy_classic_pics->grid_current_page = isset( $_GET['page'] ) ? absint( $_GET['page'] ) : 1; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only pagination.
 
-	$buddy_classic_pics->grid_current_page = isset( $_GET['page'] ) ? (int) $_GET['page'] : 1;
-
-	// Prepare a SQL query to retrieve the activity posts
-	// that have pictures associated with them
-	$sql = "SELECT a.*, am.meta_value, am2.meta_value as privacy FROM $activity_table a
-					INNER JOIN $activity_meta_table am ON a.id = am.activity_id
-					LEFT JOIN (SELECT activity_id, meta_key, meta_value FROM $activity_meta_table
-					WHERE meta_key = 'activityprivacy') am2 ON a.id = am2.activity_id
-					WHERE a.user_id = $user_id
-					AND am.meta_key = 'buddy_classic_pics_aid'
-					ORDER BY a.date_recorded DESC";
-
-	buddy_classic_log( "SQL: $sql" );
-
-	$pics = $wpdb->get_results( $sql, ARRAY_A );
+	// Retrieve the activity posts that have pictures associated with them.
+	// Spam is never listed; items hidden from the site-wide stream (for
+	// example from a private group) only for the member and moderators, as
+	// BuddyPress does on a profile.
+	$pics = $wpdb->get_results(
+		$wpdb->prepare(
+			"SELECT a.*, am.meta_value, am2.meta_value as privacy FROM %i a
+				INNER JOIN %i am ON a.id = am.activity_id
+				LEFT JOIN (SELECT activity_id, meta_key, meta_value FROM %i
+				WHERE meta_key = 'activityprivacy') am2 ON a.id = am2.activity_id
+				WHERE a.user_id = %d
+				AND am.meta_key = 'buddy_classic_pics_aid'
+				AND a.is_spam = 0
+				AND ( a.hide_sitewide = 0 OR %d = 1 )
+				ORDER BY a.date_recorded DESC",
+			$activity_table,
+			$activity_meta_table,
+			$activity_meta_table,
+			$user_id,
+			buddy_classic_pics_can_see_hidden( $user_id ) ? 1 : 0
+		),
+		ARRAY_A
+	);
 
 	$buddy_classic_pics->grid_pagination = new Buddy_Classic_Paginated( $pics, $buddy_classic_pics->grid_pics_per_page, $buddy_classic_pics->grid_current_page );
 
-	buddy_classic_log( "RESULT: $pics" );
+	buddy_classic_log( $pics );
 
 	// If we have results let's print out a simple grid
 	if ( ! empty( $pics ) ) {
@@ -395,7 +389,7 @@ function buddy_classic_pics_screen_picture_grid_content() {
 		// echo '</pre></div><hr/><br/><br/><br/><br/>';
 		// die;
 
-		$html_grid = '<ul class="' . $gallery_class . '" id="buddyboss-pics-grid">' . "\n";
+		$html_grid = '<ul class="' . esc_attr( $gallery_class ) . '" id="buddyboss-pics-grid">' . "\n";
 
 		foreach ( $pics as $pic ) {
 			/**
@@ -469,7 +463,7 @@ function buddy_classic_pics_screen_picture_grid_content() {
 						'ajaxlink'   => $ajax_link,
 					);
 
-					$html_grid .= '<li class="gallery-item"><div><a rel="gal_item" href="' . $image[0] . '"><img src="' . $tn[0] . '" width="' . $tn[1] . '" height="' . $tn[2] . '" /></a></div></li>' . "\n";
+					$html_grid .= '<li class="gallery-item"><div><a rel="gal_item" href="' . esc_url( $image[0] ) . '"><img src="' . esc_url( $tn[0] ) . '" width="' . (int) $tn[1] . '" height="' . (int) $tn[2] . '" /></a></div></li>' . "\n";
 				}
 			}
 		}
@@ -631,7 +625,7 @@ function buddy_classic_get_pic_action() {
 function buddy_classic_pics_pagination() {
 	global $buddy_classic_pics;
 
-	echo $buddy_classic_pics->grid_pagination->fetchPagedNavigation();
+	echo wp_kses_post( (string) $buddy_classic_pics->grid_pagination->fetchPagedNavigation() );
 }
 function buddy_classic_pics_ajax_picture( $activity_id ) {
 	global $bp, $wpdb, $buddy_classic_pics;
@@ -643,19 +637,22 @@ function buddy_classic_pics_ajax_picture( $activity_id ) {
 
 	$wpdb->show_errors = BUDDY_CLASSIC_DEBUG;
 
-	$sql = $wpdb->prepare(
-		"SELECT a.*, am.meta_value FROM
-					$activity_table a INNER JOIN $activity_meta_table am
-					ON a.id = am.activity_id
-					WHERE a.user_id = %d
-					AND meta_key = 'buddy_classic_pics_aid'
-					AND activity_id = %d
-					ORDER BY a.date_recorded DESC",
-		$user_id,
-		$activity_id
+	$pic_res = $wpdb->get_results(
+		$wpdb->prepare(
+			"SELECT a.*, am.meta_value FROM
+				%i a INNER JOIN %i am
+				ON a.id = am.activity_id
+				WHERE a.user_id = %d
+				AND meta_key = 'buddy_classic_pics_aid'
+				AND activity_id = %d
+				ORDER BY a.date_recorded DESC",
+			$activity_table,
+			$activity_meta_table,
+			$user_id,
+			$activity_id
+		),
+		ARRAY_A
 	);
-
-	$pic_res = $wpdb->get_results( $sql, ARRAY_A );
 
 	$html = '';
 
@@ -694,17 +691,32 @@ if ( BUDDY_CLASSIC_PICS_ENABLED ) {
  * @since BuddyBoss 2.0
  */
 function buddy_classic_pics_input_filter( &$activity ) {
-	global $bp, $buddy_classic_wall;
+	global $bp;
 
-	$user       = $bp->loggedin_user;
-	$new_action = $result = false;
+	// Only for an update posted through the activity form (admin-ajax "post_update"),
+	// whose handler has checked the same nonce.
+	if ( ! doing_action( 'wp_ajax_post_update' )
+			|| ! isset( $_POST['_wpnonce_post_update'] )
+			|| ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['_wpnonce_post_update'] ) ), 'post_update' ) ) {
+		return;
+	}
 
-	if ( strstr( $activity->content, 'class="buddyboss-pics-picture-link"' ) !== false
-			&& isset( $_POST['has_pic'] ) && isset( $_POST['has_pic']['attachment_id'] ) ) {
-		$action = '<a href="' . $user->domain . '">' . $user->fullname . '</a> '
-			. __( 'posted a new picture', 'buddy-classic' );
+	$user = $bp->loggedin_user;
 
-		$attachment_id = (int) $_POST['has_pic']['attachment_id'];
+	// The photo's link used to be recognised by its class, but BuddyPress
+	// strips class attributes from activity content, so the posted attachment
+	// id is used, after the checks below.
+	if ( isset( $_POST['has_pic']['attachment_id'] ) ) {
+		$attachment_id = absint( wp_unslash( $_POST['has_pic']['attachment_id'] ) );
+
+		// The attachment must be an image the poster uploaded, so nobody can
+		// attach (and reveal) someone else's media.
+		if ( ! buddy_classic_pics_is_own_picture( $attachment_id, (int) $activity->user_id ) || (int) $activity->user_id !== (int) $user->id ) {
+			return;
+		}
+
+		$action = '<a href="' . esc_url( $user->domain ) . '">' . esc_html( $user->fullname ) . '</a> '
+			. esc_html__( 'posted a new picture', 'buddy-classic' );
 
 		bp_activity_update_meta( $activity->id, 'buddy_classic_pics_action', $action );
 		bp_activity_update_meta( $activity->id, 'buddy_classic_pics_aid', $attachment_id );
@@ -732,13 +744,9 @@ function buddy_classic_pics_read_activity_filter( $action ) {
 	$buddy_classic_pics_action = bp_activity_get_meta( $current_activity_id, 'buddy_classic_pics_action' );
 
 	if ( $buddy_classic_pics_action ) {
-		$with_meta = $buddy_classic_pics_action . ' <a class="activity-time-since"><span class="time-since">' . bp_core_time_since( bp_get_activity_date_recorded() ) . '</span></a>';
-
-		if ( $with_meta ) {
-			return $with_meta;
-		}
-
-		return $buddy_classic_pics_action;
+		// Stored HTML (also copied from BuddyBoss 3.x by the migration). BuddyPress's
+		// own kses filter on this hook runs before this one, so filter it here.
+		return wp_kses_post( $buddy_classic_pics_action ) . ' <a class="activity-time-since"><span class="time-since">' . esc_html( bp_core_time_since( bp_get_activity_date_recorded() ) ) . '</span></a>';
 	}
 
 	return $action;
@@ -769,13 +777,13 @@ function buddy_classic_pics_read_content_filter( $filter ) {
 
 		$full = wp_get_attachment_image_src( $buddy_classic_pics_aid, 'full' );
 
-		$width_markup = $w > 0 ? ' width="' . $w . '"' : '';
+		$width_markup = $w > 0 ? ' width="' . (int) $w . '"' : '';
 
 		if ( $full !== false && is_array( $full ) && count( $full ) > 2 ) {
-			$filter .= '<a class="buddyboss-pics-picture-wrap" href="' . $full[0] . '">';
-			$filter .= '<img data-permalink="' . bp_get_activity_thread_permalink() . '" class="buddyboss-pics-picture" src="' . $src . '"' . $width_markup . ' /></a>';
+			$filter .= '<a class="buddyboss-pics-picture-wrap" href="' . esc_url( $full[0] ) . '">';
+			$filter .= '<img data-permalink="' . esc_url( bp_get_activity_thread_permalink() ) . '" class="buddyboss-pics-picture" src="' . esc_url( $src ) . '"' . $width_markup . ' /></a>';
 		} else {
-			$filter .= '<img data-permalink="' . bp_get_activity_thread_permalink() . '" class="buddyboss-pics-picture" src="' . $src . '"' . $width_markup . ' /></a>';
+			$filter .= '<img data-permalink="' . esc_url( bp_get_activity_thread_permalink() ) . '" class="buddyboss-pics-picture" src="' . esc_url( $src ) . '"' . $width_markup . ' /></a>';
 		}
 	}
 
@@ -802,7 +810,7 @@ function buddy_classic_pics_off_read_content_filter( $filter ) {
 		$src     = $image[0];
 		$w       = $image[1];
 		$h       = $image[2];
-		$filter .= '<a href="' . $image[0] . '" target="_blank">' . basename( $image[0] ) . '</a>';
+		$filter .= '<a href="' . esc_url( $image[0] ) . '" target="_blank">' . esc_html( basename( $image[0] ) ) . '</a>';
 	}
 
 	return $filter;
@@ -825,26 +833,34 @@ function buddy_classic_pics_cleanup_db() {
 	$activity_meta_table = $bp->activity->table_name_meta;
 	$posts_table         = $wpdb->posts;
 
-	// Prepare a SQL query to retrieve the activity posts
-	// that have pictures associated with them
-	$all_aids_sql = "SELECT am.meta_value, am.activity_id FROM $activity_table a
-									 INNER JOIN $activity_meta_table am ON a.id = am.activity_id
-									 WHERE am.meta_key = 'buddy_classic_pics_aid'";
+	// Query the database for all attachment IDs of activity posts that have
+	// pictures associated with them.
+	$all_aids = (array) $wpdb->get_results(
+		$wpdb->prepare(
+			"SELECT am.meta_value, am.activity_id FROM %i a
+				INNER JOIN %i am ON a.id = am.activity_id
+				WHERE am.meta_key = 'buddy_classic_pics_aid'",
+			$activity_table,
+			$activity_meta_table
+		),
+		ARRAY_A
+	);
 
-	// Now perpare a SQL query to retrieve all attachments
-	// that are BuddyBoss wall pictures AND are published in the media library
-	$existing_sql = "SELECT am.meta_value FROM $activity_table a
-									 INNER JOIN $activity_meta_table am ON a.id = am.activity_id
-									 INNER JOIN $posts_table p ON am.meta_value = p.ID
-									 WHERE am.meta_key = 'buddy_classic_pics_aid'
-									 AND p.post_status = 'inherit'
-									 AND p.post_parent = 0";
-
-	// Query the database for all attachment IDS
-	$all_aids = (array) $wpdb->get_results( $all_aids_sql, ARRAY_A );
-
-	// Query the database for all pics in the media library that are BuddyBoss pics
-	$existing_aids = (array) $wpdb->get_col( $existing_sql );
+	// Query the database for all of those pictures that are still published in
+	// the media library.
+	$existing_aids = (array) $wpdb->get_col(
+		$wpdb->prepare(
+			"SELECT am.meta_value FROM %i a
+				INNER JOIN %i am ON a.id = am.activity_id
+				INNER JOIN %i p ON am.meta_value = p.ID
+				WHERE am.meta_key = 'buddy_classic_pics_aid'
+				AND p.post_status = 'inherit'
+				AND p.post_parent = 0",
+			$activity_table,
+			$activity_meta_table,
+			$posts_table
+		)
+	);
 
 	// If we have a result set
 	if ( ! empty( $all_aids ) ) {
@@ -864,15 +880,20 @@ function buddy_classic_pics_cleanup_db() {
 
 			foreach ( $orphans as $orphan ) {
 				if ( isset( $aids2activity[ $orphan ] ) ) {
-					$orphan_acitivity_ids[] = $aids2activity[ $orphan ];
+					$orphan_acitivity_ids[] = (int) $aids2activity[ $orphan ];
 				}
 			}
 
-			$orphan_acitivity_ids_string = implode( ',', $orphan_acitivity_ids );
+			if ( empty( $orphan_acitivity_ids ) ) {
+				return;
+			}
 
-			$sql = "DELETE FROM $activity_table WHERE id IN ($orphan_acitivity_ids_string)";
-
-			$deleted = $wpdb->query( $sql );
+			$wpdb->query(
+				$wpdb->prepare(
+					'DELETE FROM %i WHERE id IN (' . implode( ', ', array_fill( 0, count( $orphan_acitivity_ids ), '%d' ) ) . ')',
+					array_merge( array( $activity_table ), $orphan_acitivity_ids )
+				)
+			);
 
 			BP_Activity_Activity::delete_activity_item_comments( $orphan_acitivity_ids );
 			BP_Activity_Activity::delete_activity_meta_entries( $orphan_acitivity_ids );
@@ -914,35 +935,159 @@ function buddy_classic_pics_upload_dir( $filter ) {
 	return $filter;
 }
 
+/**
+ * Number of photos a member posted that the current visitor may see.
+ *
+ * @since 0.9.0
+ *
+ * @param int $user_id Member id.
+ * @return int
+ */
+function buddy_classic_pics_count_user_pictures( $user_id ) {
+	global $wpdb;
+
+	return (int) $wpdb->get_var(
+		$wpdb->prepare(
+			"SELECT COUNT(*) FROM %i a
+				INNER JOIN %i am ON a.id = am.activity_id
+				WHERE a.user_id = %d
+				AND am.meta_key = 'buddy_classic_pics_aid'
+				AND a.is_spam = 0
+				AND ( a.hide_sitewide = 0 OR %d = 1 )",
+			bp_core_get_table_prefix() . 'bp_activity',
+			bp_core_get_table_prefix() . 'bp_activity_meta',
+			(int) $user_id,
+			buddy_classic_pics_can_see_hidden( $user_id ) ? 1 : 0
+		)
+	);
+}
+
+/**
+ * Whether the current user may see a member's photos that are hidden from the
+ * site-wide activity stream (posted in a private or hidden group): only the
+ * member and moderators can, as on BuddyPress profiles.
+ *
+ * @since 0.9.0
+ *
+ * @param int $user_id Member id.
+ * @return bool
+ */
+function buddy_classic_pics_can_see_hidden( $user_id ) {
+	$current = (int) bp_loggedin_user_id();
+
+	return ( $current && $current === (int) $user_id ) || bp_current_user_can( 'bp_moderate' );
+}
+
+/**
+ * File types accepted for photo uploads: the image types the uploader offers,
+ * limited to what the site allows.
+ *
+ * @since 0.9.0
+ *
+ * @return array<string, string> Extension pattern => MIME type, as for wp_handle_upload().
+ */
+function buddy_classic_pics_allowed_mimes() {
+	$images = array(
+		'jpg|jpeg|jpe' => 'image/jpeg',
+		'gif'          => 'image/gif',
+		'png'          => 'image/png',
+	);
+
+	/**
+	 * Filters the file types accepted for photo uploads.
+	 *
+	 * @since 0.9.0
+	 *
+	 * @param array<string, string> $images Extension pattern => MIME type. Only image types are kept.
+	 */
+	$images = (array) apply_filters( 'buddy_classic_pics_allowed_mimes', $images );
+
+	return array_intersect_assoc( $images, get_allowed_mime_types() );
+}
+
+/**
+ * Whether an attachment is an image uploaded by the given user.
+ *
+ * @since 0.9.0
+ *
+ * @param int $attachment_id Attachment id.
+ * @param int $user_id       User id.
+ * @return bool
+ */
+function buddy_classic_pics_is_own_picture( $attachment_id, $user_id ) {
+	$attachment = get_post( (int) $attachment_id );
+
+	return $attachment instanceof WP_Post
+		&& 'attachment' === $attachment->post_type
+		&& (int) $user_id > 0
+		&& (int) $attachment->post_author === (int) $user_id
+		&& wp_attachment_is_image( $attachment );
+}
+
+/**
+ * Sends a JSON error for the photo uploader and ends the request.
+ *
+ * @since 0.9.0
+ *
+ * @param string $message Error message (plain text).
+ * @return never
+ */
+function buddy_classic_pics_upload_error( $message ) {
+	wp_send_json(
+		array(
+			'error'   => true,
+			'message' => $message,
+		)
+	);
+}
+
 // AJAX update picture
 function buddy_classic_post_picture() {
-	global $bp, $buddy_classic;
-
 	// Check the nonce
-	check_admin_referer( 'post_update', '_wpnonce_post_update' );
-
-	if ( ! is_user_logged_in() ) {
-		echo '-1';
-		return false;
+	if ( ! check_ajax_referer( 'post_update', '_wpnonce_post_update', false ) ) {
+		buddy_classic_pics_upload_error( __( 'Your session has expired. Please reload the page and try again.', 'buddy-classic' ) );
 	}
 
-	if ( ! function_exists( 'wp_generate_attachment_metadata' ) ) {
-		require_once ABSPATH . 'wp-admin' . '/includes/image.php';
-		require_once ABSPATH . 'wp-admin' . '/includes/file.php';
-		require_once ABSPATH . 'wp-admin' . '/includes/media.php';
+	if ( ! is_user_logged_in() || ! BUDDY_CLASSIC_PICS_ENABLED ) {
+		buddy_classic_pics_upload_error( __( 'You are not allowed to upload photos.', 'buddy-classic' ) );
 	}
 
-	if ( ! function_exists( 'media_handle_upload' ) ) {
-		require_once ABSPATH . 'wp-admin/includes/admin.php';
+	if ( empty( $_FILES['file'] ) || ! is_array( $_FILES['file'] ) ) {
+		buddy_classic_pics_upload_error( __( 'No file was uploaded.', 'buddy-classic' ) );
 	}
+
+	require_once ABSPATH . 'wp-admin/includes/image.php';
+	require_once ABSPATH . 'wp-admin/includes/file.php';
+	require_once ABSPATH . 'wp-admin/includes/media.php';
 
 	add_filter( 'upload_dir', 'buddy_classic_pics_upload_dir' );
 
-	$aid = media_handle_upload( 'file', 0 );
+	// media_handle_upload() moves the file with wp_handle_upload(), which checks
+	// the real file type (wp_check_filetype_and_ext()) against the image types
+	// below and gives it a safe, unique name. The client's name and MIME type
+	// are not trusted.
+	$aid = media_handle_upload(
+		'file',
+		0,
+		array(),
+		array(
+			'test_form' => false,
+			'mimes'     => buddy_classic_pics_allowed_mimes(),
+		)
+	);
 
 	remove_filter( 'upload_dir', 'buddy_classic_pics_upload_dir' );
 
-	// Image rotation fix
+	if ( is_wp_error( $aid ) ) {
+		buddy_classic_pics_upload_error( $aid->get_error_message() );
+	}
+
+	if ( ! wp_attachment_is_image( $aid ) ) {
+		wp_delete_attachment( $aid, true );
+		buddy_classic_pics_upload_error( __( 'Sorry, this file type is not permitted. Please upload a photo.', 'buddy-classic' ) );
+	}
+
+	// Kept for child themes and plugins (WordPress rotates JPEGs from their EXIF data itself).
 	do_action( 'buddy_classic_add_attachment', $aid );
 
 	$attachment = get_post( $aid );
@@ -959,16 +1104,15 @@ function buddy_classic_post_picture() {
 		$url = is_array( $url_nfo ) && ! empty( $url_nfo ) ? $url_nfo[0] : null;
 	}
 
-	$result = array(
-		'status'        => ( $attachment !== null ),
-		'attachment_id' => $aid,
-		'url'           => $url,
-		'name'          => $name,
+	// The browser script puts these values into HTML, so escape them here.
+	wp_send_json(
+		array(
+			'status'        => ( $attachment !== null ),
+			'attachment_id' => (int) $aid,
+			'url'           => $url ? esc_url( $url ) : null,
+			'name'          => null !== $name ? esc_attr( $name ) : null,
+		)
 	);
-
-	echo htmlspecialchars( json_encode( $result ), ENT_NOQUOTES );
-
-	exit( 0 );
 }
 add_action( 'wp_ajax_buddy_classic_post_picture', 'buddy_classic_post_picture' );
 

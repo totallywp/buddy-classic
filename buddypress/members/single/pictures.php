@@ -11,7 +11,7 @@
 <?php get_header( 'buddypress' ); ?>
 
 	<header class="entry-header">
-		<h1 class="entry-title"><?php echo '<a href="' . bp_get_displayed_user_link() . '">' . bp_get_displayed_user_fullname() . '</a>'; ?></h1>
+		<h1 class="entry-title"><?php echo '<a href="' . esc_url( bp_get_displayed_user_link() ) . '">' . esc_html( bp_get_displayed_user_fullname() ) . '</a>'; ?></h1>
 	</header>
 	<div class="entry-content" id="content">
 		<div id="buddypress">
@@ -80,10 +80,10 @@
 							?>
 							<dl class="gallery-item">
 								<dt class="gallery-icon">
-									<a rel="gal_item" href="<?php echo buddy_classic_get_pic_link(); ?>">
-										<img src="<?php echo esc_url( $buddy_classic_tn[0] ); ?>" width="<?php echo (int) $buddy_classic_tn[1]; ?>" height="<?php echo (int) $buddy_classic_tn[2]; ?>" data-permalink="<?php echo buddy_classic_get_pic_permalink(); ?>" />
+									<a rel="gal_item" href="<?php echo esc_url( buddy_classic_get_pic_link() ); ?>">
+										<img src="<?php echo esc_url( $buddy_classic_tn[0] ); ?>" width="<?php echo (int) $buddy_classic_tn[1]; ?>" height="<?php echo (int) $buddy_classic_tn[2]; ?>" data-permalink="<?php echo esc_url( buddy_classic_get_pic_permalink() ); ?>" />
 									</a>
-								<?php echo buddy_classic_get_pic_action(); ?>
+								<?php echo wp_kses_post( buddy_classic_get_pic_action() ); ?>
 								</dt>
 							</dl>
 						<?php endif; ?>
@@ -95,14 +95,14 @@
 
 				<?php else : ?>
 
-					<div class="info" id="message"><p><?php _e( 'There were no photos found.', 'buddy-classic' ); ?></p></div>
+					<div class="info" id="message"><p><?php esc_html_e( 'There were no photos found.', 'buddy-classic' ); ?></p></div>
 
 				<?php endif; ?>
 
 				<?php do_action( 'bp_after_member_body' ); ?>
 
 				<div id="is-buddyboss-pics-grid" data-url="<?php global $bp;
-				echo $bp->loggedin_user->domain . BUDDY_CLASSIC_PICS_SLUG . '/'; ?>"></div>
+				echo esc_url( $bp->loggedin_user->domain . BUDDY_CLASSIC_PICS_SLUG . '/' ); ?>"></div>
 
 			</div><!-- #item-body -->
 
