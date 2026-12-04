@@ -173,3 +173,51 @@ export function createSlide(tag, image) {
 export function deleteSlide(slide) {
 	php('wp_delete_attachment( (int) $args["attachment"], true ); wp_delete_post( (int) $args["id"], true ); return true;', slide);
 }
+
+/**
+ * Removes everything the tests create that a stopped or failed run may have
+ * left behind: members whose login starts with "e2e" (with what they posted),
+ * pending sign-ups, groups with an "e2e-group-" slug and posts of any type
+ * whose title starts with "E2E ". Global teardown calls it after every run.
+ * Returns what it removed, by kind.
+ */
+export function sweepTestData() {
+	return php(
+		`global $wpdb;
+		require_once ABSPATH . 'wp-admin/includes/user.php';
+		$done = array( 'users' => 0, 'signups' => 0, 'groups' => 0, 'posts' => 0 );
+		$like = $wpdb->esc_like( 'e2e' ) . '%';
+		$users = $wpdb->get_col( $wpdb->prepare( "SELECT ID FROM {$wpdb->users} WHERE user_login LIKE %s AND ID > 2", $like ) );
+		foreach ( $users as $id ) {
+			$id = (int) $id;
+			if ( function_exists( 'groups_get_groups' ) ) {
+				$g = groups_get_groups( array( 'user_id' => $id, 'per_page' => 100, 'show_hidden' => true ) );
+				foreach ( $g['groups'] as $group ) { if ( (int) $group->creator_id === $id ) { groups_delete_group( $group->id ); $done['groups']++; } }
+			}
+			foreach ( get_posts( array( 'author' => $id, 'post_type' => 'any', 'post_status' => 'any', 'numberposts' => -1, 'fields' => 'ids' ) ) as $p ) { wp_delete_post( $p, true ); $done['posts']++; }
+			foreach ( get_posts( array( 'author' => $id, 'post_type' => 'attachment', 'post_status' => 'any', 'numberposts' => -1, 'fields' => 'ids' ) ) as $p ) { wp_delete_attachment( $p, true ); }
+			if ( function_exists( 'bp_core_delete_existing_avatar' ) ) { bp_core_delete_existing_avatar( array( 'item_id' => $id, 'object' => 'user' ) ); }
+			wp_delete_user( $id );
+			$done['users']++;
+		}
+		if ( function_exists( 'buddypress' ) && ! empty( buddypress()->members->table_name_signups ) ) {
+			$done['signups'] = (int) $wpdb->query( $wpdb->prepare( 'DELETE FROM %i WHERE user_login LIKE %s', buddypress()->members->table_name_signups, $like ) );
+		}
+		if ( function_exists( 'groups_delete_group' ) ) {
+			$table = buddypress()->groups->table_name;
+			foreach ( $wpdb->get_col( $wpdb->prepare( 'SELECT id FROM %i WHERE slug LIKE %s', $table, $wpdb->esc_like( 'e2e-group-' ) . '%' ) ) as $gid ) { groups_delete_group( (int) $gid ); $done['groups']++; }
+		}
+		$posts = $wpdb->get_results( $wpdb->prepare( "SELECT ID, post_type FROM {$wpdb->posts} WHERE post_title LIKE %s AND post_type NOT IN ( 'revision' )", $wpdb->esc_like( 'E2E ' ) . '%' ) );
+		foreach ( $posts as $p ) {
+			if ( 'attachment' === $p->post_type ) { wp_delete_attachment( (int) $p->ID, true ); }
+			else {
+				$thumb = get_post_thumbnail_id( (int) $p->ID );
+				if ( $thumb && 'buddy_classic_slides' === $p->post_type ) { wp_delete_attachment( $thumb, true ); }
+				wp_delete_post( (int) $p->ID, true );
+			}
+			$done['posts']++;
+		}
+		wp_cache_flush();
+		return $done;`
+	);
+}
