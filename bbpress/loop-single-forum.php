@@ -7,6 +7,9 @@
  * @subpackage Theme
  */
 
+// Exit if accessed directly.
+defined( 'ABSPATH' ) || exit;
+
 ?>
 
 <ul id="bbp-forum-<?php bbp_forum_id(); ?>" <?php bbp_forum_class(); ?>>
@@ -14,6 +17,28 @@
 	<li class="bbp-forum-info">
 	
 		<div class="bbp-forum-info-content">
+
+			<?php if ( bbp_is_subscriptions() && bbp_current_user_can_manage_engagements( 'subscription' ) ) : ?>
+
+				<span class="bbp-topic-action">
+
+					<?php do_action( 'bbp_theme_before_forum_subscription_action' ); ?>
+
+					<?php
+					bbp_forum_subscription_link(
+						array(
+							'before'      => '',
+							'subscribe'   => '+',
+							'unsubscribe' => '&times;',
+						)
+					);
+					?>
+
+					<?php do_action( 'bbp_theme_after_forum_subscription_action' ); ?>
+
+				</span>
+
+			<?php endif; ?>
 
 			<?php do_action( 'bbp_theme_before_forum_title' ); ?>
 	
@@ -23,7 +48,7 @@
 	
 			<?php do_action( 'bbp_theme_before_forum_description' ); ?>
 	
-			<div class="bbp-forum-content"><?php the_content(); ?></div>
+			<div class="bbp-forum-content"><?php bbp_forum_content(); ?></div>
 	
 			<?php do_action( 'bbp_theme_after_forum_description' ); ?>
 	

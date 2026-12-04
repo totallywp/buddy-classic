@@ -7,6 +7,9 @@
  * @subpackage Theme
  */
 
+// Exit if accessed directly.
+defined( 'ABSPATH' ) || exit;
+
 ?>
 
 <ul id="bbp-topic-<?php bbp_topic_id(); ?>" <?php bbp_topic_class(); ?>>
@@ -15,7 +18,7 @@
 		
 		<div class="bbp-topic-title-content">
 		
-			<?php if ( bbp_is_user_home() ) : ?>
+			<?php if ( bbp_current_user_can_manage_engagements() ) : ?>
 	
 				<?php if ( bbp_is_favorites() ) : ?>
 	
@@ -23,7 +26,7 @@
 	
 						<?php do_action( 'bbp_theme_before_topic_favorites_action' ); ?>
 	
-						<?php bbp_user_favorites_link(
+						<?php bbp_topic_favorite_link(
 							array(
 								'before'    => '',
 								'favorite'  => '+',
@@ -41,7 +44,7 @@
 	
 						<?php do_action( 'bbp_theme_before_topic_subscription_action' ); ?>
 	
-						<?php bbp_user_subscribe_link(
+						<?php bbp_topic_subscription_link(
 							array(
 								'before'      => '',
 								'subscribe'   => '+',
@@ -77,7 +80,7 @@
 				<?php do_action( 'bbp_theme_after_topic_started_by' ); ?>
 				-->
 	
-				<?php if ( ! bbp_is_single_forum() || ( bbp_get_topic_forum_id() != bbp_get_forum_id() ) ) : ?>
+				<?php if ( ! bbp_is_single_forum() || ( bbp_get_topic_forum_id() !== bbp_get_forum_id() ) ) : ?>
 	
 					<?php do_action( 'bbp_theme_before_topic_started_in' ); ?>
 	

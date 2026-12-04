@@ -7,6 +7,9 @@
  * @subpackage Theme
  */
 
+// Exit if accessed directly.
+defined( 'ABSPATH' ) || exit;
+
 ?>
 
 <div id="post-<?php bbp_reply_id(); ?>" class="bbp-reply-header">
@@ -50,7 +53,7 @@
 			)
 		); ?>
 
-		<?php if ( bbp_is_user_keymaster() ) : ?>
+		<?php if ( current_user_can( 'moderate', bbp_get_reply_id() ) ) : ?>
 
 			<?php do_action( 'bbp_theme_before_reply_author_admin_details' ); ?>
 
