@@ -68,15 +68,6 @@ if ( function_exists( 'buddypress' ) ) :
 		}
 	endif;
 
-	if ( ! function_exists( 'bp_activity_reset_my_new_mentions' ) ) :
-		/** Removed from BuddyPress. Replaced by bp_activity_clear_new_mentions(). */
-		function bp_activity_reset_my_new_mentions() {
-			if ( bp_is_my_profile() && function_exists( 'bp_activity_clear_new_mentions' ) ) {
-				bp_activity_clear_new_mentions( bp_loggedin_user_id() );
-			}
-		}
-	endif;
-
 	if ( ! function_exists( 'bp_core_add_notification' ) ) :
 		/** Removed from BuddyPress. Replaced by bp_notifications_add_notification(). */
 		function bp_core_add_notification( $item_id, $user_id, $component_name, $component_action, $secondary_item_id = 0, $date_notified = false, $is_new = 1 ) {

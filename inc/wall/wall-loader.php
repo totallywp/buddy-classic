@@ -541,7 +541,22 @@ if ( BUDDY_CLASSIC_WALL_ENABLED ) {
 	add_filter( 'bp_ajax_querystring', 'buddy_classic_wall_qs_filter', 111 );
 	add_filter( 'bp_activity_multiple_at_mentions_notification', 'buddy_classic_format_mention_notification', 10, 5 );
 	add_filter( 'bp_activity_single_at_mentions_notification', 'buddy_classic_format_mention_notification', 10, 5 );
-	add_action( 'bp_activity_screen_my_activity', 'bp_activity_reset_my_new_mentions' );
+	add_action( 'bp_activity_screen_my_activity', 'buddy_classic_wall_reset_my_new_mentions' );
+}
+
+/**
+ * Clears the new mentions count when a member views their own Wall, which
+ * also lists their mentions.
+ *
+ * BuddyPress does the same on the Mentions screen with
+ * bp_activity_reset_my_new_mentions(), which is only loaded on that screen.
+ *
+ * @since 0.9.0
+ */
+function buddy_classic_wall_reset_my_new_mentions() {
+	if ( bp_is_my_profile() ) {
+		bp_activity_clear_new_mentions( bp_loggedin_user_id() );
+	}
 }
 
 /**
