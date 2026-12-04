@@ -201,9 +201,6 @@ class Buddy_Classic_Theme {
 		// BuddyPress legacy plugin support
 		require_once $this->inc_dir . '/bp-legacy/bp-legacy-loader.php';
 
-		// Image rotation bug
-		require_once $this->inc_dir . '/image-rotation-fixer.php';
-
 		// Debug functions
 		require_once $this->inc_dir . '/debug.php';
 

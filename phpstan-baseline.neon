@@ -337,18 +337,6 @@ parameters:
 			path: inc/debug.php
 
 		-
-			message: '#^Comparison operation "\<" between null and 1 is always true\.$#'
-			identifier: smaller.alwaysTrue
-			count: 2
-			path: inc/image-rotation-fixer.php
-
-		-
-			message: '#^Variable \$status in empty\(\) always exists and is not falsy\.$#'
-			identifier: empty.variable
-			count: 1
-			path: inc/image-rotation-fixer.php
-
-		-
 			message: '#^Call to function is_array\(\) with array\{string, int, int, bool\} will always evaluate to true\.$#'
 			identifier: function.alreadyNarrowedType
 			count: 3
