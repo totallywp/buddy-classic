@@ -156,7 +156,8 @@ function buddy_classic_scripts_styles() {
 	if ( $buddy_classic->buddypress_active && ! is_admin() ) {
 		wp_dequeue_script( 'bp-legacy-js' );
 		wp_dequeue_script( 'bp-parent-js' );
-		wp_enqueue_script( 'buddy_classic_buddypress_js', get_template_directory_uri() . '/js/buddypress.js', array( 'jquery' ), BUDDY_CLASSIC_VERSION );
+		// BuddyPress registers the query-string, cookie and scrollTo helpers this script uses.
+		wp_enqueue_script( 'buddy_classic_buddypress_js', get_template_directory_uri() . '/js/buddypress.js', array( 'jquery', 'bp-jquery-query', 'bp-jquery-cookie', 'bp-jquery-scroll-to' ), BUDDY_CLASSIC_VERSION );
 	}
 
 		$user_profile = null;
