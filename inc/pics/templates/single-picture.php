@@ -10,8 +10,10 @@
 <link rel="pingback" href="<?php bloginfo( 'pingback_url' ); ?>" />
 <!-- BuddyPress and bbPress Stylesheets are called in wp_head, if plugins are activated -->
 <?php wp_head(); ?>
-<?php if ( function_exists( 'bp_head' ) ) {
-	bp_head();} ?>
+<?php
+if ( function_exists( 'bp_head' ) ) {
+	bp_head();}
+?>
 
 <style type="text/css">
 html,body {
@@ -60,10 +62,12 @@ body.init-load .buddyboss-popup {
 						<div class="activity">
 
 						<ul id="activity-stream" class="activity-list item-list">
-						<?php while ( bp_activities() ) :
-							bp_the_activity(); ?>
+						<?php
+						while ( bp_activities() ) :
+							bp_the_activity();
+							?>
 
-							<?php bp_get_template_part( 'activity/entry' ) ?>
+							<?php bp_get_template_part( 'activity/entry' ); ?>
 
 						<?php endwhile; ?>
 						</ul>

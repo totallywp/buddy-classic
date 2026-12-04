@@ -20,7 +20,7 @@
 
 			<div id="item-header">
 
-				<?php bp_get_template_part( 'members/single/member-header' ) ?>
+				<?php bp_get_template_part( 'members/single/member-header' ); ?>
 
 			</div><!-- #item-header -->
 
@@ -33,13 +33,15 @@
 
 						<!-- profile nav menu -->
 						<?php if ( has_nav_menu( 'profile-menu' ) ) : ?>
-							<?php wp_nav_menu(
+							<?php
+							wp_nav_menu(
 								array(
 									'container'      => false,
 									'theme_location' => 'profile-menu',
 									'items_wrap'     => '%3$s',
 								)
-							); ?>
+							);
+							?>
 						<?php endif; ?>
 
 						<?php do_action( 'bp_member_options_nav' ); ?>

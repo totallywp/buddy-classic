@@ -81,31 +81,6 @@
 		<exclude-pattern>/inc/bp-legacy/templates/*</exclude-pattern>
 	</rule>
 
-	<!--
-	============================================================================
-	TEMPORARY RELAXATIONS (added in phase 01, after the phpcbf formatting pass).
-
-	The inherited BuddyBoss 3.x code still has the errors below. So that
-	`composer phpcs` can gate every later commit, each of these error codes is
-	demoted to a warning: it is still reported, but no longer fails the run
-	(see ignore_warnings_on_exit). Nothing is excluded or hidden.
-
-	The number after each code is how many errors it had at the start of
-	phase 01. The phase named in each group removes its lines and gets those
-	codes to zero. Phase 04 removes whatever is left, so that WordPress-Extra
-	errors are at zero and this block is gone.
-	============================================================================
-	-->
-
-	<!-- Warnings (WordPress-Docs, loose comparisons and the demoted codes below) do not fail the run. -->
+	<!-- Warnings (WordPress-Docs, loose comparisons) are reported but do not fail the run. -->
 	<config name="ignore_warnings_on_exit" value="1"/>
-
-	<!-- Phase 04 (cleanup): everything else. -->
-	<!-- Embedded PHP layout in templates. phpcbf leaves these alone on purpose: its fixes change the rendered HTML. -->
-	<rule ref="Squiz.PHP.EmbeddedPhp.ContentAfterOpen"><type>warning</type></rule><!-- 78 -->
-	<rule ref="Squiz.PHP.EmbeddedPhp.ContentBeforeEnd"><type>warning</type></rule><!-- 69 -->
-	<rule ref="Squiz.PHP.EmbeddedPhp.NoSemicolon"><type>warning</type></rule><!-- 19 -->
-	<rule ref="Squiz.PHP.EmbeddedPhp.ContentBeforeOpen"><type>warning</type></rule><!-- 14 -->
-	<rule ref="Squiz.PHP.EmbeddedPhp.ContentAfterEnd"><type>warning</type></rule><!-- 13 -->
-	<rule ref="Squiz.PHP.EmbeddedPhp.SpacingBeforeClose"><type>warning</type></rule><!-- 9 -->
 </ruleset>

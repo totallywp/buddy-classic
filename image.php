@@ -14,8 +14,10 @@ get_header(); ?>
 	<div id="primary" class="site-content">
 		<div id="content" role="main">
 
-		<?php while ( have_posts() ) :
-			the_post(); ?>
+		<?php
+		while ( have_posts() ) :
+			the_post();
+			?>
 
 				<article id="post-<?php the_ID(); ?>" <?php post_class( 'image-attachment' ); ?>>
 					<header class="entry-header">
@@ -88,10 +90,12 @@ else :
 	$buddy_classic_next_attachment_url = wp_get_attachment_url();
 endif;
 ?>
-								<a href="<?php echo esc_url( $buddy_classic_next_attachment_url ); ?>" title="<?php the_title_attribute(); ?>" rel="attachment"><?php
+								<a href="<?php echo esc_url( $buddy_classic_next_attachment_url ); ?>" title="<?php the_title_attribute(); ?>" rel="attachment">
+								<?php
 								$buddy_classic_attachment_size = apply_filters( 'buddy_classic_attachment_size', array( 960, 960 ) );
 								echo wp_get_attachment_image( $post->ID, $buddy_classic_attachment_size );
-								?></a>
+								?>
+								</a>
 
 								<?php if ( ! empty( $post->post_excerpt ) ) : ?>
 								<div class="entry-caption">
@@ -104,12 +108,14 @@ endif;
 
 						<div class="entry-description">
 							<?php the_content(); ?>
-							<?php wp_link_pages(
+							<?php
+							wp_link_pages(
 								array(
 									'before' => '<div class="page-links">' . __( 'Pages:', 'buddy-classic' ),
 									'after'  => '</div>',
 								)
-							); ?>
+							);
+							?>
 						</div><!-- .entry-description -->
 
 					</div><!-- .entry-content -->

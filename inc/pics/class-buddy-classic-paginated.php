@@ -109,7 +109,7 @@ class Buddy_Classic_Paginated {
 
 	public function fetch_paged_links( $parent, $query_vars ) {
 		$current_page = $parent->get_page_number();
-		$str         = "<div class='pagination'>";
+		$str          = "<div class='pagination'>";
 
 		if ( ! $parent->is_first_page() ) {
 			if ( 1 != $current_page && 2 != $current_page && 3 != $current_page ) {

@@ -328,7 +328,8 @@ add_action( 'buddy_classic_before_header', 'buddy_classic_mobile_js_init' );
  * @see bp_dtheme_add_nojs_body_class()
  */
 function buddy_classic_remove_nojs_body_class() {
-	?><script type="text/JavaScript">//<![CDATA[
+	?>
+	<script type="text/JavaScript">//<![CDATA[
 (function(){var c=document.body.className;c=c.replace(/no-js/,'js');document.body.className=c;})();
 $=jQuery.noConflict();
 //]]></script>
@@ -340,6 +341,7 @@ add_action( 'buddy_classic_before_header', 'buddy_classic_remove_nojs_body_class
  * Id of the current item in the BuddyPress activity loop.
  *
  * The activity filters also run outside the loop (for example in the
+ *
  * @-mention e-mail or an AJAX response); there they get 0.
  *
  * @since 0.9.0
@@ -684,13 +686,15 @@ if ( ! function_exists( 'buddy_classic_content_nav' ) ) :
 	function buddy_classic_content_nav( $nav_id ) {
 		global $wp_query;
 
-		if ( $wp_query->max_num_pages > 1 ) : ?>
+		if ( $wp_query->max_num_pages > 1 ) :
+			?>
 		<nav id="<?php echo esc_attr( $nav_id ); ?>" class="navigation" role="navigation">
 			<h3 class="assistive-text"><?php esc_html_e( 'Post navigation', 'buddy-classic' ); ?></h3>
 			<div class="nav-previous alignleft"><?php next_posts_link( __( '<span class="meta-nav">&larr;</span> Older posts', 'buddy-classic' ) ); ?></div>
 			<div class="nav-next alignright"><?php previous_posts_link( __( 'Newer posts <span class="meta-nav">&rarr;</span>', 'buddy-classic' ) ); ?></div>
 		</nav><!-- #<?php echo esc_attr( $nav_id ); ?> .navigation -->
-		<?php endif;
+			<?php
+		endif;
 	}
 endif;
 
@@ -751,7 +755,8 @@ if ( ! function_exists( 'buddy_classic_comment' ) ) :
 
 			<div class="reply">
 				<?php edit_comment_link( __( 'Edit', 'buddy-classic' ), '<span class="edit-link">', '</span>' ); ?>
-				<?php comment_reply_link(
+				<?php
+				comment_reply_link(
 					array_merge(
 						$args,
 						array(
@@ -760,7 +765,8 @@ if ( ! function_exists( 'buddy_classic_comment' ) ) :
 							'max_depth'  => $args['max_depth'],
 						)
 					)
-				); ?>
+				);
+				?>
 			</div><!-- .reply -->
 		</article><!-- #comment-## -->
 				<?php

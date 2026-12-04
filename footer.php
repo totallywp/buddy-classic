@@ -60,21 +60,22 @@
 
 			<div id="footer-links">
 				
-				<p class="footer-credits <?php if ( ! has_nav_menu( 'secondary-menu' ) ) :
-					?>footer-credits-single<?php endif; ?>">
+				<p class="<?php echo esc_attr( has_nav_menu( 'secondary-menu' ) ? 'footer-credits' : 'footer-credits footer-credits-single' ); ?>">
 					<?php echo wp_kses_post( __( 'Copyright &copy;', 'buddy-classic' ) ); ?> <?php echo esc_html( wp_date( 'Y' ) ); ?> <?php bloginfo( 'name' ); ?> <?php echo wp_kses_post( __( '&nbsp;&middot;&nbsp; Designed by <a href="http://www.buddyboss.com/" target="_blank" title="responsive BuddyPress theme">BuddyBoss</a>', 'buddy-classic' ) ); ?>
 				</p>
 				
 				<ul class="footer-menu">
 					<?php if ( has_nav_menu( 'secondary-menu' ) ) : ?>
-						<?php wp_nav_menu(
+						<?php
+						wp_nav_menu(
 							array(
 								'container'      => false,
 								'menu_id'        => 'nav',
 								'theme_location' => 'secondary-menu',
 								'items_wrap'     => '%3$s',
 							)
-						); ?>
+						);
+						?>
 					<?php endif; ?>
 				</ul>
 

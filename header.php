@@ -20,8 +20,7 @@
 <?php wp_head(); ?>
 </head>
 
-<body <?php if ( current_user_can( 'manage_options' ) ) :
-	?>id="role-admin"<?php endif; ?> <?php body_class(); ?>>
+<body<?php echo current_user_can( 'manage_options' ) ? ' id="role-admin"' : ''; ?> <?php body_class(); ?>>
 
 <?php wp_body_open(); ?>
 
@@ -68,12 +67,14 @@
 		<div class="nav-inner">
 
 			<a class="assistive-text" href="#content" title="<?php esc_attr_e( 'Skip to content', 'buddy-classic' ); ?>"><?php esc_html_e( 'Skip to content', 'buddy-classic' ); ?></a>
-			<?php wp_nav_menu(
+			<?php
+			wp_nav_menu(
 				array(
 					'theme_location' => 'primary-menu',
 					'menu_class'     => 'nav-menu clearfix',
 				)
-			); ?>
+			);
+			?>
 		</div>
 	</nav><!-- #site-navigation -->
 </header><!-- #masthead -->

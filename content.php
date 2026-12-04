@@ -51,8 +51,7 @@
 				</a>
 			<?php endif; ?>
 
-			<div class="entry-content entry-summary <?php if ( has_post_thumbnail() ) :
-				?>entry-summary-thumbnail<?php endif; ?>">
+			<div class="<?php echo esc_attr( has_post_thumbnail() ? 'entry-content entry-summary entry-summary-thumbnail' : 'entry-content entry-summary' ); ?>">
 				
 				<?php the_excerpt(); ?>
 
@@ -76,12 +75,14 @@
 			
 			<div class="entry-content">
 				<?php the_content( __( 'Continue reading <span class="meta-nav">&rarr;</span>', 'buddy-classic' ) ); ?>
-				<?php wp_link_pages(
+				<?php
+				wp_link_pages(
 					array(
 						'before' => '<div class="page-links">' . __( 'Pages:', 'buddy-classic' ),
 						'after'  => '</div>',
 					)
-				); ?>
+				);
+				?>
 			</div><!-- .entry-content -->
 
 			<footer class="entry-meta">

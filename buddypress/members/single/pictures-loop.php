@@ -11,14 +11,16 @@
 ?>
 <?php if ( bp_is_my_profile() ) : ?>
 
-	<?php bp_get_template_part( 'activity/post-form' ) ?>
+	<?php bp_get_template_part( 'activity/post-form' ); ?>
 
 <?php endif; ?>
 
 <?php if ( buddy_classic_has_pics() ) : ?>
 	<div class="gallery has-sidebar" id="buddyboss-pics-grid">
-	<?php while ( buddy_classic_has_pics() ) :
-		buddy_classic_the_pic(); ?>
+	<?php
+	while ( buddy_classic_has_pics() ) :
+		buddy_classic_the_pic();
+		?>
 
 		<?php
 			$buddy_classic_image = buddy_classic_get_pic_image();

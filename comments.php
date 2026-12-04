@@ -51,12 +51,14 @@ if ( post_password_required() ) {
 			</h2>
 
 			<ol class="commentlist">
-				<?php wp_list_comments(
+				<?php
+				wp_list_comments(
 					array(
 						'callback' => 'buddy_classic_comment',
 						'style'    => 'ol',
 					)
-				); ?>
+				);
+				?>
 			</ol><!-- .commentlist -->
 
 			<?php if ( get_comment_pages_count() > 1 && get_option( 'page_comments' ) ) : // are there comments to navigate through ?>
@@ -72,7 +74,8 @@ if ( post_password_required() ) {
 			If there are no comments and comments are closed, let's leave a note.
 			 * But we only want the note on posts and pages that had comments in the first place.
 			 */
-			if ( ! comments_open() && get_comments_number() ) : ?>
+			if ( ! comments_open() && get_comments_number() ) :
+				?>
 			<p class="nocomments"><?php esc_html_e( 'Comments are closed.', 'buddy-classic' ); ?></p>
 			<?php endif; ?>
 

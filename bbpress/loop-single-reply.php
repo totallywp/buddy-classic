@@ -45,13 +45,15 @@ defined( 'ABSPATH' ) || exit;
 
 		<?php do_action( 'bbp_theme_before_reply_author_details' ); ?>
 
-		<?php bbp_reply_author_link(
+		<?php
+		bbp_reply_author_link(
 			array(
 				'sep'       => '<br />',
 				'show_role' => true,
 				'size'      => 50,
 			)
-		); ?>
+		);
+		?>
 
 		<?php if ( current_user_can( 'moderate', bbp_get_reply_id() ) ) : ?>
 

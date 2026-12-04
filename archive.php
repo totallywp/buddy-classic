@@ -24,7 +24,8 @@ get_header(); ?>
 
 		<?php if ( have_posts() ) : ?>
 			<header class="archive-header">
-				<h1 class="archive-title"><?php
+				<h1 class="archive-title">
+				<?php
 				if ( is_day() ) :
 					printf( /* translators: %s: date */ esc_html__( 'Daily Archives: %s', 'buddy-classic' ), '<span>' . esc_html( get_the_date() ) . '</span>' );
 					elseif ( is_month() ) :
@@ -34,7 +35,8 @@ get_header(); ?>
 					else :
 						esc_html_e( 'Archives', 'buddy-classic' );
 					endif;
-					?></h1>
+					?>
+					</h1>
 			</header><!-- .archive-header -->
 
 			<?php

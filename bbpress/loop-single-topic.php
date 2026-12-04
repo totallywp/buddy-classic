@@ -26,13 +26,15 @@ defined( 'ABSPATH' ) || exit;
 	
 						<?php do_action( 'bbp_theme_before_topic_favorites_action' ); ?>
 	
-						<?php bbp_topic_favorite_link(
+						<?php
+						bbp_topic_favorite_link(
 							array(
 								'before'    => '',
 								'favorite'  => '+',
 								'favorited' => '&times;',
 							)
-						); ?>
+						);
+						?>
 	
 						<?php do_action( 'bbp_theme_after_topic_favorites_action' ); ?>
 	
@@ -44,13 +46,15 @@ defined( 'ABSPATH' ) || exit;
 	
 						<?php do_action( 'bbp_theme_before_topic_subscription_action' ); ?>
 	
-						<?php bbp_topic_subscription_link(
+						<?php
+						bbp_topic_subscription_link(
 							array(
 								'before'      => '',
 								'subscribe'   => '+',
 								'unsubscribe' => '&times;',
 							)
-						); ?>
+						);
+						?>
 	
 						<?php do_action( 'bbp_theme_after_topic_subscription_action' ); ?>
 	
@@ -108,22 +112,28 @@ defined( 'ABSPATH' ) || exit;
 	
 			<?php do_action( 'bbp_theme_before_topic_freshness_author' ); ?>
 	
-				<?php bbp_author_link(
+				<?php
+				bbp_author_link(
 					array(
 						'post_id' => bbp_get_topic_last_active_id(),
 						'type'    => 'avatar',
 						'size'    => 35,
 					)
-				); ?>
+				);
+				?>
 				
 				<p class="bbp-topic-meta">
 							
-						<span class="bbp-topic-freshness-author"><?php bbp_author_link(
+						<span class="bbp-topic-freshness-author">
+						<?php
+						bbp_author_link(
 							array(
 								'post_id' => bbp_get_topic_last_active_id(),
 								'type'    => 'name',
 							)
-						); ?></span>
+						);
+						?>
+						</span>
 					
 						<?php do_action( 'bbp_theme_before_topic_freshness_link' ); ?>
 			

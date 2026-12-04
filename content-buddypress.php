@@ -63,8 +63,10 @@ if ( ! $buddy_classic_custom_title ) {
 		</header>
 
 		<div class="entry-content">
-			<?php if ( $buddy_classic_custom_content ) {
-				echo wp_kses_post( $buddy_classic_custom_content );} ?>
+			<?php
+			if ( $buddy_classic_custom_content ) {
+				echo wp_kses_post( $buddy_classic_custom_content );}
+			?>
 
 			<?php the_content(); ?>
 		</div><!-- .entry-content -->

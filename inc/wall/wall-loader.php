@@ -50,7 +50,7 @@ function buddy_classic_format_mention_notification( $notification, $at_mention_l
 	} else {
 		$user_fullname = bp_core_get_user_displayname( $poster_user_id );
 		/* translators: %1$s: member name */
-		$text          = sprintf( __( '%1$s mentioned you', 'buddy-classic' ), $user_fullname );
+		$text = sprintf( __( '%1$s mentioned you', 'buddy-classic' ), $user_fullname );
 	}
 
 	if ( is_array( $notification ) ) {
