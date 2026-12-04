@@ -16,22 +16,29 @@ add_action( 'admin_menu', 'buddy_classic_admin_menu' );
  * General Settings Page
  */
 function buddy_classic_general_settings() {
-	global $buddy_classic;
-
 	$error          = false;
 	$error_messages = array();
 
 	$updated          = false;
 	$updated_messages = array();
 
-	// Check to see if we're activating the wall component.
-	$wall_activate_log = '';
+	// Only a submitted form with a valid nonce from a user who may manage
+	// options changes anything.
+	$submitted = isset( $_POST['buddy_classic_admin_update'] ) || isset( $_POST['wall'] ) || isset( $_POST['pics'] );
+
+	if ( $submitted ) {
+		check_admin_referer( 'buddy_classic_settings' );
+
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'Sorry, you are not allowed to manage these options.', 'buddy-classic' ), 403 );
+		}
+	}
 
 	// Let's check the state we should enable
-	if ( isset( $_POST['wall'] ) ) {
+	if ( $submitted && isset( $_POST['wall'] ) ) {
 		// 0 = false = not enabled
 		// 1 = false - enabled
-		$state = ( intval( $_POST['wall'] ) === 1 );
+		$state = ( 1 === absint( $_POST['wall'] ) );
 
 		// Based on the state posted and the current state, return error
 		// or success messages and perform required actions
@@ -50,23 +57,19 @@ function buddy_classic_general_settings() {
 			$updated_messages[] = "User Wall Posting is <strong>$state_lbl</strong>.";
 			$updated            = true;
 
-			if ( $state == 1 ) {
-				$wall_activate_log = buddy_classic_wall_on_activate();
-			}
-			if ( $state == 0 ) {
-				$wall_activate_log = buddy_classic_wall_on_deactivate();
+			if ( $state && function_exists( 'buddy_classic_wall_on_activate' ) ) {
+				buddy_classic_wall_on_activate();
+			} elseif ( ! $state && function_exists( 'buddy_classic_wall_on_deactivate' ) ) {
+				buddy_classic_wall_on_deactivate();
 			}
 		}
 	}
 
-	// Check to see if we're activating the picture component.
-	$pics_activate_log = '';
-
 	// Let's check the state we should enable
-	if ( isset( $_POST['pics'] ) ) {
+	if ( $submitted && isset( $_POST['pics'] ) ) {
 		// 0 = false = not enabled
 		// 1 = false - enabled
-		$state = ( intval( $_POST['pics'] ) === 1 );
+		$state = ( 1 === absint( $_POST['pics'] ) );
 
 		// Based on the state posted and the current state, return error
 		// or success messages and perform required actions
@@ -85,62 +88,23 @@ function buddy_classic_general_settings() {
 			$updated_messages[] = "User Photo Uploading is <strong>$state_lbl</strong>.";
 			$updated            = true;
 
-			if ( $state == 1 ) {
-				$pics_activate_log = function_exists( 'buddy_classic_pics_on_activate' )
-													? buddy_classic_pics_on_activate()
-													: '';
-			} elseif ( $state == 0 ) {
-				$pics_activate_log = function_exists( 'buddy_classic_pics_on_deactivate' )
-													? buddy_classic_pics_on_deactivate()
-													: '';
+			if ( $state && function_exists( 'buddy_classic_pics_on_activate' ) ) {
+				buddy_classic_pics_on_activate();
+			} elseif ( ! $state && function_exists( 'buddy_classic_pics_on_deactivate' ) ) {
+				buddy_classic_pics_on_deactivate();
 			}
 		}
 	}
 
-	// Set default message if not already defined
-	$message = '';
-
-	if ( $updated || $error ) {
-		$message = '<div id="message">';
-
-		if ( $error && ! empty( $error_messages ) ) {
-			$message .= '<div class="error"><p>' . implode( '</p><p>', $error_messages ) . '</p></div><!-- /.error -->';
-		}
-
-		if ( $updated && ! empty( $updated_messages ) ) {
-			$message .= '<div class="updated"><p>' . implode( '</p><p>', $updated_messages ) . '</p></div><!-- /.updated -->';
-		}
-
-		$message .= '</div> <!-- /#message -->';
-	}
-
 	// Hide BuddyPress dependant settings (Profile Walls and Photo Uploading) if BuddyPress is disabled
 	$bp_is_enabled = function_exists( 'bp_is_active' );
-	if ( ! function_exists( 'bp_is_active' ) ) {
-		$bpdisabledhide = 'style="display:none"';
-	}
-	if ( ! function_exists( 'bp_is_active' ) ) {
-		$bpdisabledmessage = '<div id="message" class="updated"><p>Install and activate the <a href="' . admin_url() . '/plugin-install.php?tab=search&type=term&s=buddypress&plugin-search-input=Search+Plugins">BuddyPress plugin</a> to enable Profile Walls and Photo Uploading.</p></div>';
-	}
 
-	// Prepare HTML for radio button status
-	$wall_on_status  = ( get_option( 'buddy_classic_wall_on', 0 ) == 1 && function_exists( 'friends_get_alphabetically' ) == true ) ? 'checked' : '';
-	$wall_off_status = ( get_option( 'buddy_classic_wall_on', 0 ) == 0 ) ? 'checked' : '';
-
-	$pics_on_status  = ( get_option( 'buddy_classic_pics_on', 0 ) == 1 ) ? 'checked' : '';
-	$pics_off_status = ( get_option( 'buddy_classic_pics_on', 0 ) == 0 ) ? 'checked' : '';
-
-	// Get the URL for the Appearance > Customize screen
-	$customize_url = admin_url( 'customize.php' );
-
-	// Get the URL for the Slides screen
-	$slides_url = admin_url( 'edit.php?post_type=buddy_classic_slides' );
-
-	// Get the URL for the Settings > BuddyPress > Components screen
-	$buddypress_components_url = admin_url( 'options-general.php?page=bp-components' );
-
-	// Echo the HTML for the admin panel
-	$html = <<<EOF
+	// Prepare radio button states
+	$wall_on  = ( get_option( 'buddy_classic_wall_on', 0 ) == 1 && function_exists( 'friends_get_alphabetically' ) == true );
+	$wall_off = ( get_option( 'buddy_classic_wall_on', 0 ) == 0 );
+	$pics_on  = ( get_option( 'buddy_classic_pics_on', 0 ) == 1 );
+	$pics_off = ( get_option( 'buddy_classic_pics_on', 0 ) == 0 );
+	?>
 
 	<div class="wrap">
 
@@ -157,11 +121,20 @@ function buddy_classic_general_settings() {
 
 		<h2>Buddy Classic Theme Settings</h2>
 
-		$message
+		<?php if ( $updated || $error ) : ?>
+		<div id="message">
+			<?php if ( $error && ! empty( $error_messages ) ) : ?>
+				<div class="error"><p><?php echo wp_kses_post( implode( '</p><p>', $error_messages ) ); ?></p></div><!-- /.error -->
+			<?php endif; ?>
+			<?php if ( $updated && ! empty( $updated_messages ) ) : ?>
+				<div class="updated"><p><?php echo wp_kses_post( implode( '</p><p>', $updated_messages ) ); ?></p></div><!-- /.updated -->
+			<?php endif; ?>
+		</div> <!-- /#message -->
+		<?php endif; ?>
 
 		<div class="welcome-panel">
 			<div class="welcome-panel-content">
-				
+
 				<h3>Welcome to BuddyBoss</h3>
 				<p class="about-description">Thanks for purchasing BuddyBoss! Here are some links to get you started:</p>
 
@@ -195,7 +168,7 @@ function buddy_classic_general_settings() {
 		<h3>Theme Customizations</h3>
 
 		<p>
-			To change the <strong>logo</strong>, <strong>colors</strong>, and <strong>fonts</strong> head over to <em><a href="$customize_url">Appearance &rarr; Customize</a></em>.
+			To change the <strong>logo</strong>, <strong>colors</strong>, and <strong>fonts</strong> head over to <em><a href="<?php echo esc_url( admin_url( 'customize.php' ) ); ?>">Appearance &rarr; Customize</a></em>.
 		</p>
 
 		<div class="buddyboss_divider"></div>
@@ -203,23 +176,20 @@ function buddy_classic_general_settings() {
 		<h3>Homepage Slider</h3>
 
 		<p>
-			To add <strong>slides</strong> to your homepage, head over to the <em><a href="$slides_url">Slides</a> menu</em>.
+			To add <strong>slides</strong> to your homepage, head over to the <em><a href="<?php echo esc_url( admin_url( 'edit.php?post_type=buddy_classic_slides' ) ); ?>">Slides</a> menu</em>.
 		</p>
 
 		<div class="buddyboss_divider"></div>
 
-EOF;
-
-	if ( $bp_is_enabled ) {
-		$html .= <<<EOF
+	<?php if ( $bp_is_enabled ) : ?>
 
 	<form action="" method="post">
-		<!-- div will hide Wall and Photo uploading if BuddyPress is disabled -->
-		<div $bpdisabledhide>
+		<?php wp_nonce_field( 'buddy_classic_settings' ); ?>
+		<div>
 
 			<h3>User Wall Posting</h3>
 			<p>
-				Make sure BuddyPress <strong>Friend Connections</strong> and <strong>Activity Streams</strong> are enabled for the Wall to function. Go to <em><a href="$buddypress_components_url">Settings &rarr; BuddyPress &rarr; Components</a></em>.
+				Make sure BuddyPress <strong>Friend Connections</strong> and <strong>Activity Streams</strong> are enabled for the Wall to function. Go to <em><a href="<?php echo esc_url( admin_url( 'options-general.php?page=bp-components' ) ); ?>">Settings &rarr; BuddyPress &rarr; Components</a></em>.
 			</p>
 
 			<table class="form-table">
@@ -227,11 +197,11 @@ EOF;
 					<tr>
 						<th>
 							<label>
-								<input type="radio" name="wall" value="1" $wall_on_status /> &nbsp;Allow users to have Profile Walls, News Feeds, and Likes.
+								<input type="radio" name="wall" value="1" <?php checked( $wall_on ); ?> /> &nbsp;Allow users to have Profile Walls, News Feeds, and Likes.
 							</label>
 							<br />
 							<label>
-								<input type="radio" name="wall" value="0" $wall_off_status /> &nbsp;Disable
+								<input type="radio" name="wall" value="0" <?php checked( $wall_off ); ?> /> &nbsp;Disable
 							</label>
 						</th>
 					</tr>
@@ -246,18 +216,18 @@ EOF;
 					<tr>
 						<th>
 							<label>
-								<input type="radio" name="pics" value="1" $pics_on_status /> &nbsp;Allow users to upload photos.
+								<input type="radio" name="pics" value="1" <?php checked( $pics_on ); ?> /> &nbsp;Allow users to upload photos.
 							</label>
 							<br />
 							<label>
-								<input type="radio" name="pics" value="0" $pics_off_status /> &nbsp;Disable
+								<input type="radio" name="pics" value="0" <?php checked( $pics_off ); ?> /> &nbsp;Disable
 							</label>
 						</th>
 					</tr>
 				</tbody>
 			</table>
 
-		</div><!-- end bpdisabled -->
+		</div>
 
 		<p class="submit">
 			<input type="submit" class="button button-primary" name="buddy_classic_admin_update" value="Save configuration" />
@@ -267,15 +237,13 @@ EOF;
 
 		<div class="buddyboss_divider"></div>
 
-EOF;
-	}
+	<?php else : ?>
 
-	$html .= <<<EOF
+		<div id="message" class="updated"><p>Install and activate the <a href="<?php echo esc_url( admin_url( 'plugin-install.php?tab=search&type=term&s=buddypress' ) ); ?>">BuddyPress plugin</a> to enable Profile Walls and Photo Uploading.</p></div>
 
-		$bpdisabledmessage
+	<?php endif; ?>
 
 	</div><!-- end .wrap -->
 	<div class="clear"></div>
-EOF;
-	echo $html;
+	<?php
 }
