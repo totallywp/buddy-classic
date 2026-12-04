@@ -53,8 +53,7 @@ function buddy_classic_add_slides_metaboxes() {
 function buddy_classic_slides_subtitle() {
 	global $post;
 	// Noncename needed to verify where the data originated
-	echo '<input type="hidden" name="eventmeta_noncename" id="eventmeta_noncename" value="' .
-	wp_create_nonce( plugin_basename( __FILE__ ) ) . '" />';
+	wp_nonce_field( plugin_basename( __FILE__ ), 'eventmeta_noncename' );
 	// Get the subtitle data if its already been entered
 	$subtitle = get_post_meta( $post->ID, '_subtitle', true );
 	// Echo out the field
@@ -66,11 +65,7 @@ function buddy_classic_slides_subtitle() {
 // The Learn More Metabox
 function buddy_classic_slides_learnmore() {
 	global $post;
-	// Noncename needed to verify where the data originated
-	echo '<input type="hidden" name="eventmeta_noncename" id="eventmeta_noncename" value="' .
-	wp_create_nonce( plugin_basename( __FILE__ ) ) . '" />';
-
-	// Get the learn more data if its already been entered
+	// Get the learn more data (the nonce field is printed by the subtitle box). if its already been entered
 	$text = get_post_meta( $post->ID, '_text', true );
 	$url  = get_post_meta( $post->ID, '_url', true );
 
@@ -123,7 +118,11 @@ function buddy_classic_slides_image() {
 function buddy_classic_save_events_meta( $post_id, $post ) {
 	// verify this came from the our screen and with proper authorization,
 	// because save_post can be triggered at other times
-	if ( ! wp_verify_nonce( $_POST['eventmeta_noncename'], plugin_basename( __FILE__ ) ) ) {
+	// Only slides (not their revisions), and not on autosave.
+	if ( 'buddy_classic_slides' !== $post->post_type || ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) ) {
+		return $post->ID;
+	}
+	if ( ! isset( $_POST['eventmeta_noncename'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['eventmeta_noncename'] ) ), plugin_basename( __FILE__ ) ) ) {
 		return $post->ID;
 	}
 	// Is the user allowed to edit the post or page?
@@ -132,14 +131,11 @@ function buddy_classic_save_events_meta( $post_id, $post ) {
 	}
 	// OK, we're authenticated: we need to find and save the data
 	// We'll put it into an array to make it easier to loop though.
-	$slides_meta['_subtitle'] = sanitize_text_field( $_POST['_subtitle'] );
-	$slides_meta['_text']     = sanitize_text_field( $_POST['_text'] );
-	$slides_meta['_url']      = esc_url( $_POST['_url'] );
+	$slides_meta['_subtitle'] = isset( $_POST['_subtitle'] ) ? sanitize_text_field( wp_unslash( $_POST['_subtitle'] ) ) : '';
+	$slides_meta['_text']     = isset( $_POST['_text'] ) ? sanitize_text_field( wp_unslash( $_POST['_text'] ) ) : '';
+	$slides_meta['_url']      = isset( $_POST['_url'] ) ? esc_url_raw( wp_unslash( $_POST['_url'] ) ) : '';
 	// Add values of $slides_meta as custom fields
 	foreach ( $slides_meta as $key => $value ) { // Cycle through the $slides_meta array!
-		if ( $post->post_type == 'revision' ) {
-			return; // Don't store custom data twice
-		}
 		$value = implode( ',', (array) $value ); // If $value is an array, make it a CSV (unlikely)
 		if ( get_post_meta( $post->ID, $key, false ) ) { // If the custom field already has a value
 			update_post_meta( $post->ID, $key, $value );
