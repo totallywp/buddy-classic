@@ -253,12 +253,6 @@ parameters:
 			path: inc/pics/pics-loader.php
 
 		-
-			message: '#^Parameter \#3 \$deps of function wp_enqueue_style expects array\<string\>, false given\.$#'
-			identifier: argument.type
-			count: 1
-			path: inc/pics/pics-loader.php
-
-		-
 			message: '#^Property Buddy_Classic_Paginated\:\:\$layout is unused\.$#'
 			identifier: property.unused
 			count: 1
@@ -346,18 +340,6 @@ parameters:
 			message: '#^Parameter \#1 \$author_id of function get_author_posts_url expects int, string given\.$#'
 			identifier: argument.type
 			count: 1
-			path: inc/theme-functions.php
-
-		-
-			message: '#^Parameter \#3 \$deps of function wp_enqueue_script expects array\<non\-empty\-string\>, false given\.$#'
-			identifier: argument.type
-			count: 1
-			path: inc/theme-functions.php
-
-		-
-			message: '#^Parameter \#3 \$deps of function wp_enqueue_style expects array\<string\>, false given\.$#'
-			identifier: argument.type
-			count: 6
 			path: inc/theme-functions.php
 
 		-
