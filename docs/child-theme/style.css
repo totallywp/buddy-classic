@@ -1,0 +1,29 @@
+/*
+Theme Name:   Buddy Classic Child
+Description:  A starter child theme for Buddy Classic. Put your own CSS below and your own PHP in functions.php.
+Template:     buddy-classic
+Version:      1.0.0
+Requires at least: 6.4
+Requires PHP: 7.4
+License:      GNU General Public License v3 or later
+License URI:  https://www.gnu.org/licenses/gpl-3.0.html
+Text Domain:  buddy-classic-child
+*/
+
+/*
+ * This file loads after all of Buddy Classic's stylesheets, including the
+ * selected style (Customizer > Buddy Classic > Style) and the Customizer
+ * colours, so rules here win at equal specificity.
+ *
+ * The Customizer colours and fonts are available as CSS custom properties,
+ * for example:
+ *
+ *     .my-box { border-color: var(--buddy-classic-links-color, #1db4da); }
+ *
+ * Rules for one style only: prefix them with its body class,
+ * .buddy-classic-style-default or .buddy-classic-style-classic-306.
+ *
+ * Phones: Buddy Classic switches to its phone layout at 720 pixels.
+ *
+ *     @media screen and (max-width: 720px) { ... }
+ */
