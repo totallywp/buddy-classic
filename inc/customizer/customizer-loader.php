@@ -26,7 +26,7 @@
  */
 function buddyboss_customizer_live_preview() {
 	// load script in Preview only
-	wp_enqueue_script( 'buddyboss-theme-customizer', get_template_directory_uri() . '/buddyboss-inc/buddyboss-customizer/js/buddyboss-customizer.js', array( 'jquery', 'customize-preview' ), '3.1.1.0', true );
+	wp_enqueue_script( 'buddyboss-theme-customizer', get_template_directory_uri() . '/inc/customizer/js/customizer.js', array( 'jquery', 'customize-preview' ), '3.1.1.0', true );
 }
 add_action( 'customize_preview_init', 'buddyboss_customizer_live_preview' );
 

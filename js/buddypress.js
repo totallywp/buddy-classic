@@ -369,7 +369,7 @@ jq(document).ready( function() {
 				'cookie': encodeURIComponent(document.cookie),
 				'_wpnonce_post_update': jq("input#_wpnonce_post_update").val()
 			},
-			flash_swf_url: BP_DTheme.tpl_url + '/buddyboss-inc/buddyboss-pics/assets/plupload.flash.swf',
+			flash_swf_url: BP_DTheme.tpl_url + '/inc/pics/assets/plupload.flash.swf',
 			filters: [
 				{title : "Upload a Picture", extensions : "jpg,jpeg,gif,png,bmp"},
 			],

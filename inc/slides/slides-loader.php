@@ -187,10 +187,10 @@ add_action( 'admin_head', 'buddyboss_slides_dashicon' );
  */
 // Adds styles for the image slider.
 if ( ! is_admin() ) { // no loading in the dashboard
-	wp_enqueue_style( 'buddyboss-slides-main', get_template_directory_uri() . '/buddyboss-inc/buddyboss-slides/css/buddyboss-slides.css', false, '3.1.2', 'all' );
+	wp_enqueue_style( 'buddyboss-slides-main', get_template_directory_uri() . '/inc/slides/css/slides.css', false, '3.1.2', 'all' );
 }
 
 // Adds JavaScript for the image slider.
 if ( ! is_admin() ) { // no loading in the dashboard
-	wp_enqueue_script( 'buddyboss-slides-fwslider', get_template_directory_uri() . '/buddyboss-inc/buddyboss-slides/js/fwslider.min.js', array( 'jquery' ), '1.0', true );
+	wp_enqueue_script( 'buddyboss-slides-fwslider', get_template_directory_uri() . '/inc/slides/js/fwslider.min.js', array( 'jquery' ), '1.0', true );
 }

@@ -1,7 +1,7 @@
 <?php
 /**
  * The template for displaying BuddyBoss slides.
- * Slides post type is registered at /buddyboss-inc/buddyboss-slides/buddyboss-slides-loader.php
+ * Slides post type is registered at /inc/slides/slides-loader.php
  *
  * @package WordPress
  * @subpackage BuddyBoss

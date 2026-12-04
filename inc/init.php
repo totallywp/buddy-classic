@@ -110,10 +110,10 @@ class BuddyBoss_Theme {
 		$this->tpl_url = get_template_directory_uri();
 
 		// Get includes path
-		$this->inc_dir = $this->tpl_dir . '/buddyboss-inc';
+		$this->inc_dir = $this->tpl_dir . '/inc';
 
 		// Get includes url
-		$this->inc_url = $this->tpl_url . '/buddyboss-inc';
+		$this->inc_url = $this->tpl_url . '/inc';
 
 		if ( ! defined( 'BUDDYBOSS_DEBUG' ) ) {
 			define( 'BUDDYBOSS_DEBUG', false );
@@ -170,13 +170,13 @@ class BuddyBoss_Theme {
 		require_once $this->inc_dir . '/theme-functions.php';
 
 		// Theme customizer
-		require_once $this->inc_dir . '/buddyboss-customizer/buddyboss-customizer-loader.php';
+		require_once $this->inc_dir . '/customizer/customizer-loader.php';
 
 		// Slides
-		require_once $this->inc_dir . '/buddyboss-slides/buddyboss-slides-loader.php';
+		require_once $this->inc_dir . '/slides/slides-loader.php';
 
 		// BuddyPress legacy plugin support
-		require_once $this->inc_dir . '/buddyboss-bp-legacy/bp-legacy-loader.php';
+		require_once $this->inc_dir . '/bp-legacy/bp-legacy-loader.php';
 
 		// Image rotation bug
 		require_once $this->inc_dir . '/image-rotation-fixer.php';
@@ -187,16 +187,16 @@ class BuddyBoss_Theme {
 		// BuddyPress Modules
 		if ( class_exists( 'BP_Component' ) ) {
 			// Widgets
-			require_once $this->inc_dir . '/buddyboss-widgets/buddyboss-profile-widget-loader.php';
+			require_once $this->inc_dir . '/widgets/profile-widget-loader.php';
 
 			// Wall
-			if ( file_exists( $this->inc_dir . '/buddyboss-wall/buddyboss-wall-loader.php' ) ) {
-				require_once $this->inc_dir . '/buddyboss-wall/buddyboss-wall-loader.php';
+			if ( file_exists( $this->inc_dir . '/wall/wall-loader.php' ) ) {
+				require_once $this->inc_dir . '/wall/wall-loader.php';
 			}
 
 			// Photos
-			if ( file_exists( $this->inc_dir . '/buddyboss-pics/buddyboss-pics-loader.php' ) ) {
-				require_once $this->inc_dir . '/buddyboss-pics/buddyboss-pics-loader.php';
+			if ( file_exists( $this->inc_dir . '/pics/pics-loader.php' ) ) {
+				require_once $this->inc_dir . '/pics/pics-loader.php';
 			}
 		}
 	}
@@ -210,14 +210,14 @@ class BuddyBoss_Theme {
 		// If Wall module is active instantiate class, only if the theme is still using
 		// the packaged plugin/module
 		if ( $this->opt['mod_wall'] && class_exists( 'BuddyBoss_Wall' )
-				&& file_exists( $this->inc_dir . '/buddyboss-wall/buddyboss-wall-loader.php' ) ) {
+				&& file_exists( $this->inc_dir . '/wall/wall-loader.php' ) ) {
 			$buddyboss_wall = new BuddyBoss_Wall();
 		}
 
 		// If Pics module is active instantiate class, only if the theme is still using
 		// the packaged plugin/module
 		if ( $this->opt['mod_pics'] && class_exists( 'BuddyBoss_Pics' )
-				&& file_exists( $this->inc_dir . '/buddyboss-pics/buddyboss-pics-loader.php' ) ) {
+				&& file_exists( $this->inc_dir . '/pics/pics-loader.php' ) ) {
 			$buddyboss_pics = new BuddyBoss_Pics();
 		}
 	}

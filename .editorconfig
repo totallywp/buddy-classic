@@ -22,7 +22,7 @@ indent_size = 4
 trim_trailing_whitespace = false
 
 # Bundled third-party files: keep them as their authors wrote them.
-[{*.min.js,*.min.css,js/html5.js,js/idangerous.swiper.js,js/jquery.fitvids.js,buddyboss-inc/buddyboss-pics/js/*,buddyboss-inc/buddyboss-slides/js/*}]
+[{*.min.js,*.min.css,js/html5.js,js/idangerous.swiper.js,js/jquery.fitvids.js,inc/pics/js/*,inc/slides/js/*}]
 charset = unset
 end_of_line = unset
 insert_final_newline = unset

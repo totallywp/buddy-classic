@@ -103,7 +103,7 @@ class BuddyBoss_BP_Legacy {
 	}
 
 	public function page_title() {
-		// $tpl = locate_template( array( 'buddyboss-inc/buddyboss-bp-legacy/templates/page-title.php' ), false );
+		// $tpl = locate_template( array( 'inc/bp-legacy/templates/page-title.php' ), false );
 
 		// $exists = file_exists( $tpl );
 
@@ -112,7 +112,7 @@ class BuddyBoss_BP_Legacy {
 		ob_start();
 
 		echo '<div class="buddyboss-bp-legacy page-title">';
-		require_once locate_template( array( 'buddyboss-inc/buddyboss-bp-legacy/templates/page-title.php' ) );
+		require_once locate_template( array( 'inc/bp-legacy/templates/page-title.php' ) );
 		echo '</div>';
 
 		$this->page_title = ob_get_contents();
@@ -124,7 +124,7 @@ class BuddyBoss_BP_Legacy {
 		ob_start();
 
 		echo '<div class="buddyboss-bp-legacy item-header">';
-		require_once locate_template( array( 'buddyboss-inc/buddyboss-bp-legacy/templates/item-header.php' ) );
+		require_once locate_template( array( 'inc/bp-legacy/templates/item-header.php' ) );
 		echo '</div>';
 
 		$this->item_header = ob_get_contents();

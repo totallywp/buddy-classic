@@ -10,7 +10,7 @@
  * @package Buddy_Classic
  */
 
-// Theme constants, defined in BuddyBoss_Theme::setup_globals() (buddyboss-inc/init.php).
+// Theme constants, defined in BuddyBoss_Theme::setup_globals() (inc/init.php).
 // Phase 02 renames these; update this list with them.
 define( 'BUDDYBOSS_DEBUG', false );
 define( 'BUDDYBOSS_WALL_ENABLED', false );

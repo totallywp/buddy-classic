@@ -156,11 +156,11 @@ class BuddyBoss_Pics extends BP_Component {
 		if ( ! is_admin() ) { // no loading in the dashboard
 
 			// Styles
-			wp_enqueue_style( 'buddyboss-pics-main', get_template_directory_uri() . '/buddyboss-inc/buddyboss-pics/css/buddyboss-pics.css', false, '3.1.2', 'all' );
+			wp_enqueue_style( 'buddyboss-pics-main', get_template_directory_uri() . '/inc/pics/css/pics.css', false, '3.1.2', 'all' );
 
 			// Scripts
-			wp_enqueue_script( 'buddyboss-pics-klass', get_template_directory_uri() . '/buddyboss-inc/buddyboss-pics/js/klass.min.js', array( 'jquery' ), '0.8.7', false );
-			wp_enqueue_script( 'buddyboss-pics-popup', get_template_directory_uri() . '/buddyboss-inc/buddyboss-pics/js/code.photoswipe.jquery-3.0.5.min.js', array( 'jquery' ), '0.8.7', false );
+			wp_enqueue_script( 'buddyboss-pics-klass', get_template_directory_uri() . '/inc/pics/js/klass.min.js', array( 'jquery' ), '0.8.7', false );
+			wp_enqueue_script( 'buddyboss-pics-popup', get_template_directory_uri() . '/inc/pics/js/code.photoswipe.jquery-3.0.5.min.js', array( 'jquery' ), '0.8.7', false );
 			wp_enqueue_script( 'plupload', false, array( 'jquery' ) );
 			wp_enqueue_script( 'plupload-html5', false, array( 'jquery' ) );
 			wp_enqueue_script( 'plupload-flash', false, array( 'jquery' ) );
@@ -295,7 +295,7 @@ class BuddyBoss_Pics extends BP_Component {
 	 * @since BuddyBoss 2.0
 	 */
 	public function single_pic_template( $tpl ) {
-		return '/buddyboss-inc/buddyboss-pics/templates/single-picture';
+		return '/inc/pics/templates/single-picture';
 	}
 
 	public function single_pic_remove_confirmation_js() {

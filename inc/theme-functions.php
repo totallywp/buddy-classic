@@ -201,7 +201,7 @@ function buddyboss_scripts_styles() {
 		* Adds custom BuddyBoss JavaScript functionality.
 		*/
 		if ( ! is_admin() ) {
-			wp_enqueue_script( 'buddyboss-main', get_template_directory_uri() . '/js/buddyboss.js', array( 'jquery' ), '3.1' );
+			wp_enqueue_script( 'buddyboss-main', get_template_directory_uri() . '/js/buddy-classic.js', array( 'jquery' ), '3.1' );
 		}
 
 		/**
