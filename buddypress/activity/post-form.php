@@ -107,7 +107,7 @@ $buddy_classic_mention = isset( $_GET['r'] ) ? sanitize_user( wp_unslash( $_GET[
 					 * Fires in the icon area of the post form. The Photos module of
 					 * Buddy Classic Extras prints its "Add Photo" button here.
 					 *
-					 * @since 0.9.0
+					 * @since 1.0.0
 					 */
 					do_action( 'buddy_classic_activity_post_form_icons' );
 					?>

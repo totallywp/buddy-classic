@@ -3,7 +3,7 @@
  * Back-compat layer for child themes written for BuddyBoss 3.x.
  *
  * Buddy Classic renamed every buddyboss_* / BuddyBoss_* / BUDDYBOSS_* identifier
- * to buddy_classic_* / Buddy_Classic_* / BUDDY_CLASSIC_* (version 0.9.0). This
+ * to buddy_classic_* / Buddy_Classic_* / BUDDY_CLASSIC_* (version 1.0.0). This
  * file keeps the old public names working for child themes that were pointed at
  * Buddy Classic (`Template: buddy-classic`):
  *
@@ -25,7 +25,7 @@
  * overrides below are in place before the theme defines its defaults.
  *
  * @package Buddy_Classic
- * @since 0.9.0
+ * @since 1.0.0
  */
 
 // Exit if accessed directly.
@@ -38,7 +38,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Old custom hooks, mapped to their replacements.
  *
- * @since 0.9.0
+ * @since 1.0.0
  *
  * @return array<string, array{0: string, 1: string}> New hook => array( old hook, 'action'|'filter' ).
  */
@@ -55,7 +55,7 @@ function buddy_classic_deprecated_hooks() {
 /**
  * Fires the deprecated action that matches the current (new) action.
  *
- * @since 0.9.0
+ * @since 1.0.0
  *
  * @param mixed ...$args Arguments passed to the new action.
  */
@@ -64,14 +64,14 @@ function buddy_classic_fire_deprecated_action( ...$args ) {
 	$new = current_action();
 
 	if ( isset( $map[ $new ] ) ) {
-		do_action_deprecated( $map[ $new ][0], $args, '0.9.0', $new );
+		do_action_deprecated( $map[ $new ][0], $args, '1.0.0', $new );
 	}
 }
 
 /**
  * Applies the deprecated filter that matches the current (new) filter.
  *
- * @since 0.9.0
+ * @since 1.0.0
  *
  * @param mixed $value   Value being filtered.
  * @param mixed ...$args Further arguments passed to the new filter.
@@ -83,7 +83,7 @@ function buddy_classic_apply_deprecated_filter( $value, ...$args ) {
 
 	if ( isset( $map[ $new ] ) ) {
 		array_unshift( $args, $value );
-		$value = apply_filters_deprecated( $map[ $new ][0], $args, '0.9.0', $new );
+		$value = apply_filters_deprecated( $map[ $new ][0], $args, '1.0.0', $new );
 	}
 
 	return $value;
@@ -112,10 +112,10 @@ if ( function_exists( 'buddyboss_entry_meta' ) ) {
 		/**
 		 * Child theme override defined under the old name.
 		 *
-		 * @since 0.9.0
+		 * @since 1.0.0
 		 */
 		function buddy_classic_entry_meta() {
-			_deprecated_function( 'buddyboss_entry_meta', '0.9.0', 'buddy_classic_entry_meta' );
+			_deprecated_function( 'buddyboss_entry_meta', '1.0.0', 'buddy_classic_entry_meta' );
 			buddyboss_entry_meta();
 		}
 	}
@@ -123,10 +123,10 @@ if ( function_exists( 'buddyboss_entry_meta' ) ) {
 	/**
 	 * Deprecated, use buddy_classic_entry_meta().
 	 *
-	 * @deprecated 0.9.0
+	 * @deprecated 1.0.0
 	 */
 	function buddyboss_entry_meta() {
-		_deprecated_function( __FUNCTION__, '0.9.0', 'buddy_classic_entry_meta' );
+		_deprecated_function( __FUNCTION__, '1.0.0', 'buddy_classic_entry_meta' );
 		buddy_classic_entry_meta();
 	}
 }
@@ -136,14 +136,14 @@ if ( function_exists( 'buddyboss_comment' ) ) {
 		/**
 		 * Child theme override defined under the old name.
 		 *
-		 * @since 0.9.0
+		 * @since 1.0.0
 		 *
 		 * @param WP_Comment $comment Comment.
 		 * @param array      $args    wp_list_comments() arguments.
 		 * @param int        $depth   Comment depth.
 		 */
 		function buddy_classic_comment( $comment, $args, $depth ) {
-			_deprecated_function( 'buddyboss_comment', '0.9.0', 'buddy_classic_comment' );
+			_deprecated_function( 'buddyboss_comment', '1.0.0', 'buddy_classic_comment' );
 			buddyboss_comment( $comment, $args, $depth );
 		}
 	}
@@ -151,14 +151,14 @@ if ( function_exists( 'buddyboss_comment' ) ) {
 	/**
 	 * Deprecated, use buddy_classic_comment().
 	 *
-	 * @deprecated 0.9.0
+	 * @deprecated 1.0.0
 	 *
 	 * @param WP_Comment $comment Comment.
 	 * @param array      $args    wp_list_comments() arguments.
 	 * @param int        $depth   Comment depth.
 	 */
 	function buddyboss_comment( $comment, $args, $depth ) {
-		_deprecated_function( __FUNCTION__, '0.9.0', 'buddy_classic_comment' );
+		_deprecated_function( __FUNCTION__, '1.0.0', 'buddy_classic_comment' );
 		buddy_classic_comment( $comment, $args, $depth );
 	}
 }
@@ -168,12 +168,12 @@ if ( function_exists( 'buddyboss_content_nav' ) ) {
 		/**
 		 * Child theme override defined under the old name.
 		 *
-		 * @since 0.9.0
+		 * @since 1.0.0
 		 *
 		 * @param string $nav_id Navigation element id.
 		 */
 		function buddy_classic_content_nav( $nav_id ) {
-			_deprecated_function( 'buddyboss_content_nav', '0.9.0', 'buddy_classic_content_nav' );
+			_deprecated_function( 'buddyboss_content_nav', '1.0.0', 'buddy_classic_content_nav' );
 			buddyboss_content_nav( $nav_id );
 		}
 	}
@@ -181,12 +181,12 @@ if ( function_exists( 'buddyboss_content_nav' ) ) {
 	/**
 	 * Deprecated, use buddy_classic_content_nav().
 	 *
-	 * @deprecated 0.9.0
+	 * @deprecated 1.0.0
 	 *
 	 * @param string $nav_id Navigation element id.
 	 */
 	function buddyboss_content_nav( $nav_id ) {
-		_deprecated_function( __FUNCTION__, '0.9.0', 'buddy_classic_content_nav' );
+		_deprecated_function( __FUNCTION__, '1.0.0', 'buddy_classic_content_nav' );
 		buddy_classic_content_nav( $nav_id );
 	}
 }
@@ -197,13 +197,13 @@ if ( function_exists( 'buddyboss_addgravatar' ) ) {
 		 * Child theme override defined under the old name. As in BuddyBoss 3.x,
 		 * an override is not hooked automatically; the child theme hooks it.
 		 *
-		 * @since 0.9.0
+		 * @since 1.0.0
 		 *
 		 * @param array $avatar_defaults Default avatars.
 		 * @return array
 		 */
 		function buddy_classic_addgravatar( $avatar_defaults ) {
-			_deprecated_function( 'buddyboss_addgravatar', '0.9.0', 'buddy_classic_addgravatar' );
+			_deprecated_function( 'buddyboss_addgravatar', '1.0.0', 'buddy_classic_addgravatar' );
 			return buddyboss_addgravatar( $avatar_defaults );
 		}
 	}
@@ -211,13 +211,13 @@ if ( function_exists( 'buddyboss_addgravatar' ) ) {
 	/**
 	 * Deprecated, use buddy_classic_addgravatar().
 	 *
-	 * @deprecated 0.9.0
+	 * @deprecated 1.0.0
 	 *
 	 * @param array $avatar_defaults Default avatars.
 	 * @return array
 	 */
 	function buddyboss_addgravatar( $avatar_defaults ) {
-		_deprecated_function( __FUNCTION__, '0.9.0', 'buddy_classic_addgravatar' );
+		_deprecated_function( __FUNCTION__, '1.0.0', 'buddy_classic_addgravatar' );
 		return buddy_classic_addgravatar( $avatar_defaults );
 	}
 }
@@ -230,12 +230,12 @@ if ( ! function_exists( 'buddyboss' ) ) {
 	/**
 	 * Deprecated, use buddy_classic().
 	 *
-	 * @deprecated 0.9.0
+	 * @deprecated 1.0.0
 	 *
 	 * @return Buddy_Classic_Theme
 	 */
 	function buddyboss() {
-		_deprecated_function( __FUNCTION__, '0.9.0', 'buddy_classic' );
+		_deprecated_function( __FUNCTION__, '1.0.0', 'buddy_classic' );
 		return buddy_classic();
 	}
 }
@@ -244,13 +244,13 @@ if ( ! function_exists( 'buddyboss_pagination' ) ) {
 	/**
 	 * Deprecated, use buddy_classic_pagination().
 	 *
-	 * @deprecated 0.9.0
+	 * @deprecated 1.0.0
 	 *
 	 * @param string|int $pages Number of pages, '' to read it from the main query.
 	 * @param int        $range Number of page links around the current page.
 	 */
 	function buddyboss_pagination( $pages = '', $range = 2 ) {
-		_deprecated_function( __FUNCTION__, '0.9.0', 'buddy_classic_pagination' );
+		_deprecated_function( __FUNCTION__, '1.0.0', 'buddy_classic_pagination' );
 		buddy_classic_pagination( $pages, $range );
 	}
 }
@@ -259,12 +259,12 @@ if ( ! function_exists( 'buddyboss_is_admin' ) ) {
 	/**
 	 * Deprecated, use buddy_classic_is_admin().
 	 *
-	 * @deprecated 0.9.0
+	 * @deprecated 1.0.0
 	 *
 	 * @return bool
 	 */
 	function buddyboss_is_admin() {
-		_deprecated_function( __FUNCTION__, '0.9.0', 'buddy_classic_is_admin' );
+		_deprecated_function( __FUNCTION__, '1.0.0', 'buddy_classic_is_admin' );
 		return buddy_classic_is_admin();
 	}
 }
@@ -273,12 +273,12 @@ if ( ! function_exists( 'buddyboss_is_bp_active' ) ) {
 	/**
 	 * Deprecated, use buddy_classic_is_bp_active().
 	 *
-	 * @deprecated 0.9.0
+	 * @deprecated 1.0.0
 	 *
 	 * @return bool
 	 */
 	function buddyboss_is_bp_active() {
-		_deprecated_function( __FUNCTION__, '0.9.0', 'buddy_classic_is_bp_active' );
+		_deprecated_function( __FUNCTION__, '1.0.0', 'buddy_classic_is_bp_active' );
 		return buddy_classic_is_bp_active();
 	}
 }
@@ -287,12 +287,12 @@ if ( ! function_exists( 'buddyboss_log' ) ) {
 	/**
 	 * Deprecated, use buddy_classic_log().
 	 *
-	 * @deprecated 0.9.0
+	 * @deprecated 1.0.0
 	 *
 	 * @param mixed $msg Message to log.
 	 */
 	function buddyboss_log( $msg ) {
-		_deprecated_function( __FUNCTION__, '0.9.0', 'buddy_classic_log' );
+		_deprecated_function( __FUNCTION__, '1.0.0', 'buddy_classic_log' );
 		buddy_classic_log( $msg );
 	}
 }
@@ -304,7 +304,7 @@ if ( ! function_exists( 'buddyboss_log' ) ) {
  * constants that a site already defined (e.g. in wp-config.php) were honoured
  * when the new ones were set.
  *
- * @since 0.9.0
+ * @since 1.0.0
  */
 function buddy_classic_define_legacy_aliases() {
 	if ( ! defined( 'BUDDYBOSS_DEBUG' ) && defined( 'BUDDY_CLASSIC_DEBUG' ) ) {
@@ -332,7 +332,7 @@ function buddy_classic_define_legacy_aliases() {
  * JavaScript parameters that a BuddyBoss 3.x child theme added to the old
  * $buddyboss_js_params global.
  *
- * @since 0.9.0
+ * @since 1.0.0
  *
  * @return array<string, mixed>
  */
@@ -346,7 +346,7 @@ function buddy_classic_legacy_js_params() {
  * Used when the theme defines its BUDDY_CLASSIC_* constants, so a
  * define( 'BUDDYBOSS_DEBUG', true ) in wp-config.php keeps working.
  *
- * @since 0.9.0
+ * @since 1.0.0
  *
  * @param string $old     Legacy constant name.
  * @param mixed  $fallback Value to use when the legacy constant is not defined.

@@ -348,7 +348,7 @@ add_action( 'buddy_classic_before_header', 'buddy_classic_remove_nojs_body_class
  *
  * @-mention e-mail or an AJAX response); there they get 0.
  *
- * @since 0.9.0
+ * @since 1.0.0
  *
  * @return int Activity id, or 0 outside the loop.
  */
@@ -414,7 +414,7 @@ add_action( 'wp', 'buddy_classic_fix_sitewide_notices' );
 /**
  * Stores and returns BuddyPress's sitewide notices callback.
  *
- * @since 0.9.0
+ * @since 1.0.0
  *
  * @param callable|null $callback The callback to store, or null to read it.
  * @return callable|null
@@ -456,7 +456,7 @@ add_action( 'wp', 'buddy_classic_admin_bar_in_header' );
 /**
  * Separator in the document title, as in the theme's old wp_title() call.
  *
- * @since 0.9.0
+ * @since 1.0.0
  *
  * @return string
  */
@@ -878,7 +878,7 @@ if ( buddy_classic_is_bp_active() ) {
  * move down with it. Phones keep the compact mobile header without it.
  * Without a cover image nothing is added and the header looks as before.
  *
- * @since 0.9.0
+ * @since 1.0.0
  *
  * @param array $settings Cover image settings.
  * @return array
@@ -895,7 +895,7 @@ add_filter( 'bp_after_groups_cover_image_settings_parse_args', 'buddy_classic_co
 /**
  * Inline CSS for a member or group cover image.
  *
- * @since 0.9.0
+ * @since 1.0.0
  *
  * @param array $params Cover image parameters from BuddyPress.
  * @return string CSS, or an empty string when there is no cover image.
@@ -955,7 +955,7 @@ function buddy_classic_cover_image_css( $params = array() ) {
  * Registers the BuddyPress stylesheet before BuddyPress adds inline CSS to
  * it (cover images, at wp_enqueue_scripts priority 10).
  *
- * @since 0.9.0
+ * @since 1.0.0
  */
 function buddy_classic_register_bp_styles() {
 	wp_register_style( 'buddy_classic_bp_frontend', buddy_classic_style_css_uri( 'buddypress.css' ), array(), BUDDY_CLASSIC_VERSION, 'all' );
@@ -1330,7 +1330,7 @@ function buddy_classic_is_bp_active() {
  *
  * Also the render callback of the logo's Customizer partial.
  *
- * @since 0.9.0
+ * @since 1.0.0
  */
 function buddy_classic_site_branding() {
 	$logo = (string) get_theme_mod( 'buddy_classic_logo', '' );
@@ -1357,7 +1357,7 @@ function buddy_classic_site_branding() {
 /**
  * The footer text used when none is set in the Customizer.
  *
- * @since 0.9.0
+ * @since 1.0.0
  *
  * @return string Text with the {year} and {site} placeholders.
  */
@@ -1369,7 +1369,7 @@ function buddy_classic_default_footer_text() {
 /**
  * The footer text, with the placeholders filled in.
  *
- * @since 0.9.0
+ * @since 1.0.0
  *
  * @return string HTML.
  */
@@ -1389,7 +1389,7 @@ function buddy_classic_footer_text() {
 	/**
 	 * Filters the footer text.
 	 *
-	 * @since 0.9.0
+	 * @since 1.0.0
 	 *
 	 * @param string $text HTML.
 	 */
@@ -1399,7 +1399,7 @@ function buddy_classic_footer_text() {
 /**
  * The theme credit in the footer.
  *
- * @since 0.9.0
+ * @since 1.0.0
  *
  * @return string HTML, or '' when hidden.
  */
@@ -1420,7 +1420,7 @@ function buddy_classic_footer_credit() {
 	 * Return '' to remove it, or other HTML to replace it. The Customizer has an
 	 * option to hide it.
 	 *
-	 * @since 0.9.0
+	 * @since 1.0.0
 	 *
 	 * @param string $credit HTML, or '' when hidden in the Customizer.
 	 */
@@ -1432,7 +1432,7 @@ function buddy_classic_footer_credit() {
  *
  * Also the render callback of the footer's Customizer partial.
  *
- * @since 0.9.0
+ * @since 1.0.0
  */
 function buddy_classic_footer_credits() {
 	$parts = array_filter( array( buddy_classic_footer_text(), buddy_classic_footer_credit() ) );
@@ -1445,7 +1445,7 @@ function buddy_classic_footer_credits() {
  *
  * Also the render callback of the social links' Customizer partial.
  *
- * @since 0.9.0
+ * @since 1.0.0
  */
 function buddy_classic_social_links() {
 	echo '<ul class="social-icons">';

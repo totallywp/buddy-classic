@@ -3,7 +3,7 @@ Contributors: aronprins
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.9.0
+Stable tag: 1.0.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -63,7 +63,7 @@ On GitHub: https://github.com/aronprins/buddy-classic/issues
 = 1.0.0 =
 * First public release of the community-maintained fork of BuddyBoss 3.1.3.
 * New: works with PHP 7.4 and newer, WordPress 6.4 and newer and BuddyPress 12 and newer (legacy template pack), with bbPress 2.6 (tested with WordPress 7.1, BuddyPress 14.5 and PHP 8.2).
-* New: everything is renamed to Buddy Classic. BuddyBoss 3.x settings, widgets and menus are copied on activation and never deleted, and BuddyBoss 3.x child themes keep working through a back-compat layer.
+* New: everything is renamed to Buddy Classic. BuddyBoss 3.x settings, widgets and menus are copied on activation and never deleted, and the hooks and functions BuddyBoss 3.x child themes use keep working through a back-compat layer (a child theme needs `Template: buddy-classic`).
 * New: the Wall, Photos and the slideshow moved to the companion plugin Buddy Classic Extras.
 * New: a "Classic (3.0)" style with the look of BuddyBoss 3.0, next to the 3.1 look.
 * New: all theme settings in Appearance > Customize > Buddy Classic, with live preview: logo, colours, fonts, default member and group avatars, footer text and credit, social links, Toolbar layout.

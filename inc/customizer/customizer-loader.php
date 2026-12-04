@@ -10,7 +10,7 @@
  * The colours and fonts are printed by the stylesheet in css.php. The
  * avatars are in inc/avatars.php, the footer text in inc/theme-functions.php.
  *
- * Stored names (unchanged from BuddyBoss 3.1, renamed in 0.9.0, see the
+ * Stored names (unchanged from BuddyBoss 3.1, renamed in 1.0.0, see the
  * migration): the colours are options, everything else is a theme mod.
  *
  * @package Buddy_Classic
@@ -530,7 +530,7 @@ function buddy_classic_sanitize_font_dropdown( $input ) {
  *
  * Safe in a stylesheet: the name comes from the fixed font list.
  *
- * @since 0.9.0
+ * @since 1.0.0
  *
  * @param string $key Font key.
  * @return string Font stack, or '' for an unknown key.
@@ -563,7 +563,7 @@ function buddy_classic_get_fontstack( $fontkey ) {
 /**
  * The Toolbar layouts.
  *
- * @since 0.9.0
+ * @since 1.0.0
  *
  * @return array<string, string> Key => label.
  */
@@ -589,7 +589,7 @@ function buddy_classic_sanitize_adminbar_dropdown( $input ) {
 /**
  * Sanitizes a checkbox.
  *
- * @since 0.9.0
+ * @since 1.0.0
  *
  * @param mixed $input Value.
  * @return bool
@@ -601,7 +601,7 @@ function buddy_classic_sanitize_checkbox( $input ) {
 /**
  * Sanitizes the footer text: plain text with links and bold or italic text.
  *
- * @since 0.9.0
+ * @since 1.0.0
  *
  * @param mixed $input Text.
  * @return string
@@ -628,7 +628,7 @@ function buddy_classic_sanitize_footer_text( $input ) {
 /**
  * Whether the Buddy Classic Extras slideshow is on (for the slide options).
  *
- * @since 0.9.0
+ * @since 1.0.0
  *
  * @return bool
  */
@@ -642,7 +642,7 @@ function buddy_classic_customizer_slides_active() {
  * Google+ closed in 2019; its link is no longer offered or shown, but a saved
  * value is kept.
  *
- * @since 0.9.0
+ * @since 1.0.0
  *
  * @return array<string, string>
  */

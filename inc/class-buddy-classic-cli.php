@@ -3,7 +3,7 @@
  * WP-CLI commands for Buddy Classic.
  *
  * @package Buddy_Classic
- * @since 0.9.0
+ * @since 1.0.0
  */
 
 // Exit if accessed directly.

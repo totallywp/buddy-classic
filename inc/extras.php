@@ -11,7 +11,7 @@
  * Also shows a dismissible notice recommending the plugin.
  *
  * @package Buddy_Classic
- * @since 0.9.0
+ * @since 1.0.0
  */
 
 // Exit if accessed directly.
@@ -27,7 +27,7 @@ const BUDDY_CLASSIC_EXTRAS_URL = 'https://github.com/aronprins/buddy-classic-ext
 /**
  * Whether a Buddy Classic Extras module is active.
  *
- * @since 0.9.0
+ * @since 1.0.0
  *
  * @param string $module wall, photos or slides.
  * @return bool False when the plugin is not active.
@@ -48,7 +48,7 @@ function buddy_classic_extras_active( $module ) {
  * Tells the plugin that the theme places its markup itself (Like buttons,
  * photo uploader, slideshow) and reads the Wall's JSON like responses.
  *
- * @since 0.9.0
+ * @since 1.0.0
  */
 function buddy_classic_extras_theme_support() {
 	add_theme_support( 'buddy-classic-extras' );
@@ -59,7 +59,7 @@ add_action( 'after_setup_theme', 'buddy_classic_extras_theme_support' );
  * Loads the Buddy Classic look of the plugin's Photos and slideshow, after the
  * plugin's own styles (enqueued at priority 5).
  *
- * @since 0.9.0
+ * @since 1.0.0
  */
 function buddy_classic_extras_styles() {
 	if ( ! function_exists( 'bc_extras_is_module_active' ) ) {
@@ -77,7 +77,7 @@ add_action( 'wp_enqueue_scripts', 'buddy_classic_extras_styles' );
  * Found by text domain, so a folder renamed by a GitHub download still counts.
  * Admin only.
  *
- * @since 0.9.0
+ * @since 1.0.0
  *
  * @return string
  */
@@ -99,7 +99,7 @@ function buddy_classic_extras_plugin_file() {
  * A link to get the plugin going for the current user: activate it if it is
  * installed, else download it. Empty if the user may do neither.
  *
- * @since 0.9.0
+ * @since 1.0.0
  *
  * @return array{url: string, label: string, external: bool}|array{}
  */
@@ -132,7 +132,7 @@ function buddy_classic_extras_action_link() {
 /**
  * Prints the action link of buddy_classic_extras_action_link() as a button.
  *
- * @since 0.9.0
+ * @since 1.0.0
  *
  * @param string $classes Button classes.
  */
@@ -160,7 +160,7 @@ const BUDDY_CLASSIC_EXTRAS_NOTICE_META = 'buddy_classic_extras_notice_dismissed'
 /**
  * Records the dismissal of the notice (a nonce'd link in the notice).
  *
- * @since 0.9.0
+ * @since 1.0.0
  */
 function buddy_classic_extras_dismiss_notice() {
 	if ( ! isset( $_GET['buddy-classic-dismiss-extras'], $_GET['_wpnonce'] ) ) {
@@ -182,7 +182,7 @@ add_action( 'admin_init', 'buddy_classic_extras_dismiss_notice' );
  * Recommends the plugin on the Dashboard, Themes and Plugins screens, to users
  * who can install or activate it, while it is not active.
  *
- * @since 0.9.0
+ * @since 1.0.0
  */
 function buddy_classic_extras_notice() {
 	// The plugin needs BuddyPress; without it there is nothing to recommend.

@@ -6,7 +6,7 @@
  * meta, which sits under the title.
  *
  * @package Buddy_Classic
- * @since 0.9.0
+ * @since 1.0.0
  */
 
 // Translators: used between list items, there is a space after the comma.

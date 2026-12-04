@@ -7,7 +7,7 @@
  * for the selected style. The logo, footer text and social links preview
  * through selective refresh (PHP partials); the other settings reload.
  *
- * @since 0.9.0
+ * @since 1.0.0
  */
 
 ( function ( $, api, data ) {

@@ -27,7 +27,7 @@
  * installed copy carries this class and reads releases this way.
  *
  * @package Buddy_Classic
- * @since 0.9.0
+ * @since 1.0.0
  */
 
 // Exit if accessed directly.
@@ -150,7 +150,7 @@ final class Buddy_Classic_Updater {
 		 *
 		 * Only applied on local and development sites.
 		 *
-		 * @since 0.9.0
+		 * @since 1.0.0
 		 *
 		 * @param string $override Base URL, or '' for GitHub.
 		 */
@@ -195,7 +195,7 @@ final class Buddy_Classic_Updater {
 		 * Filters whether this copy counts as a development checkout, which is
 		 * never offered updates.
 		 *
-		 * @since 0.9.0
+		 * @since 1.0.0
 		 *
 		 * @param bool $checkout Whether the theme folder holds .git, .svn or .hg.
 		 */

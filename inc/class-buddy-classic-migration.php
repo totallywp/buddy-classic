@@ -2,7 +2,7 @@
 /**
  * Migration from BuddyBoss 3.x (and older Buddy Classic data) to Buddy Classic.
  *
- * Buddy Classic 0.9.0 renamed every stored key (options, theme mods, the login
+ * Buddy Classic 1.0.0 renamed every stored key (options, theme mods, the login
  * widget). This class copies the old values to the new keys so a site that
  * switches from BuddyBoss 3.x keeps its settings.
  *
@@ -24,7 +24,7 @@
  * The full list of keys is in the phase 02 inventory.
  *
  * @package Buddy_Classic
- * @since 0.9.0
+ * @since 1.0.0
  */
 
 // Exit if accessed directly.

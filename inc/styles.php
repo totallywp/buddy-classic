@@ -16,7 +16,7 @@
  * Selected in the Customizer (theme mod buddy_classic_style).
  *
  * @package Buddy_Classic
- * @since 0.9.0
+ * @since 1.0.0
  */
 
 // Exit if accessed directly.
@@ -27,7 +27,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * The available styles, as slug => label.
  *
- * @since 0.9.0
+ * @since 1.0.0
  *
  * @return array<string, string>
  */
@@ -41,7 +41,7 @@ function buddy_classic_styles() {
 /**
  * Sanitizes a style slug.
  *
- * @since 0.9.0
+ * @since 1.0.0
  *
  * @param mixed $input Value to check.
  * @return string A known style slug, or 'default'.
@@ -53,7 +53,7 @@ function buddy_classic_sanitize_style( $input ) {
 /**
  * The selected style.
  *
- * @since 0.9.0
+ * @since 1.0.0
  *
  * @return string Style slug.
  */
@@ -61,7 +61,7 @@ function buddy_classic_get_style() {
 	/**
 	 * Filters the selected style, e.g. to force one from a child theme.
 	 *
-	 * @since 0.9.0
+	 * @since 1.0.0
 	 *
 	 * @param string $style Style slug from the Customizer.
 	 */
@@ -73,7 +73,7 @@ function buddy_classic_get_style() {
 /**
  * Whether the given style is selected.
  *
- * @since 0.9.0
+ * @since 1.0.0
  *
  * @param string $style Style slug.
  * @return bool
@@ -85,7 +85,7 @@ function buddy_classic_is_style( $style ) {
 /**
  * URL of one of the theme stylesheets for the selected style.
  *
- * @since 0.9.0
+ * @since 1.0.0
  *
  * @param string $file File name in css/, e.g. 'wordpress.css'.
  * @return string Stylesheet URL.
@@ -103,7 +103,7 @@ function buddy_classic_style_css_uri( $file ) {
 /**
  * The Toolbar layout used when none was chosen: 3.0.6 floated it to the right.
  *
- * @since 0.9.0
+ * @since 1.0.0
  *
  * @return string 'fixed' or 'floating'.
  */
@@ -114,7 +114,7 @@ function buddy_classic_default_adminbar_layout() {
 /**
  * Adds the style's body class.
  *
- * @since 0.9.0
+ * @since 1.0.0
  *
  * @param string[] $classes Body classes.
  * @return string[]
@@ -130,7 +130,7 @@ add_filter( 'body_class', 'buddy_classic_style_body_class' );
  * Loads the style's own stylesheet after all the others (fonts and the
  * Extras look included), for rules that adapt it to Buddy Classic's markup.
  *
- * @since 0.9.0
+ * @since 1.0.0
  */
 function buddy_classic_style_stylesheet() {
 	$style = buddy_classic_get_style();

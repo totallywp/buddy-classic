@@ -493,7 +493,7 @@ try {
 	/*
 	 * -----------------------------------------------------------------------
 	 * 6. Default avatar: which URLs are replaced, and an update from
-	 *    data version 1 (a site that ran the 0.9.0 migration before this step).
+	 *    data version 1 (a site that ran the 1.0.0 migration before this step).
 	 * -----------------------------------------------------------------------
 	 */
 	WP_CLI::log( '6. Default avatar' );

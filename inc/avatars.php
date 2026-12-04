@@ -12,7 +12,7 @@
  * for members, the bundled globe for groups.
  *
  * @package Buddy_Classic
- * @since 0.9.0
+ * @since 1.0.0
  */
 
 // Exit if accessed directly.
@@ -23,7 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * The choice used when none was saved.
  *
- * @since 0.9.0
+ * @since 1.0.0
  *
  * @param string $kind 'member' or 'group'.
  * @return string 'buddypress', 'theme' or 'custom'.
@@ -35,7 +35,7 @@ function buddy_classic_default_avatar_choice( $kind ) {
 /**
  * Sanitizes an avatar choice.
  *
- * @since 0.9.0
+ * @since 1.0.0
  *
  * @param mixed $input Choice.
  * @return string 'buddypress', 'theme' or 'custom' ('buddypress' when unknown).
@@ -47,7 +47,7 @@ function buddy_classic_sanitize_avatar_choice( $input ) {
 /**
  * URL of the default avatar for members or groups, if the theme sets one.
  *
- * @since 0.9.0
+ * @since 1.0.0
  *
  * @param string $kind 'member' or 'group'.
  * @return string Image URL, or '' to leave BuddyPress's default.
@@ -67,7 +67,7 @@ function buddy_classic_default_avatar_url( $kind ) {
 	 *
 	 * Return '' to leave BuddyPress's default.
 	 *
-	 * @since 0.9.0
+	 * @since 1.0.0
 	 *
 	 * @param string $url    Image URL, or ''.
 	 * @param string $kind 'member' or 'group'.
@@ -79,7 +79,7 @@ function buddy_classic_default_avatar_url( $kind ) {
 /**
  * Maps a BuddyPress avatar object to the theme's name for it.
  *
- * @since 0.9.0
+ * @since 1.0.0
  *
  * @param array $params bp_core_fetch_avatar() parameters.
  * @return string 'member', 'group' or ''.
@@ -101,7 +101,7 @@ function buddy_classic_avatar_object( $params ) {
  * would show its own default image, or a Gravatar the member set up elsewhere,
  * instead of the chosen picture.
  *
- * @since 0.9.0
+ * @since 1.0.0
  *
  * @param bool  $no_grav Whether to skip Gravatar.
  * @param array $params  bp_core_fetch_avatar() parameters.
@@ -121,7 +121,7 @@ add_filter( 'bp_core_fetch_avatar_no_grav', 'buddy_classic_avatar_no_gravatar', 
 /**
  * The default member avatar.
  *
- * @since 0.9.0
+ * @since 1.0.0
  *
  * @param string $url BuddyPress's default avatar URL.
  * @return string
@@ -136,7 +136,7 @@ add_filter( 'bp_core_default_avatar_user', 'buddy_classic_default_member_avatar'
 /**
  * The default group avatar.
  *
- * @since 0.9.0
+ * @since 1.0.0
  *
  * @param string $url BuddyPress's default avatar URL.
  * @return string

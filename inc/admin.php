@@ -31,7 +31,7 @@ add_action( 'admin_menu', 'buddy_classic_admin_menu' );
 /**
  * Link to a Customizer panel or section.
  *
- * @since 0.9.0
+ * @since 1.0.0
  *
  * @param string $type 'panel' or 'section'.
  * @param string $id   Panel or section id.

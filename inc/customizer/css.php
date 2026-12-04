@@ -19,7 +19,7 @@
  * the preview matches the front end in every style.
  *
  * @package Buddy_Classic
- * @since 0.9.0
+ * @since 1.0.0
  */
 
 // Exit if accessed directly.
@@ -32,7 +32,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * Colours are stored as options (as in BuddyBoss 3.1), fonts as theme mods.
  *
- * @since 0.9.0
+ * @since 1.0.0
  *
  * @return array<string, array{type: string, var: string}> Setting id => type ('color' or 'font') and custom property.
  */
@@ -62,7 +62,7 @@ function buddy_classic_customizer_css_settings() {
  * Each rule belongs to one setting and is printed only when that setting has
  * a value. `media` is a media query or ''.
  *
- * @since 0.9.0
+ * @since 1.0.0
  *
  * @param string|null $style Style slug; the selected style when null.
  * @return array<int, array{setting: string, media: string, css: string}>
@@ -120,7 +120,7 @@ function buddy_classic_customizer_css_rules( $style = null ) {
 	 * Each rule is printed only when its setting has a value. The rules are
 	 * also sent to the Customizer preview, so a rule added here previews live.
 	 *
-	 * @since 0.9.0
+	 * @since 1.0.0
 	 *
 	 * @param array  $rules Rules: setting id, media query ('' for none) and CSS.
 	 * @param string $style Style slug.
@@ -136,7 +136,7 @@ function buddy_classic_customizer_css_rules( $style = null ) {
  * light buttons. For each colour that is set, these replace the gradient with a
  * light sheen over the chosen colour and make the text white.
  *
- * @since 0.9.0
+ * @since 1.0.0
  *
  * @return array<int, array{0: string, 1: string, 2: string}> Setting id, media query, CSS.
  */
@@ -166,7 +166,7 @@ function buddy_classic_customizer_css_rules_classic_306() {
  * Colours are hex colours; fonts are font stacks from the fixed font list
  * (see buddy_classic_get_fontstack()). Settings without a value are left out.
  *
- * @since 0.9.0
+ * @since 1.0.0
  *
  * @return array<string, string> Setting id => CSS value.
  */
@@ -191,7 +191,7 @@ function buddy_classic_customizer_css_values() {
 /**
  * Builds the Customizer stylesheet.
  *
- * @since 0.9.0
+ * @since 1.0.0
  *
  * @param array<string, string>|null $values Setting id => CSS value; the saved values when null.
  * @param string|null                $style  Style slug; the selected style when null.
@@ -232,7 +232,7 @@ function buddy_classic_customizer_css( $values = null, $style = null ) {
 	/**
 	 * Filters the Customizer stylesheet.
 	 *
-	 * @since 0.9.0
+	 * @since 1.0.0
 	 *
 	 * @param string                $css    The CSS.
 	 * @param array<string, string> $values Setting id => CSS value.
@@ -247,7 +247,7 @@ function buddy_classic_customizer_css( $values = null, $style = null ) {
  * Customizer preview the stylesheet is always printed, even when empty, so
  * the preview script has an element to update.
  *
- * @since 0.9.0
+ * @since 1.0.0
  */
 function buddy_classic_enqueue_customizer_css() {
 	$css = buddy_classic_customizer_css();
