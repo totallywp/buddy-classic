@@ -70,6 +70,9 @@ BEFORE=$(ls "$PARENT")
 echo "== Build $OLD and $NEW with .github/scripts/build.sh"
 copy_tree() { mkdir -p "$1"; (cd "$REPO" && git ls-files -z -co --exclude-standard | tar --null -T - -c -f -) | tar -x -f - -C "$1"; }
 copy_tree "$WORK/old"
+# The readme may only hold the entry of the next release yet; the old build needs one for its own version.
+grep -q "^= $OLD =" "$WORK/old/readme.txt" || sed -i.bak -E "s/^== Changelog ==$/== Changelog ==\n\n= $OLD =\n* Update-path test: the installed version./" "$WORK/old/readme.txt"
+rm -f "$WORK/old/readme.txt.bak"
 copy_tree "$WORK/new"
 sed -i.bak -E "s/^(Version:[[:space:]]+).*/\1$NEW/" "$WORK/new/style.css"
 sed -i.bak -E "s/(define\( 'BUDDY_CLASSIC_VERSION', ')[^']*/\1$NEW/" "$WORK/new/inc/init.php"
