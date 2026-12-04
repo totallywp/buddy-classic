@@ -7,15 +7,17 @@ Notes for AI coding agents (and humans) working on Buddy Classic. Read this befo
 Buddy Classic is a community-maintained, GPL fork of the abandoned BuddyBoss 3.x theme for BuddyPress and bbPress. It is not affiliated with or endorsed by BuddyBoss.
 
 - Classic (PHP template) WordPress theme. Requires PHP 7.4+, WordPress 6.4+, BuddyPress 12+ with the **legacy** template pack; bbPress is optional.
-- Distributed through **GitHub releases only** (built so a later WordPress.org submission stays possible). Version stays `0.9.0` until the first public release, `1.0.0`.
+- Distributed through **GitHub releases only** (built so a later WordPress.org submission stays possible). Version stays `0.9.0` until the first public release, `1.0.0`. The version is in `style.css` (`Version:`) and `BUDDY_CLASSIC_VERSION` in `inc/init.php`; keep them equal. The theme's own assets use the constant as their version. The migration has its own schema number (`Buddy_Classic_Migration::DB_VERSION`): raise it, and add the step, when a new release needs to copy more data.
 - No build step: the release zip is the repo minus everything in `.distignore`.
 - Wall, Photos and Slides are moving to the companion plugin **Buddy Classic Extras** (`buddy-classic-extras`). The theme must work, and degrade safely, without it.
 
 ## Fixed decisions
 
 - Name "Buddy Classic"; slug, folder and text domain `buddy-classic`.
-- Prefixes: `buddy_classic_` (functions, options, hooks, script/style handles), `Buddy_Classic_` (classes), `BUDDY_CLASSIC_` (constants). The inherited code still uses `buddyboss_`, `BuddyBoss_`, `BUDDYBOSS_`, `boss_` and `bboss_`; these are allowed in `phpcs.xml.dist` only until the rename (phase 02).
-- Existing BuddyBoss 3.x sites must be able to switch to Buddy Classic and keep their settings and content. Migration copies, it never deletes.
+- Prefixes: `buddy_classic_` (functions, options, theme mods, hooks, script/style handles, global variables), `Buddy_Classic_` (classes), `BUDDY_CLASSIC_` (constants). PHPCS enforces them. The old `buddyboss_`, `BuddyBoss_`, `BUDDYBOSS_`, `boss_` and `bboss_` names may only appear in `inc/deprecated.php` (back-compat) and `inc/class-buddy-classic-migration.php` (old keys it reads).
+- Not renamed, on purpose: CSS classes and ids in the HTML and the JavaScript globals (`window.BuddyBoss`, `BuddyBoss_is_mobile`, …). They are shared by PHP templates, CSS, JS and child-theme CSS; renaming one side breaks the other. Sidebar ids and menu-location ids are unchanged too, so widgets and menus survive a theme switch.
+- Existing BuddyBoss 3.x sites must be able to switch to Buddy Classic and keep their settings and content. Migration copies, it never deletes, and never overwrites a value already set in Buddy Classic (`Buddy_Classic_Migration`, see below).
+- Child themes for BuddyBoss 3.x keep working once their `Template:` is `buddy-classic`: old hooks, pluggable functions, the main helper functions, constants and globals are kept in `inc/deprecated.php`. Add to that file when renaming anything else a child theme could use; never remove from it without a deprecation period.
 - GPL: keep the original copyright and licence notices (`_license.txt`) and the "fork of BuddyBoss 3.x, not affiliated" credit. Don't add BuddyBoss branding anywhere new.
 
 ## Layout
@@ -23,10 +25,14 @@ Buddy Classic is a community-maintained, GPL fork of the abandoned BuddyBoss 3.x
 | Path | What |
 | --- | --- |
 | `style.css`, `functions.php`, `*.php` | Theme header, bootstrap and WordPress templates |
-| `buddyboss-inc/` | Theme code: setup (`init.php`), `theme-functions.php`, admin, Customizer, widgets, BP legacy loader, and the Wall/Photos/Slides modules |
+| `inc/` | Theme code: setup (`init.php`), `theme-functions.php`, admin, Customizer, widgets, BP legacy loader (`bp-legacy/`), and the Wall/Photos/Slides modules (`wall/`, `pics/`, `slides/`) |
+| `inc/deprecated.php` | Back-compat for BuddyBoss 3.x child themes (old hooks, functions, constants, globals). Loaded first |
+| `inc/class-buddy-classic-migration.php`, `inc/class-buddy-classic-cli.php` | Migration of BuddyBoss 3.x settings and content, and the `wp buddy-classic migrate` command |
 | `buddypress/`, `bbpress/` | Template overrides for BuddyPress (legacy pack) and bbPress |
-| `css/`, `js/`, `images/`, `languages/` | Assets and translations. Bundled third-party libraries are excluded from PHPCS |
+| `css/`, `js/`, `images/` | Assets. Bundled third-party libraries are excluded from PHPCS |
+| `languages/buddy-classic.pot` | Translation template. Regenerate after changing strings, from the theme folder: `../../../../dev/wp i18n make-pot "$PWD" "$PWD/languages/buddy-classic.pot" --slug=buddy-classic --domain=buddy-classic --exclude=vendor,tests,dev,.phpstan-cache,node_modules,build --headers='{"Report-Msgid-Bugs-To":"https://github.com/aronprins/buddy-classic/issues"}'` |
 | `tests/phpstan/bootstrap.php` | Constants defined at runtime, declared for PHPStan only |
+| `tests/integration/` | WP-CLI integration tests for the migration and back-compat (`composer test`) |
 | `composer.json`, `phpcs.xml.dist`, `phpstan.neon.dist`, `phpstan-baseline.neon` | Dev tooling (not shipped) |
 | `.github/workflows/ci.yml` | CI: lint on PHP 7.4–8.4, PHPCS, PHPStan |
 
@@ -41,6 +47,7 @@ Install the dev tools once with `composer install` (Composer is dev-only; `vendo
 | `composer phpcbf` | Auto-fix. Leaves out `Universal.Operators.StrictComparisons` (changes `==` to `===`) and `Squiz.PHP.EmbeddedPhp` (changes rendered HTML). Review the diff and commit it on its own |
 | `composer phpstan` | PHPStan level 5 with the WordPress extension and `phpstan-baseline.neon`; scans BuddyPress and bbPress from `../../plugins/` |
 | `composer check` | lint + phpcs + phpstan. Must pass before every commit |
+| `composer test` | Integration tests, run with `wp eval-file` against the local site (no Docker). Set `WP_CLI_BIN` to the site's wrapper: `WP_CLI_BIN=../../../../dev/wp composer test`. They back up and restore every option they touch. Run them after changing the migration or `inc/deprecated.php`. Not run in CI (no WordPress there yet) |
 
 CI runs the same commands on every push and pull request.
 
@@ -49,6 +56,8 @@ Rules for the checks:
 - Don't weaken a check to make it pass. No blanket ignores. A `phpcs:ignore` needs the exact sniff code and a one-line reason.
 - `phpcs.xml.dist` has a **temporary relaxations** block: inherited error codes demoted to warnings, each with its starting count and the phase that removes it. Only ever remove lines from that block.
 - The PHPStan baseline may only shrink. Fix the code instead of adding entries. When fixes remove entries, regenerate it with `vendor/bin/phpstan analyse --generate-baseline phpstan-baseline.neon --memory-limit=2G`.
+- PHPCS turns off the hook-name prefix check only for the BuddyPress/bbPress template folders, which must fire the plugins' own hooks. Anywhere else, an unprefixed hook, function or global needs a `phpcs:ignore` with a reason.
+- An inline `@phpstan-ignore` needs the identifier and a reason in brackets, like the `phpcs:ignore` rule. WP-CLI classes come from `php-stubs/wp-cli-stubs`.
 - PHPStan reads BuddyPress and bbPress from the plugin folders next to the theme. CI downloads the versions pinned in `ci.yml` (`BP_VERSION`, `BBP_VERSION`); keep them equal to the local ones, or the baseline drifts.
 
 ## Commits
