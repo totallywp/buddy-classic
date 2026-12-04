@@ -14,16 +14,16 @@
 <meta charset="<?php bloginfo( 'charset' ); ?>" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes" />
-<title><?php wp_title( '|', true, 'right' ); ?></title>
-<link rel="profile" href="http://gmpg.org/xfn/11" />
+<link rel="profile" href="https://gmpg.org/xfn/11" />
 <link rel="pingback" href="<?php bloginfo( 'pingback_url' ); ?>" />
-<link rel="shortcut icon" href="<?php echo esc_url( get_stylesheet_directory_uri() . '/images/favicon.ico' ); ?>" type="image/x-icon">
 <!-- BuddyPress and bbPress Stylesheets are called in wp_head, if plugins are activated -->
 <?php wp_head(); ?>
 </head>
 
 <body <?php if ( current_user_can( 'manage_options' ) ) :
 	?>id="role-admin"<?php endif; ?> <?php body_class(); ?>>
+
+<?php wp_body_open(); ?>
 
 <?php do_action( 'buddy_classic_before_header' ); ?>
 

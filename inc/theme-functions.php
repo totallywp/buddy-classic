@@ -33,6 +33,17 @@ function buddy_classic_setup() {
 	// Adds RSS feed links to <head> for posts and comments.
 	add_theme_support( 'automatic-feed-links' );
 
+	// Let WordPress print the <title> tag.
+	add_theme_support( 'title-tag' );
+
+	// HTML5 markup where the theme's CSS does not depend on the old markup.
+	// Not for the search and comment forms (the CSS styles their
+	// input[type="text"] fields) or galleries (styled as dl.gallery-item).
+	add_theme_support( 'html5', array( 'comment-list', 'caption', 'style', 'script', 'navigation-widgets' ) );
+
+	// Edit widgets in the Customizer without reloading the whole preview.
+	add_theme_support( 'customize-selective-refresh-widgets' );
+
 	// The theme's own admin bar styles position the page, so core must not
 	// add its "bump" margin.
 	add_theme_support( 'admin-bar', array( 'callback' => '__return_false' ) );
@@ -426,39 +437,16 @@ function buddy_classic_admin_bar_in_header() {
 add_action( 'wp', 'buddy_classic_admin_bar_in_header' );
 
 /**
- * Creates a nicely formatted and more specific title element text
- * for output in head of document, based on current view.
+ * Separator in the document title, as in the theme's old wp_title() call.
  *
- * @since BuddyBoss 1.0
+ * @since 0.9.0
  *
- * @param string $title Default title text for current view.
- * @param string $sep Optional separator.
- * @return string Filtered title.
+ * @return string
  */
-function buddy_classic_wp_title( $title, $sep ) {
-	global $paged, $page;
-
-	if ( is_feed() ) {
-		return $title;
-	}
-
-	// Add the site name.
-	$title .= get_bloginfo( 'name' );
-
-	// Add the site description for the home/front page.
-	$site_description = get_bloginfo( 'description', 'display' );
-	if ( $site_description && ( is_home() || is_front_page() ) ) {
-		$title = "$title $sep $site_description";
-	}
-
-	// Add a page number if necessary.
-	if ( $paged >= 2 || $page >= 2 ) {
-		$title = "$title $sep " . sprintf( __( 'Page %s', 'buddy-classic' ), max( $paged, $page ) );
-	}
-
-	return $title;
+function buddy_classic_document_title_separator() {
+	return '|';
 }
-add_filter( 'wp_title', 'buddy_classic_wp_title', 10, 2 );
+add_filter( 'document_title_separator', 'buddy_classic_document_title_separator' );
 
 /**
  * Makes our wp_nav_menu() fallback -- wp_page_menu() -- show a home link.

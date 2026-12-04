@@ -44,7 +44,7 @@ The four plugins at the bottom of `js/buddypress.js` were copied from the BuddyP
 | --- | --- | --- | --- |
 | `inc/pics/css/pics.css` (the "photoswipe.css" part) | PhotoSwipe 3 default styles (Code Computerlove) | MIT | Yes |
 | `inc/pics/images/loader.gif`, `inc/pics/images/error.gif` | Shipped with BuddyBoss 3.0.6 next to PhotoSwipe 3; the PhotoSwipe 3 package has images of these names. Origin UNVERIFIED | MIT if from PhotoSwipe, otherwise GPLv3 with the theme | Yes |
-| `images/avatar-member.jpg`, `images/avatar-group.jpg`, `images/favicon.ico` | Shipped with BuddyBoss 3.1.3 (plain silhouette, globe and silhouette icon). Origin UNVERIFIED, assumed to be BuddyBoss's own work | GPLv3 with the theme (assumed) | Yes |
+| `images/avatar-member.jpg`, `images/avatar-group.jpg` | Shipped with BuddyBoss 3.1.3 (plain silhouette and globe). Origin UNVERIFIED, assumed to be BuddyBoss's own work | GPLv3 with the theme (assumed) | Yes |
 
 ## Loaded from outside the theme
 
@@ -64,3 +64,4 @@ These are not in the theme folder; the theme asks WordPress to load them. The th
 | `inc/pics/assets/plupload*` (Plupload 1.5.7 with Flash and Silverlight binaries) | GPLv2, but unused apart from the Flash file, which is the kind WordPress removed for security reasons. The theme uses WordPress's Plupload now. |
 | `js/html5.js` (HTML5 Shiv 3.6), `js/respond.min.js` (Respond.js 1.1.0), `js/modernizr.min.js` (Modernizr 2.6.2) | Only needed by Internet Explorer 8 and older, which WordPress no longer supports. Modernizr was not loaded at all. |
 | Google Fonts (Open Sans) and Font Awesome 4.0.3 from `netdna.bootstrapcdn.com` | Loaded from other sites, which tells them who visits. Replaced by the bundled copies above (Font Awesome 4.7.0 keeps every 4.0 icon name). |
+| `images/favicon.ico` | Hard-coded in the header, which overrode the site's own icon. Sites set their icon under Customizer → Site Identity (Site Icon) now. |
