@@ -68,7 +68,11 @@ On GitHub: https://github.com/aronprins/buddy-classic/issues
 * New: a "Classic (3.0)" style with the look of BuddyBoss 3.0, next to the 3.1 look.
 * New: all theme settings in Appearance > Customize > Buddy Classic, with live preview: logo, colours, fonts, default member and group avatars, footer text and credit, social links, Toolbar layout.
 * New: updates from GitHub releases through Dashboard > Updates, with optional automatic updates.
+* New: accessibility improvements: stronger text contrast in the default style, visible keyboard focus, underlined links in text, labels for the menus, search and forum editors, and pinch zoom on phones.
 * Security: output escaping, nonce and capability checks, and prepared SQL throughout.
+* Fix: picking a recipient while writing a private message no longer stops with a script error.
+* Fix: the Edit, Close and other topic and reply links of the forums now show on phones.
+* Fix: widget area names show a real arrow instead of "&rarr;" on the Widgets screen, and member pages no longer print the profile header twice for screen readers.
 * Changed: the "BuddyBoss Man" default avatar under Settings > Discussion becomes the Buddy Classic silhouette.
 * Changed: logging out now clears BuddyPress's activity and directory filters, so the next member on the same browser starts with the default views.
 * Removed: the BuddyBoss branding and links, and images and scripts whose origin or licence could not be established (replaced by redrawn or bundled equivalents).

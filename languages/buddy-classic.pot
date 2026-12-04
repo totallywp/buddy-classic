@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-04T17:45:26+00:00\n"
+"POT-Creation-Date: 2026-12-04T19:48:56+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: buddy-classic\n"
@@ -20,7 +20,7 @@ msgstr ""
 #: inc/admin.php:23
 #: inc/admin.php:73
 #: inc/customizer/customizer-loader.php:75
-#: inc/theme-functions.php:1370
+#: inc/theme-functions.php:1413
 msgid "Buddy Classic"
 msgstr ""
 
@@ -132,7 +132,7 @@ msgid "or press esc to cancel"
 msgstr ""
 
 #: buddypress/activity/comment-form.php:25
-#: inc/theme-functions.php:187
+#: inc/theme-functions.php:188
 msgid "Cancel"
 msgstr ""
 
@@ -164,22 +164,22 @@ msgid "View Thread / Permalink"
 msgstr ""
 
 #: buddypress/activity/entry-wall.php:40
-#: inc/theme-functions.php:186
+#: inc/theme-functions.php:187
 msgid "View"
 msgstr ""
 
 #: buddypress/activity/entry-wall.php:70
-#: inc/theme-functions.php:177
+#: inc/theme-functions.php:178
 msgid "Like"
 msgstr ""
 
 #: buddypress/activity/entry-wall.php:74
-#: inc/theme-functions.php:180
+#: inc/theme-functions.php:181
 msgid "Unlike"
 msgstr ""
 
 #: buddypress/activity/index.php:13
-#: inc/theme-functions.php:178
+#: inc/theme-functions.php:179
 msgid "My Likes"
 msgstr ""
 
@@ -235,7 +235,7 @@ msgstr ""
 
 #: buddypress/activity/index.php:197
 #: buddypress/members/single/activity.php:23
-#: inc/theme-functions.php:194
+#: inc/theme-functions.php:195
 msgid "Show:"
 msgstr ""
 
@@ -306,7 +306,7 @@ msgid "Post Update"
 msgstr ""
 
 #: buddypress/activity/post-form.php:144
-#: inc/theme-functions.php:195
+#: inc/theme-functions.php:196
 msgid "Post in:"
 msgstr ""
 
@@ -738,7 +738,7 @@ msgstr ""
 #: content-page.php:30
 #: content.php:101
 #: image.php:42
-#: inc/theme-functions.php:760
+#: inc/theme-functions.php:761
 #: template-parts/classic-306/entry-meta.php:48
 msgid "Edit"
 msgstr ""
@@ -807,6 +807,15 @@ msgstr ""
 
 #: header.php:53
 msgid "Skip to content"
+msgstr ""
+
+#: header.php:73
+#: header.php:75
+msgid "Account menu"
+msgstr ""
+
+#: header.php:84
+msgid "Site menu"
 msgstr ""
 
 #. translators: 1: ISO date, 2: date, 3: image URL, 4: image width, 5: image height, 6: parent post URL, 7: parent post title, 8: parent post title
@@ -1353,140 +1362,152 @@ msgid "Close"
 msgstr ""
 
 #: inc/theme-functions.php:175
-msgid "comments"
+msgid "Clear search"
 msgstr ""
 
 #: inc/theme-functions.php:176
+msgid "comments"
+msgstr ""
+
+#: inc/theme-functions.php:177
 msgid "Are you sure you want to leave this group?"
 msgstr ""
 
-#: inc/theme-functions.php:179
+#: inc/theme-functions.php:180
 msgid "Rejected"
 msgstr ""
 
-#: inc/theme-functions.php:181
+#: inc/theme-functions.php:182
 msgid "Show all"
 msgstr ""
 
-#: inc/theme-functions.php:182
+#: inc/theme-functions.php:183
 msgid "Show all comments for this thread"
 msgstr ""
 
 #. translators: %d: number of comments
-#: inc/theme-functions.php:184
+#: inc/theme-functions.php:185
 #, php-format
 msgid "Show all %d comments"
 msgstr ""
 
-#: inc/theme-functions.php:185
+#: inc/theme-functions.php:186
 msgid "Your profile has unsaved changes. If you leave the page, the changes will be lost."
 msgstr ""
 
-#: inc/theme-functions.php:188
+#: inc/theme-functions.php:189
 msgid "Failed"
 msgstr ""
 
-#: inc/theme-functions.php:189
+#: inc/theme-functions.php:190
 msgid "person"
 msgstr ""
 
-#: inc/theme-functions.php:190
+#: inc/theme-functions.php:191
 msgid "people"
 msgstr ""
 
-#: inc/theme-functions.php:191
+#: inc/theme-functions.php:192
 msgid "like"
 msgstr ""
 
-#: inc/theme-functions.php:192
+#: inc/theme-functions.php:193
 msgid "likes"
 msgstr ""
 
-#: inc/theme-functions.php:193
+#: inc/theme-functions.php:194
 msgid "this"
 msgstr ""
 
-#: inc/theme-functions.php:196
+#: inc/theme-functions.php:197
 msgid "Star"
 msgstr ""
 
-#: inc/theme-functions.php:197
+#: inc/theme-functions.php:198
 msgid "Unstar"
 msgstr ""
 
-#: inc/theme-functions.php:695
+#: inc/theme-functions.php:696
 #: single.php:23
 msgid "Post navigation"
 msgstr ""
 
-#: inc/theme-functions.php:696
+#: inc/theme-functions.php:697
 msgid "<span class=\"meta-nav\">&larr;</span> Older posts"
 msgstr ""
 
-#: inc/theme-functions.php:697
+#: inc/theme-functions.php:698
 msgid "Newer posts <span class=\"meta-nav\">&rarr;</span>"
 msgstr ""
 
-#: inc/theme-functions.php:723
+#: inc/theme-functions.php:724
 msgid "Pingback:"
 msgstr ""
 
-#: inc/theme-functions.php:723
+#: inc/theme-functions.php:724
 msgid "(Edit)"
 msgstr ""
 
-#: inc/theme-functions.php:739
+#: inc/theme-functions.php:740
 msgid "Post author"
 msgstr ""
 
 #. translators: 1: date, 2: time
-#: inc/theme-functions.php:746
+#: inc/theme-functions.php:747
 #, php-format
 msgid "%1$s at %2$s"
 msgstr ""
 
-#: inc/theme-functions.php:752
+#: inc/theme-functions.php:753
 msgid "Your comment is awaiting moderation."
 msgstr ""
 
-#: inc/theme-functions.php:766
+#: inc/theme-functions.php:767
 msgid "Reply <span>&darr;</span>"
 msgstr ""
 
 #. Translators: used between list items, there is a space after the comma.
-#: inc/theme-functions.php:791
-#: inc/theme-functions.php:794
+#: inc/theme-functions.php:792
+#: inc/theme-functions.php:795
 #: template-parts/classic-306/entry-meta.php:13
 #: template-parts/classic-306/entry-meta.php:16
 msgid ", "
 msgstr ""
 
 #. translators: %s: author name.
-#: inc/theme-functions.php:808
+#: inc/theme-functions.php:809
 #: template-parts/classic-306/entry-meta.php:30
 #, php-format
 msgid "View all posts by %s"
 msgstr ""
 
 #. translators: 3: date, 4: author name
-#: inc/theme-functions.php:814
-#: inc/theme-functions.php:817
-#: inc/theme-functions.php:820
+#: inc/theme-functions.php:815
+#: inc/theme-functions.php:818
+#: inc/theme-functions.php:821
 #, php-format
 msgid "%3$s <span class=\"by-author\"> by %4$s</span>"
 msgstr ""
 
-#: inc/theme-functions.php:1260
+#: inc/theme-functions.php:1199
+msgid "Topic text"
+msgstr ""
+
+#: inc/theme-functions.php:1209
+msgid "Reply text"
+msgstr ""
+
+#: inc/theme-functions.php:1303
 msgid "View Profile"
 msgstr ""
 
 #. translators: Footer copyright line. Keep {year} (the current year) and {site} (the site title) untranslated.
-#: inc/theme-functions.php:1323
+#: inc/theme-functions.php:1366
 msgid "Copyright &copy; {year} {site}"
 msgstr ""
 
 #. translators: %s: the theme name, linked to its website.
-#: inc/theme-functions.php:1369
+#: inc/theme-functions.php:1412
 #, php-format
 msgid "Powered by %s"
 msgstr ""
