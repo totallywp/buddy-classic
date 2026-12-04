@@ -31,15 +31,18 @@ This file contains the JavaScript Code for Mobile Devices
 --------------------------------------------------------------------------------------------------------*/
 
 
-var BuddyBossMobileJS = function( $, window, undefined ) {
+var BuddyClassicMobileJS = function( $, window, undefined ) {
 
 	// GLOBALS *
 	// ---------
-		window.BuddyBoss = window.BuddyBoss || {};
+		window.BuddyClassic = window.BuddyClassic || {};
 
-		window.BuddyBoss.is_mobile = null;
-		window.BuddyBoss.mobile_main_nav = 'closed';
-		window.BuddyBoss.mobile_user_nav = 'closed';
+		// Deprecated: the BuddyBoss 3.x name of this global, kept for child-theme scripts.
+		window.BuddyBoss = window.BuddyClassic;
+
+		window.BuddyClassic.is_mobile = null;
+		window.BuddyClassic.mobile_main_nav = 'closed';
+		window.BuddyClassic.mobile_user_nav = 'closed';
 
 		var
 			$document         = $(document),
@@ -71,7 +74,7 @@ var BuddyBossMobileJS = function( $, window, undefined ) {
 		--------------------------------------------------------------------------------------------------------*/
 
 			if ( $mobile_check.is(':visible') ) {
-				is_mobile = window.BuddyBoss.is_mobile = true;
+				is_mobile = window.BuddyClassic.is_mobile = true;
 			}
 
 			// We need to manually trigger window scroll events
@@ -81,7 +84,7 @@ var BuddyBossMobileJS = function( $, window, undefined ) {
 
 			function bb_check_is_mobile() {
 				$mobile_check.remove().appendTo( $body );
-				is_mobile = BuddyBoss.is_mobile = $mobile_check.is(':visible') || (mobile_width > 0 && $window.width() <= mobile_width);
+				is_mobile = BuddyClassic.is_mobile = $mobile_check.is(':visible') || (mobile_width > 0 && $window.width() <= mobile_width);
 
 				if ( is_mobile ) {
 					mobile_width = $window.width();
@@ -218,7 +221,7 @@ var BuddyBossMobileJS = function( $, window, undefined ) {
 					carousel_width = ($item_nav.find('li').length * 94);
 
 				// First run, mobile setup for scroller div
-				if ( is_mobile && BuddyBoss.mobile_user_nav !== 'open' && BuddyBoss.mobile_user_nav !== 'open' ) {
+				if ( is_mobile && BuddyClassic.mobile_user_nav !== 'open' && BuddyClassic.mobile_user_nav !== 'open' ) {
 					setTimeout( function() {
 						navigationPanel( 'open' );
 						navigationPanel( 'close' );
@@ -359,13 +362,13 @@ var BuddyBossMobileJS = function( $, window, undefined ) {
 
 			function userMenu( action ) {
 
-				// console.log( 'userMenu action: ' + action, BuddyBoss.mobile_user_nav );
+				// console.log( 'userMenu action: ' + action, BuddyClassic.mobile_user_nav );
 
 				menu_link = $('a#user-nav'); // Header User Nav Button
 
-				if ( action == 'open' && BuddyBoss.mobile_user_nav !== 'open' ) {
+				if ( action == 'open' && BuddyClassic.mobile_user_nav !== 'open' ) {
 
-					BuddyBoss.mobile_user_nav = 'open';
+					BuddyClassic.mobile_user_nav = 'open';
 
 					admin_bar_width = $('#wpadminbar').css('width');
 
@@ -379,9 +382,9 @@ var BuddyBossMobileJS = function( $, window, undefined ) {
 					menu_link.removeClass('closed open');
 					menu_link.addClass('open');
 
-				} else if ( BuddyBoss.mobile_user_nav !== 'closed' ) {
+				} else if ( BuddyClassic.mobile_user_nav !== 'closed' ) {
 
-					BuddyBoss.mobile_user_nav = 'closed';
+					BuddyClassic.mobile_user_nav = 'closed';
 
 					// Close User Menu Sliding Panel
 					$('div#swipe-area').hide();
@@ -406,11 +409,11 @@ var BuddyBossMobileJS = function( $, window, undefined ) {
 
 				menu_link = $('a#main-nav');
 
-				// console.log( 'navigationPanel:', action, BuddyBoss.mobile_main_nav );
+				// console.log( 'navigationPanel:', action, BuddyClassic.mobile_main_nav );
 
-				if( action == 'open' && BuddyBoss.mobile_main_nav !== 'open' ) {
+				if( action == 'open' && BuddyClassic.mobile_main_nav !== 'open' ) {
 
-					BuddyBoss.mobile_main_nav = 'open';
+					BuddyClassic.mobile_main_nav = 'open';
 
 					main_nav_width = $('header#masthead').css('width');
 					main_nav_width = '-' + main_nav_width;
@@ -424,9 +427,9 @@ var BuddyBossMobileJS = function( $, window, undefined ) {
 					menu_link.removeClass('closed open');
 					menu_link.addClass('open');
 
-				} else if ( BuddyBoss.mobile_main_nav !== 'closed') {
+				} else if ( BuddyClassic.mobile_main_nav !== 'closed') {
 
-					BuddyBoss.mobile_main_nav = 'closed';
+					BuddyClassic.mobile_main_nav = 'closed';
 
 					// Close Main Navigation Sliding Panel
 					$('div#swipe-area').hide();
@@ -586,11 +589,11 @@ var BuddyBossMobileJS = function( $, window, undefined ) {
 
 		$('#content').fitVids();
 
-} // End BuddyBossMobileJS() Mega Function
+} // End BuddyClassicMobileJS() Mega Function
 
 		// We need to make sure the document is ready
 		jQuery( function( $ ) {
-			BuddyBossMobileJS( $, window );
+			BuddyClassicMobileJS( $, window );
 		});
 
 		/*------------------------------------------------------------------------------------------------------

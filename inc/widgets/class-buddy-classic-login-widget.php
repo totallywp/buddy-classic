@@ -16,7 +16,7 @@ class Buddy_Classic_Login_Widget extends WP_Widget {
 
 	public function __construct() {
 		$widget_ops = array(
-			'classname'   => 'buddyboss-login-widget',
+			'classname'   => 'buddy-classic-login-widget',
 			'description' => 'Displays BuddyPress login and profile info.',
 		);
 		parent::__construct( 'buddy_classic_login_widget', '(Buddy Classic) Profile Login Widget', $widget_ops );

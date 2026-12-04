@@ -128,7 +128,7 @@ class Buddy_Classic_Wall extends BP_Component {
 	 * @since BuddyBoss 2.0
 	 */
 	public function add_body_class( $classes ) {
-		$classes[] = 'buddyboss-active-wall';
+		$classes[] = 'wall-active';
 		return $classes;
 	}
 

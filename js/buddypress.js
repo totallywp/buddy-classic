@@ -46,22 +46,22 @@ jq( function() {
 		jq('#whats-new').trigger( 'focus' );
 	}
 
-	/**** Buddyboss Picture Grid ********************************************************/
+	/**** Photos Picture Grid ********************************************************/
 	window.Code = window.Code || { Util: false, PhotoSwipe: false };
-	var BuddyBossSwiper = ( function( window, Util, PhotoSwipe ) {
+	var PhotosSwiper = ( function( window, Util, PhotoSwipe ) {
 
 		if ( ! Util || ! PhotoSwipe ) {
 			return false;
 		}
 
 		var
-			$buddyboss_pic_grid = jq('#buddyboss-pics-grid'),
-			buddyboss_photoswipe = false,
+			$photos_grid = jq('#photos-grid'),
+			photoswipe = false,
 			current_pic_permalink,
 			current_pic_activity_text,
 			$caption,
 			$comment_link,
-			buddyboss_photoswipe_options   = {
+			photoswipe_options   = {
 
 				preventSlideshow: true,
 				imageScaleMethod: 'fitNoUpscale',
@@ -85,8 +85,8 @@ jq( function() {
 						return '';
 
 					current_pic_permalink = $pic.find('img')[0].getAttribute( 'data-permalink' );
-					current_pic_activity_text = $buddyboss_pic_grid.length > 0
-																		? $pic.parents('.gallery-icon').find('.buddyboss_pics_action').text()
+					current_pic_activity_text = $photos_grid.length > 0
+																		? $pic.parents('.gallery-icon').find('.photos-action').text()
 																		: $pic.parents('.activity-content').find('.activity-header').text();
 
 					return current_pic_activity_text;
@@ -102,44 +102,44 @@ jq( function() {
 
 			}; // End PhotoSwipe setup
 
-		BuddyBossSwiperClass = {
+		var PhotosSwiperClass = {
 			reset: function() {
 				// console.log( 'resetting' );
 
-				if ( buddyboss_photoswipe !== false ) {
-					PhotoSwipe.detatch( buddyboss_photoswipe );
+				if ( photoswipe !== false ) {
+					PhotoSwipe.detatch( photoswipe );
 				}
-				BuddyBossSwiperClass.start();
+				PhotosSwiperClass.start();
 			},
 			start: function() {
 				// console.log( 'starting' );
 
-				var $buddyboss_pics;
+				var $photos;
 
-				if ( $buddyboss_pic_grid.length === 1 )
+				if ( $photos_grid.length === 1 )
 				{
-					$buddyboss_pics = jq('.gallery-icon > a');
+					$photos = jq('.gallery-icon > a');
 				}
 				else {
-					$buddyboss_pics = jq('.buddyboss-pics-picture-wrap');
+					$photos = jq('.photos-picture-wrap');
 				}
 
-				// console.log( $buddyboss_pics );
+				// console.log( $photos );
 
-				if ( $buddyboss_pics.length > 0 ) {
+				if ( $photos.length > 0 ) {
 					// Load PhotoSwipe
-					buddyboss_photoswipe = $buddyboss_pics.photoSwipe( buddyboss_photoswipe_options );
+					photoswipe = $photos.photoSwipe( photoswipe_options );
 
 					// Before showing we need to update the comment icon with the
 					// proper permalink
-					buddyboss_photoswipe.addEventHandler(PhotoSwipe.EventTypes.onBeforeShow, function(e){
+					photoswipe.addEventHandler(PhotoSwipe.EventTypes.onBeforeShow, function(e){
 						// Prevent scrolling while active
 						jq('html').css({overflow: 'hidden'});
 					});
 
 					// After showing we need to revert any changes we made during the
 					// onBeforeShow event
-					buddyboss_photoswipe.addEventHandler(PhotoSwipe.EventTypes.onHide, function(e){
+					photoswipe.addEventHandler(PhotoSwipe.EventTypes.onHide, function(e){
 						// Allow scrolling again
 						jq('html').css({overflow: 'auto'});
 
@@ -156,17 +156,17 @@ jq( function() {
 					});
 
 					// onCaptionAndToolbarShow
-					buddyboss_photoswipe.addEventHandler( PhotoSwipe.EventTypes.onCaptionAndToolbarShow, function(e) {
+					photoswipe.addEventHandler( PhotoSwipe.EventTypes.onCaptionAndToolbarShow, function(e) {
 						$caption = jq( '.ps-caption' ).on( 'click', function( e ) {
-							window.location = buddyboss_photoswipe.getCurrentImage().metaData.href;
+							window.location = photoswipe.getCurrentImage().metaData.href;
 						});
 						$comment_link = jq( '.ps-toolbar-comments' );
 					});
 
-					buddyboss_photoswipe.addEventHandler(PhotoSwipe.EventTypes.onToolbarTap, function(e) {
+					photoswipe.addEventHandler(PhotoSwipe.EventTypes.onToolbarTap, function(e) {
 						if ( e.toolbarAction === PhotoSwipe.Toolbar.ToolbarAction.none ) {
 							if ( e.tapTarget === $comment_link[0] || Util.DOM.isChildOf( e.tapTarget, $comment_link[0] ) ) {
-								window.location = buddyboss_photoswipe.getCurrentImage().metaData.href;
+								window.location = photoswipe.getCurrentImage().metaData.href;
 							}
 						}
 					});
@@ -176,7 +176,7 @@ jq( function() {
 			}
 		}
 
-		BuddyBossSwiperClass.start();
+		PhotosSwiperClass.start();
 
 		function ajaxSuccessHandler( e, xhr, options ) {
 			var doReset = false;
@@ -192,13 +192,13 @@ jq( function() {
 			}
 
 			if ( doReset ) {
-				window.setTimeout( BuddyBossSwiperClass.reset, resetTimeout );
+				window.setTimeout( PhotosSwiperClass.reset, resetTimeout );
 			}
 		}
 
 		$(document).ajaxSuccess( ajaxSuccessHandler );
 
-		return BuddyBossSwiperClass;
+		return PhotosSwiperClass;
 
 	}
 	(window, window.Code.Util || false, window.Code.PhotoSwipe || false)
@@ -220,9 +220,9 @@ jq( function() {
 			maxWidth = jq('#whats-new-options').width();
 
 	/* Pic Uploading */
-	var	progressWrap = jq('.buddyboss-pics-progress').first(),
+	var	progressWrap = jq('.photos-progress').first(),
 			progressBar = progressWrap.find('progress').first(),
-			progressValue = progressWrap.find('.buddyboss-pics-progress-value'),
+			progressValue = progressWrap.find('.photos-progress-value'),
 			progressPercent = 0,
 			progressAnimation = function() {
 
@@ -395,7 +395,7 @@ jq( function() {
 						progressValue.html( progressPercent + '%' );
 					}
 
-					if ( file && file.hasOwnProperty( 'percent' ) && file.percent == 100 && window.BuddyBoss && window.BuddyBoss.is_mobile ) {
+					if ( file && file.hasOwnProperty( 'percent' ) && file.percent == 100 && window.BuddyClassic && window.BuddyClassic.is_mobile ) {
 						progressValue.html( 'One moment...' );
 					}
 				},
@@ -420,7 +420,7 @@ jq( function() {
 						return false;
 					}
 
-					if ( window.BuddyBoss && window.BuddyBoss.is_mobile ) {
+					if ( window.BuddyClassic && window.BuddyClassic.is_mobile ) {
 						progressValue.html( 'One moment...' );
 					}
 
@@ -514,7 +514,7 @@ jq( function() {
 		
 		if ( typeof has_pic == 'object' && has_pic.hasOwnProperty('name') )
 		{
-			content += ' <a target="_blank" class="buddyboss-pics-picture-link" href="'+has_pic.url+'" title="'+has_pic.name+'">'+has_pic.name+'</a>';
+			content += ' <a target="_blank" class="photos-picture-link" href="'+has_pic.url+'" title="'+has_pic.name+'">'+has_pic.name+'</a>';
 		}
 
 		/* Set object for non-profile posts */
@@ -579,8 +579,8 @@ jq( function() {
 				}
 
 				/* BuddyBoss: Check if we're on the pic page and refresh after upload */
-				if ( 0 !== jq( '#is-buddyboss-pics-grid' ).length ) {
-					var refreshUrl = jq( '#is-buddyboss-pics-grid' ).data( 'url' );
+				if ( 0 !== jq( '#is-photos-grid' ).length ) {
+					var refreshUrl = jq( '#is-photos-grid' ).data( 'url' );
 					if ( refreshUrl.length > 6 ) {
 						document.location = refreshUrl;
 					}
@@ -589,10 +589,10 @@ jq( function() {
 				jq("li.new-update").hide().slideDown( 300 );
 
 				/* BuddyBoss: If we're using pics, we need to attach PhotoSwipe */
-				var $new = jq("li.new-update").find('.buddyboss-pics-picture-wrap');
-				if ( $new.length > 0 && typeof BuddyBossSwiper == 'object'
-						 && BuddyBossSwiper.hasOwnProperty( 'reset' ) ) {
-					BuddyBossSwiper.reset();
+				var $new = jq("li.new-update").find('.photos-picture-wrap');
+				if ( $new.length > 0 && typeof PhotosSwiper == 'object'
+						 && PhotosSwiper.hasOwnProperty( 'reset' ) ) {
+					PhotosSwiper.reset();
 				}
 
 				jq("li.new-update").removeClass( 'new-update' );
@@ -891,8 +891,8 @@ jq( function() {
 				jq("#content ul.activity-list").append(response.contents);
 
 				/* BuddyBoss: Attach PhotoSwipe */
-				if ( typeof BuddyBossSwiper == 'object' && BuddyBossSwiper.hasOwnProperty( 'reset' ) ) {
-					BuddyBossSwiper.reset();
+				if ( typeof PhotosSwiper == 'object' && PhotosSwiper.hasOwnProperty( 'reset' ) ) {
+					PhotosSwiper.reset();
 				}
 
 				target.parent().hide();

@@ -3953,7 +3953,7 @@ div#register-page #signup_form.standard-form div.submit input {
 /* We inject user avatars and names into "legacy" plugins templates.
 We need to hide these elements from displaying on non-legacy pages. */
 
-.buddyboss-bp-legacy {
+.buddy-classic-bp-legacy {
 	display: none;
 }
 

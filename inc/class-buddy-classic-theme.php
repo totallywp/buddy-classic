@@ -13,42 +13,42 @@
 class Buddy_Classic_Theme {
 
 	/**
-	 * BuddyBoss parent/main theme path
+	 * Parent theme path
 	 *
 	 * @var string
 	 */
 	public $tpl_dir;
 
 	/**
-	 * BuddyBoss parent theme url
+	 * Parent theme URL
 	 *
 	 * @var string
 	 */
 	public $tpl_url;
 
 	/**
-	 * BuddyBoss includes path
+	 * Includes path
 	 *
 	 * @var string
 	 */
 	public $inc_dir;
 
 	/**
-	 * BuddyBoss includes url
+	 * Includes URL
 	 *
 	 * @var string
 	 */
 	public $inc_url;
 
 	/**
-	 * BuddyBoss options array
+	 * Theme options
 	 *
 	 * @var array
 	 */
 	public $opt;
 
 	/**
-	 * BuddyBoss modules array
+	 * Theme modules
 	 *
 	 * @var array
 	 */
@@ -81,7 +81,7 @@ class Buddy_Classic_Theme {
 		$this->globals();
 
 		/**
-		 * Load BuddyBoss options
+		 * Load the theme options
 		 */
 		$this->options();
 
@@ -91,7 +91,7 @@ class Buddy_Classic_Theme {
 		$this->includes();
 
 		/**
-		 * Load BuddyBoss modules
+		 * Load the theme modules
 		 */
 		$this->modules();
 
@@ -222,7 +222,7 @@ class Buddy_Classic_Theme {
 	}
 
 	/**
-	 * Load BuddyBoss modules/plugins
+	 * Load the theme modules
 	 */
 	public function modules() {
 		global $buddy_classic_wall, $buddy_classic_pics;

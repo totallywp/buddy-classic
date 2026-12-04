@@ -11,7 +11,7 @@ if ( ! isset( $content_width ) ) {
 }
 
 /**
- * Sets up theme defaults and registers the various WordPress features that BuddyBoss supports.
+ * Sets up theme defaults and registers the various WordPress features that Buddy Classic supports.
  *
  * @uses load_theme_textdomain() For translation/localization support.
  * @uses add_editor_style() To add a Visual Editor stylesheet.
@@ -23,7 +23,7 @@ if ( ! isset( $content_width ) ) {
  */
 function buddy_classic_setup() {
 	/*
-	 * Makes BuddyBoss available for translation.
+	 * Makes Buddy Classic available for translation.
 	 */
 	load_theme_textdomain( 'buddy-classic', get_template_directory() . '/languages' );
 
@@ -211,7 +211,7 @@ function buddy_classic_scripts_styles() {
 		wp_localize_script( 'buddy_classic_buddypress_js', 'BP_DTheme', $js_params );
 
 		/*
-		* Adds custom BuddyBoss JavaScript functionality.
+		* Adds the theme JavaScript.
 		*/
 		if ( ! is_admin() ) {
 			wp_enqueue_script( 'buddy_classic_main', get_template_directory_uri() . '/js/buddy-classic.js', array( 'jquery' ), BUDDY_CLASSIC_VERSION );
@@ -279,23 +279,26 @@ add_action( 'wp_enqueue_scripts', 'buddy_classic_scripts_styles' );
 function buddy_classic_mobile_js_init() {
 	?>
 <!--
-BuddyBoss Mobile Init
+Buddy Classic Mobile Init
 /////////////////////
 -->
 <div id="mobile-check"></div><!-- #mobile-check -->
 <script>
 // Globals
-var BuddyBoss_is_mobile = false;
+var BuddyClassic_is_mobile = false;
 
 // Init scroll area
 (function($, window){
 
 // Check if on a mobile device
 if ($('#mobile-check').is(':visible')){
-	BuddyBoss_is_mobile = true;
+	BuddyClassic_is_mobile = true;
 }
 
-if ( BuddyBoss_is_mobile ) {
+// Deprecated: the BuddyBoss 3.x name of this global, kept for child-theme scripts.
+window.BuddyBoss_is_mobile = BuddyClassic_is_mobile;
+
+if ( BuddyClassic_is_mobile ) {
 	$(window).on( 'resize', function() {
 	$('body').css({
 		height: $(window).height()-1

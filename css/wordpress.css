@@ -58,10 +58,10 @@ This is the WordPress stylesheet.
 		11.3.3 - Footer Widgets
 		11.3.4 - Header & Navigation
 		11.3.5 - Sliding Panels
-		11.3.6 - BuddyBoss Image Slider
+		11.3.6 - Image Slider
 	11.4 - MINIMUM width of 1040 pixels (desktops and laptops)
 		11.4.1 - Basic Structure
-		11.4.2 - BuddyBoss Image Slider
+		11.4.2 - Image Slider
 		11.4.3 - Widgets
 		11.4.4 - Footer
 --------------------------------------------------------------*/
@@ -791,7 +791,7 @@ section[role="banner"] {
 	text-align: right;
 }
 
-/* BuddyBoss Profile Login Widget */
+/* Profile Login Widget */
 .widget-area .widget #sidebarme {
 	overflow: hidden;
 }
@@ -2433,10 +2433,10 @@ a.comment-edit-link {
 	li#bb-custom-notification-area {display: none;}
 
 	/*--------------------------------------------------------------
-	11.3.6 - BuddyBoss Image Slider
+	11.3.6 - Image Slider
 	--------------------------------------------------------------*/
 
-	.buddyboss_slides_container {
+	.slides-container {
 		margin: -30px -30px 40px;
 		position: relative;
 		z-index: 1;
@@ -2462,10 +2462,10 @@ a.comment-edit-link {
 	}
 
 	/*--------------------------------------------------------------
-	11.4.2 - BuddyBoss Image Slider
+	11.4.2 - Image Slider
 	--------------------------------------------------------------*/
 
-	.buddyboss_slides_container {
+	.slides-container {
 		margin: -40px 0 40px;
 	}
 

@@ -1,6 +1,6 @@
 <?php
 /**
- * The template for displaying BuddyBoss slides.
+ * The template for displaying the homepage slides.
  * Slides post type is registered at /inc/slides/slides-loader.php
  *
  * @package WordPress
@@ -24,7 +24,7 @@ if ( $buddy_classic_slides_query->have_posts() ) {
 		} );
 	</script>
 
-	<div class="buddyboss_slides_container">
+	<div class="slides-container">
 
 		<div id="fwslider">
 			<div class="slider_container">

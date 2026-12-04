@@ -105,9 +105,9 @@ $buddy_classic_mention = isset( $_GET['r'] ) ? sanitize_user( wp_unslash( $_GET[
 				<div id="whats-new-icons">
 					<?php if ( BUDDY_CLASSIC_PICS_ENABLED ) : ?>
 						<div id="whats-new-pic"><?php esc_html_e( 'Add Photo', 'buddy-classic' ); ?></div>
-						<div class="buddyboss-pics-progress">
-							<div class="buddyboss-pics-progress-value">0%</div>
-							<progress class="buddyboss-pics-progress-bar" value="0" max="100"></progress>
+						<div class="photos-progress">
+							<div class="photos-progress-value">0%</div>
+							<progress class="photos-progress-bar" value="0" max="100"></progress>
 						</div>
 					<?php endif; ?>
 					<div id="whats-new-pic-uploader"></div>

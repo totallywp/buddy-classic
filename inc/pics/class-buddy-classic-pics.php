@@ -254,7 +254,7 @@ class Buddy_Classic_Pics extends BP_Component {
 	 * @since BuddyBoss 2.0
 	 */
 	public function add_body_class( $classes ) {
-		$classes[] = 'buddyboss-active-pics';
+		$classes[] = 'photos-active';
 		return $classes;
 	}
 

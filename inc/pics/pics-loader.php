@@ -112,7 +112,7 @@ function buddy_classic_pics_screen_picture_grid_content() {
 		// echo '</pre></div><hr/><br/><br/><br/><br/>';
 		// die;
 
-		$html_grid = '<ul class="' . esc_attr( $gallery_class ) . '" id="buddyboss-pics-grid">' . "\n";
+		$html_grid = '<ul class="' . esc_attr( $gallery_class ) . '" id="photos-grid">' . "\n";
 
 		foreach ( $pics as $pic ) {
 			/**
@@ -166,7 +166,7 @@ function buddy_classic_pics_screen_picture_grid_content() {
 				if ( bp_has_activities( 'include=' . $pic['id'] ) ) {
 					while ( bp_activities() ) {
 						bp_the_activity();
-						$action = '<div class="buddyboss_pics_action">' . bp_get_activity_action() . '</div>';
+						$action = '<div class="photos-action">' . bp_get_activity_action() . '</div>';
 					}
 				}
 
@@ -519,10 +519,10 @@ function buddy_classic_pics_read_content_filter( $filter ) {
 		$width_markup = $w > 0 ? ' width="' . (int) $w . '"' : '';
 
 		if ( false !== $full && is_array( $full ) && count( $full ) > 2 ) {
-			$filter .= '<a class="buddyboss-pics-picture-wrap" href="' . esc_url( $full[0] ) . '">';
-			$filter .= '<img data-permalink="' . esc_url( bp_get_activity_thread_permalink() ) . '" class="buddyboss-pics-picture" src="' . esc_url( $src ) . '"' . $width_markup . ' /></a>';
+			$filter .= '<a class="photos-picture-wrap" href="' . esc_url( $full[0] ) . '">';
+			$filter .= '<img data-permalink="' . esc_url( bp_get_activity_thread_permalink() ) . '" class="photos-picture" src="' . esc_url( $src ) . '"' . $width_markup . ' /></a>';
 		} else {
-			$filter .= '<img data-permalink="' . esc_url( bp_get_activity_thread_permalink() ) . '" class="buddyboss-pics-picture" src="' . esc_url( $src ) . '"' . $width_markup . ' /></a>';
+			$filter .= '<img data-permalink="' . esc_url( bp_get_activity_thread_permalink() ) . '" class="photos-picture" src="' . esc_url( $src ) . '"' . $width_markup . ' /></a>';
 		}
 	}
 
@@ -558,7 +558,7 @@ function buddy_classic_pics_off_read_content_filter( $filter ) {
 /**
  * CLEANUP DATABASE AND RECONCILE WITH WP MEDIA LIBRARY
  * This ensures that attachments deleted from the WP-admin also
- * delete associated BP activity and BuddyBoss pics
+ * delete associated BP activity and photos
  */
 function buddy_classic_pics_cleanup_db() {
 	global $wpdb, $bp;
@@ -663,7 +663,7 @@ function buddy_classic_pics_on_activate() {
 
 
 /**
- * Deregister the BuddyBoss Pics Component
+ * Deregister the Photos component
  *
  * @since BuddyBoss 2.0
  */

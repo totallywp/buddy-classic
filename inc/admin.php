@@ -103,7 +103,7 @@ function buddy_classic_general_settings() {
 	<div class="wrap">
 
 		<style type="text/css">
-			.buddyboss_divider {
+			.buddy-classic-divider {
 				width: 100%;
 				height: 1px;
 				line-height: 0;
@@ -157,7 +157,7 @@ function buddy_classic_general_settings() {
 			</div>
 		</div>
 
-		<div class="buddyboss_divider"></div>
+		<div class="buddy-classic-divider"></div>
 
 		<h3>Theme Customizations</h3>
 
@@ -165,7 +165,7 @@ function buddy_classic_general_settings() {
 			To change the <strong>logo</strong>, <strong>colors</strong>, and <strong>fonts</strong> head over to <em><a href="<?php echo esc_url( admin_url( 'customize.php' ) ); ?>">Appearance &rarr; Customize</a></em>.
 		</p>
 
-		<div class="buddyboss_divider"></div>
+		<div class="buddy-classic-divider"></div>
 
 		<h3>Homepage Slider</h3>
 
@@ -173,7 +173,7 @@ function buddy_classic_general_settings() {
 			To add <strong>slides</strong> to your homepage, head over to the <em><a href="<?php echo esc_url( admin_url( 'edit.php?post_type=buddy_classic_slides' ) ); ?>">Slides</a> menu</em>.
 		</p>
 
-		<div class="buddyboss_divider"></div>
+		<div class="buddy-classic-divider"></div>
 
 	<?php if ( $bp_is_enabled ) : ?>
 
@@ -229,7 +229,7 @@ function buddy_classic_general_settings() {
 
 		</form>
 
-		<div class="buddyboss_divider"></div>
+		<div class="buddy-classic-divider"></div>
 
 	<?php else : ?>
 

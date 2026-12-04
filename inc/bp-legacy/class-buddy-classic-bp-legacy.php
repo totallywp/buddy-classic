@@ -130,7 +130,7 @@ class Buddy_Classic_BP_Legacy {
 
 		ob_start();
 
-		echo '<div class="buddyboss-bp-legacy page-title">';
+		echo '<div class="buddy-classic-bp-legacy page-title">';
 		require_once locate_template( array( 'inc/bp-legacy/templates/page-title.php' ) );
 		echo '</div>';
 
@@ -142,7 +142,7 @@ class Buddy_Classic_BP_Legacy {
 	public function item_header() {
 		ob_start();
 
-		echo '<div class="buddyboss-bp-legacy item-header">';
+		echo '<div class="buddy-classic-bp-legacy item-header">';
 		require_once locate_template( array( 'inc/bp-legacy/templates/item-header.php' ) );
 		echo '</div>';
 

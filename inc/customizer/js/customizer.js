@@ -1,5 +1,5 @@
 /**
- * BuddyBoss Theme Customizer enhancements for a better user experience.
+ * Theme Customizer enhancements for a better user experience.
  *
  * Contains handlers to make Theme Customizer preview reload changes asynchronously.
  * @since BuddyBoss 3.1

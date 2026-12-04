@@ -15,7 +15,7 @@ Buddy Classic is a community-maintained, GPL fork of the abandoned BuddyBoss 3.x
 
 - Name "Buddy Classic"; slug, folder and text domain `buddy-classic`.
 - Prefixes: `buddy_classic_` (functions, options, theme mods, hooks, script/style handles, global variables), `Buddy_Classic_` (classes), `BUDDY_CLASSIC_` (constants). PHPCS enforces them. The old `buddyboss_`, `BuddyBoss_`, `BUDDYBOSS_`, `boss_` and `bboss_` names may only appear in `inc/deprecated.php` (back-compat) and `inc/class-buddy-classic-migration.php` (old keys it reads).
-- Not renamed, on purpose: CSS classes and ids in the HTML and the JavaScript globals (`window.BuddyBoss`, `BuddyBoss_is_mobile`, …). They are shared by PHP templates, CSS, JS and child-theme CSS; renaming one side breaks the other. Sidebar ids and menu-location ids are unchanged too, so widgets and menus survive a theme switch.
+- CSS classes and ids and JavaScript globals that carried the BuddyBoss name were renamed in phase 04: Wall, Photos and Slides use neutral names (`#photos-grid`, `.photos-progress`, `body.wall-active`, `.slides-container`), theme-wide ones the `buddy-classic-` prefix, JS globals `BuddyClassic` (`window.BuddyClassic`, `BuddyClassic_is_mobile`). The README has the full map for child themes; add to it when renaming another class or global. `window.BuddyBoss` and `BuddyBoss_is_mobile` stay as deprecated aliases in the JS. Other CSS classes and ids are unchanged, as are sidebar ids and menu-location ids, so child-theme CSS, widgets and menus survive a theme switch. A class or id is shared by PHP templates, CSS and JS: rename every side in the same commit.
 - Existing BuddyBoss 3.x sites must be able to switch to Buddy Classic and keep their settings and content. Migration copies, it never deletes, and never overwrites a value already set in Buddy Classic (`Buddy_Classic_Migration`, see below).
 - Child themes for BuddyBoss 3.x keep working once their `Template:` is `buddy-classic`: old hooks, pluggable functions, the main helper functions, constants and globals are kept in `inc/deprecated.php`. Add to that file when renaming anything else a child theme could use; never remove from it without a deprecation period.
 - GPL: keep the original copyright and licence notices (`_license.txt`) and the "fork of BuddyBoss 3.x, not affiliated" credit. Don't add BuddyBoss branding anywhere new.
@@ -26,7 +26,8 @@ Buddy Classic is a community-maintained, GPL fork of the abandoned BuddyBoss 3.x
 | Path | What |
 | --- | --- |
 | `style.css`, `functions.php`, `*.php` | Theme header, bootstrap and WordPress templates |
-| `inc/` | Theme code: setup (`init.php`), `theme-functions.php`, admin, Customizer, widgets, BP legacy loader (`bp-legacy/`), and the Wall/Photos/Slides modules (`wall/`, `pics/`, `slides/`) |
+| `readme.txt` | WordPress-format readme with the copyright notice (ships in the zip; `README.md` does not) |
+| `inc/` | Theme code: setup (`init.php`), `theme-functions.php`, admin, Customizer, widgets, BP legacy loader (`bp-legacy/`), and the Wall/Photos/Slides modules (`wall/`, `pics/`, `slides/`). One class per file, named `class-buddy-classic-*.php` and required by the loader next to it (`init.php` loads `class-buddy-classic-theme.php`) |
 | `inc/deprecated.php` | Back-compat for BuddyBoss 3.x child themes (old hooks, functions, constants, globals). Loaded first |
 | `inc/class-buddy-classic-migration.php`, `inc/class-buddy-classic-cli.php` | Migration of BuddyBoss 3.x settings and content, and the `wp buddy-classic migrate` command |
 | `buddypress/`, `bbpress/` | Template overrides for BuddyPress (legacy pack) and bbPress |
@@ -58,7 +59,7 @@ Rules for the checks:
 
 - `WordPress.Security.*` (including `ValidatedSanitizedInput` and `NonceVerification.Recommended`) and `WordPress.DB.PreparedSQL*` are errors and at zero. Escape late, check a nonce and a capability on every request that changes something, and build SQL with `$wpdb->prepare()` (`%i` for identifiers).
 - Don't weaken a check to make it pass. No blanket ignores. A `phpcs:ignore` needs the exact sniff code and a one-line reason.
-- `phpcs.xml.dist` has a **temporary relaxations** block: inherited error codes demoted to warnings, each with its starting count and the phase that removes it. Only ever remove lines from that block.
+- WordPress-Extra errors are at zero (the temporary relaxations block was removed in phase 04). Warnings (WordPress-Docs, loose comparisons) are reported but do not fail the run; don't demote an error code to a warning again.
 - The PHPStan baseline may only shrink. Fix the code instead of adding entries. When fixes remove entries, regenerate it with `vendor/bin/phpstan analyse --generate-baseline phpstan-baseline.neon --memory-limit=2G`.
 - PHPCS turns off the hook-name prefix check only for the BuddyPress/bbPress template folders, which must fire the plugins' own hooks. Anywhere else, an unprefixed hook, function or global needs a `phpcs:ignore` with a reason.
 - An inline `@phpstan-ignore` needs the identifier and a reason in brackets, like the `phpcs:ignore` rule. WP-CLI classes come from `php-stubs/wp-cli-stubs`.

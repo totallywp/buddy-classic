@@ -24,7 +24,7 @@ html,body {
 	height: 100%;
 	background: #000;
 }
-body .buddyboss-popup {
+body .photos-popup {
 	-ms-filter:"progid:DXImageTransform.Microsoft.Alpha(Opacity=0)";
 	filter: alpha(opacity=0);
 	opacity: 0;
@@ -34,7 +34,7 @@ body .buddyboss-popup {
 	-ms-transition: opacity 0.5s;
 	transition: opacity 0.5s;
 }
-body.init-load .buddyboss-popup {
+body.init-load .photos-popup {
 	-ms-filter:"progid:DXImageTransform.Microsoft.Alpha(Opacity=100)";
 	filter: alpha(opacity=100);
 	opacity: 1;
@@ -46,17 +46,17 @@ body.init-load .buddyboss-popup {
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 
-	<div id="lightbox-popup" class="activity buddyboss-activity-ajax buddyboss-popup">
+	<div id="lightbox-popup" class="activity photos-activity-ajax photos-popup">
 		<div class="entry-content">
 
 			<div id="buddypress" class="mfp-figure">
-				<div class="buddyboss-popup-content buddyboss-popup-height">
+				<div class="photos-popup-content photos-popup-height">
 					<?php $buddy_classic_pic_activity_id = (int) bp_current_action(); ?>
 					<?php if ( $buddy_classic_pic_activity_id && bp_has_activities( 'display_comments=stream&include=' . $buddy_classic_pic_activity_id ) ) : ?>
 						<?php echo wp_kses_post( buddy_classic_pics_ajax_picture( $buddy_classic_pic_activity_id ) ); ?>
 					<?php endif; ?>
 				</div>
-		<div class="buddyboss-popup-comments buddyboss-popup-height">
+		<div class="photos-popup-comments photos-popup-height">
 					<?php if ( $buddy_classic_pic_activity_id && bp_has_activities( 'display_comments=threaded&include=' . $buddy_classic_pic_activity_id ) ) : ?>
 
 						<div class="activity">
@@ -74,11 +74,11 @@ body.init-load .buddyboss-popup {
 						</div>
 
 					<?php endif; ?>
-				</div><!-- .buddyboss-popup-comments -->
+				</div><!-- .photos-popup-comments -->
 
 			</div><!-- #buddypress.mfp-figure -->
 		</div><!-- .entry-content -->
-	</div> <!-- .buddyboss-popup -->
+	</div> <!-- .photos-popup -->
 
 	<script type="text/javascript">
 		jQuery( document ).ready( function($) {
@@ -95,10 +95,10 @@ body.init-load .buddyboss-popup {
 		jQuery(document).ready(function($){
 			var $win         = $(window),
 					$body        = $('body').removeClass('no-js'),
-					$div_popup   = $('.buddyboss-popup'),
-					$div_height  = $('.buddyboss-popup-height'),
-					$div_content = $('.buddyboss-popup-content'),
-					$div_image   = $('.buddyboss-popup-image'),
+					$div_popup   = $('.photos-popup'),
+					$div_height  = $('.photos-popup-height'),
+					$div_content = $('.photos-popup-content'),
+					$div_image   = $('.photos-popup-image'),
 					win_h        = $win.height(),
 					win_w				 = $win.width(),
 					win_timer;

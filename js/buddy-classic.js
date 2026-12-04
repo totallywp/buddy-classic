@@ -1,11 +1,11 @@
 /**
- * BuddyBoss JavaScript functionality
+ * Buddy Classic JavaScript functionality
  *
  * @since    3.0
- * @package  buddyboss
+ * @package  Buddy_Classic
  */
 
-var BuddyBoss = ( function( $, window, undefined ) {
+var BuddyClassic = ( function( $, window, undefined ) {
 
 	/**
 	 * Globals/Options
@@ -128,8 +128,8 @@ var BuddyBoss = ( function( $, window, undefined ) {
 
 			_l.$buddypress = $('#buddypress');
 
-			$legacy_page_title = $('.buddyboss-bp-legacy.page-title');
-			$legacy_item_header = $('.buddyboss-bp-legacy.item-header');
+			$legacy_page_title = $('.buddy-classic-bp-legacy.page-title');
+			$legacy_item_header = $('.buddy-classic-bp-legacy.item-header');
 
 			// Article Element
 			if ( $article.length === 0 ) {
@@ -155,10 +155,13 @@ var BuddyBoss = ( function( $, window, undefined ) {
 	App.init();
 
 	// Expose events within an object literal,
-	// the BuddyBoss global can contain properties
+	// the BuddyClassic global can contain properties
 	// about the app state like "is_mobile"
 	return {
 		Events: Vent
 	};
 
 }( jQuery, window ) );
+
+// Deprecated: the BuddyBoss 3.x name of this global, kept for child-theme scripts.
+window.BuddyBoss = BuddyClassic;

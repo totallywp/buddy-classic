@@ -22,7 +22,7 @@ function buddy_classic_wall_on_activate() {
 
 
 /**
- * Deregister the BuddyBoss Wall Component
+ * Deregister the Wall component
  *
  * @since BuddyBoss 2.0
  */

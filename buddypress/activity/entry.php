@@ -12,12 +12,12 @@
 
 if ( BUDDY_CLASSIC_WALL_ENABLED ) :
 
-	// If the BuddyBoss wall is enabled, we need the custom entry-wall.php
+	// If the Wall is enabled, we need the custom entry-wall.php
 	locate_template( array( 'buddypress/activity/entry-wall.php' ), true, false );
 
 else :
 
-	// If the BuddyBoss wall isn't enabled, load the default entry.php
+	// If the Wall isn't enabled, load the default entry.php
 	locate_template( array( 'buddypress/activity/entry-default.php' ), true, false );
 
 endif;

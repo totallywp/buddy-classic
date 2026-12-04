@@ -45,7 +45,7 @@ function buddy_classic_customize_register( $wp_customize ) {
 
 	/**
 	 * Add Logo Section
-	 * Replaces old logo upload from Appearance > BuddyBoss
+	 * Replaces the old logo upload from the theme settings page
 	 *
 	 * @since BuddyBoss 3.1
 	 */
@@ -698,7 +698,7 @@ function buddy_classic_customize_register( $wp_customize ) {
 				'priority' => 8,
 			)
 		);
-} // End Of BuddyBoss Customizer Function
+} // End of the Customizer function
 
 add_action( 'customize_register', 'buddy_classic_customize_register' );
 
@@ -951,7 +951,7 @@ function buddy_classic_customizer_css() {
 	</style>
 
 	<?php
-} // End BuddyBoss Customizer CSS
+} // End of the Customizer CSS
 
 add_action( 'wp_head', 'buddy_classic_customizer_css' );
 

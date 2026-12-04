@@ -55,7 +55,24 @@ Other things to check in a child theme:
 
 - The theme code moved from `buddyboss-inc/` to `inc/` (for example `buddyboss-inc/theme-functions.php` is now `inc/theme-functions.php`), and `js/buddyboss.js` is now `js/buddy-classic.js`.
 - Script and style handles were renamed (for example `buddyboss-main` is now `buddy_classic_main`). Update any `wp_dequeue_script()` / `wp_dequeue_style()` calls.
-- CSS classes and ids in the HTML and the JavaScript globals (`window.BuddyBoss` and friends) are unchanged, so child-theme CSS and scripts keep working.
+- Most CSS classes and ids are unchanged (`#item-nav`, `#mobile-header`, `.activity-wall`, …). The ones that carried the BuddyBoss name were renamed; update child-theme CSS and scripts that use them:
+
+  | Old | New |
+  | --- | --- |
+  | `#buddyboss-pics-grid` | `#photos-grid` |
+  | `#is-buddyboss-pics-grid` | `#is-photos-grid` |
+  | `.buddyboss-pics-progress`, `-progress-value`, `-progress-bar` | `.photos-progress`, `.photos-progress-value`, `.photos-progress-bar` |
+  | `.buddyboss-pics-picture`, `-picture-wrap`, `-picture-link` | `.photos-picture`, `.photos-picture-wrap`, `.photos-picture-link` |
+  | `.buddyboss_pics_action` | `.photos-action` |
+  | `.buddyboss-popup`, `-popup-content`, `-popup-height`, `-popup-comments`, `-popup-image` | `.photos-popup`, `.photos-popup-content`, … |
+  | `.buddyboss-activity-ajax` | `.photos-activity-ajax` |
+  | `body.buddyboss-active-pics` | `body.photos-active` |
+  | `body.buddyboss-active-wall` | `body.wall-active` |
+  | `.buddyboss_slides_container` | `.slides-container` |
+  | `.buddyboss-bp-legacy` | `.buddy-classic-bp-legacy` |
+  | `.buddyboss-login-widget` (profile login widget) | `.buddy-classic-login-widget` |
+
+- JavaScript globals were renamed: `window.BuddyBoss` is now `window.BuddyClassic` and `BuddyBoss_is_mobile` is now `BuddyClassic_is_mobile`. The old names are kept as deprecated aliases for now. `BuddyBossMobileJS` is now `BuddyClassicMobileJS`; the old global `BuddyBossSwiperClass` (Photos lightbox) is no longer global.
 
 ## Development
 
