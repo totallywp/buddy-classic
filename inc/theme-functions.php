@@ -408,6 +408,28 @@ $=jQuery.noConflict();
 add_action( 'buddy_classic_before_header', 'buddy_classic_remove_nojs_body_class' );
 
 /**
+ * Id of the current item in the BuddyPress activity loop.
+ *
+ * The activity filters also run outside the loop (for example in the
+ * @-mention e-mail or an AJAX response); there they get 0.
+ *
+ * @since 0.9.0
+ *
+ * @return int Activity id, or 0 outside the loop.
+ */
+function buddy_classic_get_loop_activity_id() {
+	global $activities_template;
+
+	if ( ! isset( $activities_template->current_activity, $activities_template->activities ) ) {
+		return 0;
+	}
+
+	$current = $activities_template->activities[ $activities_template->current_activity ] ?? null;
+
+	return isset( $current->id ) ? (int) $current->id : 0;
+}
+
+/**
  * Determines if the currently logged in user is an admin
  * TODO: This should check in a better way, by capability not role title and
  * this function probably belongs in a functions.php file or utility.php

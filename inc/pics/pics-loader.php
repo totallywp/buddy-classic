@@ -767,11 +767,11 @@ function buddy_classic_pics_input_filter( &$activity ) {
  * @since BuddyBoss 2.0
  */
 function buddy_classic_pics_read_activity_filter( $action ) {
-	global $activities_template;
+	$current_activity_id = buddy_classic_get_loop_activity_id();
 
-	$current_activity = $activities_template->current_activity;
-
-	$current_activity_id = $activities_template->activities[ $current_activity ]->id;
+	if ( ! $current_activity_id ) {
+		return $action;
+	}
 
 	$buddy_classic_pics_action = bp_activity_get_meta( $current_activity_id, 'buddy_classic_pics_action' );
 
@@ -790,11 +790,11 @@ function buddy_classic_pics_read_activity_filter( $action ) {
  * @since BuddyBoss 2.0
  */
 function buddy_classic_pics_read_content_filter( $filter ) {
-	global $buddy_classic_pics_img_size, $activities_template;
+	$act_id = buddy_classic_get_loop_activity_id();
 
-	$curr_id = $activities_template->current_activity;
-
-	$act_id = $activities_template->activities[ $curr_id ]->id;
+	if ( ! $act_id ) {
+		return $filter;
+	}
 
 	$buddy_classic_pics_aid = bp_activity_get_meta( $act_id, 'buddy_classic_pics_aid' );
 
@@ -828,11 +828,11 @@ function buddy_classic_pics_read_content_filter( $filter ) {
  * @since BuddyBoss 2.0
  */
 function buddy_classic_pics_off_read_content_filter( $filter ) {
-	global $buddy_classic_pics_img_size, $activities_template;
+	$act_id = buddy_classic_get_loop_activity_id();
 
-	$curr_id = $activities_template->current_activity;
-
-	$act_id = $activities_template->activities[ $curr_id ]->id;
+	if ( ! $act_id ) {
+		return $filter;
+	}
 
 	$buddy_classic_pics_aid = bp_activity_get_meta( $act_id, 'buddy_classic_pics_aid' );
 

@@ -652,7 +652,7 @@ function buddy_classic_get_wall_add_likes_comments( $actid ) {
 
 	// If we don't have a current activity ID we're not in the loop and
 	// this is and AJAX request
-	if ( ! bp_get_activity_id() ) {
+	if ( ! buddy_classic_get_loop_activity_id() ) {
 		if ( bp_has_activities( 'include=' . $actid ) ) :
 			while ( bp_activities() ) :
 				bp_the_activity();
@@ -688,11 +688,11 @@ endif;
  * @since BuddyBoss 2.0
  */
 function buddy_classic_wall_read_filter( $action ) {
-	global $activities_template;
+	$act_id = buddy_classic_get_loop_activity_id();
 
-	$curr_id = $activities_template->current_activity;
-
-	$act_id = $activities_template->activities[ $curr_id ]->id;
+	if ( ! $act_id ) {
+		return $action;
+	}
 
 	$bbwall_action = bp_activity_get_meta( $act_id, 'buddy_classic_wall_action' );
 
