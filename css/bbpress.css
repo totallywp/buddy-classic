@@ -1208,8 +1208,7 @@ body.bbp-search #bbp-search-index-form {
 		margin-bottom: 15px;
 	}
 	#bbpress-forums li.bbp-header,
-	#bbpress-forums li.bbp-footer,
-	span.bbp-admin-links {
+	#bbpress-forums li.bbp-footer {
 		display: none; /* too much info for cramped mobile space */
 	}
 	li.bbp-forum-info,
