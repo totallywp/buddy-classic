@@ -286,7 +286,23 @@ class Buddy_Classic_Pics extends BP_Component {
 	 * @since BuddyBoss 2.0
 	 */
 	public function single_pic_template( $tpl ) {
+		// With theme compatibility bp_core_load_template() does not look the
+		// template up, so point it at the file directly.
+		add_filter( 'bp_located_template', array( $this, 'locate_single_pic_template' ) );
+
 		return '/inc/pics/templates/single-picture';
+	}
+
+	/**
+	 * Uses the header- and footer-free single picture template for the lightbox.
+	 *
+	 * @since 0.9.0
+	 *
+	 * @param string $located Template BuddyPress found, if any.
+	 * @return string
+	 */
+	public function locate_single_pic_template( $located ) {
+		return $located ? $located : locate_template( array( 'inc/pics/templates/single-picture.php' ) );
 	}
 
 	public function single_pic_remove_confirmation_js() {
@@ -488,9 +504,21 @@ function buddy_classic_pics_screen_picture_grid_content() {
  * @since BuddyBoss 2.0
  */
 function buddy_classic_pics_screen_picture_grid() {
-	add_action( 'bp_template_content', 'buddy_classic_pics_screen_picture_grid_content' );
+	// With BuddyPress theme compatibility (BuddyPress 12+, this theme) the
+	// full-page template below is not used: BuddyPress shows members/single/plugins.php
+	// and fires bp_template_content, so print the grid there.
+	add_action( 'bp_template_content', 'buddy_classic_pics_template_content' );
 
 	bp_core_load_template( apply_filters( 'buddy_classic_pics_pictures', 'buddypress/members/single/pictures' ) );
+}
+
+/**
+ * Prints the upload form and photo grid on the bp_template_content hook.
+ *
+ * @since 0.9.0
+ */
+function buddy_classic_pics_template_content() {
+	bp_get_template_part( 'members/single/pictures-loop' );
 }
 $buddy_classic_ii = 0;
 /**
