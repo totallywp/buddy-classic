@@ -25,7 +25,7 @@
 <title><?php wp_title( '|', true, 'right' ); ?></title>
 <link rel="profile" href="http://gmpg.org/xfn/11" />
 <link rel="pingback" href="<?php bloginfo( 'pingback_url' ); ?>" />
-<link rel="shortcut icon" href="<?php echo get_stylesheet_directory_uri(); ?>/images/favicon.ico" type="image/x-icon">
+<link rel="shortcut icon" href="<?php echo esc_url( get_stylesheet_directory_uri() . '/images/favicon.ico' ); ?>" type="image/x-icon">
 <!-- BuddyPress and bbPress Stylesheets are called in wp_head, if plugins are activated -->
 <?php wp_head(); ?>
 </head>
@@ -62,10 +62,10 @@
 
 			<div class="header-account">
 				<?php if ( buddy_classic_is_bp_active() && bp_get_signup_allowed() ) : ?>
-					<a href="<?php echo bp_get_signup_page(); ?>"><?php esc_html_e( 'Register', 'buddy-classic' ); ?></a>
+					<a href="<?php echo esc_url( bp_get_signup_page() ); ?>"><?php esc_html_e( 'Register', 'buddy-classic' ); ?></a>
 				<?php endif; ?>
 
-				<a href="<?php echo wp_login_url( $redirect ); ?>" class="button"><?php esc_html_e( 'Login', 'buddy-classic' ); ?></a>
+				<a href="<?php echo esc_url( wp_login_url( $redirect ) ); ?>" class="button"><?php esc_html_e( 'Login', 'buddy-classic' ); ?></a>
 			</div>
 
 		<?php endif; ?>

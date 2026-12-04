@@ -62,7 +62,7 @@
 				
 				<p class="footer-credits <?php if ( ! has_nav_menu( 'secondary-menu' ) ) :
 					?>footer-credits-single<?php endif; ?>">
-					<?php _e( 'Copyright &copy;', 'buddy-classic' ); ?> <?php echo date( 'Y' ); ?> <?php bloginfo( 'name' ); ?> <?php _e( '&nbsp;&middot;&nbsp; Designed by <a href="http://www.buddyboss.com/" target="_blank" title="responsive BuddyPress theme">BuddyBoss</a>', 'buddy-classic' ); ?>
+					<?php echo wp_kses_post( __( 'Copyright &copy;', 'buddy-classic' ) ); ?> <?php echo esc_html( wp_date( 'Y' ) ); ?> <?php bloginfo( 'name' ); ?> <?php echo wp_kses_post( __( '&nbsp;&middot;&nbsp; Designed by <a href="http://www.buddyboss.com/" target="_blank" title="responsive BuddyPress theme">BuddyBoss</a>', 'buddy-classic' ) ); ?>
 				</p>
 				
 				<ul class="footer-menu">

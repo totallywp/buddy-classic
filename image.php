@@ -25,15 +25,15 @@ get_header(); ?>
 							<?php
 								$buddy_classic_metadata = wp_get_attachment_metadata();
 								printf(
-									__( '<span class="meta-prep meta-prep-entry-date">Published </span> <span class="entry-date"><time class="entry-date" datetime="%1$s">%2$s</time></span> at <a href="%3$s" title="Link to full-size image">%4$s &times; %5$s</a> in <a href="%6$s" title="Return to %7$s" rel="gallery">%8$s</a>.', 'buddy-classic' ),
+									wp_kses_post( __( '<span class="meta-prep meta-prep-entry-date">Published </span> <span class="entry-date"><time class="entry-date" datetime="%1$s">%2$s</time></span> at <a href="%3$s" title="Link to full-size image">%4$s &times; %5$s</a> in <a href="%6$s" title="Return to %7$s" rel="gallery">%8$s</a>.', 'buddy-classic' ) ),
 									esc_attr( get_the_date( 'c' ) ),
 									esc_html( get_the_date() ),
 									esc_url( wp_get_attachment_url() ),
-									$buddy_classic_metadata['width'],
-									$buddy_classic_metadata['height'],
+									absint( $buddy_classic_metadata['width'] ),
+									absint( $buddy_classic_metadata['height'] ),
 									esc_url( get_permalink( $post->post_parent ) ),
-									esc_attr( strip_tags( get_the_title( $post->post_parent ) ) ),
-									get_the_title( $post->post_parent )
+									esc_attr( wp_strip_all_tags( get_the_title( $post->post_parent ) ) ),
+									esc_html( get_the_title( $post->post_parent ) )
 								);
 							?>
 							<?php edit_post_link( __( 'Edit', 'buddy-classic' ), '<span class="edit-link">', '</span>' ); ?>

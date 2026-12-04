@@ -16,10 +16,10 @@
 
 		<div class="item-list-tabs" role="navigation">
 			<ul>
-				<li class="selected" id="groups-all"><a href="<?php bp_groups_directory_permalink(); ?>"><?php printf( __( 'All Groups <span>%s</span>', 'buddy-classic' ), bp_get_total_group_count() ); ?></a></li>
+				<li class="selected" id="groups-all"><a href="<?php bp_groups_directory_permalink(); ?>"><?php printf( wp_kses_post( __( 'All Groups <span>%s</span>', 'buddy-classic' ) ), esc_html( number_format_i18n( bp_get_total_group_count() ) ) ); ?></a></li>
 
 				<?php if ( is_user_logged_in() && bp_get_total_group_count_for_user( bp_loggedin_user_id() ) ) : ?>
-					<li id="groups-personal"><a href="<?php echo bp_loggedin_user_domain() . bp_get_groups_slug() . '/my-groups/'; ?>"><?php printf( __( 'My Groups <span>%s</span>', 'buddy-classic' ), bp_get_total_group_count_for_user( bp_loggedin_user_id() ) ); ?></a></li>
+					<li id="groups-personal"><a href="<?php echo esc_url( bp_loggedin_user_domain() . bp_get_groups_slug() . '/my-groups/' ); ?>"><?php printf( wp_kses_post( __( 'My Groups <span>%s</span>', 'buddy-classic' ) ), esc_html( bp_get_total_group_count_for_user( bp_loggedin_user_id() ) ) ); ?></a></li>
 				<?php endif; ?>
 
 				<?php do_action( 'bp_groups_directory_group_filter' ); ?>

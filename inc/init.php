@@ -280,7 +280,7 @@ class Buddy_Classic_Theme {
 	 */
 	public function add_mod( $mod_info ) {
 		if ( ! isset( $mod_info['name'] ) ) {
-			wp_die( __( 'Module does not have the proper info array', 'buddy-classic' ) );
+			wp_die( esc_html__( 'Module does not have the proper info array', 'buddy-classic' ) );
 		}
 
 		$this->mods[ $mod_info['name'] ] = $mod_info;

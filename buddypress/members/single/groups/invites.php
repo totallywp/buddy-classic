@@ -14,7 +14,7 @@
 				
 				<div class="item">
 					<div class="item-title">
-					<a href="<?php bp_group_permalink(); ?>"><?php bp_group_name(); ?></a><span class="small"> - <?php printf( __( '%s members', 'buddy-classic' ), bp_group_total_members( false ) ); ?></span>
+					<a href="<?php bp_group_permalink(); ?>"><?php bp_group_name(); ?></a><span class="small"> - <?php printf( esc_html__( '%s members', 'buddy-classic' ), esc_html( bp_group_total_members( false ) ) ); ?></span>
 					</div>
 					
 					<div class="item-desc">

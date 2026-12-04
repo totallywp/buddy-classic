@@ -16,10 +16,10 @@
 
 		<div class="item-list-tabs" role="navigation">
 			<ul>
-				<li class="selected" id="members-all"><a href="<?php bp_members_directory_permalink(); ?>"><?php printf( __( 'All Members <span>%s</span>', 'buddy-classic' ), bp_get_total_member_count() ); ?></a></li>
+				<li class="selected" id="members-all"><a href="<?php bp_members_directory_permalink(); ?>"><?php printf( wp_kses_post( __( 'All Members <span>%s</span>', 'buddy-classic' ) ), esc_html( number_format_i18n( bp_get_total_member_count() ) ) ); ?></a></li>
 
 				<?php if ( is_user_logged_in() && bp_is_active( 'friends' ) && bp_get_total_friend_count( bp_loggedin_user_id() ) ) : ?>
-					<li id="members-personal"><a href="<?php echo bp_loggedin_user_domain() . bp_get_friends_slug() . '/my-friends/'; ?>"><?php printf( __( 'My Friends <span>%s</span>', 'buddy-classic' ), bp_get_total_friend_count( bp_loggedin_user_id() ) ); ?></a></li>
+					<li id="members-personal"><a href="<?php echo esc_url( bp_loggedin_user_domain() . bp_get_friends_slug() . '/my-friends/' ); ?>"><?php printf( wp_kses_post( __( 'My Friends <span>%s</span>', 'buddy-classic' ) ), esc_html( number_format_i18n( bp_get_total_friend_count( bp_loggedin_user_id() ) ) ) ); ?></a></li>
 				<?php endif; ?>
 
 				<?php do_action( 'bp_members_directory_member_types' ); ?>

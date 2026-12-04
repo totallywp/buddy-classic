@@ -69,7 +69,7 @@ endif; ?>
 				</header>
 
 				<div class="entry-content">
-					<p><?php printf( __( 'Ready to publish your first post? <a href="%s">Get started here</a>.', 'buddy-classic' ), admin_url( 'post-new.php' ) ); ?></p>
+					<p><?php printf( wp_kses_post( __( 'Ready to publish your first post? <a href="%s">Get started here</a>.', 'buddy-classic' ) ), esc_url( admin_url( 'post-new.php' ) ) ); ?></p>
 				</div><!-- .entry-content -->
 
 			<?php else :

@@ -138,14 +138,12 @@ class Buddy_Classic_BP_Legacy {
 		}
 
 		if ( ! empty( $this->page_title ) ) {
-			echo $this->page_title;
+			echo wp_kses_post( $this->page_title );
 		}
 
 		if ( ! empty( $this->item_header ) ) {
-			echo $this->item_header;
+			echo $this->item_header; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- buffered output of BuddyPress's own member/group header template, escaped there.
 		}
-
-		// var_dump( $this );
 
 		$this->ran = true;
 	}
@@ -153,7 +151,7 @@ class Buddy_Classic_BP_Legacy {
 	public function get_legacy_title() {
 		global $bp;
 
-		$markup = false;
+		$markup = '';
 
 		if ( is_object( $bp ) && ! empty( $bp->displayed_user )
 				&& (int) $bp->displayed_user->id > 0
@@ -164,14 +162,12 @@ class Buddy_Classic_BP_Legacy {
 
 			$title = esc_html( $bp->displayed_user->fullname );
 
-			$markup = "<a href='$user_link' title=''>$title</a>";
+			$markup = '<a href="' . esc_url( $user_link ) . '">' . $title . '</a>';
 		} else {
-			$markup = $this->bp_plugin_name;
+			$markup = esc_html( (string) $this->bp_plugin_name );
 		}
 
-		if ( ! empty( $markup ) ) {
-			return $markup;
-		}
+		return $markup;
 	}
 }
 
@@ -182,7 +178,7 @@ function buddy_classic_bp_legacy_init() {
 add_action( 'init', 'buddy_classic_bp_legacy_init' );
 
 function buddy_classic_bp_legacy_title() {
-	echo buddy_classic_get_bp_legacy_title();
+	echo wp_kses_post( buddy_classic_get_bp_legacy_title() );
 }
 function buddy_classic_get_bp_legacy_title() {
 	return buddy_classic()->bp_legacy->get_legacy_title();

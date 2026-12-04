@@ -9,30 +9,35 @@
 
 ?>
 
-<?php global $buddy_classic_wall, $bp; ?>
+<?php
+global $buddy_classic_wall, $bp;
+
+// Read-only prefill of a mention from the "Public message" link; nothing is saved here.
+$buddy_classic_mention = isset( $_GET['r'] ) ? sanitize_user( wp_unslash( $_GET['r'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only prefill, no state change.
+?>
 
 <?php if ( bp_is_group() || bp_is_current_component( 'activity' ) ) : ?>
 
 	<?php if ( ! is_user_logged_in() ) : ?>
 
 		<div id="message">
-			<p><?php printf( __( 'You need to <a href="%s" title="Log in">log in</a>', 'buddy-classic' ), wp_login_url() ); ?><?php if ( bp_get_signup_allowed() ) :
-				?><?php printf( __( ' or <a class="create-account" href="%s" title="Create an account">create an account</a>', 'buddy-classic' ), bp_get_signup_page() ); ?><?php endif; ?><?php esc_html_e( ' to post to this user\'s Wall.', 'buddy-classic' ); ?></p>
+			<p><?php printf( wp_kses_post( __( 'You need to <a href="%s" title="Log in">log in</a>', 'buddy-classic' ) ), esc_url( wp_login_url() ) ); ?><?php if ( bp_get_signup_allowed() ) :
+				?><?php printf( wp_kses_post( __( ' or <a class="create-account" href="%s" title="Create an account">create an account</a>', 'buddy-classic' ) ), esc_url( bp_get_signup_page() ) ); ?><?php endif; ?><?php esc_html_e( ' to post to this user\'s Wall.', 'buddy-classic' ); ?></p>
 		</div>
 
 	<?php elseif ( ! bp_is_my_profile() && ( ! is_super_admin() && ! buddy_classic_is_admin() ) && ( bp_is_user() && ( BUDDY_CLASSIC_WALL_ENABLED && ! $buddy_classic_wall->is_friend( $bp->displayed_user->id ) ) ) ) :?>
 
 		<div id="message" class="info">
-			<p><?php printf( __( 'You and %s are not friends. Request friendship to post to their Wall.', 'buddy-classic' ), bp_get_displayed_user_fullname() ) ?></p>
+			<p><?php printf( esc_html__( 'You and %s are not friends. Request friendship to post to their Wall.', 'buddy-classic' ), esc_html( bp_get_displayed_user_fullname() ) ) ?></p>
 		</div>
 
 	<?php else : ?>
 
 		<?php if ( is_user_logged_in() ) : ?>
 
-			<?php if ( isset( $_GET['r'] ) ) : ?>
+			<?php if ( '' !== $buddy_classic_mention ) : ?>
 				<div id="message" class="info">
-					<p><?php printf( __( 'You are mentioning %s in a new update, this user will be sent a notification of your message.', 'buddy-classic' ), bp_get_mentioned_user_display_name( $_GET['r'] ) ) ?></p>
+					<p><?php printf( esc_html__( 'You are mentioning %s in a new update, this user will be sent a notification of your message.', 'buddy-classic' ), esc_html( bp_get_mentioned_user_display_name( $buddy_classic_mention ) ) ) ?></p>
 				</div>
 			<?php endif; ?>
 
@@ -44,19 +49,19 @@
 
 					<?php if ( bp_is_group() ) : ?>
 
-						<?php printf( __( "What's new in %1\$s, %2\$s?", 'buddy-classic' ), bp_get_group_name(), bp_get_user_firstname() );?>
+						<?php printf( esc_html__( "What's new in %1\$s, %2\$s?", 'buddy-classic' ), esc_html( bp_get_group_name() ), esc_html( bp_get_user_firstname() ) );?>
 
 					<?php elseif ( bp_is_page( bp_get_activity_slug() ) || bp_is_my_profile() && bp_is_user_activity() ) : ?>
 
-						<?php printf( __( "What's new, %s?", 'buddy-classic' ), bp_get_user_firstname() );?>
+						<?php printf( esc_html__( "What's new, %s?", 'buddy-classic' ), esc_html( bp_get_user_firstname() ) );?>
 
 					<?php elseif ( ! bp_is_my_profile() && bp_is_user_activity() ) : ?>
 
-						<?php printf( __( 'Write something to %s?', 'buddy-classic' ), bp_get_displayed_user_fullname() );?>
+						<?php printf( esc_html__( 'Write something to %s?', 'buddy-classic' ), esc_html( bp_get_displayed_user_fullname() ) );?>
 
 					<?php else : ?>
 
-						<?php printf( __( 'Add a photo, %s', 'buddy-classic' ), bp_get_user_firstname() );?>
+						<?php printf( esc_html__( 'Add a photo, %s', 'buddy-classic' ), esc_html( bp_get_user_firstname() ) );?>
 
 					<?php endif; ?>
 
@@ -75,8 +80,8 @@
 
 				<div id="whats-new-content">
 					<div id="whats-new-textarea">
-						<textarea name="whats-new" id="whats-new" cols="50" rows="10"><?php if ( isset( $_GET['r'] ) ) :
-							?>@<?php echo esc_attr( $_GET['r'] ); ?> <?php endif; ?></textarea>
+						<textarea name="whats-new" id="whats-new" cols="50" rows="10"><?php if ( '' !== $buddy_classic_mention ) :
+							?>@<?php echo esc_attr( $buddy_classic_mention ); ?> <?php endif; ?></textarea>
 					</div>
 
 					<div id="whats-new-options">

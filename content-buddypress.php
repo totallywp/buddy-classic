@@ -57,13 +57,13 @@ if ( ! $buddy_classic_custom_title ) {
 
 		<header class="entry-header">
 			<h1 class="entry-title">
-				<?php echo $buddy_classic_custom_title; ?>
+				<?php echo wp_kses_post( $buddy_classic_custom_title ); ?>
 			</h1>
 		</header>
 
 		<div class="entry-content">
 			<?php if ( $buddy_classic_custom_content ) {
-				echo $buddy_classic_custom_content;} ?>
+				echo wp_kses_post( $buddy_classic_custom_content );} ?>
 
 			<?php the_content(); ?>
 		</div><!-- .entry-content -->

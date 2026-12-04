@@ -193,7 +193,7 @@
 			<?php while ( bp_members() ) :
 				bp_the_member(); ?>
 			<li>
-				<?php echo bp_core_fetch_avatar(
+				<?php echo bp_core_fetch_avatar( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- BuddyPress builds the img tag with escaped attributes.
 					array(
 						'item_id' => bp_get_member_user_id(),
 						'type'    => 'thumb',
@@ -229,7 +229,7 @@
 					<?php while ( bp_members() ) :
 						bp_the_member(); ?>					
 					<li>
-						<?php echo bp_core_fetch_avatar(
+						<?php echo bp_core_fetch_avatar( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- BuddyPress builds the img tag with escaped attributes.
 							array(
 								'item_id' => bp_get_member_user_id(),
 								'type'    => 'thumb',
@@ -301,7 +301,7 @@
 
 							<?php else : ?>
 
-								<a href="<?php bp_group_member_ban_link(); ?>" class="button confirm member-ban" title="<?php esc_attr_e( 'Kick and ban this member', 'buddy-classic' ); ?>"><?php _e( 'Kick &amp; Ban', 'buddy-classic' ); ?></a>
+								<a href="<?php bp_group_member_ban_link(); ?>" class="button confirm member-ban" title="<?php esc_attr_e( 'Kick and ban this member', 'buddy-classic' ); ?>"><?php echo wp_kses_post( __( 'Kick &amp; Ban', 'buddy-classic' ) ); ?></a>
 								<a href="<?php bp_group_member_promote_mod_link(); ?>" class="button confirm member-promote-to-mod" title="<?php esc_attr_e( 'Promote to Mod', 'buddy-classic' ); ?>"><?php esc_html_e( 'Promote to Mod', 'buddy-classic' ); ?></a>
 								<a href="<?php bp_group_member_promote_admin_link(); ?>" class="button confirm member-promote-to-admin" title="<?php esc_attr_e( 'Promote to Admin', 'buddy-classic' ); ?>"><?php esc_html_e( 'Promote to Admin', 'buddy-classic' ); ?></a>
 

@@ -32,9 +32,9 @@ if ( post_password_required() ) {
 			<h2 class="comments-title">
 				<?php
 					printf(
-						_n( 'One thought on &ldquo;%2$s&rdquo;', '%1$s thoughts on &ldquo;%2$s&rdquo;', get_comments_number(), 'buddy-classic' ),
-						number_format_i18n( get_comments_number() ),
-						'<span>' . get_the_title() . '</span>'
+						wp_kses_post( _n( 'One thought on &ldquo;%2$s&rdquo;', '%1$s thoughts on &ldquo;%2$s&rdquo;', get_comments_number(), 'buddy-classic' ) ),
+						esc_html( number_format_i18n( get_comments_number() ) ),
+						'<span>' . esc_html( get_the_title() ) . '</span>'
 					);
 				?>
 			</h2>

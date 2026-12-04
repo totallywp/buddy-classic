@@ -46,7 +46,7 @@
 <div id="item-header-content">
 	
 	<span class="highlight"><?php bp_group_type(); ?></span>
-	<span class="activity"><?php printf( __( 'active %s', 'buddy-classic' ), bp_get_group_last_active() ); ?></span>
+	<span class="activity"><?php printf( esc_html__( 'active %s', 'buddy-classic' ), esc_html( bp_get_group_last_active() ) ); ?></span>
 
 	<?php do_action( 'bp_before_group_header_meta' ); ?>
 
