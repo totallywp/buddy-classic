@@ -45,7 +45,7 @@
 
 						<?php printf( __( "What's new in %s, %s?", 'buddyboss' ), bp_get_group_name(), bp_get_user_firstname() );?>
 
-					<?php elseif ( bp_is_page( BP_ACTIVITY_SLUG ) || bp_is_my_profile() && bp_is_user_activity() ): ?>
+					<?php elseif ( bp_is_page( bp_get_activity_slug() ) || bp_is_my_profile() && bp_is_user_activity() ): ?>
 
 						<?php printf( __( "What's new, %s?", 'buddyboss' ), bp_get_user_firstname() );?>
 

@@ -68,7 +68,7 @@ class BuddyBoss_Wall extends BP_Component
 	 *
 	 * @since	BuddyBoss 2.0
 	 */
-	function setup_globals()
+	public function setup_globals( $args = array() )
 	{
 		global $activity_template;
 

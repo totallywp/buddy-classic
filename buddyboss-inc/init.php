@@ -154,6 +154,9 @@ Class BuddyBoss_Theme
 	public function includes()
 	{
 		// Admin options
+		// Compatibility with current BuddyPress/WordPress/PHP
+		require_once( $this->inc_dir . '/compat.php' );
+
 		require_once( $this->inc_dir . '/admin.php' );
 
 		// Theme setup

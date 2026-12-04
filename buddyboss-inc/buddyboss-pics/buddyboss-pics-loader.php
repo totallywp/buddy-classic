@@ -85,7 +85,7 @@ class BuddyBoss_Pics extends BP_Component
 	 *
 	 * @since	BuddyBoss 2.0
 	 */
-	function setup_globals()
+	public function setup_globals( $args = array() )
 	{
 		global $buddyboss_pics_defaults,  $activity_template;
 

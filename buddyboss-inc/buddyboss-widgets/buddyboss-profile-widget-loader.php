@@ -12,10 +12,10 @@
 
 class BuddyBossLoginWidget extends WP_Widget
 {
-  function BuddyBossLoginWidget()
+  function __construct()
   {
     $widget_ops = array('classname' => 'buddyboss-login-widget', 'description' => 'Displays BuddyPress login and profile info.' );
-    $this->WP_Widget('BuddyBossLoginWidget', '(BuddyBoss) Profile Login Widget', $widget_ops);
+    parent::__construct('BuddyBossLoginWidget', '(BuddyBoss) Profile Login Widget', $widget_ops);
   }
  
   function form($instance)
@@ -105,6 +105,9 @@ class BuddyBossLoginWidget extends WP_Widget
   }
  
 }
-add_action( 'widgets_init', create_function('', 'return register_widget("BuddyBossLoginWidget");') );
+function buddyboss_register_login_widget() {
+	register_widget( 'BuddyBossLoginWidget' );
+}
+add_action( 'widgets_init', 'buddyboss_register_login_widget' );
 
 ?>
