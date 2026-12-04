@@ -41,6 +41,45 @@ add_action( 'customize_preview_init', 'buddy_classic_customizer_live_preview' );
  */
 function buddy_classic_customize_register( $wp_customize ) {
 
+	/****************************** STYLE */
+
+	/**
+	 * Add Style Section
+	 *
+	 * Picks one of the looks in css/styles/ (see inc/styles.php). A style
+	 * swaps whole stylesheets, so the preview reloads.
+	 *
+	 * @since 0.9.0
+	 */
+
+	$wp_customize->add_section(
+		'buddy_classic_style_section',
+		array(
+			'title'       => __( 'Style', 'buddy-classic' ),
+			'priority'    => 25,
+			'description' => __( 'The overall look of the theme. The colour, font and Toolbar settings apply to every style.', 'buddy-classic' ),
+		)
+	);
+
+		$wp_customize->add_setting(
+			'buddy_classic_style',
+			array(
+				'default'           => 'default',
+				'transport'         => 'refresh',
+				'sanitize_callback' => 'buddy_classic_sanitize_style',
+				'capability'        => 'edit_theme_options',
+			)
+		);
+		$wp_customize->add_control(
+			'buddy_classic_style',
+			array(
+				'label'   => __( 'Style', 'buddy-classic' ),
+				'section' => 'buddy_classic_style_section',
+				'type'    => 'radio',
+				'choices' => buddy_classic_styles(),
+			)
+		);
+
 	/****************************** LOGO */
 
 	/**
@@ -100,7 +139,8 @@ function buddy_classic_customize_register( $wp_customize ) {
 		$wp_customize->add_setting(
 			'buddy_classic_adminbar_layout',
 			array(
-				'default'           => 'fixed',
+				// Full Width, or Float Right in the Classic (3.0) style, as in BuddyBoss 3.0.
+				'default'           => buddy_classic_default_adminbar_layout(),
 				'sanitize_callback' => 'buddy_classic_sanitize_adminbar_dropdown',
 			)
 		);
@@ -764,6 +804,9 @@ function buddy_classic_get_fontstack( $fontkey ) {
 
 	if ( ! empty( $key ) && ! empty( $fonts[ $key ] ) ) {
 		return "'" . esc_attr( $fonts[ $key ] ) . "', sans-serif";
+	} elseif ( ! buddy_classic_is_style( 'default' ) ) {
+		// Nothing chosen: other styles keep the fonts of their own stylesheets.
+		return '';
 	} else {
 		return "'Open Sans', sans-serif";
 	}
@@ -885,18 +928,21 @@ function buddy_classic_customizer_css() {
 		}
 
 		/* Fonts */
-		body {
-			font-family: <?php echo buddy_classic_get_fontstack( 'buddy_classic_body_font_family' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- CSS value built from the fixed font list; HTML escaping would break the quotes. ?>;
+		<?php
+		$buddy_classic_font_rules = array(
+			'body'                       => 'buddy_classic_body_font_family',
+			'h1, h2, h3, h4, h5, h6'     => 'buddy_classic_heading_font_family',
+			'.site-header h1.site-title' => 'buddy_classic_site_title_font_family',
+			'#fwslider .slide .title'    => 'buddy_classic_slideshow_font_family',
+		);
+		foreach ( $buddy_classic_font_rules as $buddy_classic_selector => $buddy_classic_font_mod ) {
+			$buddy_classic_stack = buddy_classic_get_fontstack( $buddy_classic_font_mod );
+			if ( '' !== $buddy_classic_stack ) {
+				// Selector is a literal above; the font stack comes from the fixed font list (HTML escaping would break the quotes).
+				echo "\t\t" . $buddy_classic_selector . " {\n\t\t\tfont-family: " . $buddy_classic_stack . ";\n\t\t}\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- see the comment above.
+			}
 		}
-		h1, h2, h3, h4, h5, h6 {
-			font-family: <?php echo buddy_classic_get_fontstack( 'buddy_classic_heading_font_family' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- CSS value built from the fixed font list; HTML escaping would break the quotes. ?>;
-		}
-		.site-header h1.site-title {
-			font-family: <?php echo buddy_classic_get_fontstack( 'buddy_classic_site_title_font_family' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- CSS value built from the fixed font list; HTML escaping would break the quotes. ?>;
-		}
-		#fwslider .slide .title {
-			font-family: <?php echo buddy_classic_get_fontstack( 'buddy_classic_slideshow_font_family' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- CSS value built from the fixed font list; HTML escaping would break the quotes. ?>;
-		}
+		?>
 
 		@media screen and (max-width: 720px) {
 			
@@ -951,7 +997,103 @@ function buddy_classic_customizer_css() {
 	</style>
 
 	<?php
+	if ( buddy_classic_is_style( 'classic-306' ) ) {
+		buddy_classic_customizer_css_classic_306();
+	}
 } // End of the Customizer CSS
+
+/**
+ * Customizer colours in the Classic (3.0) style.
+ *
+ * The rules above set background colours. The 3.0.6 stylesheets draw buttons
+ * and the phone header with gradients, which would hide them, and use dark
+ * text on light buttons. For each colour that is set, this removes the
+ * gradient and lightens the text. Nothing is printed for unset colours, so the
+ * style keeps its own look until a colour is chosen.
+ *
+ * @since 0.9.0
+ */
+function buddy_classic_customizer_css_classic_306() {
+	$links = (string) sanitize_hex_color( get_option( 'buddy_classic_links_color' ) );
+	$nav   = (string) sanitize_hex_color( get_option( 'buddy_classic_navigation_color' ) );
+	$icons = (string) sanitize_hex_color( get_option( 'buddy_classic_icon_color' ) );
+
+	if ( '' === $links && '' === $nav && '' === $icons ) {
+		return;
+	}
+	?>
+	<style type="text/css">
+	<?php if ( '' !== $links ) : ?>
+		/* Links & Buttons colour on the 3.0 buttons (desktop and phone rules) */
+		<?php
+		$buddy_classic_buttons = array(
+			'button',
+			'input[type="submit"]',
+			'input[type="button"]',
+			'input[type="reset"]',
+			'a.comment-reply-link',
+			'a.comment-edit-link',
+			'a.button',
+			'#buddypress button',
+			'#buddypress a.button',
+			'#buddypress input[type=submit]',
+			'#buddypress input[type=button]',
+			'#buddypress ul.button-nav li a',
+			'#buddypress div.generic-button a',
+			'#buddypress .comment-reply-link',
+			'#buddypress .activity-list li.load-more a',
+			'#bbpress-forums button',
+			'.entry-header .entry-title a.button',
+			'a.bp-title-button',
+		);
+		$buddy_classic_hover   = array_map(
+			static function ( $selector ) {
+				return $selector . ':hover';
+			},
+			$buddy_classic_buttons
+		);
+		// Literal selectors from the list above.
+		echo implode( ",\n\t\t", array_merge( $buddy_classic_buttons, $buddy_classic_hover ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed selectors.
+		?>
+		{
+			background-color: <?php echo esc_attr( $links ); ?>;
+			background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0.15), rgba(0, 0, 0, 0.08));
+			border-color: rgba(0, 0, 0, 0.2);
+			color: #fff;
+			text-shadow: none;
+		}
+		<?php echo implode( ",\n\t\t", $buddy_classic_hover ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed selectors. ?>
+		{
+			background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0.25), rgba(0, 0, 0, 0.02));
+		}
+		#buddypress div#item-nav .item-list-tabs ul li a,
+		#buddypress .activity-header a,
+		.site-content .entry-title a {
+			color: <?php echo esc_attr( $links ); ?>;
+		}
+	<?php endif; ?>
+	<?php if ( '' !== $nav ) : ?>
+		/* Navigation colour on the 3.0 phone header */
+		#main-wrap #mobile-header {
+			background-color: <?php echo esc_attr( $nav ); ?>;
+			background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0.08), rgba(0, 0, 0, 0.08));
+		}
+	<?php endif; ?>
+	<?php if ( '' !== $icons ) : ?>
+		/* Icons & Indicators colour on the 3.0 tab counts */
+		@media screen and (min-width: 721px) {
+			#buddypress div#subnav.item-list-tabs ul li a span,
+			#buddypress .dir-form div.item-list-tabs ul li a span,
+			.bp-legacy div#item-body div.item-list-tabs ul li a span,
+			#buddypress div#item-nav .item-list-tabs ul li a span {
+				border-color: <?php echo esc_attr( $icons ); ?>;
+				color: #fff;
+			}
+		}
+	<?php endif; ?>
+	</style>
+	<?php
+}
 
 add_action( 'wp_head', 'buddy_classic_customizer_css' );
 

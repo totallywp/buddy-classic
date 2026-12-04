@@ -66,7 +66,7 @@ function buddy_classic_extras_styles() {
 		return;
 	}
 
-	wp_enqueue_style( 'buddy_classic_extras', get_template_directory_uri() . '/css/extras.css', array(), BUDDY_CLASSIC_VERSION, 'all' );
+	wp_enqueue_style( 'buddy_classic_extras', buddy_classic_style_css_uri( 'extras.css' ), array(), BUDDY_CLASSIC_VERSION, 'all' );
 }
 add_action( 'wp_enqueue_scripts', 'buddy_classic_extras_styles' );
 

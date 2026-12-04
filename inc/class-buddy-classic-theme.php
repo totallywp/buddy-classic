@@ -180,6 +180,9 @@ class Buddy_Classic_Theme {
 		// Theme setup
 		require_once $this->inc_dir . '/theme-functions.php';
 
+		// Styles (alternative looks), read by the Customizer and the asset loader.
+		require_once $this->inc_dir . '/styles.php';
+
 		// Theme customizer
 		require_once $this->inc_dir . '/customizer/customizer-loader.php';
 

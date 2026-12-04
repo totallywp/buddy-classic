@@ -219,7 +219,7 @@ function buddy_classic_scripts_styles() {
 
 		// Main WordPress stylesheet
 		if ( ! is_admin() ) {
-			wp_enqueue_style( 'buddy_classic_wp_frontend', get_template_directory_uri() . '/css/wordpress.css', array(), BUDDY_CLASSIC_VERSION, 'all' );
+			wp_enqueue_style( 'buddy_classic_wp_frontend', buddy_classic_style_css_uri( 'wordpress.css' ), array(), BUDDY_CLASSIC_VERSION, 'all' );
 		}
 
 		/*
@@ -241,24 +241,30 @@ function buddy_classic_scripts_styles() {
 		if ( $buddy_classic->bbpress_active && ! is_admin() ) {
 			wp_deregister_style( 'bbp-child-bbpress' );
 			wp_deregister_style( 'bbp-parent-bbpress' );
-			wp_deregister_style( 'bbp-default' );
-			wp_enqueue_style( 'buddy_classic_bbpress_frontend', get_template_directory_uri() . '/css/bbpress.css', array(), BUDDY_CLASSIC_VERSION, 'all' );
+			// The Classic (3.0) style keeps bbPress's own stylesheet under the
+			// theme's: BuddyBoss 3.0 did not remove it (it used an older handle),
+			// so its forum look includes it.
+			if ( ! buddy_classic_is_style( 'classic-306' ) ) {
+				wp_deregister_style( 'bbp-default' );
+			}
+			wp_enqueue_style( 'buddy_classic_bbpress_frontend', buddy_classic_style_css_uri( 'bbpress.css' ), array(), BUDDY_CLASSIC_VERSION, 'all' );
 		}
 
 		// Load our CSS support for 3rd party plugins here.
 		if ( ! is_admin() ) {
-			wp_enqueue_style( 'buddy_classic_wp_plugins', get_template_directory_uri() . '/css/plugins.css', array(), BUDDY_CLASSIC_VERSION, 'all' );
+			wp_enqueue_style( 'buddy_classic_wp_plugins', buddy_classic_style_css_uri( 'plugins.css' ), array(), BUDDY_CLASSIC_VERSION, 'all' );
 		}
 
 		// Load our adminbar aka Toolbar styles.
 		if ( ! is_admin() ) {
 			// Mobile
-			wp_enqueue_style( 'buddy_classic_wp_adminbar_mobile', get_template_directory_uri() . '/css/adminbar-mobile.css', array(), BUDDY_CLASSIC_VERSION, 'all' );
-			// Fixed or Floating (defaults to Fixed). The value may have been copied
-			// from an old theme by the migration, so only the two known layouts.
-			$adminbar_layout = buddy_classic_sanitize_adminbar_dropdown( get_theme_mod( 'buddy_classic_adminbar_layout', 'fixed' ) );
-			$adminbar_layout = '' === $adminbar_layout ? 'fixed' : $adminbar_layout;
-			wp_enqueue_style( 'buddy_classic_wp_adminbar_desktop_' . $adminbar_layout, get_template_directory_uri() . '/css/adminbar-desktop-' . $adminbar_layout . '.css', array(), BUDDY_CLASSIC_VERSION, 'all' );
+			wp_enqueue_style( 'buddy_classic_wp_adminbar_mobile', buddy_classic_style_css_uri( 'adminbar-mobile.css' ), array(), BUDDY_CLASSIC_VERSION, 'all' );
+			// Fixed or Floating (defaults to Fixed, Floating in the Classic (3.0)
+			// style). The value may have been copied from an old theme by the
+			// migration, so only the two known layouts.
+			$adminbar_layout = buddy_classic_sanitize_adminbar_dropdown( get_theme_mod( 'buddy_classic_adminbar_layout', buddy_classic_default_adminbar_layout() ) );
+			$adminbar_layout = '' === $adminbar_layout ? buddy_classic_default_adminbar_layout() : $adminbar_layout;
+			wp_enqueue_style( 'buddy_classic_wp_adminbar_desktop_' . $adminbar_layout, buddy_classic_style_css_uri( 'adminbar-desktop-' . $adminbar_layout . '.css' ), array(), BUDDY_CLASSIC_VERSION, 'all' );
 		}
 }
 add_action( 'wp_enqueue_scripts', 'buddy_classic_scripts_styles' );
@@ -945,7 +951,7 @@ function buddy_classic_cover_image_css( $params = array() ) {
  * @since 0.9.0
  */
 function buddy_classic_register_bp_styles() {
-	wp_register_style( 'buddy_classic_bp_frontend', get_template_directory_uri() . '/css/buddypress.css', array(), BUDDY_CLASSIC_VERSION, 'all' );
+	wp_register_style( 'buddy_classic_bp_frontend', buddy_classic_style_css_uri( 'buddypress.css' ), array(), BUDDY_CLASSIC_VERSION, 'all' );
 }
 add_action( 'wp_enqueue_scripts', 'buddy_classic_register_bp_styles', 1 );
 
