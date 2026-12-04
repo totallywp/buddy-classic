@@ -19,36 +19,6 @@ parameters:
 			path: buddypress/activity/post-form.php
 
 		-
-			message: '#^Function bp_directory_forums_search_form not found\.$#'
-			identifier: function.notFound
-			count: 1
-			path: buddypress/forums/index.php
-
-		-
-			message: '#^Function bp_get_forum_topic_count not found\.$#'
-			identifier: function.notFound
-			count: 1
-			path: buddypress/forums/index.php
-
-		-
-			message: '#^Function bp_get_forum_topic_count_for_user not found\.$#'
-			identifier: function.notFound
-			count: 2
-			path: buddypress/forums/index.php
-
-		-
-			message: '#^Function bp_get_forums_root_slug not found\.$#'
-			identifier: function.notFound
-			count: 1
-			path: buddypress/forums/index.php
-
-		-
-			message: '#^Function bp_get_forums_slug not found\.$#'
-			identifier: function.notFound
-			count: 1
-			path: buddypress/forums/index.php
-
-		-
 			message: '#^Parameter \#2 \$friend_status of function bp_add_friend_button expects bool\|int, string given\.$#'
 			identifier: argument.type
 			count: 1
