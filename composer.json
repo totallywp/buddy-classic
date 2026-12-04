@@ -1,0 +1,46 @@
+{
+    "name": "aronprins/buddy-classic",
+    "description": "Buddy Classic: a community-maintained fork of the BuddyBoss 3.x theme for BuddyPress and bbPress. Composer is used for development tools only.",
+    "type": "wordpress-theme",
+    "license": "GPL-3.0-or-later",
+    "require": {
+        "php": ">=7.4"
+    },
+    "require-dev": {
+        "dealerdirect/phpcodesniffer-composer-installer": "^1.0",
+        "phpcompatibility/phpcompatibility-wp": "^2.1",
+        "phpstan/extension-installer": "^1.4",
+        "phpstan/phpstan": "^2.1",
+        "squizlabs/php_codesniffer": "^3.13",
+        "szepeviktor/phpstan-wordpress": "^2.0",
+        "wp-coding-standards/wpcs": "^3.1"
+    },
+    "config": {
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true,
+            "phpstan/extension-installer": true
+        },
+        "platform": {
+            "php": "7.4.33"
+        },
+        "sort-packages": true
+    },
+    "scripts": {
+        "lint": "find . -name '*.php' -not -path './vendor/*' -not -path './node_modules/*' -not -path './.git/*' -print0 | xargs -0 -n1 -P4 php -l -n 2>&1 | (! grep -v '^No syntax errors detected')",
+        "phpcs": "phpcs",
+        "phpcbf": "phpcbf --exclude=Universal.Operators.StrictComparisons,Squiz.PHP.EmbeddedPhp",
+        "phpstan": "phpstan analyse --memory-limit=2G",
+        "check": [
+            "@lint",
+            "@phpcs",
+            "@phpstan"
+        ]
+    },
+    "scripts-descriptions": {
+        "lint": "Run php -l over every PHP file in the theme.",
+        "phpcs": "Check the code against phpcs.xml.dist (WordPress Coding Standards, PHPCompatibilityWP).",
+        "phpcbf": "Fix what PHPCS can fix automatically, except loose comparisons and embedded-PHP layout (those fixes change behaviour or rendered HTML).",
+        "phpstan": "Run PHPStan static analysis (phpstan.neon.dist + phpstan-baseline.neon).",
+        "check": "Run lint, phpcs and phpstan."
+    }
+}
