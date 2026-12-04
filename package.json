@@ -5,7 +5,8 @@
   "license": "GPL-3.0-or-later",
   "type": "module",
   "scripts": {
-    "test-visual": "node tests/visual/styles.mjs"
+    "test-visual": "node tests/visual/styles.mjs",
+    "test-customizer": "node tests/visual/customizer.mjs"
   },
   "devDependencies": {
     "playwright": "1.58.2"
