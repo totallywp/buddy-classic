@@ -932,6 +932,11 @@ function buddy_classic_cover_image_css( $params = array() ) {
 				padding-top: ' . $offset . 'px;
 			}
 
+			/* Group Admins: under the banner, not on top of its right edge. */
+			#buddypress div#item-header #cover-image-container div#item-actions {
+				top: ' . $offset . 'px;
+			}
+
 			#buddypress div#item-nav {
 				top: ' . ( 160 + $offset ) . 'px;
 			}
