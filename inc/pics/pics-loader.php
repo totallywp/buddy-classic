@@ -188,7 +188,7 @@ class Buddy_Classic_Pics extends BP_Component {
 		$sql = "SELECT COUNT(*) as photo_count FROM $activity_table a
 						INNER JOIN $activity_meta_table am ON a.id = am.activity_id
 						WHERE a.user_id = %d
-						AND (meta_key = 'buddy_classic_pics_aid' OR meta_key = 'bboss_pics_aid')";
+						AND meta_key = 'buddy_classic_pics_aid'";
 		$sql = $wpdb->prepare( $sql, $photos_user_id );
 
 		buddy_classic_log( ' MENU PHOTO COUNT SQL ' );
@@ -355,7 +355,7 @@ function buddy_classic_pics_screen_picture_grid_content() {
 	$pages_sql = "SELECT COUNT(*) FROM $activity_table a
 								INNER JOIN $activity_meta_table am ON a.id = am.activity_id
 								WHERE a.user_id = $user_id
-								AND (meta_key = 'buddy_classic_pics_aid' OR meta_key = 'bboss_pics_aid')";
+								AND meta_key = 'buddy_classic_pics_aid'";
 
 	$buddy_classic_pics->grid_num_pics = $wpdb->get_var( $pages_sql );
 
@@ -368,7 +368,7 @@ function buddy_classic_pics_screen_picture_grid_content() {
 					LEFT JOIN (SELECT activity_id, meta_key, meta_value FROM $activity_meta_table
 					WHERE meta_key = 'activityprivacy') am2 ON a.id = am2.activity_id
 					WHERE a.user_id = $user_id
-					AND (am.meta_key = 'buddy_classic_pics_aid' OR am.meta_key = 'bboss_pics_aid')
+					AND am.meta_key = 'buddy_classic_pics_aid'
 					ORDER BY a.date_recorded DESC";
 
 	buddy_classic_log( "SQL: $sql" );
@@ -645,7 +645,7 @@ function buddy_classic_pics_ajax_picture( $activity_id ) {
 					$activity_table a INNER JOIN $activity_meta_table am
 					ON a.id = am.activity_id
 					WHERE a.user_id = %d
-					AND (meta_key = 'buddy_classic_pics_aid' OR meta_key = 'bboss_pics_aid')
+					AND meta_key = 'buddy_classic_pics_aid'
 					AND activity_id = %d
 					ORDER BY a.date_recorded DESC",
 		$user_id,
@@ -728,10 +728,6 @@ function buddy_classic_pics_read_activity_filter( $action ) {
 
 	$buddy_classic_pics_action = bp_activity_get_meta( $current_activity_id, 'buddy_classic_pics_action' );
 
-	if ( ! $buddy_classic_pics_action ) {
-		$buddy_classic_pics_action = bp_activity_get_meta( $current_activity_id, 'bboss_pics_action' );
-	}
-
 	if ( $buddy_classic_pics_action ) {
 		$with_meta = $buddy_classic_pics_action . ' <a class="activity-time-since"><span class="time-since">' . bp_core_time_since( bp_get_activity_date_recorded() ) . '</span></a>';
 
@@ -758,11 +754,6 @@ function buddy_classic_pics_read_content_filter( $filter ) {
 	$act_id = $activities_template->activities[ $curr_id ]->id;
 
 	$buddy_classic_pics_aid = bp_activity_get_meta( $act_id, 'buddy_classic_pics_aid' );
-
-	// Support for legacy BuddyBoss (we used to store meta keys with bboss_ before normalizing)
-	if ( ! $buddy_classic_pics_aid ) {
-		$buddy_classic_pics_aid = bp_activity_get_meta( $act_id, 'bboss_pics_aid' );
-	}
 
 	$img_size = is_active_sidebar( 'Profile' ) ? 'buddy_classic_pic_med' : 'buddy_classic_pic_wide';
 
@@ -801,11 +792,6 @@ function buddy_classic_pics_off_read_content_filter( $filter ) {
 	$act_id = $activities_template->activities[ $curr_id ]->id;
 
 	$buddy_classic_pics_aid = bp_activity_get_meta( $act_id, 'buddy_classic_pics_aid' );
-
-	// Support for legacy BuddyBoss (we used to store meta keys with bboss_ before normalizing)
-	if ( ! $buddy_classic_pics_aid ) {
-		$buddy_classic_pics_aid = bp_activity_get_meta( $act_id, 'bboss_pics_aid' );
-	}
 
 	$image = wp_get_attachment_image_src( $buddy_classic_pics_aid, 'full' );
 

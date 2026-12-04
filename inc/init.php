@@ -172,6 +172,15 @@ class Buddy_Classic_Theme {
 		// Compatibility with current BuddyPress/WordPress/PHP
 		require_once $this->inc_dir . '/compat.php';
 
+		// Migration of BuddyBoss 3.x settings and content.
+		require_once $this->inc_dir . '/class-buddy-classic-migration.php';
+		Buddy_Classic_Migration::register();
+
+		if ( defined( 'WP_CLI' ) && WP_CLI ) {
+			require_once $this->inc_dir . '/class-buddy-classic-cli.php';
+			WP_CLI::add_command( 'buddy-classic', 'Buddy_Classic_CLI' );
+		}
+
 		require_once $this->inc_dir . '/admin.php';
 
 		// Theme setup

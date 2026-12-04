@@ -1139,29 +1139,6 @@ add_filter( 'bp_get_new_group_avatar', 'buddy_classic_default_group_avatar' );
 
 /****************************** WordPress FUNCTIONS ******************************/
 
-/**
- * BuddyBoss Previous Logo Support
- *
- * @since BuddyBoss 3.1
- */
-function buddy_classic_set_previous_logo() {
-
-	// If there was a logo uploaded prior to upgrading to BuddyBoss 3.1,
-	// set it as the new logo to be used in the Theme Customizer
-
-	$previous_logo = '';
-	$previous_logo = get_option( 'buddy_classic_custom_logo' );
-
-	if ( $previous_logo != '' ) {
-		set_theme_mod( 'buddy_classic_logo', $previous_logo );
-	}
-
-	// Remove the previous logo option afterwards
-
-	delete_option( 'buddy_classic_custom_logo' );
-}
-
-add_action( 'after_setup_theme', 'buddy_classic_set_previous_logo' );
 
 
 /**
