@@ -56,12 +56,6 @@ function buddy_classic_general_settings() {
 			$state_lbl          = ( $state === true ) ? 'enabled' : 'disabled';
 			$updated_messages[] = "User Wall Posting is <strong>$state_lbl</strong>.";
 			$updated            = true;
-
-			if ( $state && function_exists( 'buddy_classic_wall_on_activate' ) ) {
-				buddy_classic_wall_on_activate();
-			} elseif ( ! $state && function_exists( 'buddy_classic_wall_on_deactivate' ) ) {
-				buddy_classic_wall_on_deactivate();
-			}
 		}
 	}
 

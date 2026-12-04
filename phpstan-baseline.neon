@@ -133,18 +133,6 @@ parameters:
 			path: image.php
 
 		-
-			message: '#^Undefined variable\: \$bpdisabledhide$#'
-			identifier: variable.undefined
-			count: 1
-			path: inc/admin.php
-
-		-
-			message: '#^Variable \$bpdisabledmessage might not be defined\.$#'
-			identifier: variable.undefined
-			count: 1
-			path: inc/admin.php
-
-		-
 			message: '#^Access to an undefined property Buddy_Classic_BP_Legacy\:\:\$item_header\.$#'
 			identifier: property.notFound
 			count: 1
