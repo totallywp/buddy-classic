@@ -55,9 +55,11 @@ class Buddy_Classic_Wall extends BP_Component {
 	 * @since BuddyBoss 1.5
 	 */
 	public function __construct( $options = null ) {
+		// The name is translated in setup_globals(): this runs while the theme
+		// loads, and translations must not be loaded before init.
 		parent::start(
 			'wall',
-			__( 'Wall', 'buddy-classic' ),
+			'Wall',
 			__DIR__
 		);
 	}
@@ -69,6 +71,8 @@ class Buddy_Classic_Wall extends BP_Component {
 	 */
 	public function setup_globals( $args = array() ) {
 		global $activity_template;
+
+		$this->name = __( 'Wall', 'buddy-classic' );
 
 		// DEFAULT CONFIGURATION OPTIONS
 		$this->options = array(

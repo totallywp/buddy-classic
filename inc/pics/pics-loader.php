@@ -15,11 +15,6 @@ if ( ! defined( 'BUDDY_CLASSIC_PICS_SLUG' ) ) {
 	define( 'BUDDY_CLASSIC_PICS_SLUG', buddy_classic_legacy_constant( 'BUDDYBOSS_PICS_SLUG', 'pictures' ) );
 }
 
-// DEFAULT CONFIGURATION OPTIONS
-$buddy_classic_pics_defaults = array(
-	'MENU_NAME' => __( 'Photos', 'buddy-classic' ),
-);
-
 class Buddy_Classic_Pics extends BP_Component {
 
 	/**
@@ -73,9 +68,11 @@ class Buddy_Classic_Pics extends BP_Component {
 	 * @since BuddyBoss 2.0
 	 */
 	function __construct( $options = null ) {
+		// The name is translated in setup_globals(): this runs while the theme
+		// loads, and translations must not be loaded before init.
 		parent::start(
 			BUDDY_CLASSIC_PICS_SLUG,
-			__( 'Photos', 'buddy-classic' ),
+			'Photos',
 			__DIR__
 		);
 	}
@@ -86,12 +83,18 @@ class Buddy_Classic_Pics extends BP_Component {
 	 * @since   BuddyBoss 2.0
 	 */
 	public function setup_globals( $args = array() ) {
-		global $buddy_classic_pics_defaults, $activity_template;
+		global $activity_template;
+
+		$this->name = __( 'Photos', 'buddy-classic' );
 
 		if ( isset( $options ) && $options != null ) {
 			$this->options = $options;
 		} else {
-			$this->options = $buddy_classic_pics_defaults;
+			// Default configuration. Built here, not when the file loads, because
+			// translations must not be loaded before init.
+			$this->options = array(
+				'MENU_NAME' => __( 'Photos', 'buddy-classic' ),
+			);
 			buddy_classic_log( 'PICS Using default config' );
 		}
 
