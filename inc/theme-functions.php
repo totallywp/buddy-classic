@@ -136,10 +136,10 @@ function buddy_classic_scripts_styles() {
 	 * Adds mobile JavaScript functionality.
 	 */
 	if ( ! is_admin() ) {
-		wp_enqueue_script( 'touch-swipe', get_template_directory_uri() . '/js/jquery.touchSwipe.min.js', array( 'jquery' ), '1.6.19', true );
-		wp_enqueue_script( 'idangerous-swiper', get_template_directory_uri() . '/js/idangerous.swiper.js', array( 'jquery' ), '1.9.2', true );
-		wp_enqueue_script( 'fitvids', get_template_directory_uri() . '/js/jquery.fitvids.js', array( 'jquery' ), '1.1', true );
-		wp_enqueue_script( 'buddy_classic_mobile_main', get_template_directory_uri() . '/js/mobile-main.js', array( 'jquery' ), BUDDY_CLASSIC_VERSION, true );
+		wp_register_script( 'buddy_classic_touchswipe', get_template_directory_uri() . '/js/jquery.touchSwipe.min.js', array( 'jquery' ), '1.6.19', true );
+		wp_register_script( 'buddy_classic_swiper', get_template_directory_uri() . '/js/idangerous.swiper.js', array( 'jquery' ), '1.9.2', true );
+		wp_register_script( 'buddy_classic_fitvids', get_template_directory_uri() . '/js/jquery.fitvids.js', array( 'jquery' ), '1.1', true );
+		wp_enqueue_script( 'buddy_classic_mobile_main', get_template_directory_uri() . '/js/mobile-main.js', array( 'jquery', 'buddy_classic_touchswipe', 'buddy_classic_swiper', 'buddy_classic_fitvids' ), BUDDY_CLASSIC_VERSION, true );
 	}
 
 	/*
@@ -191,27 +191,16 @@ function buddy_classic_scripts_styles() {
 			'child_url'           => get_stylesheet_directory_uri(),
 			'user_profile'        => $user_profile,
 		);
-		wp_localize_script( 'buddy_classic_buddypress_js', 'BP_DTheme', $params );
-
 		// Child themes can add variables by adding them to $buddy_classic_js_params global
 		$js_params = array_merge( $params, (array) $buddy_classic_js_params );
+
+		wp_localize_script( 'buddy_classic_buddypress_js', 'BP_DTheme', $js_params );
 
 		/*
 		* Adds custom BuddyBoss JavaScript functionality.
 		*/
 		if ( ! is_admin() ) {
 			wp_enqueue_script( 'buddy_classic_main', get_template_directory_uri() . '/js/buddy-classic.js', array( 'jquery' ), BUDDY_CLASSIC_VERSION );
-		}
-
-		/**
-		 * If we're on the BuddyPress messages component we need to load jQuery Migrate first
-		 * before bgiframe, so let's take care of that
-		 */
-		if ( function_exists( 'bp_is_messages_component' ) && bp_is_messages_component() && bp_is_current_action( 'compose' ) ) {
-			$min = defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ? '' : '.min';
-
-			wp_dequeue_script( 'bp-jquery-bgiframe' );
-			wp_enqueue_script( 'bp-jquery-bgiframe', BP_PLUGIN_URL . "bp-messages/js/autocomplete/jquery.bgiframe{$min}.js", array(), bp_get_version() );
 		}
 
 		// BuddyPress Activity Privacy plugin compatibility
@@ -223,7 +212,7 @@ function buddy_classic_scripts_styles() {
 
 		// Main WordPress stylesheet
 		if ( ! is_admin() ) {
-			wp_enqueue_style( 'buddy_classic_wp_frontend', get_template_directory_uri() . '/css/wordpress.css', false, BUDDY_CLASSIC_VERSION, 'all' );
+			wp_enqueue_style( 'buddy_classic_wp_frontend', get_template_directory_uri() . '/css/wordpress.css', array(), BUDDY_CLASSIC_VERSION, 'all' );
 		}
 
 		/*
@@ -234,7 +223,7 @@ function buddy_classic_scripts_styles() {
 		if ( $buddy_classic->buddypress_active && ! is_admin() ) {
 			wp_deregister_style( 'bp-child-css' );
 			wp_deregister_style( 'bp-parent-css' );
-			wp_enqueue_style( 'buddy_classic_bp_frontend', get_template_directory_uri() . '/css/buddypress.css', false, BUDDY_CLASSIC_VERSION, 'all' );
+			wp_enqueue_style( 'buddy_classic_bp_frontend', get_template_directory_uri() . '/css/buddypress.css', array(), BUDDY_CLASSIC_VERSION, 'all' );
 		}
 
 		/*
@@ -246,23 +235,23 @@ function buddy_classic_scripts_styles() {
 			wp_deregister_style( 'bbp-child-bbpress' );
 			wp_deregister_style( 'bbp-parent-bbpress' );
 			wp_deregister_style( 'bbp-default' );
-			wp_enqueue_style( 'buddy_classic_bbpress_frontend', get_template_directory_uri() . '/css/bbpress.css', false, BUDDY_CLASSIC_VERSION, 'all' );
+			wp_enqueue_style( 'buddy_classic_bbpress_frontend', get_template_directory_uri() . '/css/bbpress.css', array(), BUDDY_CLASSIC_VERSION, 'all' );
 		}
 
 		// Load our CSS support for 3rd party plugins here.
 		if ( ! is_admin() ) {
-			wp_enqueue_style( 'buddy_classic_wp_plugins', get_template_directory_uri() . '/css/plugins.css', false, BUDDY_CLASSIC_VERSION, 'all' );
+			wp_enqueue_style( 'buddy_classic_wp_plugins', get_template_directory_uri() . '/css/plugins.css', array(), BUDDY_CLASSIC_VERSION, 'all' );
 		}
 
 		// Load our adminbar aka Toolbar styles.
 		if ( ! is_admin() ) {
 			// Mobile
-			wp_enqueue_style( 'buddy_classic_wp_adminbar_mobile', get_template_directory_uri() . '/css/adminbar-mobile.css', false, BUDDY_CLASSIC_VERSION, 'all' );
+			wp_enqueue_style( 'buddy_classic_wp_adminbar_mobile', get_template_directory_uri() . '/css/adminbar-mobile.css', array(), BUDDY_CLASSIC_VERSION, 'all' );
 			// Fixed or Floating (defaults to Fixed). The value may have been copied
 			// from an old theme by the migration, so only the two known layouts.
 			$adminbar_layout = buddy_classic_sanitize_adminbar_dropdown( get_theme_mod( 'buddy_classic_adminbar_layout', 'fixed' ) );
 			$adminbar_layout = '' === $adminbar_layout ? 'fixed' : $adminbar_layout;
-			wp_enqueue_style( 'buddy_classic_wp_adminbar_desktop_' . $adminbar_layout, get_template_directory_uri() . '/css/adminbar-desktop-' . $adminbar_layout . '.css', false, BUDDY_CLASSIC_VERSION, 'all' );
+			wp_enqueue_style( 'buddy_classic_wp_adminbar_desktop_' . $adminbar_layout, get_template_directory_uri() . '/css/adminbar-desktop-' . $adminbar_layout . '.css', array(), BUDDY_CLASSIC_VERSION, 'all' );
 		}
 }
 add_action( 'wp_enqueue_scripts', 'buddy_classic_scripts_styles' );
@@ -871,24 +860,22 @@ if ( buddy_classic_is_bp_active() ) {
 /**
  * Load custom fonts
  *
+ * Open Sans and Font Awesome are bundled in fonts/ (see LICENSES.md), so
+ * no request goes to Google or a CDN. Enqueued after the theme
+ * stylesheets, where the old wp_print_styles hook put them.
+ *
  * @since BuddyBoss 3.1
  */
 function buddy_classic_load_fonts() {
-	if ( ! is_admin() ) {
+	$fonts_url = get_template_directory_uri() . '/fonts';
 
-		// Google
-		wp_register_style( 'googleFonts', 'https://fonts.googleapis.com/css?family=Open+Sans:300italic,400italic,600italic,700italic,400,700,600,300' );
-		wp_enqueue_style( 'googleFonts' );
+	wp_enqueue_style( 'buddy_classic_open_sans', $fonts_url . '/open-sans/open-sans.css', array(), '5.3.0' );
+	wp_enqueue_style( 'buddy_classic_font_awesome', $fonts_url . '/font-awesome/css/font-awesome.min.css', array(), '4.7.0' );
 
-		// FontAwesome
-		wp_register_style( 'fontAwesome', 'https://netdna.bootstrapcdn.com/font-awesome/4.0.3/css/font-awesome.css' );
-		wp_enqueue_style( 'fontAwesome' );
-
-		// Dashicons (WordPress 3.8+)
-		wp_enqueue_style( 'dashicons' );
-	}
+	// Dashicons (WordPress 3.8+)
+	wp_enqueue_style( 'dashicons' );
 }
-add_action( 'wp_print_styles', 'buddy_classic_load_fonts' );
+add_action( 'wp_enqueue_scripts', 'buddy_classic_load_fonts', 20 );
 
 
 /**

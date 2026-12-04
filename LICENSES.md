@@ -30,6 +30,14 @@ This file lists every third-party file in the theme and every remote resource it
 
 The four plugins at the bottom of `js/buddypress.js` were copied from the BuddyPress bp-default `global.js`, which shipped them in the same form.
 
+## Bundled fonts
+
+| Files | Font | Version | Origin | Licence | GPL-compatible |
+| --- | --- | --- | --- | --- | --- |
+| `fonts/open-sans/*.woff2`, `fonts/open-sans/open-sans.css` | Open Sans (variable, weights 300–800, normal and italic; latin, latin-ext, cyrillic, cyrillic-ext, greek, greek-ext, vietnamese and hebrew subsets) | 5.3.0 of the npm package `@fontsource-variable/open-sans` | https://github.com/googlefonts/opensans via https://fontsource.org | SIL OFL 1.1 (`fonts/open-sans/OFL.txt`). The CSS was written for Buddy Classic from the package's CSS | Yes (with GPLv3) |
+| `fonts/font-awesome/fonts/fontawesome-webfont.woff2`, `.woff` | Font Awesome (Dave Gandy) | 4.7.0 (npm `font-awesome`) | https://fontawesome.com/v4/ | SIL OFL 1.1 | Yes |
+| `fonts/font-awesome/css/font-awesome.min.css` | Font Awesome CSS | 4.7.0, with the `@font-face` trimmed to the two bundled formats | https://fontawesome.com/v4/ | MIT | Yes |
+
 ## Bundled CSS and images
 
 | File | Origin | Licence | GPL-compatible |
@@ -40,12 +48,10 @@ The four plugins at the bottom of `js/buddypress.js` were copied from the BuddyP
 
 ## Loaded from outside the theme
 
-These are not in the theme folder; the theme asks the browser or WordPress to load them.
+These are not in the theme folder; the theme asks WordPress to load them. The theme loads nothing from other sites.
 
 | Resource | Where from | Licence | GPL-compatible |
 | --- | --- | --- | --- |
-| Open Sans font | Google Fonts, `https://fonts.googleapis.com` | Apache 2.0 (font) | Yes (with GPLv3) |
-| Font Awesome 4.0.3 (CSS and icon font) | `https://netdna.bootstrapcdn.com/font-awesome/4.0.3/` | Font: SIL OFL 1.1. CSS: MIT | Yes |
 | jQuery, jQuery Migrate, Plupload, Dashicons | WordPress core | Their WordPress licences (MIT, GPLv2) | Yes |
 
 ## Removed during the licence audit
@@ -57,3 +63,4 @@ These are not in the theme folder; the theme asks the browser or WordPress to lo
 | `js/jquery.1.10.2.min.js` | MIT, but outdated with known XSS bugs. The theme uses WordPress's jQuery now. |
 | `inc/pics/assets/plupload*` (Plupload 1.5.7 with Flash and Silverlight binaries) | GPLv2, but unused apart from the Flash file, which is the kind WordPress removed for security reasons. The theme uses WordPress's Plupload now. |
 | `js/html5.js` (HTML5 Shiv 3.6), `js/respond.min.js` (Respond.js 1.1.0), `js/modernizr.min.js` (Modernizr 2.6.2) | Only needed by Internet Explorer 8 and older, which WordPress no longer supports. Modernizr was not loaded at all. |
+| Google Fonts (Open Sans) and Font Awesome 4.0.3 from `netdna.bootstrapcdn.com` | Loaded from other sites, which tells them who visits. Replaced by the bundled copies above (Font Awesome 4.7.0 keeps every 4.0 icon name). |
