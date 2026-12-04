@@ -136,6 +136,10 @@ function buddy_classic_general_settings() {
 
 		<?php endif; ?>
 
+		<div class="buddy-classic-divider"></div>
+
+		<?php Buddy_Classic_Updater::render_admin_section(); ?>
+
 	</div><!-- end .wrap -->
 	<div class="clear"></div>
 	<?php

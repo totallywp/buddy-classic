@@ -18,6 +18,10 @@ define( 'BUDDY_CLASSIC_VERSION', '0.9.0' );
 // Buddy Classic Extras (Wall, Photos, Slides): read by the theme options.
 require_once __DIR__ . '/extras.php';
 
+// Updates from GitHub releases.
+require_once __DIR__ . '/class-buddy-classic-updater.php';
+Buddy_Classic_Updater::init();
+
 require_once __DIR__ . '/class-buddy-classic-theme.php';
 
 $GLOBALS['buddy_classic'] = new Buddy_Classic_Theme();
