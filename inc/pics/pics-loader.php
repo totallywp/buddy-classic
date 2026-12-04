@@ -156,7 +156,7 @@ class Buddy_Classic_Pics extends BP_Component {
 		if ( ! is_admin() ) { // no loading in the dashboard
 
 			// Styles
-			wp_enqueue_style( 'buddy_classic_pics_main', get_template_directory_uri() . '/inc/pics/css/pics.css', false, '3.1.2', 'all' );
+			wp_enqueue_style( 'buddy_classic_pics_main', get_template_directory_uri() . '/inc/pics/css/pics.css', false, BUDDY_CLASSIC_VERSION, 'all' );
 
 			// Scripts
 			wp_enqueue_script( 'buddy_classic_pics_klass', get_template_directory_uri() . '/inc/pics/js/klass.min.js', array( 'jquery' ), '0.8.7', false );

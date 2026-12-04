@@ -187,7 +187,7 @@ add_action( 'admin_head', 'buddy_classic_slides_dashicon' );
  */
 // Adds styles for the image slider.
 if ( ! is_admin() ) { // no loading in the dashboard
-	wp_enqueue_style( 'buddy_classic_slides_main', get_template_directory_uri() . '/inc/slides/css/slides.css', false, '3.1.2', 'all' );
+	wp_enqueue_style( 'buddy_classic_slides_main', get_template_directory_uri() . '/inc/slides/css/slides.css', false, BUDDY_CLASSIC_VERSION, 'all' );
 }
 
 // Adds JavaScript for the image slider.

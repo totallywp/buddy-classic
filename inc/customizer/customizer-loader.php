@@ -26,7 +26,7 @@
  */
 function buddy_classic_customizer_live_preview() {
 	// load script in Preview only
-	wp_enqueue_script( 'buddy_classic_theme_customizer', get_template_directory_uri() . '/inc/customizer/js/customizer.js', array( 'jquery', 'customize-preview' ), '3.1.1.0', true );
+	wp_enqueue_script( 'buddy_classic_theme_customizer', get_template_directory_uri() . '/inc/customizer/js/customizer.js', array( 'jquery', 'customize-preview' ), BUDDY_CLASSIC_VERSION, true );
 }
 add_action( 'customize_preview_init', 'buddy_classic_customizer_live_preview' );
 

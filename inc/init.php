@@ -9,6 +9,12 @@
 // Back-compat for child themes written for BuddyBoss 3.x. Loaded first: see the file header.
 require_once __DIR__ . '/deprecated.php';
 
+/**
+ * Theme version. Keep equal to "Version" in style.css; also used to bust the
+ * browser cache of the theme's own scripts and styles.
+ */
+define( 'BUDDY_CLASSIC_VERSION', '0.9.0' );
+
 /****************************** MAIN BUDDY CLASSIC THEME CLASS ******************************/
 
 class Buddy_Classic_Theme {
