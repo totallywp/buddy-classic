@@ -46,5 +46,4 @@
 
 <?php endif; ?>
 
-<div id="is-buddyboss-pics-grid" data-url="<?php global $bp;
-echo esc_url( $bp->loggedin_user->domain . BUDDY_CLASSIC_PICS_SLUG . '/' ); ?>"></div>
+<div id="is-buddyboss-pics-grid" data-url="<?php echo esc_url( bp_loggedin_user_url( bp_members_get_path_chunks( array( BUDDY_CLASSIC_PICS_SLUG ) ) ) ); ?>"></div>

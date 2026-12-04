@@ -11,7 +11,7 @@
 <?php get_header( 'buddypress' ); ?>
 
 	<header class="entry-header">
-		<h1 class="entry-title"><?php echo '<a href="' . esc_url( bp_get_displayed_user_link() ) . '">' . esc_html( bp_get_displayed_user_fullname() ) . '</a>'; ?></h1>
+		<h1 class="entry-title"><a href="<?php echo esc_url( bp_displayed_user_url() ); ?>"><?php echo esc_html( bp_get_displayed_user_fullname() ); ?></a></h1>
 	</header>
 	<div class="entry-content" id="content">
 		<div id="buddypress">
@@ -26,7 +26,7 @@
 
 
 			<div id="item-nav">
-				<div class="item-list-tabs no-ajax" id="object-nav" role="navigation">
+				<div class="item-list-tabs no-ajax" id="object-nav" aria-label="<?php esc_attr_e( 'Member primary navigation', 'buddy-classic' ); ?>" role="navigation">
 					<ul>
 
 						<?php bp_get_displayed_user_nav(); ?>
@@ -52,7 +52,7 @@
 
 				<?php do_action( 'bp_before_member_body' ); ?>
 
-				<div class="item-list-tabs no-ajax" id="subnav">
+				<div class="item-list-tabs no-ajax" id="subnav" aria-label="<?php esc_attr_e( 'Member secondary navigation', 'buddy-classic' ); ?>" role="navigation">
 					<ul>
 
 						<?php bp_get_options_nav(); ?>
