@@ -63,4 +63,4 @@ See `AGENTS.md` for the checks (`composer check`) and the integration and HTTP t
 
 ## License
 
-GPL v3 or later, as the original theme. See `_license.txt`.
+GPL v3 or later, as the original theme. See `_license.txt`. Bundled third-party files and their licences are listed in `LICENSES.md`.

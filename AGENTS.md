@@ -19,6 +19,7 @@ Buddy Classic is a community-maintained, GPL fork of the abandoned BuddyBoss 3.x
 - Existing BuddyBoss 3.x sites must be able to switch to Buddy Classic and keep their settings and content. Migration copies, it never deletes, and never overwrites a value already set in Buddy Classic (`Buddy_Classic_Migration`, see below).
 - Child themes for BuddyBoss 3.x keep working once their `Template:` is `buddy-classic`: old hooks, pluggable functions, the main helper functions, constants and globals are kept in `inc/deprecated.php`. Add to that file when renaming anything else a child theme could use; never remove from it without a deprecation period.
 - GPL: keep the original copyright and licence notices (`_license.txt`) and the "fork of BuddyBoss 3.x, not affiliated" credit. Don't add BuddyBoss branding anywhere new.
+- Every bundled third-party file (JS, CSS, fonts, images) and every remote resource is listed in `LICENSES.md` with origin, version and licence. Update it when adding, upgrading or removing one; only GPL-compatible licences.
 
 ## Layout
 
