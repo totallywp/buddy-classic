@@ -27,7 +27,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound, WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound, WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Back-compat aliases must keep the BuddyBoss 3.x names.
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound, WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound, WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound, WordPress.NamingConventions.PrefixAllGlobals.VariableConstantNameFound -- Back-compat aliases must keep the BuddyBoss 3.x names.
 
 /**
  * Old custom hooks, mapped to their replacements.
@@ -305,10 +305,10 @@ if ( ! function_exists( 'buddyboss_log' ) ) {
  */
 function buddy_classic_define_legacy_aliases() {
 	$constants = array(
-		'BUDDYBOSS_DEBUG'         => 'BUDDY_CLASSIC_DEBUG',
-		'BUDDYBOSS_WALL_ENABLED'  => 'BUDDY_CLASSIC_WALL_ENABLED',
-		'BUDDYBOSS_PICS_ENABLED'  => 'BUDDY_CLASSIC_PICS_ENABLED',
-		'BUDDYBOSS_PICS_SLUG'     => 'BUDDY_CLASSIC_PICS_SLUG',
+		'BUDDYBOSS_DEBUG'        => 'BUDDY_CLASSIC_DEBUG',
+		'BUDDYBOSS_WALL_ENABLED' => 'BUDDY_CLASSIC_WALL_ENABLED',
+		'BUDDYBOSS_PICS_ENABLED' => 'BUDDY_CLASSIC_PICS_ENABLED',
+		'BUDDYBOSS_PICS_SLUG'    => 'BUDDY_CLASSIC_PICS_SLUG',
 	);
 
 	foreach ( $constants as $old => $new ) {

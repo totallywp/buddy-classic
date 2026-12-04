@@ -625,6 +625,8 @@ class Buddy_Classic_Migration {
 			}
 
 			if ( ! $this->dry_run ) {
+				$copied_any = true;
+
 				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Bulk copy, see above; the cache is flushed below.
 				$count = (int) $wpdb->query(
 					$wpdb->prepare(
@@ -637,7 +639,6 @@ class Buddy_Classic_Migration {
 						$new
 					)
 				);
-				$copied_any = true;
 			}
 			$this->add_log( 'activity_meta', $old, $new, $this->dry_run ? 'would copy' : 'copied', $count );
 		}
@@ -799,7 +800,7 @@ class Buddy_Classic_Migration {
 
 		$result = array();
 		foreach ( array_unique( $slugs ) as $slug ) {
-			if ( $slug !== get_stylesheet() && is_array( get_option( 'theme_mods_' . $slug ) ) ) {
+			if ( get_stylesheet() !== $slug && is_array( get_option( 'theme_mods_' . $slug ) ) ) {
 				$result[] = $slug;
 			}
 		}
@@ -922,7 +923,7 @@ class Buddy_Classic_Migration {
 		$missing = new stdClass();
 		$value   = get_option( $name, $missing );
 
-		return $value === $missing ? null : $value;
+		return $missing === $value ? null : $value;
 	}
 
 	/**
