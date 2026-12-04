@@ -60,6 +60,19 @@
 	</rule>
 
 	<!--
+	Security: every WordPress.Security and WordPress.DB.PreparedSQL* sniff is an
+	error. WordPress-Extra leaves out ValidatedSanitizedInput and reports
+	NonceVerification.Recommended as a warning only, so both are added here.
+	A phpcs:ignore for one of these needs the exact sniff code and a reason.
+	-->
+	<rule ref="WordPress.Security"/>
+	<rule ref="WordPress.Security.NonceVerification.Recommended">
+		<type>error</type>
+	</rule>
+	<rule ref="WordPress.DB.PreparedSQL"/>
+	<rule ref="WordPress.DB.PreparedSQLPlaceholders"/>
+
+	<!--
 	BuddyPress and bbPress template overrides must fire the plugins' own hooks
 	(bp_*, bbp_*, groups_*, template_notices) under their original names, or
 	plugins that hook into the templates stop working. The hook-name check is
@@ -90,14 +103,6 @@
 
 	<!-- Warnings (WordPress-Docs, loose comparisons and the demoted codes below) do not fail the run. -->
 	<config name="ignore_warnings_on_exit" value="1"/>
-
-	<!-- Phase 03 (security): escaping, nonces, SQL, extract(). -->
-	<rule ref="WordPress.Security.EscapeOutput.UnsafePrintingFunction"><type>warning</type></rule><!-- 186 -->
-	<rule ref="WordPress.Security.EscapeOutput.OutputNotEscaped"><type>warning</type></rule><!-- 171 -->
-	<rule ref="WordPress.Security.NonceVerification.Missing"><type>warning</type></rule><!-- 17 -->
-	<rule ref="WordPress.DB.PreparedSQL.NotPrepared"><type>warning</type></rule><!-- 11 -->
-	<rule ref="WordPress.DB.PreparedSQL.InterpolatedNotPrepared"><type>warning</type></rule><!-- 2 -->
-	<rule ref="WordPress.PHP.DontExtract.extract_extract"><type>warning</type></rule><!-- 3 -->
 
 	<!-- Phase 04 (cleanup): everything else. -->
 	<!-- Embedded PHP layout in templates. phpcbf leaves these alone on purpose: its fixes change the rendered HTML. -->
