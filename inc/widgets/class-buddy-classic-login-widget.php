@@ -75,13 +75,15 @@ class Buddy_Classic_Login_Widget extends WP_Widget {
 			else :
 
 				echo "<form name='login-form' id='sidebar-login-form' class='standard-form' action='" . esc_url( site_url( 'wp-login.php', 'login_post' ) ) . "' method='post'>";
-				echo '<label>' . esc_html__( 'Username', 'buddy-classic' ) . '</label>';
+				echo "<label for='sidebar-user-login'>" . esc_html__( 'Username', 'buddy-classic' ) . '</label>';
 				echo "<input type='text' name='log' id='sidebar-user-login' class='input' value='' tabindex='97' />";
 
-				echo '<label>' . esc_html__( 'Password', 'buddy-classic' ) . '</label>';
+				echo "<label for='sidebar-user-pass'>" . esc_html__( 'Password', 'buddy-classic' ) . '</label>';
 				echo "<input type='password' name='pwd' id='sidebar-user-pass' class='input' value='' tabindex='98' />";
 
-				echo "<p class='forgetmenot'><input name='rememberme' type='checkbox' id='sidebar-rememberme' value='forever' tabindex='99' /> " . esc_html__( 'Remember Me', 'buddy-classic' ) . '</p>';
+				// The text is named by aria-labelledby, not a <label>, so the widget
+				// label styles (display: block) don't move it under the box.
+				echo "<p class='forgetmenot'><input name='rememberme' type='checkbox' id='sidebar-rememberme' value='forever' tabindex='99' aria-labelledby='sidebar-rememberme-label' /> <span id='sidebar-rememberme-label'>" . esc_html__( 'Remember Me', 'buddy-classic' ) . '</span></p>';
 
 				do_action( 'bp_sidebar_login_form' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- BuddyPress login-form hook.
 				echo "<input type='submit' name='wp-submit' id='sidebar-wp-submit' value='" . esc_attr__( 'Log In', 'buddy-classic' ) . "' tabindex='100' />";
