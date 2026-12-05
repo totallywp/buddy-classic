@@ -146,6 +146,26 @@ test('Buddy Classic Extras settings page saves the modules', async ({ page }) =>
 	expect(php('return get_option( "bc_extras_settings" )["slides"];')).toBe(true);
 });
 
+test('Appearance > Buddy Classic: header, tiles into the Customizer, Extras state and Updates', async ({ page }) => {
+	await page.goto('/wp-admin/themes.php?page=buddy_classic_settings_menu');
+	await expect(page.locator('.wrap h1')).toHaveText('Buddy Classic');
+	await expect(page.locator('.buddy-classic-admin-badge')).toContainText(php('return BUDDY_CLASSIC_VERSION;'));
+	await expect(page.locator('.buddy-classic-admin-description')).toContainText('Not affiliated with or endorsed by BuddyBoss');
+	await expect(page.locator('.wp-header-end')).toHaveCount(1);
+	await expect(page.getByRole('link', { name: 'Open the Customizer' })).toHaveAttribute('href', /autofocus%5Bpanel%5D=buddy_classic|autofocus\[panel\]=buddy_classic/);
+	const tiles = page.locator('a.buddy-classic-admin-tile');
+	await expect(tiles).toHaveCount(10);
+	const styles = php('return buddy_classic_styles();');
+	const style = php('return buddy_classic_get_style();');
+	await expect(tiles.first()).toContainText('Current: ' + styles[style]);
+	await expect(tiles.first()).toHaveAttribute('href', /buddy_classic_style_section/);
+	// The plugin is active in the site's normal state.
+	await expect(page.locator('.buddy-classic-admin-features li')).toHaveCount(3);
+	await expect(page.getByRole('link', { name: 'Open Buddy Classic Extras settings' })).toHaveAttribute('href', /page=buddy-classic-extras/);
+	await expect(page.locator('#buddy-classic-updates .buddy-classic-admin-status').first()).toBeVisible();
+	await expect(page.locator('#buddy-classic-updates a.button', { hasText: 'Check for updates now' })).toHaveAttribute('href', /action=buddy_classic_check_updates.*_wpnonce=/);
+});
+
 test('the Buddy Classic Extras notice shows only while the plugin is missing', async ({ page }) => {
 	const notice = page.locator('.buddy-classic-extras-notice');
 	php('delete_user_meta( 1, "buddy_classic_extras_notice_dismissed" ); return true;');
@@ -162,6 +182,13 @@ test('the Buddy Classic Extras notice shows only while the plugin is missing', a
 		}
 		await page.goto('/wp-admin/options-general.php');
 		await expect(notice, 'not on other screens').toHaveCount(0);
+
+		// The overview page says the plugin is installed but not active.
+		await page.goto('/wp-admin/themes.php?page=buddy_classic_settings_menu');
+		const card = page.locator('.buddy-classic-admin-card', { hasText: 'Wall, Photos and Slideshow' });
+		await expect(card).toContainText('installed but not active');
+		await expect(card.locator('a.button-primary[href*="action=activate"]')).toBeVisible();
+		await expect(card.getByRole('link', { name: 'Go to Plugins' })).toBeVisible();
 
 		// Dismiss: gone for this user.
 		await page.goto('/wp-admin/');
