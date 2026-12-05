@@ -91,10 +91,11 @@ if (existing) {
 	process.exit(2);
 }
 
-const cleanup = () => {
-	Object.keys(COLORS).forEach((k) => wp('option', 'delete', k));
-	MODS.forEach((k) => wp('theme', 'mod', 'remove', k));
-};
+// One WP-CLI call (each one boots WordPress, about a second).
+const cleanup = () => evalPhp(
+	`foreach ( ${JSON.stringify(Object.keys(COLORS))} as $k ) { delete_option( $k ); }` +
+	` foreach ( ${JSON.stringify(MODS)} as $k ) { remove_theme_mod( $k ); } echo 'ok';`
+);
 
 const cookieHeader = evalPhp(
 	`$m = WP_Session_Tokens::get_instance(${ADMIN_ID}); $e = time() + 3600; $t = $m->create($e);` +

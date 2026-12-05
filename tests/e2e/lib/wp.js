@@ -23,6 +23,28 @@ export const WP_CLI = (() => {
 	return fs.existsSync(local) ? local : 'wp';
 })();
 
+// Every WP-CLI call boots WordPress; without a warm opcache that costs about
+// 1.7 s, with PHP's opcache file cache about 0.7 s. PHP reads extra ini files
+// from PHP_INI_SCAN_DIR (even with -c), so point it at one that turns the file
+// cache on. Child processes (composer test, test-update, customizer.mjs)
+// inherit it. The cache lives in test-results/ (git-ignored) and checks file
+// timestamps, so edited PHP files are picked up.
+(() => {
+	const dir = path.join(THEME_DIR, 'test-results', 'php');
+	const cache = path.join(dir, 'opcache');
+	try {
+		fs.mkdirSync(cache, { recursive: true });
+		fs.writeFileSync(path.join(dir, 'zz-e2e-opcache.ini'), `opcache.file_cache="${cache}"\n`);
+		const current = process.env.PHP_INI_SCAN_DIR;
+		if (!current || !current.split(':').includes(dir)) {
+			// A leading ':' keeps PHP's compiled-in scan dir as well.
+			process.env.PHP_INI_SCAN_DIR = (current ? current : '') + ':' + dir;
+		}
+	} catch (e) {
+		// Only slower without it.
+	}
+})();
+
 /** The site address, without a trailing slash. */
 export const SITE_URL = (process.env.SITE_URL || 'http://buddyboss-27.local').replace(/\/$/, '');
 
@@ -74,6 +96,8 @@ export function php(code, args = null, extra = []) {
 	return JSON.parse(out.slice(i + marker.length).trim());
 }
 
+const cookieCache = new Map();
+
 /**
  * Logged-in cookies for a user (a real session, so nonces work), in
  * Playwright's format.
@@ -82,6 +106,10 @@ export function php(code, args = null, extra = []) {
  * @returns {object[]}
  */
 export function cookiesFor(userId) {
+	// One session per user and process is enough (it lasts 6 hours).
+	if (cookieCache.has(userId)) {
+		return cookieCache.get(userId);
+	}
 	const pairs = php(
 		`$id = (int) $args; $m = WP_Session_Tokens::get_instance( $id ); $e = time() + 6 * HOUR_IN_SECONDS; $t = $m->create( $e );
 		return array(
@@ -91,7 +119,9 @@ export function cookiesFor(userId) {
 		);`,
 		userId
 	);
-	return Object.entries(pairs).map(([name, value]) => ({ name, value, url: SITE_URL + '/' }));
+	const cookies = Object.entries(pairs).map(([name, value]) => ({ name, value, url: SITE_URL + '/' }));
+	cookieCache.set(userId, cookies);
+	return cookies;
 }
 
 let counter = 0;
