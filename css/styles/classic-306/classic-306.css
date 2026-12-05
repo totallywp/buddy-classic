@@ -274,6 +274,8 @@ tabs, so it is moved there.
 }
 
 .buddy-classic-style-classic-306 .entry-content p a,
+.buddy-classic-style-classic-306 .entry-content li a,
+.buddy-classic-style-classic-306 .activity-item p a,
 .buddy-classic-style-classic-306 .comment-content a,
 .buddy-classic-style-classic-306 .comment-form a,
 .buddy-classic-style-classic-306 .logged-in-as a,
@@ -281,4 +283,12 @@ tabs, so it is moved there.
 .buddy-classic-style-classic-306 .bbp-breadcrumb a,
 .buddy-classic-style-classic-306 #buddypress p a {
 	text-decoration: underline;
+}
+
+/* On phones 3.0.6 hides the small avatars in activity headers; hide the link
+   around them too, or it is a link with no name. */
+@media screen and (max-width: 720px) {
+	.buddy-classic-style-classic-306 #buddypress .activity-list .activity-content .activity-header a:has(> img.avatar) {
+		display: none;
+	}
 }

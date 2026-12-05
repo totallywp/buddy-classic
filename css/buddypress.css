@@ -398,7 +398,7 @@ div#sitewide-notice div#message.error p:before {
 	display: block;
 	font-weight: 400;
 	font-size: 14px;
-	color: #777;
+	color: #6b6b6b;
 	margin: 5px 0 0;
 	clear: left;
 }
@@ -1532,6 +1532,10 @@ div#register-page #signup_form.standard-form div.submit input {
 		font-weight: 400 !important;
 	}
 	#buddypress .activity-list .activity-content .activity-header img.avatar {
+		display: none;
+	}
+	/* Hide the link around the hidden avatar too, or it is a link with no name. */
+	#buddypress .activity-list .activity-content .activity-header a:has(> img.avatar) {
 		display: none;
 	}
 	#buddypress a.bp-secondary-action,
