@@ -752,7 +752,7 @@ final class Buddy_Classic_Updater {
 	}
 
 	/**
-	 * "Updates" section on Appearance > Buddy Classic.
+	 * "Updates" card on Appearance > Buddy Classic (styled by css/admin.css).
 	 */
 	public static function render_admin_section() {
 		if ( ! current_user_can( 'update_themes' ) ) {
@@ -762,71 +762,105 @@ final class Buddy_Classic_Updater {
 		$state   = self::cached_state();
 		$release = $state['release'] ?? null;
 		$newer   = $release && version_compare( $release['version'], BUDDY_CLASSIC_VERSION, '>' );
+		$detail  = '';
+
+		if ( self::is_checkout() ) {
+			$tone   = 'neutral';
+			$status = __( 'Version-control checkout', 'buddy-classic' );
+			$detail = __( 'Updates are not offered for a git checkout. Update it with git.', 'buddy-classic' );
+		} elseif ( $release && $newer && ! self::is_compatible( $release ) ) {
+			$tone = 'warning';
+			/* translators: %s: version number. */
+			$status = sprintf( __( 'Version %s cannot be installed', 'buddy-classic' ), $release['version'] );
+			/* translators: 1: WordPress version, 2: PHP version. */
+			$detail = sprintf( __( 'This release needs WordPress %1$s and PHP %2$s or newer, so it will not be installed here.', 'buddy-classic' ), $release['requires'], $release['requires_php'] );
+		} elseif ( $release && $newer ) {
+			$tone = 'info';
+			/* translators: %s: version number. */
+			$status = sprintf( __( 'Update available: %s', 'buddy-classic' ), $release['version'] );
+		} elseif ( $release ) {
+			$tone   = 'success';
+			$status = __( 'Up to date', 'buddy-classic' );
+		} elseif ( ! empty( $state['error'] ) ) {
+			$tone   = 'error';
+			$status = __( 'Could not check for updates', 'buddy-classic' );
+			$detail = (string) $state['error'];
+		} else {
+			$tone   = 'neutral';
+			$status = __( 'Not checked yet', 'buddy-classic' );
+		}
 		?>
-		<h2 id="buddy-classic-updates"><?php esc_html_e( 'Updates', 'buddy-classic' ); ?></h2>
-		<table class="form-table" role="presentation">
-			<tr>
-				<th scope="row"><?php esc_html_e( 'Installed version', 'buddy-classic' ); ?></th>
-				<td><?php echo esc_html( BUDDY_CLASSIC_VERSION ); ?></td>
-			</tr>
-			<tr>
-				<th scope="row"><?php esc_html_e( 'Latest release', 'buddy-classic' ); ?></th>
-				<td>
-					<?php if ( self::is_checkout() ) : ?>
-						<?php esc_html_e( 'This copy is a version-control checkout, so updates are not offered. Update it with git.', 'buddy-classic' ); ?>
-					<?php elseif ( $release ) : ?>
-						<?php echo esc_html( $release['version'] ); ?>
-						<?php if ( $newer && ! self::is_compatible( $release ) ) : ?>
-							<?php
-							/* translators: 1: WordPress version, 2: PHP version. */
-							echo esc_html( sprintf( __( 'This release needs WordPress %1$s and PHP %2$s or newer, so it will not be installed here.', 'buddy-classic' ), $release['requires'], $release['requires_php'] ) );
-							?>
-						<?php elseif ( $newer ) : ?>
-							<strong><?php esc_html_e( 'Update available.', 'buddy-classic' ); ?></strong> <a href="<?php echo esc_url( admin_url( 'update-core.php' ) ); ?>"><?php esc_html_e( 'Go to Updates', 'buddy-classic' ); ?></a>
-						<?php else : ?>
-							<?php esc_html_e( 'You are up to date.', 'buddy-classic' ); ?>
-						<?php endif; ?>
-					<?php elseif ( ! empty( $state['error'] ) ) : ?>
-						<?php echo esc_html( $state['error'] ); ?>
-					<?php else : ?>
-						<?php esc_html_e( 'Not checked yet.', 'buddy-classic' ); ?>
-					<?php endif; ?>
-					<?php if ( ! empty( $state['checked'] ) ) : ?>
+		<section class="buddy-classic-admin-card" id="buddy-classic-updates" aria-labelledby="buddy-classic-updates-title">
+			<h2 id="buddy-classic-updates-title"><?php esc_html_e( 'Updates', 'buddy-classic' ); ?></h2>
+
+			<p class="buddy-classic-admin-status">
+				<span class="buddy-classic-admin-dot is-<?php echo esc_attr( $tone ); ?>" aria-hidden="true"></span>
+				<span><?php echo esc_html( $status ); ?></span>
+			</p>
+			<?php if ( '' !== $detail ) : ?>
+				<p class="buddy-classic-admin-muted"><?php echo esc_html( $detail ); ?></p>
+			<?php endif; ?>
+
+			<dl class="buddy-classic-admin-list">
+				<dt><?php esc_html_e( 'Installed version', 'buddy-classic' ); ?></dt>
+				<dd><?php echo esc_html( BUDDY_CLASSIC_VERSION ); ?></dd>
+				<?php if ( $release ) : ?>
+					<dt><?php esc_html_e( 'Latest release', 'buddy-classic' ); ?></dt>
+					<dd><?php echo esc_html( $release['version'] ); ?></dd>
+				<?php endif; ?>
+				<?php if ( ! empty( $state['checked'] ) ) : ?>
+					<dt><?php esc_html_e( 'Last checked', 'buddy-classic' ); ?></dt>
+					<dd>
 						<?php
 						/* translators: %s: time span, e.g. "5 mins". */
-						echo esc_html( sprintf( __( '(checked %s ago)', 'buddy-classic' ), human_time_diff( (int) $state['checked'] ) ) );
+						echo esc_html( sprintf( __( '%s ago', 'buddy-classic' ), human_time_diff( (int) $state['checked'] ) ) );
 						?>
-					<?php endif; ?>
-					<p>
-						<a class="button" href="<?php echo esc_url( self::check_url() ); ?>"><?php esc_html_e( 'Check for updates now', 'buddy-classic' ); ?></a>
-						<a class="button-link" href="<?php echo esc_url( self::repo_url() . '/releases' ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Releases on GitHub', 'buddy-classic' ); ?></a>
-					</p>
-					<p class="description">
-						<?php
-						printf(
-							/* translators: %s: link to the GitHub repository. */
-							esc_html__( 'Updates come from %s. WordPress checks twice a day and shows new versions under Dashboard > Updates like any other theme.', 'buddy-classic' ),
-							'<a href="' . esc_url( self::repo_url() ) . '" target="_blank" rel="noopener">github.com/' . esc_html( self::REPO ) . '</a>'
-						);
-						?>
-					</p>
-				</td>
-			</tr>
+					</dd>
+				<?php endif; ?>
+			</dl>
+
+			<p class="buddy-classic-admin-actions">
+				<?php if ( $release && $newer && self::is_compatible( $release ) && ! self::is_checkout() ) : ?>
+					<a class="button button-primary" href="<?php echo esc_url( admin_url( 'update-core.php' ) ); ?>"><?php esc_html_e( 'Go to Updates', 'buddy-classic' ); ?></a>
+				<?php endif; ?>
+				<a class="button" href="<?php echo esc_url( self::check_url() ); ?>"><?php esc_html_e( 'Check for updates now', 'buddy-classic' ); ?></a>
+			</p>
+
 			<?php if ( wp_is_auto_update_enabled_for_type( 'theme' ) ) : ?>
-				<tr>
-					<th scope="row"><?php esc_html_e( 'Automatic updates', 'buddy-classic' ); ?></th>
-					<td>
-						<?php if ( self::auto_update_enabled() ) : ?>
-							<?php esc_html_e( 'On. New releases install automatically in the background.', 'buddy-classic' ); ?>
+				<div class="buddy-classic-admin-section">
+					<h3><?php esc_html_e( 'Automatic updates', 'buddy-classic' ); ?></h3>
+					<?php if ( self::auto_update_enabled() ) : ?>
+						<p class="buddy-classic-admin-status">
+							<span class="buddy-classic-admin-dot is-success" aria-hidden="true"></span>
+							<span><?php esc_html_e( 'On', 'buddy-classic' ); ?></span>
+						</p>
+						<p class="buddy-classic-admin-muted"><?php esc_html_e( 'New releases install automatically in the background.', 'buddy-classic' ); ?></p>
+						<p class="buddy-classic-admin-actions">
 							<a class="button" href="<?php echo esc_url( self::auto_update_url( false ) ); ?>"><?php esc_html_e( 'Turn off', 'buddy-classic' ); ?></a>
-						<?php else : ?>
-							<?php esc_html_e( 'Off. You install new releases yourself from Dashboard > Updates.', 'buddy-classic' ); ?>
+						</p>
+					<?php else : ?>
+						<p class="buddy-classic-admin-status">
+							<span class="buddy-classic-admin-dot" aria-hidden="true"></span>
+							<span><?php esc_html_e( 'Off', 'buddy-classic' ); ?></span>
+						</p>
+						<p class="buddy-classic-admin-muted"><?php esc_html_e( 'You install new releases yourself from Dashboard > Updates.', 'buddy-classic' ); ?></p>
+						<p class="buddy-classic-admin-actions">
 							<a class="button" href="<?php echo esc_url( self::auto_update_url( true ) ); ?>"><?php esc_html_e( 'Turn on', 'buddy-classic' ); ?></a>
-						<?php endif; ?>
-					</td>
-				</tr>
+						</p>
+					<?php endif; ?>
+				</div>
 			<?php endif; ?>
-		</table>
+
+			<p class="buddy-classic-admin-section buddy-classic-admin-muted">
+				<?php
+				printf(
+					/* translators: %s: link to the GitHub repository. */
+					esc_html__( 'Updates come from %s. WordPress checks twice a day and lists new versions under Dashboard > Updates.', 'buddy-classic' ),
+					'<a href="' . esc_url( self::repo_url() . '/releases' ) . '" target="_blank" rel="noopener">github.com/' . esc_html( self::REPO ) . '</a>'
+				);
+				?>
+			</p>
+		</section>
 		<?php
 	}
 }

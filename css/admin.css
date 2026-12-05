@@ -1,0 +1,361 @@
+/**
+ * Appearance > Buddy Classic.
+ *
+ * Loaded on that screen only. Buddy Classic Extras has a near-identical
+ * stylesheet (assets/css/admin.css, prefix bc-extras-admin-) for its settings
+ * page, so the two pages look like one product; keep them in step.
+ * Logical properties throughout, so the page also works in RTL.
+ *
+ * @package Buddy_Classic
+ */
+
+.buddy-classic-admin {
+	--buddy-classic-admin-accent: var(--wp-admin-theme-color, #2271b1);
+	--buddy-classic-admin-border: #dcdcde;
+	--buddy-classic-admin-muted: #50575e;
+	max-width: 1100px;
+}
+
+/* Header */
+
+.buddy-classic-admin-header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 4px 24px;
+	margin-block: 8px 20px;
+}
+
+.buddy-classic-admin-heading {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 12px;
+}
+
+.wrap .buddy-classic-admin-heading h1 {
+	margin: 0;
+	padding: 0;
+	font-size: 23px;
+	line-height: 1.3;
+}
+
+.buddy-classic-admin-badge {
+	display: inline-block;
+	padding: 2px 8px;
+	border: 1px solid var(--buddy-classic-admin-border);
+	border-radius: 999px;
+	background: #fff;
+	color: var(--buddy-classic-admin-muted);
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.6;
+}
+
+.buddy-classic-admin-description {
+	flex-basis: 100%;
+	max-width: 46em;
+	margin: 0;
+	color: var(--buddy-classic-admin-muted);
+	font-size: 14px;
+}
+
+.buddy-classic-admin-header-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 16px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.buddy-classic-admin-header-links li {
+	margin: 0;
+}
+
+.buddy-classic-admin-header-links a {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+}
+
+.buddy-classic-admin-header-links .dashicons {
+	font-size: 16px;
+	width: 16px;
+	height: 16px;
+}
+
+/* Grid of cards */
+
+.buddy-classic-admin-grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 20px;
+	align-items: start;
+	margin-block-start: 20px;
+}
+
+.buddy-classic-admin-main,
+.buddy-classic-admin-side {
+	display: grid;
+	gap: 20px;
+	min-width: 0;
+}
+
+@media screen and (min-width: 960px) {
+
+	.buddy-classic-admin-grid {
+		grid-template-columns: minmax(0, 1fr) minmax(260px, 320px);
+	}
+}
+
+.buddy-classic-admin-card {
+	box-sizing: border-box;
+	min-width: 0;
+	padding: 20px 24px 24px;
+	border: 1px solid var(--buddy-classic-admin-border);
+	border-radius: 4px;
+	background: #fff;
+}
+
+.wrap .buddy-classic-admin-card h2 {
+	margin: 0 0 8px;
+	padding: 0;
+	font-size: 16px;
+	line-height: 1.4;
+}
+
+.wrap .buddy-classic-admin-card h3 {
+	margin: 0;
+	font-size: 14px;
+	line-height: 1.4;
+}
+
+.buddy-classic-admin-card p {
+	margin: 0 0 12px;
+	font-size: 13px;
+}
+
+.buddy-classic-admin-card > :last-child {
+	margin-block-end: 0;
+}
+
+.buddy-classic-admin-muted {
+	color: var(--buddy-classic-admin-muted);
+}
+
+.buddy-classic-admin-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 12px;
+	margin: 16px 0 0;
+}
+
+.buddy-classic-admin-section {
+	margin-block-start: 20px;
+	padding-block-start: 16px;
+	border-block-start: 1px solid var(--buddy-classic-admin-border);
+}
+
+@media screen and (max-width: 782px) {
+
+	.buddy-classic-admin-card {
+		padding: 16px;
+	}
+}
+
+/* Link tiles */
+
+.buddy-classic-admin-tiles {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+	gap: 12px;
+	margin: 20px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.buddy-classic-admin-tiles li {
+	display: flex;
+	margin: 0;
+}
+
+.buddy-classic-admin-tile {
+	display: grid;
+	flex: 1;
+	grid-template-columns: 24px minmax(0, 1fr);
+	gap: 2px 12px;
+	align-content: start;
+	padding: 12px 14px;
+	border: 1px solid var(--buddy-classic-admin-border);
+	border-radius: 4px;
+	color: inherit;
+	text-decoration: none;
+	transition: border-color 0.1s ease-in-out, box-shadow 0.1s ease-in-out;
+}
+
+.buddy-classic-admin-tile:hover {
+	border-color: var(--buddy-classic-admin-accent);
+	color: inherit;
+}
+
+.buddy-classic-admin-tile:focus {
+	border-color: var(--buddy-classic-admin-accent);
+	box-shadow: 0 0 0 1px var(--buddy-classic-admin-accent);
+	outline: 2px solid transparent;
+	color: inherit;
+}
+
+.buddy-classic-admin-tile .dashicons {
+	grid-row: span 2;
+	color: var(--buddy-classic-admin-accent);
+	font-size: 22px;
+	width: 24px;
+	height: 24px;
+}
+
+.buddy-classic-admin-tile-title {
+	color: var(--buddy-classic-admin-accent);
+	font-weight: 600;
+}
+
+.buddy-classic-admin-tile:hover .buddy-classic-admin-tile-title {
+	text-decoration: underline;
+}
+
+.buddy-classic-admin-tile-text {
+	color: var(--buddy-classic-admin-muted);
+	font-size: 12px;
+	line-height: 1.5;
+}
+
+.buddy-classic-admin-tile-current {
+	color: #1d2327;
+	font-weight: 600;
+}
+
+/* Status line and key/value list */
+
+.buddy-classic-admin-status {
+	display: flex;
+	align-items: baseline;
+	gap: 8px;
+	margin: 4px 0 12px;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.buddy-classic-admin-dot {
+	flex: none;
+	display: inline-block;
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	background: #8c8f94;
+	transform: translateY(-1px);
+}
+
+.buddy-classic-admin-dot.is-success {
+	background: #00a32a;
+}
+
+.buddy-classic-admin-dot.is-warning {
+	background: #dba617;
+}
+
+.buddy-classic-admin-dot.is-info {
+	background: var(--buddy-classic-admin-accent);
+}
+
+.buddy-classic-admin-dot.is-error {
+	background: #d63638;
+}
+
+.buddy-classic-admin-list {
+	display: grid;
+	grid-template-columns: max-content minmax(0, 1fr);
+	gap: 6px 16px;
+	margin: 0 0 12px;
+}
+
+.buddy-classic-admin-list dt {
+	color: var(--buddy-classic-admin-muted);
+}
+
+.buddy-classic-admin-list dd {
+	margin: 0;
+	font-weight: 600;
+	overflow-wrap: anywhere;
+}
+
+.buddy-classic-admin-state {
+	display: inline-block;
+	padding: 0 8px;
+	border-radius: 999px;
+	background: #f0f0f1;
+	color: #50575e;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 20px;
+}
+
+.buddy-classic-admin-state.is-on {
+	background: #edfaef;
+	color: #00731e;
+}
+
+/* Help links */
+
+.buddy-classic-admin-links {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.buddy-classic-admin-links li {
+	margin: 0;
+	padding: 8px 0;
+	border-block-end: 1px solid #f0f0f1;
+}
+
+.buddy-classic-admin-links li:last-child {
+	padding-block-end: 0;
+	border-block-end: 0;
+}
+
+.buddy-classic-admin-links a {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.buddy-classic-admin-links .dashicons {
+	color: var(--buddy-classic-admin-muted);
+	font-size: 18px;
+	width: 18px;
+	height: 18px;
+}
+
+/* Feature rows (Wall, Photos and Slideshow card) */
+
+.buddy-classic-admin-features {
+	margin: 12px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.buddy-classic-admin-features li {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin: 0;
+	padding: 8px 0;
+	border-block-end: 1px solid #f0f0f1;
+}
+
+.buddy-classic-admin-features li:last-child {
+	border-block-end: 0;
+}

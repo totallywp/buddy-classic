@@ -9,16 +9,16 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-04T19:48:56+00:00\n"
+"POT-Creation-Date: 2026-12-05T10:16:37+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: buddy-classic\n"
 
 #. Theme Name of the theme
 #: style.css
-#: inc/admin.php:22
-#: inc/admin.php:23
-#: inc/admin.php:73
+#: inc/admin.php:31
+#: inc/admin.php:32
+#: inc/admin.php:217
 #: inc/customizer/customizer-loader.php:75
 #: inc/theme-functions.php:1413
 msgid "Buddy Classic"
@@ -31,7 +31,7 @@ msgstr ""
 
 #. Description of the theme
 #: style.css
-#: inc/admin.php:79
+#: inc/admin.php:225
 msgid "A community-maintained fork of the BuddyBoss 3.x theme for BuddyPress and bbPress. Not affiliated with or endorsed by BuddyBoss."
 msgstr ""
 
@@ -95,6 +95,7 @@ msgid "About %s"
 msgstr ""
 
 #: bbpress/form-search.php:19
+#: bbpress/form-search.php:20
 msgid "Search for:"
 msgstr ""
 
@@ -832,104 +833,176 @@ msgstr ""
 msgid "Next &rarr;"
 msgstr ""
 
-#: inc/admin.php:49
-msgid "Style: Default or Classic (3.0)"
+#: inc/admin.php:84
+msgid "(opens in a new tab)"
 msgstr ""
 
-#: inc/admin.php:50
+#: inc/admin.php:98
+#: inc/customizer/customizer-loader.php:87
+#: inc/customizer/customizer-loader.php:106
+msgid "Style"
+msgstr ""
+
+#: inc/admin.php:99
+msgid "Default, or the look of BuddyBoss 3.0."
+msgstr ""
+
+#: inc/admin.php:103
 #: inc/customizer/customizer-loader.php:118
 #: inc/customizer/customizer-loader.php:139
 msgid "Logo"
 msgstr ""
 
-#: inc/admin.php:51
+#: inc/admin.php:104
+msgid "Your logo in the header and on small screens."
+msgstr ""
+
+#: inc/admin.php:108
 msgid "Colors"
 msgstr ""
 
-#: inc/admin.php:52
+#: inc/admin.php:109
+msgid "Colors of the layout, text and links."
+msgstr ""
+
+#: inc/admin.php:113
 #: inc/customizer/customizer-loader.php:223
 msgid "Typography"
 msgstr ""
 
-#: inc/admin.php:53
-msgid "Default avatars for members and groups"
+#: inc/admin.php:114
+msgid "Fonts for text and headings."
 msgstr ""
 
-#: inc/admin.php:54
-msgid "Footer text and credit"
+#: inc/admin.php:118
+msgid "Default avatars"
 msgstr ""
 
-#: inc/admin.php:55
-msgid "Social links"
+#: inc/admin.php:119
+msgid "For members and groups without a picture."
 msgstr ""
 
-#: inc/admin.php:56
-#: inc/customizer/customizer-loader.php:461
-msgid "WordPress Toolbar"
+#: inc/admin.php:123
+#: inc/customizer/customizer-loader.php:350
+msgid "Footer"
 msgstr ""
 
-#: inc/admin.php:78
-msgid "Welcome to Buddy Classic"
-msgstr ""
-
-#: inc/admin.php:84
-msgid "Get Started"
-msgstr ""
-
-#: inc/admin.php:85
-msgid "Read the documentation"
-msgstr ""
-
-#: inc/admin.php:89
-msgid "Need some help?"
-msgstr ""
-
-#: inc/admin.php:91
-msgid "Report a problem"
-msgstr ""
-
-#: inc/admin.php:92
-msgid "Releases and release notes"
-msgstr ""
-
-#: inc/admin.php:93
-msgid "Child themes"
-msgstr ""
-
-#: inc/admin.php:104
-msgid "Theme settings"
-msgstr ""
-
-#: inc/admin.php:107
-msgid "All theme settings are in the Customizer, where you can preview them before publishing."
-msgstr ""
-
-#: inc/admin.php:108
-msgid "Open the Buddy Classic settings"
-msgstr ""
-
-#: inc/admin.php:115
-msgid "Site icon (favicon): Site Identity"
-msgstr ""
-
-#: inc/admin.php:116
-msgid "Your own CSS: Additional CSS"
-msgstr ""
-
-#: inc/admin.php:121
-msgid "Wall, Photos and Slideshow"
-msgstr ""
-
-#: inc/admin.php:126
-msgid "Member Walls with likes, photo uploads and the homepage slideshow come from the Buddy Classic Extras plugin."
+#: inc/admin.php:124
+msgid "Footer text and the credit line."
 msgstr ""
 
 #: inc/admin.php:128
-msgid "Turn them on or off in its settings."
+msgid "Social links"
+msgstr ""
+
+#: inc/admin.php:129
+msgid "Icons that link to your social profiles."
+msgstr ""
+
+#: inc/admin.php:133
+msgid "Toolbar"
 msgstr ""
 
 #: inc/admin.php:134
-msgid "Member Walls with likes, photo uploads and the homepage slideshow are in the companion plugin Buddy Classic Extras. The theme works without it."
+msgid "The WordPress Toolbar on the front end."
+msgstr ""
+
+#: inc/admin.php:138
+msgid "Site icon"
+msgstr ""
+
+#: inc/admin.php:139
+msgid "The favicon, under Site Identity."
+msgstr ""
+
+#: inc/admin.php:143
+msgid "Additional CSS"
+msgstr ""
+
+#: inc/admin.php:144
+msgid "Your own CSS on top of the theme."
+msgstr ""
+
+#: inc/admin.php:159
+msgid "Wall, Photos and Slideshow"
+msgstr ""
+
+#: inc/admin.php:163
+msgid "Member Walls with likes, photo uploads and the homepage slideshow come from the Buddy Classic Extras plugin, which is active."
+msgstr ""
+
+#: inc/admin.php:171
+#: inc/class-buddy-classic-updater.php:835
+msgid "On"
+msgstr ""
+
+#: inc/admin.php:171
+#: inc/class-buddy-classic-updater.php:844
+msgid "Off"
+msgstr ""
+
+#: inc/admin.php:179
+msgid "Open Buddy Classic Extras settings"
+msgstr ""
+
+#: inc/admin.php:185
+msgid "Buddy Classic Extras is installed but not active. Activate it to add member Walls with likes, photo uploads and the homepage slideshow."
+msgstr ""
+
+#: inc/admin.php:189
+msgid "Go to Plugins"
+msgstr ""
+
+#: inc/admin.php:195
+msgid "The companion plugin Buddy Classic Extras adds member Walls with likes, photo uploads and a homepage slideshow. The theme works without it."
+msgstr ""
+
+#: inc/admin.php:218
+msgid "Version"
+msgstr ""
+
+#: inc/admin.php:221
+#: inc/admin.php:272
+msgid "Documentation"
+msgstr ""
+
+#: inc/admin.php:222
+#: inc/admin.php:273
+msgid "Report a problem"
+msgstr ""
+
+#: inc/admin.php:223
+msgid "Releases"
+msgstr ""
+
+#: inc/admin.php:233
+msgid "Customize"
+msgstr ""
+
+#: inc/admin.php:234
+msgid "All theme settings are in the Customizer, where you can preview changes before you publish them."
+msgstr ""
+
+#: inc/admin.php:236
+msgid "Open the Customizer"
+msgstr ""
+
+#. translators: %s: name of the selected style, e.g. Classic (3.0).
+#: inc/admin.php:249
+#, php-format
+msgid "Current: %s"
+msgstr ""
+
+#: inc/admin.php:270
+msgid "Help"
+msgstr ""
+
+#: inc/admin.php:274
+msgid "Releases and release notes"
+msgstr ""
+
+#: inc/admin.php:275
+msgid "Child themes"
 msgstr ""
 
 #: inc/avatars.php:165
@@ -1022,7 +1095,7 @@ msgid "Buddy Classic %1$s is available (you have %2$s)."
 msgstr ""
 
 #: inc/class-buddy-classic-updater.php:700
-#: inc/class-buddy-classic-updater.php:785
+#: inc/class-buddy-classic-updater.php:824
 msgid "Go to Updates"
 msgstr ""
 
@@ -1032,87 +1105,98 @@ msgstr ""
 msgid "Buddy Classic is up to date (version %s)."
 msgstr ""
 
-#: inc/class-buddy-classic-updater.php:766
-msgid "Updates"
-msgstr ""
-
 #: inc/class-buddy-classic-updater.php:769
-msgid "Installed version"
+msgid "Version-control checkout"
 msgstr ""
 
-#: inc/class-buddy-classic-updater.php:773
-msgid "Latest release"
+#: inc/class-buddy-classic-updater.php:770
+msgid "Updates are not offered for a git checkout. Update it with git."
 msgstr ""
 
-#: inc/class-buddy-classic-updater.php:776
-msgid "This copy is a version-control checkout, so updates are not offered. Update it with git."
+#. translators: %s: version number.
+#: inc/class-buddy-classic-updater.php:774
+#, php-format
+msgid "Version %s cannot be installed"
 msgstr ""
 
 #. translators: 1: WordPress version, 2: PHP version.
-#: inc/class-buddy-classic-updater.php:782
+#: inc/class-buddy-classic-updater.php:776
 #, php-format
 msgid "This release needs WordPress %1$s and PHP %2$s or newer, so it will not be installed here."
 msgstr ""
 
-#: inc/class-buddy-classic-updater.php:785
-msgid "Update available."
+#. translators: %s: version number.
+#: inc/class-buddy-classic-updater.php:780
+#, php-format
+msgid "Update available: %s"
 msgstr ""
 
-#: inc/class-buddy-classic-updater.php:787
-msgid "You are up to date."
+#: inc/class-buddy-classic-updater.php:783
+msgid "Up to date"
 msgstr ""
 
-#: inc/class-buddy-classic-updater.php:792
-msgid "Not checked yet."
+#: inc/class-buddy-classic-updater.php:786
+msgid "Could not check for updates"
+msgstr ""
+
+#: inc/class-buddy-classic-updater.php:790
+msgid "Not checked yet"
+msgstr ""
+
+#: inc/class-buddy-classic-updater.php:794
+msgid "Updates"
+msgstr ""
+
+#: inc/class-buddy-classic-updater.php:805
+msgid "Installed version"
+msgstr ""
+
+#: inc/class-buddy-classic-updater.php:808
+msgid "Latest release"
+msgstr ""
+
+#: inc/class-buddy-classic-updater.php:812
+msgid "Last checked"
 msgstr ""
 
 #. translators: %s: time span, e.g. "5 mins".
-#: inc/class-buddy-classic-updater.php:797
+#: inc/class-buddy-classic-updater.php:816
 #, php-format
-msgid "(checked %s ago)"
+msgid "%s ago"
 msgstr ""
 
-#: inc/class-buddy-classic-updater.php:801
+#: inc/class-buddy-classic-updater.php:826
 msgid "Check for updates now"
 msgstr ""
 
-#: inc/class-buddy-classic-updater.php:802
-msgid "Releases on GitHub"
-msgstr ""
-
-#. translators: %s: link to the GitHub repository.
-#: inc/class-buddy-classic-updater.php:808
-#, php-format
-msgid "Updates come from %s. WordPress checks twice a day and shows new versions under Dashboard > Updates like any other theme."
-msgstr ""
-
-#: inc/class-buddy-classic-updater.php:817
+#: inc/class-buddy-classic-updater.php:831
 msgid "Automatic updates"
 msgstr ""
 
-#: inc/class-buddy-classic-updater.php:820
-msgid "On. New releases install automatically in the background."
+#: inc/class-buddy-classic-updater.php:837
+msgid "New releases install automatically in the background."
 msgstr ""
 
-#: inc/class-buddy-classic-updater.php:821
+#: inc/class-buddy-classic-updater.php:839
 msgid "Turn off"
 msgstr ""
 
-#: inc/class-buddy-classic-updater.php:823
-msgid "Off. You install new releases yourself from Dashboard > Updates."
+#: inc/class-buddy-classic-updater.php:846
+msgid "You install new releases yourself from Dashboard > Updates."
 msgstr ""
 
-#: inc/class-buddy-classic-updater.php:824
+#: inc/class-buddy-classic-updater.php:848
 msgid "Turn on"
+msgstr ""
+
+#. translators: %s: link to the GitHub repository.
+#: inc/class-buddy-classic-updater.php:858
+#, php-format
+msgid "Updates come from %s. WordPress checks twice a day and lists new versions under Dashboard > Updates."
 msgstr ""
 
 #: inc/customizer/customizer-loader.php:76
 msgid "The theme settings. The site icon (favicon) is under Site Identity, and your own CSS goes in Additional CSS."
-msgstr ""
-
-#: inc/customizer/customizer-loader.php:87
-#: inc/customizer/customizer-loader.php:106
-msgid "Style"
 msgstr ""
 
 #: inc/customizer/customizer-loader.php:90
@@ -1243,10 +1327,6 @@ msgstr ""
 msgid "A square picture, at least 150 by 150 pixels."
 msgstr ""
 
-#: inc/customizer/customizer-loader.php:350
-msgid "Footer"
-msgstr ""
-
 #: inc/customizer/customizer-loader.php:368
 msgid "Footer text"
 msgstr ""
@@ -1267,6 +1347,10 @@ msgstr ""
 
 #: inc/customizer/customizer-loader.php:414
 msgid "Icons for these links show in the footer. Leave a field empty to hide its icon."
+msgstr ""
+
+#: inc/customizer/customizer-loader.php:461
+msgid "WordPress Toolbar"
 msgstr ""
 
 #: inc/customizer/customizer-loader.php:464
