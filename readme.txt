@@ -78,6 +78,7 @@ On GitHub: https://github.com/aronprins/buddy-classic/issues
 * Fix: picking a recipient while writing a private message no longer stops with a script error.
 * Fix: the Edit, Close and other topic and reply links of the forums now show on phones.
 * Fix: widget area names show a real arrow instead of "&rarr;" on the Widgets screen, and member pages no longer print the profile header twice for screen readers.
+* Fix: footer widget text and links in the default style are darker and easy to read; the forum statistics, the sidebar login fields, group and profile photos in the activity stream and links in lists and activity widgets now work with screen readers and keyboard users.
 * Changed: the "BuddyBoss Man" default avatar under Settings > Discussion becomes the Buddy Classic silhouette.
 * Changed: logging out now clears BuddyPress's activity and directory filters, so the next member on the same browser starts with the default views.
 * Removed: the BuddyBoss branding and links, and images and scripts whose origin or licence could not be established (replaced by redrawn or bundled equivalents).
