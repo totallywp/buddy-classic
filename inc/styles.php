@@ -122,6 +122,11 @@ function buddy_classic_default_adminbar_layout() {
 function buddy_classic_style_body_class( $classes ) {
 	$classes[] = 'buddy-classic-style-' . buddy_classic_get_style();
 
+	// Navigation bar as wide as the page (Customizer > Buddy Classic > Style).
+	if ( 'boxed' === get_theme_mod( 'buddy_classic_nav_width', 'full' ) ) {
+		$classes[] = 'buddy-classic-nav-boxed';
+	}
+
 	return $classes;
 }
 add_filter( 'body_class', 'buddy_classic_style_body_class' );

@@ -67,6 +67,7 @@ On GitHub: https://github.com/aronprins/buddy-classic/issues
 * New: the Wall, Photos and the slideshow moved to the companion plugin Buddy Classic Extras.
 * New: a "Classic (3.0)" style with the look of BuddyBoss 3.0, next to the 3.1 look.
 * New: all theme settings in Appearance > Customize > Buddy Classic, with live preview: logo, colours, fonts, default member and group avatars, footer text and credit, social links, Toolbar layout.
+* New: the navigation bar can be full width or as wide as the page (Customize > Buddy Classic > Style).
 * New: updates from GitHub releases through Dashboard > Updates, with optional automatic updates.
 * New: accessibility improvements: stronger text contrast in the default style, visible keyboard focus, underlined links in text, labels for the menus, search and forum editors, and pinch zoom on phones.
 * Changed: redesigned the Appearance > Buddy Classic page: links into each Customizer section, the state of Buddy Classic Extras, updates and help on one clear page.

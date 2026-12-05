@@ -110,6 +110,30 @@ function buddy_classic_customize_register( $wp_customize ) {
 		)
 	);
 
+	// Full-width bar, or a bar as wide as the page. Large screens only; a body class, so the preview updates live.
+	$wp_customize->add_setting(
+		'buddy_classic_nav_width',
+		array(
+			'default'           => 'full',
+			'transport'         => 'postMessage',
+			'sanitize_callback' => 'buddy_classic_sanitize_nav_width',
+			'capability'        => 'edit_theme_options',
+		)
+	);
+	$wp_customize->add_control(
+		'buddy_classic_nav_width',
+		array(
+			'label'       => __( 'Navigation bar width', 'buddy-classic' ),
+			'description' => __( 'On large screens. Phones and tablets keep the mobile menu.', 'buddy-classic' ),
+			'section'     => 'buddy_classic_style_section',
+			'type'        => 'radio',
+			'choices'     => array(
+				'full'  => __( 'Full width', 'buddy-classic' ),
+				'boxed' => __( 'Same width as the page', 'buddy-classic' ),
+			),
+		)
+	);
+
 	/****************************** LOGO */
 
 	$wp_customize->add_section(
@@ -523,6 +547,18 @@ function buddy_classic_customizer_default_fonts() {
  */
 function buddy_classic_sanitize_font_dropdown( $input ) {
 	return ( is_string( $input ) && array_key_exists( $input, buddy_classic_customizer_default_fonts() ) ) ? $input : '';
+}
+
+/**
+ * Sanitizes the navigation bar width.
+ *
+ * @since 1.0.0
+ *
+ * @param mixed $input Value.
+ * @return string 'full' or 'boxed'.
+ */
+function buddy_classic_sanitize_nav_width( $input ) {
+	return 'boxed' === $input ? 'boxed' : 'full';
 }
 
 /**

@@ -102,6 +102,13 @@
 		} );
 	} );
 
+	// Navigation bar width: a body class, see buddy_classic_style_body_class().
+	api( 'buddy_classic_nav_width', function ( setting ) {
+		setting.bind( function ( value ) {
+			$( 'body' ).toggleClass( 'buddy-classic-nav-boxed', 'boxed' === value );
+		} );
+	} );
+
 	/*
 	 * The preview has no Toolbar. A sample one is added so the Toolbar colour
 	 * can be previewed (body class wp-customizer, see buddy_classic_body_class()).

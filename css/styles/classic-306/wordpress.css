@@ -2355,3 +2355,23 @@ a.comment-edit-link {
 	}
 
 }
+
+/*--------------------------------------------------------------
+Navigation bar as wide as the page
+(Customizer > Buddy Classic > Style > Navigation bar width)
+--------------------------------------------------------------*/
+
+@media screen and (min-width: 720px) {
+	body.buddy-classic-nav-boxed .main-navigation {
+		box-sizing: border-box;
+		width: calc(100% - 60px);
+		max-width: 1040px;
+		margin-left: auto;
+		margin-right: auto;
+	}
+	body.buddy-classic-nav-boxed .main-navigation .nav-inner {
+		max-width: none;
+		padding-left: 0;
+		padding-right: 0;
+	}
+}
