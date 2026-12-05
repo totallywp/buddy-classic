@@ -882,7 +882,13 @@ jq( function() {
 
 	/* When a navigation tab is clicked - e.g. | All Groups | My Groups | */
 	jq('div.item-list-tabs').on( 'click', function(event) {
-		if ( jq(this).hasClass('no-ajax') )
+		// If on a directory page with a type filter, add no-ajax class.
+		if ( jq( 'body' ).hasClass( 'type' ) && jq( 'body' ).hasClass( 'directory' ) ) {
+			jq(this).addClass( 'no-ajax' );
+		}
+
+		// Plain links such as "Create a Group" carry no-ajax themselves.
+		if ( jq(this).hasClass('no-ajax') || jq( event.target ).closest( 'a' ).hasClass('no-ajax') )
 			return;
 
 		var targetElem = ( event.target.nodeName == 'SPAN' ) ? event.target.parentNode : event.target;

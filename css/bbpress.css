@@ -50,11 +50,32 @@ Used in standalone forums as well as BuddyPress group forums.
 	float: right;
 	margin-bottom: 10px;
 }
-label.screen-reader-text{
-	position: relative !important;
+#bbp-search-index-form {
+	overflow: hidden;
+	margin-bottom: 10px;
 }
-#bbp-search-index-form label.screen-reader-text{
-	position: relative !important;
+/* Forum index: search on the right, breadcrumb on the left, on one row. */
+#bbpress-forums > #bbp-search-index-form {
+	float: right;
+}
+#bbpress-forums > #bbp-search-index-form + div.bbp-breadcrumb p {
+	line-height: 35px;
+}
+.widget #bbp-search-index-form {
+	display: flex;
+	gap: 4px;
+	margin-bottom: 0;
+}
+.widget #bbp-search-index-form input#bbp_search {
+	flex: 1 1 auto;
+	min-width: 0;
+	height: 35px;
+	padding: 0 12px;
+	margin: 0;
+}
+.widget #bbp-search-index-form input#bbp_search_submit {
+	flex: 0 0 auto;
+	margin: 0;
 }
 
 #bbpress-forums div.even,
@@ -148,6 +169,16 @@ label.screen-reader-text{
 #bbpress-forums .bbp-forums-list li {
 	display: inline;
 	font-size: 11px;
+}
+
+#bbpress-forums .bbp-forums-list li.css-sep:not(:last-child)::after {
+	content: ", ";
+}
+
+.widget_display_topics img.avatar,
+.widget_display_replies img.avatar {
+	margin-right: 4px;
+	vertical-align: text-bottom;
 }
 
 #bbpress-forums li.bbp-footer p {
@@ -1286,6 +1317,9 @@ body.bbp-search #bbp-search-index-form {
 		width: 92% !important;
 		padding: 0 4% !important;
 		height: 37px !important;
+	}
+	#bbpress-forums > #bbp-search-index-form + div.bbp-breadcrumb p {
+		line-height: inherit;
 	}
 	div.bbp-breadcrumb {
 		clear: both;
