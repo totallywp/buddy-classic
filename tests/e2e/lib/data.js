@@ -179,6 +179,7 @@ export function deleteSlide(slide) {
  * left behind: members whose login starts with "e2e" (with what they posted),
  * pending sign-ups, groups with an "e2e-group-" slug and posts of any type
  * whose title starts with "E2E " (attachments: "e2e-"), activity starting with "E2E ", and the
+ * nav menus named "E2E menu", the
  * BuddyBoss 3.x values migration.spec.js seeds (only while they still hold
  * its values). Global setup calls it before saving the state, and global
  * teardown after every run.
@@ -239,7 +240,91 @@ export function sweepTestData() {
 			foreach ( $acts as $aid ) { bp_activity_delete( array( 'id' => (int) $aid ) ); }
 			$done['activity'] = count( $acts );
 		}
+		foreach ( wp_get_nav_menus() as $m ) { if ( 0 === strpos( $m->name, 'E2E menu' ) ) { wp_delete_nav_menu( $m->term_id ); $done['menus'] = ( isset( $done['menus'] ) ? $done['menus'] : 0 ) + 1; } }
 		wp_cache_flush();
 		return $done;`
+	);
+}
+
+/**
+ * Puts the site into the state the tests expect, whatever the owner last
+ * switched (global setup calls it after saving the state, so teardown undoes
+ * it): members may create groups, no bbPress flood delay, every Buddy Classic
+ * Extras module on. Then creates the shared layout fixtures that
+ * layout.spec.js uses in every project, so the layout pass needs no WP-CLI
+ * call of its own:
+ *
+ * - member: a member with a profile ({ id, url });
+ * - page: a page with the default template whose right sidebar starts with
+ *   a block Search widget ({ id, url });
+ * - blog: the posts page (or the home page when it shows the posts);
+ * - menu: a top-level primary menu item with children ({ item, child }):
+ *   the site's own when it has one, else an "E2E menu" assigned for the run;
+ * - slide: a homepage slide (`createSlide`).
+ *
+ * @param {string} image Path of an image file for the slide.
+ */
+export function prepareSite(image) {
+	const tag = Date.now().toString(36);
+	return php(
+		`require_once ABSPATH . 'wp-admin/includes/image.php';
+		require_once ABSPATH . 'wp-admin/includes/file.php';
+		require_once ABSPATH . 'wp-admin/includes/media.php';
+		$tag = $args[0];
+		update_option( 'bp_restrict_group_creation', 0 );
+		update_option( '_bbp_throttle_time', 0 );
+		$s = get_option( 'bc_extras_settings', array() );
+		update_option( 'bc_extras_settings', array_merge( is_array( $s ) ? $s : array(), array( 'wall' => true, 'photos' => true, 'slides' => true ) ) );
+		// Member.
+		$login = 'e2el' . $tag;
+		$id = wp_insert_user( array( 'user_login' => $login, 'user_pass' => wp_generate_password(), 'user_email' => $login . '@example.invalid', 'display_name' => 'E2E ' . $login, 'role' => 'subscriber' ) );
+		if ( is_wp_error( $id ) ) { throw new Exception( $id->get_error_message() ); }
+		xprofile_set_field_data( 1, $id, 'E2E ' . $login );
+		bp_update_user_last_activity( $id );
+		$out = array( 'member' => array( 'id' => $id, 'login' => $login, 'url' => wp_make_link_relative( untrailingslashit( bp_members_get_user_url( $id ) ) ) ) );
+		// Page with a block Search widget at the top of its sidebar.
+		$page = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'E2E layout page ' . $tag, 'post_content' => '<p>Layout page.</p>' ) );
+		$blocks = get_option( 'widget_block', array() );
+		$blocks = is_array( $blocks ) ? $blocks : array();
+		$n = max( array_merge( array( 1 ), array_filter( array_keys( $blocks ), 'is_int' ) ) ) + 1;
+		$blocks[ $n ] = array( 'content' => '<!-- wp:search {"label":"Search","buttonText":"Search"} /-->' );
+		update_option( 'widget_block', $blocks );
+		$sw = wp_get_sidebars_widgets();
+		$sw['sidebar'] = array_merge( array( 'block-' . $n ), (array) ( $sw['sidebar'] ?? array() ) );
+		wp_set_sidebars_widgets( $sw );
+		$out['page'] = array( 'id' => $page, 'url' => wp_make_link_relative( get_permalink( $page ) ) );
+		$out['blog'] = ( 'page' === get_option( 'show_on_front' ) && get_option( 'page_for_posts' ) ) ? wp_make_link_relative( get_permalink( (int) get_option( 'page_for_posts' ) ) ) : '/';
+		// Primary menu item with children.
+		$menu = null;
+		$locations = get_nav_menu_locations();
+		if ( ! empty( $locations['primary-menu'] ) ) {
+			$items = (array) wp_get_nav_menu_items( $locations['primary-menu'] );
+			foreach ( $items as $parent ) {
+				if ( (int) $parent->menu_item_parent ) { continue; }
+				foreach ( $items as $child ) {
+					if ( (int) $child->menu_item_parent === (int) $parent->ID ) { $menu = array( 'item' => (int) $parent->ID, 'child' => $child->title ); break 2; }
+				}
+			}
+		}
+		if ( ! $menu ) {
+			$mid = wp_create_nav_menu( 'E2E menu ' . $tag );
+			$p = wp_update_nav_menu_item( $mid, 0, array( 'menu-item-title' => 'E2E parent', 'menu-item-url' => home_url( '/members/' ), 'menu-item-status' => 'publish' ) );
+			foreach ( array( 'E2E child one', 'E2E child two' ) as $t ) {
+				wp_update_nav_menu_item( $mid, 0, array( 'menu-item-title' => $t, 'menu-item-url' => home_url( '/groups/' ), 'menu-item-status' => 'publish', 'menu-item-parent-id' => $p ) );
+			}
+			$locations['primary-menu'] = $mid;
+			set_theme_mod( 'nav_menu_locations', $locations );
+			$menu = array( 'item' => (int) $p, 'child' => 'E2E child one', 'menu' => $mid );
+		}
+		$out['menu'] = $menu;
+		// Slide.
+		$slide = wp_insert_post( array( 'post_type' => 'buddy_classic_slides', 'post_status' => 'publish', 'post_title' => 'E2E layout slide ' . $tag ) );
+		$tmp = wp_tempnam( 'e2e-slide.jpg' );
+		copy( $args[1], $tmp );
+		$att = media_handle_sideload( array( 'name' => 'e2e-layout-slide-' . $tag . '.jpg', 'tmp_name' => $tmp ), $slide );
+		if ( ! is_wp_error( $att ) ) { set_post_thumbnail( $slide, $att ); }
+		$out['slide'] = array( 'id' => $slide, 'attachment' => is_wp_error( $att ) ? 0 : $att );
+		return $out;`,
+		[tag, image]
 	);
 }

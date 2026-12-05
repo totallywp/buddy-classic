@@ -3,7 +3,7 @@
 // whatever happened in the run.
 
 import fs from 'node:fs';
-import { STATE_FILE, restoreState } from './lib/state.js';
+import { FIXTURES_FILE, STATE_FILE, restoreState } from './lib/state.js';
 import { sweepTestData } from './lib/data.js';
 
 export default async function globalTeardown() {
@@ -11,6 +11,7 @@ export default async function globalTeardown() {
 		restoreState();
 		// Done: the next run's setup must not restore this state again.
 		fs.rmSync(STATE_FILE, { force: true });
+		fs.rmSync(FIXTURES_FILE, { force: true });
 	} finally {
 		const removed = sweepTestData();
 		if (Object.values(removed).some(Boolean)) {

@@ -1,6 +1,7 @@
 // Saves and restores the site state the tests may change: the active theme
-// and plugins, the style, the Buddy Classic Extras settings, registration and
-// the BuddyPress pages. Global setup saves it (once per run) and checks the
+// and plugins, the style and menu locations (theme mods), the Buddy Classic
+// Extras settings, registration, the BuddyPress pages, the front page,
+// widgets, group creation and bbPress's flood time. Global setup saves it (once per run) and checks the
 // normal state; global teardown and specs that change it restore it.
 
 import fs from 'node:fs';
@@ -9,7 +10,8 @@ import { THEME_DIR, php } from './wp.js';
 
 export const STATE_FILE = path.join(THEME_DIR, 'test-results', 'e2e-state.json');
 
-const OPTIONS = ['template', 'stylesheet', 'active_plugins', 'bc_extras_settings', 'users_can_register', 'bp-pages', 'show_on_front', 'page_on_front', 'page_for_posts', 'sidebars_widgets'];
+// The theme mods (style, nav menu locations, ...) are saved with them.
+const OPTIONS = ['template', 'stylesheet', 'active_plugins', 'bc_extras_settings', 'users_can_register', 'bp-pages', 'show_on_front', 'page_on_front', 'page_for_posts', 'sidebars_widgets', 'widget_block', 'bp_restrict_group_creation', '_bbp_throttle_time'];
 
 /** Reads the state from the database. */
 export function readState() {
@@ -50,4 +52,12 @@ export function restoreState() {
 		return true;`,
 		state
 	);
+}
+
+/** Shared fixtures that global setup creates (see prepareSite in data.js). */
+export const FIXTURES_FILE = path.join(THEME_DIR, 'test-results', 'e2e-fixtures.json');
+
+/** The shared fixtures of this run. */
+export function siteFixtures() {
+	return JSON.parse(fs.readFileSync(FIXTURES_FILE, 'utf8'));
 }

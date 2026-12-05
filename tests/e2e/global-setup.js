@@ -1,11 +1,13 @@
 // Checks the site is in its normal state (Buddy Classic active with
-// BuddyPress, bbPress and Buddy Classic Extras) and saves the state that the
-// tests may change, so global teardown can restore it.
+// BuddyPress, bbPress and Buddy Classic Extras), saves the state that the
+// tests may change, so global teardown can restore it, then sets the options
+// the tests rely on and creates the shared fixtures (lib/data.js,
+// prepareSite).
 
-import { php } from './lib/wp.js';
+import { PHOTO, php } from './lib/wp.js';
 import fs from 'node:fs';
-import { STATE_FILE, restoreState, saveState } from './lib/state.js';
-import { sweepTestData } from './lib/data.js';
+import { FIXTURES_FILE, STATE_FILE, restoreState, saveState } from './lib/state.js';
+import { prepareSite, sweepTestData } from './lib/data.js';
 
 export default async function globalSetup() {
 	// A state file left behind means the previous run was killed before its
@@ -46,4 +48,7 @@ export default async function globalSetup() {
 		throw new Error('The site is not in its normal state (a previous run may have stopped half-way): ' + problems.join('; '));
 	}
 	saveState();
+	// From here on teardown puts everything back: the settings the tests
+	// need, whatever the owner last switched, and the shared fixtures.
+	fs.writeFileSync(FIXTURES_FILE, JSON.stringify(prepareSite(PHOTO), null, 1));
 }
