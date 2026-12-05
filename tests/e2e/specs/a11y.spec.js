@@ -72,9 +72,7 @@ const pages = () => ({
 
 for (const style of ['default', 'classic-306']) {
 	for (const [width, phone] of [[1440, false], [390, true]]) {
-		// The default style at desktop width also runs in the quick tier.
-		const tag = style === 'default' && !phone ? ['@quick'] : [];
-		test(`axe: ${style} at ${width}px`, { tag }, async ({ browser, guard }, testInfo) => {
+		test(`axe: ${style} at ${width}px`, async ({ browser, guard }, testInfo) => {
 			setStyle(style);
 			const found = [];
 			for (const who of ['visitor', 'member']) {

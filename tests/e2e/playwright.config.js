@@ -8,8 +8,7 @@
 // quick (npm run test:quick, after every change):
 //   default-desktop   the functional flows once (visitor, member, forums,
 //                     extras) except tests tagged @slow, plus the layout pass;
-//   the other three   the layout pass only (layout.spec.js);
-//   site              axe on the default style at desktop width (@quick).
+//   the other three   the layout pass only (layout.spec.js).
 // release (npm run test:release, before a release; the default):
 //   <style>-desktop   every flow in each style, except @once tests outside
 //                     default-desktop (they don't depend on the style);
@@ -54,10 +53,9 @@ for (const style of STYLES) {
 	}
 }
 
-const siteProjects = TIER === 'quick' ? [
-	// One accessibility pass (default style, desktop) in the quick tier.
-	{ name: 'site', testMatch: /a11y\.spec\.js$/, grep: /@quick/, use: { ...desktop, bcStyle: 'default' } },
-] : [
+// axe (about 25 s per style and width) would take the quick tier over three
+// minutes: release tier only.
+const siteProjects = TIER === 'quick' ? [] : [
 	{
 		name: 'site',
 		testMatch: /(a11y|admin|migration|updates|resilience)\.spec\.js$/,
