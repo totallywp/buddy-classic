@@ -2,9 +2,20 @@
 // local site. See tests/e2e/README.md and AGENTS.md ("Checks").
 //
 // The site is one shared WordPress install, so everything runs in one worker,
-// one test at a time. The page tests run in four projects: each style
-// (default, classic-306) at desktop and phone width. Site-wide tests (admin,
-// migration, updates, plugin combinations, accessibility) run once.
+// one test at a time. Two tiers, picked with E2E_TIER (the npm scripts set
+// it):
+//
+// quick (npm run test:quick, after every change):
+//   default-desktop   the functional flows once (visitor, member, forums,
+//                     extras) except tests tagged @slow, plus the layout pass;
+//   the other three   the layout pass only (layout.spec.js);
+//   site              axe on the default style at desktop width (@quick).
+// release (npm run test:release, before a release; the default):
+//   <style>-desktop   every flow in each style, except @once tests outside
+//                     default-desktop (they don't depend on the style);
+//   <style>-phone     the layout pass and the tests tagged @phone (visitor
+//                     pages, a logged-in update, the forum flow);
+//   site              a11y, admin/Customizer, migration, updates, resilience.
 
 import { defineConfig } from '@playwright/test';
 import { SITE_URL } from './lib/wp.js';
@@ -12,21 +23,47 @@ import { SITE_URL } from './lib/wp.js';
 const desktop = { viewport: { width: 1440, height: 900 }, isMobile: false, hasTouch: false };
 const phone = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true };
 
-// Specs that run in every style and width.
-const PAGE_SPECS = /(visitor|member|extras|forums)\.spec\.js$/;
+const TIER = process.env.E2E_TIER === 'quick' ? 'quick' : 'release';
+const PAGE_SPECS = /(visitor|member|extras|forums|layout)\.spec\.js$/;
+const LAYOUT_SPEC = /layout\.spec\.js$/;
 const STYLES = (process.env.STYLES || 'default classic-306').split(/\s+/).filter(Boolean);
 const WIDTHS = (process.env.WIDTHS || 'desktop phone').split(/\s+/).filter(Boolean);
+
+function pageProject(style, width) {
+	const name = `${style}-${width}`;
+	const project = { name, testMatch: PAGE_SPECS, use: { ...(width === 'phone' ? phone : desktop), bcStyle: style } };
+	const main = style === STYLES[0] && width === 'desktop';
+	if (TIER === 'quick') {
+		if (main) {
+			project.grepInvert = /@slow/;
+		} else {
+			project.testMatch = LAYOUT_SPEC;
+		}
+	} else if (width === 'phone') {
+		project.grep = /@layout|@phone/;
+	} else if (!main) {
+		project.grepInvert = /@once/;
+	}
+	return project;
+}
 
 const pageProjects = [];
 for (const style of STYLES) {
 	for (const width of WIDTHS) {
-		pageProjects.push({
-			name: `${style}-${width}`,
-			testMatch: PAGE_SPECS,
-			use: { ...(width === 'phone' ? phone : desktop), bcStyle: style },
-		});
+		pageProjects.push(pageProject(style, width));
 	}
 }
+
+const siteProjects = TIER === 'quick' ? [
+	// One accessibility pass (default style, desktop) in the quick tier.
+	{ name: 'site', testMatch: /a11y\.spec\.js$/, grep: /@quick/, use: { ...desktop, bcStyle: 'default' } },
+] : [
+	{
+		name: 'site',
+		testMatch: /(a11y|admin|migration|updates|resilience)\.spec\.js$/,
+		use: { ...desktop, bcStyle: 'default' },
+	},
+];
 
 export default defineConfig({
 	testDir: './specs',
@@ -46,12 +83,5 @@ export default defineConfig({
 		actionTimeout: 20000,
 		navigationTimeout: 60000,
 	},
-	projects: [
-		...pageProjects,
-		{
-			name: 'site',
-			testMatch: /(a11y|admin|migration|updates|resilience)\.spec\.js$/,
-			use: { ...desktop, bcStyle: 'default' },
-		},
-	],
+	projects: [...pageProjects, ...siteProjects],
 });

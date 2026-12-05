@@ -21,7 +21,7 @@ test.afterAll(() => {
 	deleteUsers([M && M.id]);
 });
 
-test('create a topic, reply, subscribe, favourite and edit', async ({ as, bcStyle }) => {
+test('create a topic, reply, subscribe, favourite and edit', { tag: '@phone' }, async ({ as, bcStyle }) => {
 	const page = await as(M);
 
 	// New topic from the forum page.
@@ -35,9 +35,12 @@ test('create a topic, reply, subscribe, favourite and edit', async ({ as, bcStyl
 	const topicId = php('$q = get_posts( array( "post_type" => bbp_get_topic_post_type(), "title" => $args, "fields" => "ids", "post_status" => "any" ) ); return $q ? (int) $q[0] : 0;', 'Member topic ' + tag);
 	expect(topicId).toBeGreaterThan(0);
 
-	// Reply, after bbPress's flood protection ("Slow down; you move too fast").
+	// Reply. Global setup turns bbPress's flood protection off ("Slow down;
+	// you move too fast"); wait it out only if it is on.
 	const throttle = php('return (int) get_option( "_bbp_throttle_time", 10 );');
-	await page.waitForTimeout((throttle + 1) * 1000);
+	if (throttle > 0) {
+		await page.waitForTimeout((throttle + 1) * 1000);
+	}
 	await page.locator('#bbp_reply_content').fill('Member reply ' + tag);
 	await page.locator('#bbp_reply_submit').click();
 	await expect(page.locator('.bbp-reply-content', { hasText: 'Member reply ' + tag }).first()).toBeVisible();

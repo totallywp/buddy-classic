@@ -7,8 +7,11 @@
   "scripts": {
     "test-visual": "node tests/visual/styles.mjs",
     "test-customizer": "node tests/visual/customizer.mjs",
-    "test:e2e": "playwright test -c tests/e2e/playwright.config.js",
-    "test:e2e:all": "npm run test:e2e && npm --prefix ../../plugins/buddy-classic-extras run test:e2e"
+    "test:quick": "E2E_TIER=quick playwright test -c tests/e2e/playwright.config.js",
+    "test:changed": "node tests/e2e/changed.mjs",
+    "test:release": "E2E_TIER=release playwright test -c tests/e2e/playwright.config.js && npm --prefix ../../plugins/buddy-classic-extras run test:release",
+    "test:e2e": "E2E_TIER=release playwright test -c tests/e2e/playwright.config.js",
+    "test:e2e:all": "npm run test:release"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",

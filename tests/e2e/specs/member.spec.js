@@ -106,7 +106,7 @@ test('change the avatar', async ({ as }) => {
 	await expect(page.locator('#item-header-avatar img').first()).toHaveAttribute('src', /\/uploads\/avatars\//);
 });
 
-test('post an update, comment on it and like it', async ({ as }) => {
+test('post an update, comment on it and like it', { tag: '@phone' }, async ({ as }) => {
 	const page = await as(A);
 	await page.goto('/activity/');
 	const item = await postUpdate(page, 'Update ' + tag);

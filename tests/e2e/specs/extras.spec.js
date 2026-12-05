@@ -131,8 +131,10 @@ const STATES = [
 	{ name: 'Slides off', modules: { slides: false } },
 ];
 
+// The plugin and module switches don't depend on the style or width: release
+// tier only (@slow), in the first desktop project only (@once).
 for (const state of STATES) {
-	test.describe(`with ${state.name}`, () => {
+	test.describe(`with ${state.name}`, { tag: ['@slow', '@once'] }, () => {
 		test.beforeAll(() => {
 			if (state.plugin === false) {
 				wp('plugin', 'deactivate', 'buddy-classic-extras');
