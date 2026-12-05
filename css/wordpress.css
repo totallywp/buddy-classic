@@ -893,10 +893,10 @@ div.footer-inner-top {
 	background-color: #eef1f1;
 	padding: 30px 0 15px;
 	clear: left;
-	color: rgba(0, 0, 0, 0.4);
+	color: rgba(0, 0, 0, 0.6); /* 5.6:1 on #eef1f1 */
 }
 	div.footer-inner-top a {
-		color: rgba(0, 0, 0, 0.4);
+		color: rgba(0, 0, 0, 0.6);
 	}
 div.footer-inner-bottom {
 	background-color: #242424;
@@ -2558,6 +2558,8 @@ textarea:focus-visible,
 
 /* Links inside running text are underlined, not told apart by colour alone. */
 .entry-content p a,
+.entry-content li a,
+.activity-item p a,
 .comment-content a,
 .comment-form a,
 .logged-in-as a,
