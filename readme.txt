@@ -72,6 +72,7 @@ On GitHub: https://github.com/aronprins/buddy-classic/issues
 * Changed: redesigned the Appearance > Buddy Classic page: links into each Customizer section, the state of Buddy Classic Extras, updates and help on one clear page.
 * Changed: the default style's cyan for links, buttons and the menu bar is a darker teal (#137790) that meets WCAG AA contrast, with white text on it and as link text on white. Colours you chose in the Customizer stay as they are; a BuddyBoss 3.x link, menu or icon colour that was still the old default cyan is not copied, so the site gets the new default.
 * Fixed: the forum search field is visible again and sits beside the breadcrumb, block search buttons use the theme's button colours, and the "Create a Group" tab opens the creation form.
+* Fixed: pages no longer scroll sideways because of a hidden search label, and menu dropdowns open above the homepage slideshow.
 * Security: output escaping, nonce and capability checks, and prepared SQL throughout.
 * Fix: picking a recipient while writing a private message no longer stops with a script error.
 * Fix: the Edit, Close and other topic and reply links of the forums now show on phones.

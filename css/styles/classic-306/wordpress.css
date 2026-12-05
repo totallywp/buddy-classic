@@ -530,9 +530,18 @@ h1, h2, h3, h4, h5, h6 {
 --------------------------------------------------------------*/
 
 .assistive-text,
-.site .screen-reader-text {
+.site .screen-reader-text,
+body .screen-reader-text {
 	position: absolute !important;
 	clip: rect(1px, 1px, 1px, 1px);
+	clip-path: inset(50%);
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	border: 0;
+	overflow: hidden;
+	white-space: nowrap;
 }
 
 .main-navigation .assistive-text:hover,
@@ -544,6 +553,11 @@ h1, h2, h3, h4, h5, h6 {
 	-webkit-border-radius: 3px;
     border-radius: 3px;
 	clip: auto !important;
+	clip-path: none;
+	width: auto;
+	height: auto;
+	margin: 0;
+	overflow: visible;
 	color: #000;
 	display: block;
 	font-size: 12px;
@@ -2217,7 +2231,7 @@ a.comment-edit-link {
 		padding: 8px 0;
 		position: absolute;
 		top: 100%;
-		z-index: 1;
+		z-index: 99; /* Above the slideshow and page content */
 		background: #efefef;
 		border: 1px solid #cdcdcd;
 		-webkit-box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
