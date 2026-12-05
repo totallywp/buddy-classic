@@ -34,6 +34,12 @@ const KNOWN = [
 		test: (n) => n.target === '#header-cover-image',
 		reason: 'The empty cover-image link comes from BuddyPress\'s own legacy template (members|groups/single/cover-image-header.php), which the theme does not override.',
 	},
+	{
+		id: 'list',
+		styles: 'all',
+		test: (n) => /^#friends-list-/.test(n.target) && n.html.includes('widget-error'),
+		reason: 'BuddyPress\'s own Friends block (bp-friends/blocks/dynamic-widget) writes its "no members" message as a <div> inside the <ul> from its JavaScript.',
+	},
 ];
 const isKnown = (n, style) => KNOWN.some((k) => k.id === n.id && (k.styles === 'all' || k.styles.includes(style)) && k.test(n));
 
