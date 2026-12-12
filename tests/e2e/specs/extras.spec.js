@@ -6,7 +6,7 @@
 import fs from 'node:fs';
 import { test, expect } from '../lib/fixtures.js';
 import { PHOTO, createMembers, deleteUsers, php, setExtrasModules, uniq, wp } from '../lib/wp.js';
-import { createGroup, createSlide, deleteSlide, makeFriends } from '../lib/data.js';
+import { createForum, createGroup, createSlide, deleteForum, deleteSlide, makeFriends } from '../lib/data.js';
 
 const ALL_ON = { wall: true, photos: true, slides: true };
 
@@ -319,6 +319,37 @@ test.describe('with Buddy Classic Extras', () => {
 		} finally {
 			setExtrasModules({ photos_page: 0 });
 			php('wp_delete_post( (int) $args, true ); return true;', photosPage.id);
+		}
+	});
+
+	// Each style and width (release tier): the plugin's forum photos
+	// (Buddy Classic Extras 1.1.0) in bbPress's reply form and in the
+	// theme's own loop-single-reply.php: the uploader, the grid under the
+	// reply's text, and the viewer.
+	test('forum photos: the uploader in the reply form, the grid and the viewer', { tag: '@phone' }, async ({ as }) => {
+		test.skip(!php('return function_exists( "bbp_insert_forum" );'), 'bbPress is not active');
+		const forum = createForum(uniq('xf'));
+		try {
+			const page = await as(A);
+			await page.goto(forum.topic.url);
+			const form = page.locator('#new-post');
+			await form.locator('#bbp_reply_content').fill('Forum photo ' + tag);
+			await expect(form.locator('.bc-extras-forum-photos .bc-extras-uploader')).toHaveCount(1);
+			await form.locator('.bc-extras-uploader input[type=file]').first().setInputFiles([photoFile('e2e-theme-forum.jpg')]);
+			await expect(form.locator('.bc-extras-uploader__item.is-done')).toHaveCount(1);
+			await form.locator('#bbp_reply_submit').click();
+			const reply = () => php('$r = get_posts( array( "post_type" => bbp_get_reply_post_type(), "post_parent" => (int) $args[0], "author" => (int) $args[1], "fields" => "ids" ) ); return $r ? (int) $r[0] : 0;', [forum.topic.id, A.id]);
+			await expect.poll(reply).toBeGreaterThan(0);
+			const grid = page.locator('.bc-extras-forum-photos-grid [data-bc-extras-forum-post="' + reply() + '"] a[data-bc-extras-photo]');
+			await expect(grid).toHaveCount(1);
+			await expect(grid).toBeVisible();
+			await grid.click();
+			await expect(page.locator('.pswp')).toHaveClass(/bc-extras-pswp--open/);
+			await expect(page.locator('.pswp .bc-extras-pswp__caption')).toHaveText('Forum photo ' + tag);
+			await page.keyboard.press('Escape');
+			await expect(page.getByRole('dialog', { name: 'Photo viewer' })).toHaveCount(0);
+		} finally {
+			deleteForum(forum.forum.id);
 		}
 	});
 
