@@ -3,6 +3,7 @@
 // plugin deactivated and with each module switched off, where none of it may
 // show or break anything.
 
+import fs from 'node:fs';
 import { test, expect } from '../lib/fixtures.js';
 import { PHOTO, createMembers, deleteUsers, php, setExtrasModules, uniq, wp } from '../lib/wp.js';
 import { createSlide, deleteSlide, makeFriends } from '../lib/data.js';
@@ -41,6 +42,9 @@ async function postUpdate(page, text) {
 	return item;
 }
 
+/** The fixture photo under another name. */
+const photoFile = (name) => ({ name, mimeType: 'image/jpeg', buffer: fs.readFileSync(PHOTO) });
+
 const activityId = async (item) => parseInt((await item.getAttribute('id')).replace('activity-', ''), 10);
 
 test.describe('with Buddy Classic Extras', () => {
@@ -71,13 +75,19 @@ test.describe('with Buddy Classic Extras', () => {
 		const page = await as(A);
 		await page.goto(A.url + '/');
 		await expect(page.locator('body')).toHaveClass(/\bphotos-active\b/);
-		await expect(page.locator('#whats-new-pic')).toBeAttached();
-		await page.locator('#whats-new-form input[type=file]').first().setInputFiles(PHOTO);
-		await expect(page.locator('#whats-new-pic-preview-inner img')).toBeVisible();
+		await expect(page.locator('#whats-new-icons button#whats-new-pic')).toBeVisible();
+		// Two photos through the uploader, one removed again before posting.
+		const uploader = page.locator('#whats-new-icons .bc-extras-uploader');
+		await uploader.locator('input[type=file]').first().setInputFiles([photoFile('e2e-theme-a.jpg'), photoFile('e2e-theme-b.jpg')]);
+		await expect(uploader.locator('.bc-extras-uploader__item.is-done')).toHaveCount(2);
+		await uploader.getByRole('button', { name: /Remove e2e-theme-b/ }).click();
+		await expect(uploader.locator('.bc-extras-uploader__item')).toHaveCount(1);
 		const item = await postUpdate(page, 'Photo post ' + tag);
 		const id = await activityId(item);
+		await expect(uploader.locator('.bc-extras-uploader__item')).toHaveCount(0);
 		const attachment = php('return (int) bp_activity_get_meta( (int) $args, "buddy_classic_pics_aid" );', id);
 		expect(attachment, 'photo stored with the activity').toBeGreaterThan(0);
+		expect(php('return count( bc_extras_get_photos( array( "activity_id" => (int) $args, "viewer_id" => false ) )["photos"] );', id), 'one photo row').toBe(1);
 
 		// The stream shows the photo and opens it in the viewer.
 		await page.reload();
@@ -172,7 +182,7 @@ for (const state of STATES) {
 				await expect(page.locator('#whats-new-pic')).toBeAttached();
 			} else {
 				await expect(body).not.toHaveClass(/\bphotos-active\b/);
-				await expect(page.locator('#whats-new-pic, .photos-progress, .bc-extras-photo-tools')).toHaveCount(0);
+				await expect(page.locator('#whats-new-pic, .bc-extras-uploader, .bc-extras-photo-tools')).toHaveCount(0);
 				await expect(page.locator('#whats-new-icons')).toBeAttached();
 			}
 
