@@ -189,6 +189,56 @@ test.describe('with Buddy Classic Extras', () => {
 		php('bp_activity_delete( array( "id" => (int) $args ) ); return true;', id);
 	});
 
+	// Each style and width (release tier): the plugin's "Tag friends"
+	// button (for the poster) and "Remove tag" button (for a tagged friend)
+	// of a photo post look like the meta links, stay hidden without the
+	// plugin's script, and "with A" is in the post's action.
+	test('the tag buttons of a photo post look like the meta links', { tag: '@phone' }, async ({ as }) => {
+		test.skip(!php('return function_exists( "bc_extras_photos_set_tags" ) && bp_is_active( "friends" );'), 'needs Buddy Classic Extras 1.1.0 and the Friends component');
+		const id = php(
+			`require_once ABSPATH . 'wp-admin/includes/image.php';
+			require_once ABSPATH . 'wp-admin/includes/file.php';
+			require_once ABSPATH . 'wp-admin/includes/media.php';
+			list( $user, $friend, $photo, $text ) = $args;
+			$activity = bp_activity_post_update( array( 'user_id' => $user, 'content' => $text ) );
+			$tmp = wp_tempnam( 'e2e-theme-tags.jpg' );
+			copy( $photo, $tmp );
+			$att = media_handle_sideload( array( 'name' => 'e2e-theme-tags-' . $activity . '.jpg', 'tmp_name' => $tmp ), 0, null, array( 'post_author' => $user ) );
+			bc_extras_add_photo( array( 'attachment_id' => $att, 'user_id' => $user, 'activity_id' => $activity, 'position' => 0 ) );
+			bc_extras_photos_set_tags( $activity, array( $friend ), $user );
+			return (int) $activity;`,
+			[A.id, B.id, PHOTO, 'Tag buttons ' + tag]
+		);
+		const look = (el) => {
+			const s = getComputedStyle(el);
+			return { fontSize: s.fontSize, color: s.color, background: s.backgroundColor, border: s.borderTopStyle, height: Math.round(el.getBoundingClientRect().height) };
+		};
+		try {
+			for (const [user, name, js] of [[A, 'Tag friends', 'bc-extras-tags-js'], [B, 'Remove tag', 'bc-extras-tags-js']]) {
+				const page = await as(user);
+				await page.goto(A.url + '/');
+				const item = page.locator('#activity-' + id);
+				await expect(item.locator('.activity-header')).toContainText('posted a photo with');
+				const meta = item.locator('.activity-meta');
+				const button = meta.getByRole('button', { name });
+				await expect(button).toBeVisible();
+				const link = await meta.locator('a.fav').evaluate(look);
+				const own = await button.evaluate(look);
+				expect(own.fontSize, name + ': font size').toBe(link.fontSize);
+				expect(own.color, name + ': colour').toBe(link.color);
+				expect(own.background, name + ': background').toBe(link.background);
+				expect(own.border, name + ': border').toBe(link.border);
+				expect(Math.abs(own.height - link.height), name + ': height').toBeLessThanOrEqual(2);
+				const widths = await button.evaluate((el) => [el.getBoundingClientRect().width, el.parentElement.getBoundingClientRect().width]);
+				expect(widths[0], name + ': not a full-width block').toBeLessThan(widths[1] / 2);
+				await page.evaluate((cls) => document.documentElement.classList.remove(cls), js);
+				await expect(button).toBeHidden();
+			}
+		} finally {
+			php('bp_activity_delete( array( "id" => (int) $args ) ); return true;', id);
+		}
+	});
+
 	// Each style and width (release tier): the plugin's group Photos tab
 	// (Buddy Classic Extras 1.1.0) with its count, its Uploads and Albums
 	// subnav, the post form with the uploader, the grid, and on phones the
