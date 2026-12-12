@@ -228,6 +228,50 @@ test.describe('with Buddy Classic Extras', () => {
 		}
 	});
 
+	// Each style and width (release tier): the plugin's global photos page
+	// (Buddy Classic Extras 1.1.0) inside the theme's page template: the
+	// page's own text, the All Photos | All Albums tabs, the post form with
+	// the uploader in the theme's icon row, posting, and All Albums.
+	test('global photos page: tabs, post form, posting and All Albums', { tag: '@phone' }, async ({ as }) => {
+		const photosPage = php(
+			`$id = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'E2E photos page ' . $args, 'post_name' => 'e2e-photos-' . $args, 'post_content' => '<p>E2E intro of the photos page.</p>' ) );
+			return array( 'id' => (int) $id, 'url' => wp_make_link_relative( get_permalink( $id ) ) );`,
+			tag
+		);
+		try {
+			setExtrasModules({ photos_page: photosPage.id });
+			const page = await as(A);
+			await page.goto(photosPage.url);
+			await expect(page.locator('body')).toHaveClass(/\bbc-extras-photos-page-photos\b/);
+			await expect(page.getByText('E2E intro of the photos page.')).toBeVisible();
+			const tabs = page.getByRole('navigation', { name: 'Photos and albums' });
+			await expect(tabs.getByRole('link', { name: 'All Photos' })).toHaveAttribute('aria-current', 'page');
+			await page.locator('#whats-new-icons .bc-extras-uploader input[type=file]').first().setInputFiles([photoFile('e2e-theme-global.jpg')]);
+			await expect(page.locator('#whats-new-icons .bc-extras-uploader__item.is-done')).toHaveCount(1);
+			await page.locator('#whats-new').click();
+			await page.locator('#whats-new').fill('Global page photo ' + tag);
+			await page.locator('#aw-whats-new-submit').click();
+			const posted = () =>
+				php(
+					`$a = bp_activity_get( array( 'filter' => array( 'user_id' => (int) $args[0] ), 'search_terms' => $args[1] ) )['activities'];
+					$r = $a ? bc_extras_get_photos( array( 'activity_id' => (int) $a[0]->id, 'viewer_id' => false ) )['photos'] : array();
+					return $r ? (int) $r[0]->id : 0;`,
+					[A.id, 'Global page photo ' + tag]
+				);
+			await expect.poll(posted).toBeGreaterThan(0);
+			const photo = posted();
+			await expect(page.locator('#photos-grid a[data-bc-extras-photo]').first()).toHaveAttribute('data-bc-extras-photo-id', String(photo));
+
+			await tabs.getByRole('link', { name: 'All Albums' }).click();
+			await expect(page).toHaveURL(photosPage.url + 'albums/');
+			await expect(page.getByRole('navigation', { name: 'Photos and albums' }).getByRole('link', { name: 'All Albums' })).toHaveAttribute('aria-current', 'page');
+			await expect(page.locator('.bc-extras-albums')).toBeVisible();
+		} finally {
+			setExtrasModules({ photos_page: 0 });
+			php('wp_delete_post( (int) $args, true ); return true;', photosPage.id);
+		}
+	});
+
 	test('homepage slideshow with a slide', async ({ page }) => {
 		await page.goto('/');
 		const slider = page.locator('.slides-container #fwslider');
