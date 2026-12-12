@@ -41,6 +41,77 @@ Customizer still apply (see inc/customizer/css.php).
 #whats-new-pic:hover {
 	text-decoration: underline;
 }
+/*
+ * Since Buddy Classic Extras 1.1.0 "Add Photos" is a button of the photo
+ * uploader, which can queue several photos: no button look, and the
+ * queued photos below the greeting.
+ */
+button#whats-new-pic,
+button#whats-new-pic:hover,
+button#whats-new-pic:focus,
+button#whats-new-pic:active {
+	width: auto;
+	margin: 0;
+	padding: 0 0 0 21px;
+	border: 0;
+	border-radius: 0;
+	background: url(images/icon-photo.svg) no-repeat scroll 0 0 transparent;
+	box-shadow: none;
+	color: #497ea8;
+	text-align: left;
+	text-shadow: none;
+}
+button#whats-new-pic:focus-visible,
+#buddypress .bc-extras-uploader--comment .bc-extras-uploader__button:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+#whats-new-icons .bc-extras-uploader__queue {
+	margin: 0 0 10px;
+}
+/* "Add photos" in a reply form: a small link-like button with the photo icon. */
+#buddypress .bc-extras-uploader--comment .bc-extras-uploader__button,
+#buddypress .bc-extras-uploader--comment .bc-extras-uploader__button:hover,
+#buddypress .bc-extras-uploader--comment .bc-extras-uploader__button:focus {
+	display: inline-block;
+	width: auto;
+	min-height: 14px;
+	margin: 0;
+	padding: 0 0 0 21px;
+	border: 0;
+	border-radius: 0;
+	background: url(images/icon-photo.svg) no-repeat scroll 0 0 transparent;
+	box-shadow: none;
+	color: #497ea8;
+	font-size: 12px;
+	font-weight: bold;
+	line-height: 1.2;
+	text-shadow: none;
+}
+#buddypress .bc-extras-uploader--comment .bc-extras-uploader__button:hover {
+	text-decoration: underline;
+}
+/* The remove button on a queued photo keeps its round shape. */
+#buddypress .bc-extras-uploader .bc-extras-uploader__remove,
+#buddypress .bc-extras-uploader .bc-extras-uploader__remove:hover,
+#buddypress .bc-extras-uploader .bc-extras-uploader__remove:focus {
+	background: rgba(0, 0, 0, 0.72);
+	color: #fff;
+	box-shadow: none;
+	display: block;
+	width: 24px;
+	height: 24px;
+	margin: 0;
+	padding: 0;
+	border-radius: 50%;
+	font-size: 18px;
+	line-height: 24px;
+	text-shadow: none;
+}
+#buddypress .bc-extras-uploader .bc-extras-uploader__remove:hover,
+#buddypress .bc-extras-uploader .bc-extras-uploader__remove:focus {
+	background: #000;
+}
 form#whats-new-form #whats-new-pic.ajax-loader {
 	background: url(images/ajax-loader.gif) no-repeat right center;
 	padding-right: 20px;
@@ -240,6 +311,14 @@ div.ps-toolbar-next div.ps-toolbar-content:before {
 }
 
 @media screen and (max-width: 720px) {
+
+	/* The phone look of "Add Photos" (buddypress.css), at its own width. */
+	#buddypress form#whats-new-form button#whats-new-pic {
+		display: block;
+		width: auto;
+		font-size: 12px;
+		line-height: 1.2;
+	}
 
 	.photos-progress .photos-progress-bar {
 		display: none;
