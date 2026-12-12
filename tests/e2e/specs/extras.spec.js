@@ -32,6 +32,9 @@ test.afterAll(() => {
 	deleteUsers([A && A.id, B && B.id]);
 });
 
+/** The Photos tab slug (the plugin's setting; `photos` while it is off). */
+const photosSlug = () => php('return defined( "BC_EXTRAS_PHOTOS_SLUG" ) ? BC_EXTRAS_PHOTOS_SLUG : "photos";');
+
 async function postUpdate(page, text) {
 	const box = page.locator('#whats-new');
 	await box.click();
@@ -115,13 +118,22 @@ test.describe('with Buddy Classic Extras', () => {
 		await expect(streamItem.locator('a.unfav')).toHaveCount(1);
 		expect(php('return in_array( (int) $args[1], array_map( "intval", bp_activity_get_user_favorites( (int) $args[0] ) ), true );', [A.id, id])).toBe(true);
 
-		// Photos tab.
-		const res = await page.goto(A.url + '/pictures/');
+		// Photos tab: the count, the post form above the grid (own tab), the viewer.
+		const res = await page.goto(A.url + '/' + photosSlug() + '/');
 		expect(res.status()).toBe(200);
+		await expect(page.locator('#pictures-personal-li .count')).toHaveText('1');
+		await expect(page.locator('.bc-extras-photos-uploads #whats-new-form .bc-extras-uploader')).toHaveCount(1);
 		const grid = page.locator('#photos-grid .gallery-item');
 		await expect(grid.first()).toBeVisible();
 		await page.locator('#photos-grid .gallery-icon > a').first().click();
 		await expect(dialog).toBeVisible();
+		await page.keyboard.press('Escape');
+		// The Photos 1.0 address redirects to it.
+		const old = await page.request.get(A.url + '/pictures/', { maxRedirects: 0 });
+		if ('pictures' !== photosSlug()) {
+			expect(old.status()).toBe(301);
+			expect(old.headers().location).toBe(A.url + '/' + photosSlug() + '/');
+		}
 
 		// The single-photo page of Photos 1.0 opens the post with the viewer.
 		const viewer = await as(A);
@@ -136,7 +148,7 @@ test.describe('with Buddy Classic Extras', () => {
 		await expect(page.locator('#activity-' + id)).toBeHidden();
 		await page.reload();
 		await expect(page.locator('#activity-' + id)).toHaveCount(0);
-		await page.goto(A.url + '/pictures/');
+		await page.goto(A.url + '/' + photosSlug() + '/');
 		await expect(page.locator('#photos-grid .gallery-item')).toHaveCount(0);
 		expect(php('return (bool) bp_activity_get( array( "in" => array( (int) $args ), "show_hidden" => true ) )["activities"];', id)).toBe(false);
 	});
@@ -222,7 +234,7 @@ for (const state of STATES) {
 
 		test('Photos tab and slideshow', async ({ as }) => {
 			const page = await as(A);
-			const res = await page.goto(A.url + '/pictures/');
+			const res = await page.goto(A.url + '/' + photosSlug() + '/');
 			if (photosOn) {
 				expect(res.status()).toBe(200);
 			} else {
