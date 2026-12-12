@@ -5,13 +5,19 @@
 import fs from 'node:fs';
 import { FIXTURES_FILE, STATE_FILE, restoreState } from './lib/state.js';
 import { sweepTestData } from './lib/data.js';
+import { forgetSite, siteChanged } from './lib/site-watch.js';
 
 export default async function globalTeardown() {
+	const changed = siteChanged();
+	if (changed) {
+		console.log('\n' + changed + '\n');
+	}
 	try {
 		restoreState();
 		// Done: the next run's setup must not restore this state again.
 		fs.rmSync(STATE_FILE, { force: true });
 		fs.rmSync(FIXTURES_FILE, { force: true });
+		forgetSite();
 	} finally {
 		const removed = sweepTestData();
 		if (Object.values(removed).some(Boolean)) {

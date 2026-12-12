@@ -8,6 +8,9 @@
 //     * a new PHP Fatal/Parse/Warning/Notice/Deprecated line in debug.log,
 //     * a PHP error printed in a page.
 //   A test can allow a known message with `guard.allow(/regex/)`.
+// - Stops the run early when the site changes under it (lib/site-watch.js):
+//   after a failed test it checks the active theme and template pack, and
+//   once they changed, every following test fails at once.
 // - Answers Gravatar requests locally, so tests don't depend on it.
 // - `as(user)` opens a page logged in as a member (its own context, watched
 //   too).
@@ -15,6 +18,7 @@
 import { test as base, expect } from '@playwright/test';
 import fs from 'node:fs';
 import { DEBUG_LOG, SITE_URL, cookiesFor, setStyle } from './wp.js';
+import { checkSite, siteChanged } from './site-watch.js';
 
 const ASSET = /\.(css|js|mjs|png|jpe?g|gif|svg|webp|ico|woff2?|ttf|eot|otf)(\?|$)/i;
 const PHP_LINE = /PHP (Fatal|Parse|Warning|Notice|Deprecated|Recoverable)/;
@@ -108,6 +112,25 @@ class Guard {
 }
 
 export const test = base.extend({
+	// Fails at once when an earlier test found the site changed under the
+	// run, and checks the site after a failed test (see lib/site-watch.js).
+	siteWatch: [
+		async ({}, use, testInfo) => {
+			const changed = siteChanged();
+			if (changed) {
+				throw new Error(changed);
+			}
+			await use();
+			if (testInfo.status !== testInfo.expectedStatus && testInfo.status !== 'skipped') {
+				const message = checkSite();
+				if (message) {
+					throw new Error(message);
+				}
+			}
+		},
+		{ auto: true },
+	],
+
 	// The style the project runs in; set once per worker.
 	bcStyle: ['default', { option: true, scope: 'worker' }],
 	bcStyleApplied: [

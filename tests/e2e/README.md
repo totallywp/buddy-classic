@@ -42,10 +42,20 @@ Environment:
 | `STYLES` | `default classic-306` | Styles for the page projects |
 | `WIDTHS` | `desktop phone` | Widths for the page projects |
 | `PHP` | WP-CLI's PHP | PHP for the release builds of `updates.spec.js` |
+| `E2E_MAX_FAILURES` | `10` | Stop the run after this many failures; `0` runs everything |
 
 How they work:
 
 - One worker, one test at a time: the site is shared.
+- A run stops early instead of timing out test after test. It stops after
+  10 failures (`E2E_MAX_FAILURES`). And after any failed test,
+  `lib/site-watch.js` checks whether the active theme or the BuddyPress
+  template pack changed since global setup. If something outside the run
+  changed it (another test run, another session, the Themes screen), that
+  test says what changed and every remaining test fails at once with the
+  same message. Code that switches the theme on purpose records it with
+  `expectSite()`; `activateTheme()` and `restoreState()` already do.
+  The same file is in Buddy Classic Extras; keep the two in step.
 - The site must have Buddy Classic active with BuddyPress and its legacy
   template pack, bbPress and Buddy Classic Extras; any content and settings
   may be there. Global setup checks that and saves the options the tests

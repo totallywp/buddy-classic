@@ -7,6 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { THEME_DIR, php } from './wp.js';
+import { expectSite } from './site-watch.js';
 
 export const STATE_FILE = path.join(THEME_DIR, 'test-results', 'e2e-state.json');
 
@@ -52,6 +53,8 @@ export function restoreState() {
 		return true;`,
 		state
 	);
+	// The theme may have changed back: that is the run's own doing.
+	expectSite();
 }
 
 /** Shared fixtures that global setup creates (see prepareSite in data.js). */

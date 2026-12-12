@@ -22,6 +22,7 @@ import { SITE_URL } from './lib/wp.js';
 const desktop = { viewport: { width: 1440, height: 900 }, isMobile: false, hasTouch: false };
 const phone = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true };
 
+const MAX_FAILURES = process.env.E2E_MAX_FAILURES !== undefined ? Number(process.env.E2E_MAX_FAILURES) : 10;
 const TIER = process.env.E2E_TIER === 'quick' ? 'quick' : 'release';
 const PAGE_SPECS = /(visitor|member|extras|forums|layout)\.spec\.js$/;
 const LAYOUT_SPEC = /layout\.spec\.js$/;
@@ -71,6 +72,10 @@ export default defineConfig({
 	workers: 1,
 	fullyParallel: false,
 	retries: 0,
+	// Stop after this many failures: a broken site (or one changed by
+	// something else, see lib/site-watch.js) fails test after test on
+	// timeouts. E2E_MAX_FAILURES=0 runs everything.
+	maxFailures: MAX_FAILURES,
 	timeout: 120000,
 	expect: { timeout: 15000 },
 	reporter: [['list'], ['html', { open: 'never', outputFolder: '../../playwright-report' }]],
