@@ -262,6 +262,13 @@ form#whats-new-form #whats-new-pic.ajax-loader {
 
 @media screen and (min-width: 721px) {
 
+	/* A post's "Album" button (move its photos): the size of the meta links beside it. */
+	#buddypress div.activity-meta button.bc-extras-album-button {
+		padding: 4px 8px;
+		font-size: 11px;
+		line-height: 12px;
+	}
+
 	/* The slideshow fills the top of the page box. */
 	.slides-container {
 		margin: 0 -30px 30px;
@@ -282,6 +289,28 @@ form#whats-new-form #whats-new-pic.ajax-loader {
 }
 
 @media screen and (max-width: 720px) {
+
+	/* A post's "Album" button (move its photos) looks like the meta links next to it. */
+	#buddypress ul#activity-stream li.activity-item div.activity-meta button.bc-extras-album-button {
+		float: left;
+		width: auto;
+		margin: 0;
+		padding: 8px 12px;
+		border: none;
+		border-radius: 0;
+		background: none;
+		box-shadow: none;
+		text-shadow: none;
+		color: #9d9ea3;
+		font: bold 13px/20px Arial, Tahoma, Verdana, sans-serif;
+	}
+	#buddypress ul#activity-stream li.activity-item div.activity-meta button.bc-extras-album-button:active {
+		background: #eee;
+	}
+	/* It needs JavaScript: keep it hidden without (buddypress.css makes every button a block here). */
+	html:not(.bc-extras-albums-js) #buddypress div.activity-meta button.bc-extras-album-button[hidden] {
+		display: none;
+	}
 
 	/* The phone look of "Add Photos" (buddypress.css), at its own width. */
 	#buddypress form#whats-new-form button#whats-new-pic {

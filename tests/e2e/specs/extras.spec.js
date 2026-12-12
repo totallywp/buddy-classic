@@ -153,6 +153,42 @@ test.describe('with Buddy Classic Extras', () => {
 		expect(php('return (bool) bp_activity_get( array( "in" => array( (int) $args ), "show_hidden" => true ) )["activities"];', id)).toBe(false);
 	});
 
+	// Each style and width (release tier): the plugin's "Album" button
+	// (move the post's photos into an album) sits with the post's meta
+	// links and looks like them; it needs JavaScript and stays hidden
+	// without (the 3.0 style's phone CSS makes every button a block).
+	test('the Album button of a photo post looks like the meta links', { tag: '@phone' }, async ({ as }) => {
+		const page = await as(A);
+		await page.goto(A.url + '/');
+		await page.locator('#whats-new-icons .bc-extras-uploader input[type=file]').first().setInputFiles([photoFile('e2e-theme-album.jpg')]);
+		await expect(page.locator('#whats-new-icons .bc-extras-uploader__item.is-done')).toHaveCount(1);
+		const item = await postUpdate(page, 'Album button ' + tag);
+		const id = await activityId(item);
+		await page.reload();
+		const meta = page.locator('#activity-' + id + ' .activity-meta');
+		const button = meta.locator('button.bc-extras-album-button');
+		await expect(button).toBeVisible();
+		const look = (el) => {
+			const s = getComputedStyle(el);
+			return { fontSize: s.fontSize, color: s.color, background: s.backgroundColor, border: s.borderTopStyle, height: Math.round(el.getBoundingClientRect().height) };
+		};
+		const link = await meta.locator('a.fav').evaluate(look);
+		const own = await button.evaluate(look);
+		expect(own.fontSize, 'font size').toBe(link.fontSize);
+		expect(own.color, 'colour').toBe(link.color);
+		expect(own.background, 'background').toBe(link.background);
+		expect(own.border, 'border').toBe(link.border);
+		expect(Math.abs(own.height - link.height), 'height').toBeLessThanOrEqual(2);
+		const widths = await button.evaluate((el) => [el.getBoundingClientRect().width, el.parentElement.getBoundingClientRect().width]);
+		expect(widths[0], 'not a full-width block').toBeLessThan(widths[1] / 2);
+
+		// Without the plugin's script (no class on <html>) it stays hidden.
+		await page.evaluate(() => document.documentElement.classList.remove('bc-extras-albums-js'));
+		await expect(button).toBeHidden();
+
+		php('bp_activity_delete( array( "id" => (int) $args ) ); return true;', id);
+	});
+
 	test('homepage slideshow with a slide', async ({ page }) => {
 		await page.goto('/');
 		const slider = page.locator('.slides-container #fwslider');
