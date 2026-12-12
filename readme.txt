@@ -60,6 +60,9 @@ On GitHub: https://github.com/totallywp/buddy-classic/issues
 
 == Changelog ==
 
+= 1.1.0 =
+* Changed: styles for Buddy Classic Extras' new photo uploader (several photos per post with thumbnails, and photos in replies) in both styles, on desktop and phone.
+
 = 1.0.0 =
 * First public release of the community-maintained fork of BuddyBoss 3.1.3.
 * New: works with PHP 7.4 and newer, WordPress 6.4 and newer and BuddyPress 12 and newer (legacy template pack), with bbPress 2.6 (tested with WordPress 7.1, BuddyPress 14.5 and PHP 8.2).
