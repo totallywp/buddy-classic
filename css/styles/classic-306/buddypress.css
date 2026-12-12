@@ -2535,7 +2535,9 @@ div#register-page #signup_form.standard-form div.submit input {
 		background-size:80% !important;
 	}
 
-	#mobile-item-nav ul li#pictures-personal-li{ /* Photos Icon */
+	#mobile-item-nav ul li#pictures-personal-li,
+	#mobile-item-nav ul li#nav-photos-groups-li,
+	#mobile-item-nav ul li#nav-pictures-groups-li{ /* Photos Icon (the group tab's id follows the Photos slug of Buddy Classic Extras) */
 		background-image:url('images/carousel/g_photos.svg') !important;
 		background-size:80% !important;
 	}
