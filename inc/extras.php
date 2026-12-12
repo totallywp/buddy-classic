@@ -46,16 +46,24 @@ function buddy_classic_extras_active( $module ) {
 
 /**
  * Whether the current page is a screen of the plugin's Photos tab on a member
- * profile, where the post form is shown above the photos (Buddy Classic
- * Extras 1.1.0 or newer; older versions have no bc_extras_photos_slug()).
+ * profile, or the plugin's global photos page, where the post form is shown
+ * above the photos (Buddy Classic Extras 1.1.0 or newer; older versions have
+ * neither bc_extras_photos_slug() nor bc_extras_photos_is_global_page()).
  *
  * @since 1.1.0
  *
  * @return bool
  */
 function buddy_classic_extras_is_photos_screen() {
-	return buddy_classic_extras_active( 'photos' )
-		&& function_exists( 'bc_extras_photos_slug' )
+	if ( ! buddy_classic_extras_active( 'photos' ) ) {
+		return false;
+	}
+
+	if ( function_exists( 'bc_extras_photos_is_global_page' ) && bc_extras_photos_is_global_page() ) {
+		return true;
+	}
+
+	return function_exists( 'bc_extras_photos_slug' )
 		&& bp_is_user()
 		&& bp_is_current_component( bc_extras_photos_slug() );
 }
