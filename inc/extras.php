@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Where to download the plugin (it is distributed through GitHub releases).
  */
-const BUDDY_CLASSIC_EXTRAS_URL = 'https://github.com/aronprins/buddy-classic-extras/releases';
+const BUDDY_CLASSIC_EXTRAS_URL = 'https://github.com/totallywp/buddy-classic-extras/releases';
 
 /**
  * Whether a Buddy Classic Extras module is active.

@@ -13,7 +13,7 @@ set -euo pipefail
 
 SLUG=buddy-classic
 MAIN_FILE=style.css
-DEFAULT_REPO=aronprins/buddy-classic
+DEFAULT_REPO=totallywp/buddy-classic
 
 TAG="${1:?Usage: build.sh <tag> [owner/repo]}"
 REPO="${2:-$DEFAULT_REPO}"

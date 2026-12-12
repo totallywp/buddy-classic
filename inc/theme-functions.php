@@ -1410,7 +1410,7 @@ function buddy_classic_footer_credit() {
 		$credit = sprintf(
 			/* translators: %s: the theme name, linked to its website. */
 			__( 'Powered by %s', 'buddy-classic' ),
-			'<a href="https://github.com/aronprins/buddy-classic">' . esc_html__( 'Buddy Classic', 'buddy-classic' ) . '</a>'
+			'<a href="https://github.com/totallywp/buddy-classic">' . esc_html__( 'Buddy Classic', 'buddy-classic' ) . '</a>'
 		);
 	}
 

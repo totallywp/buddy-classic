@@ -29,4 +29,4 @@ Follow the plugin's folder structure exactly. Keeping your edits in a
 child theme separates them cleanly from the parent theme, so you can
 update Buddy Classic later without losing them.
 
-Read about child themes here: https://github.com/aronprins/buddy-classic#child-themes
+Read about child themes here: https://github.com/totallywp/buddy-classic#child-themes

@@ -24,9 +24,9 @@ Buddy Classic is a community-maintained fork. It is not affiliated with or endor
 == Installation ==
 
 1. Install and activate BuddyPress, and choose the "BuddyPress Legacy" template pack under Settings > BuddyPress > Options.
-2. Download `buddy-classic.zip` from the latest release on GitHub (https://github.com/aronprins/buddy-classic/releases/latest) and upload it under Appearance > Themes > Add New > Upload Theme. Don't use the "Source code" zip GitHub also lists: it has the development files and the wrong folder name.
+2. Download `buddy-classic.zip` from the latest release on GitHub (https://github.com/totallywp/buddy-classic/releases/latest) and upload it under Appearance > Themes > Add New > Upload Theme. Don't use the "Source code" zip GitHub also lists: it has the development files and the wrong folder name.
 3. Activate Buddy Classic under Appearance > Themes. The theme settings are under Appearance > Customize > Buddy Classic; Appearance > Buddy Classic gives an overview.
-4. Optional: install Buddy Classic Extras (https://github.com/aronprins/buddy-classic-extras/releases/latest) for the Wall, Photos and the slideshow.
+4. Optional: install Buddy Classic Extras (https://github.com/totallywp/buddy-classic-extras/releases/latest) for the Wall, Photos and the slideshow.
 
 New versions then show up under Dashboard > Updates like any other theme update.
 
@@ -56,7 +56,7 @@ Any 1.x of each. If a release of one needs a newer version of the other, its cha
 
 = Where do I report a problem? =
 
-On GitHub: https://github.com/aronprins/buddy-classic/issues
+On GitHub: https://github.com/totallywp/buddy-classic/issues
 
 == Changelog ==
 

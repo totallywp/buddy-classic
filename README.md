@@ -6,15 +6,15 @@ Not affiliated with or endorsed by BuddyBoss.
 
 ## Status
 
-Based on BuddyBoss 3.1.3. The first public release is 1.0.0. Distributed through [GitHub releases](https://github.com/aronprins/buddy-classic/releases) only.
+Based on BuddyBoss 3.1.3. The first public release is 1.0.0. Distributed through [GitHub releases](https://github.com/totallywp/buddy-classic/releases) only.
 
 ## Installation and updates
 
 1. Install BuddyPress and choose the "BuddyPress Legacy" template pack (Settings > BuddyPress > Options).
-2. Download **`buddy-classic.zip`** from the [latest release](https://github.com/aronprins/buddy-classic/releases/latest) and upload it under Appearance > Themes > Add New > Upload Theme. Don't use GitHub's "Source code" zip: it contains the development files and unpacks to the wrong folder name.
-3. Activate Buddy Classic. Optionally install [Buddy Classic Extras](https://github.com/aronprins/buddy-classic-extras/releases/latest).
+2. Download **`buddy-classic.zip`** from the [latest release](https://github.com/totallywp/buddy-classic/releases/latest) and upload it under Appearance > Themes > Add New > Upload Theme. Don't use GitHub's "Source code" zip: it contains the development files and unpacks to the wrong folder name.
+3. Activate Buddy Classic. Optionally install [Buddy Classic Extras](https://github.com/totallywp/buddy-classic-extras/releases/latest).
 
-Updates come from the same GitHub releases and appear under Dashboard > Updates like any other theme update (`style.css` has `Update URI: https://github.com/aronprins/buddy-classic`, so WordPress.org is never asked). Appearance > Buddy Classic shows the installed and latest version, has a "Check for updates now" button and a switch for automatic updates. Pre-releases and releases that need a newer WordPress or PHP than the site has are never installed. A site checks for updates while Buddy Classic, or a child theme of it, is the active theme. A copy that is a git checkout is never offered an update (WordPress would replace the folder, `.git` included): update it with git.
+Updates come from the same GitHub releases and appear under Dashboard > Updates like any other theme update (`style.css` has `Update URI: https://github.com/totallywp/buddy-classic`, so WordPress.org is never asked). Appearance > Buddy Classic shows the installed and latest version, has a "Check for updates now" button and a switch for automatic updates. Pre-releases and releases that need a newer WordPress or PHP than the site has are never installed. A site checks for updates while Buddy Classic, or a child theme of it, is the active theme. A copy that is a git checkout is never offered an update (WordPress would replace the folder, `.git` included): update it with git.
 
 ## Requirements
 
@@ -22,7 +22,7 @@ Updates come from the same GitHub releases and appear under Dashboard > Updates 
 - WordPress 6.4 or newer
 - BuddyPress 12 or newer, with the "legacy" template pack
 - bbPress (optional)
-- [Buddy Classic Extras](https://github.com/aronprins/buddy-classic-extras) (optional, recommended): member Walls with likes, photo uploads and the homepage slideshow
+- [Buddy Classic Extras](https://github.com/totallywp/buddy-classic-extras) (optional, recommended): member Walls with likes, photo uploads and the homepage slideshow
 
 ## Wall, Photos and the slideshow: Buddy Classic Extras
 

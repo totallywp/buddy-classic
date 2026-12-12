@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Buddy Classic 1.0.0\n"
-"Report-Msgid-Bugs-To: https://github.com/aronprins/buddy-classic/issues\n"
+"Report-Msgid-Bugs-To: https://github.com/totallywp/buddy-classic/issues\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
@@ -26,7 +26,7 @@ msgstr ""
 
 #. Theme URI of the theme
 #: style.css
-msgid "https://github.com/aronprins/buddy-classic"
+msgid "https://github.com/totallywp/buddy-classic"
 msgstr ""
 
 #. Description of the theme

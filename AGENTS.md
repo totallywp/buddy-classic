@@ -7,7 +7,7 @@ Notes for AI coding agents (and humans) working on Buddy Classic. Read this befo
 Buddy Classic is a community-maintained, GPL fork of the abandoned BuddyBoss 3.x theme for BuddyPress and bbPress. It is not affiliated with or endorsed by BuddyBoss.
 
 - Classic (PHP template) WordPress theme. Requires PHP 7.4+, WordPress 6.4+, BuddyPress 12+ with the **legacy** template pack; bbPress is optional.
-- Distributed through **GitHub releases only** (repo `aronprins/buddy-classic`; built so a later WordPress.org submission stays possible), and updates itself from them through the normal WordPress update screens. See "Releases" and "The updater contract" below. The version is in three places that must always be equal: `Version:` in `style.css`, `BUDDY_CLASSIC_VERSION` in `inc/init.php` and `Stable tag:` in `readme.txt`. The theme's own assets use the constant as their version. The migration has its own schema number (`Buddy_Classic_Migration::DB_VERSION`): raise it, and add the step, when a new release needs to copy more data.
+- Distributed through **GitHub releases only** (repo `totallywp/buddy-classic`; built so a later WordPress.org submission stays possible), and updates itself from them through the normal WordPress update screens. See "Releases" and "The updater contract" below. The version is in three places that must always be equal: `Version:` in `style.css`, `BUDDY_CLASSIC_VERSION` in `inc/init.php` and `Stable tag:` in `readme.txt`. The theme's own assets use the constant as their version. The migration has its own schema number (`Buddy_Classic_Migration::DB_VERSION`): raise it, and add the step, when a new release needs to copy more data.
 - No build step: the release zip is the repo minus everything in `.distignore`.
 - Wall, Photos and Slides live in the companion plugin **Buddy Classic Extras** (`buddy-classic-extras`, its own git repo in `wp-content/plugins/buddy-classic-extras`, with its own `AGENTS.md`). The theme must work, and degrade safely, without it. See "The plugin split" below.
 
@@ -35,7 +35,7 @@ Buddy Classic is a community-maintained, GPL fork of the abandoned BuddyBoss 3.x
 | `template-parts/<style>/` | The few template parts where a style's markup must differ (only `classic-306/entry-meta.php`) |
 | `buddypress/`, `bbpress/` | Template overrides for BuddyPress (legacy pack) and bbPress |
 | `css/`, `js/`, `images/` | Assets. Bundled third-party libraries are excluded from PHPCS |
-| `languages/buddy-classic.pot` | Translation template. Regenerate after changing strings, from the theme folder: `../../../../dev/wp i18n make-pot "$PWD" "$PWD/languages/buddy-classic.pot" --slug=buddy-classic --domain=buddy-classic --exclude=vendor,tests,dev,.phpstan-cache,node_modules,build --headers='{"Report-Msgid-Bugs-To":"https://github.com/aronprins/buddy-classic/issues"}'` |
+| `languages/buddy-classic.pot` | Translation template. Regenerate after changing strings, from the theme folder: `../../../../dev/wp i18n make-pot "$PWD" "$PWD/languages/buddy-classic.pot" --slug=buddy-classic --domain=buddy-classic --exclude=vendor,tests,dev,.phpstan-cache,node_modules,build --headers='{"Report-Msgid-Bugs-To":"https://github.com/totallywp/buddy-classic/issues"}'` |
 | `tests/phpstan/bootstrap.php` | Constants defined at runtime, declared for PHPStan only |
 | `tests/integration/` | WP-CLI integration tests for the migration and back-compat (`composer test`) |
 | `tests/http/` | HTTP tests for the login redirect, the settings page and the Buddy Classic Extras notice (`composer test-http`) |
@@ -177,7 +177,7 @@ Write for site owners, not developers. Keep earlier entries. Add the entry to th
 3. Check the release locally: `.github/scripts/build.sh vx.y.z` must pass; look at `build/notes.md` and `build/files.txt`. Then `rm -rf build`.
 4. Commit (`Release x.y.z`), push `main`, then tag and push the tag: `git tag vx.y.z && git push origin main vx.y.z`.
 5. Watch the Release workflow: `gh run watch $(gh run list --workflow release.yml --limit 1 --json databaseId -q '.[0].databaseId')`.
-6. Confirm: `gh release view vx.y.z` shows the name `vx.y.z` with `buddy-classic.zip` and `update.json` attached, and `curl -sL https://github.com/aronprins/buddy-classic/releases/latest/download/update.json` shows `"version": "x.y.z"`. Sites see it within a day (WordPress checks twice a day; the updater caches for 6 hours), or at once with "Check for updates now".
+6. Confirm: `gh release view vx.y.z` shows the name `vx.y.z` with `buddy-classic.zip` and `update.json` attached, and `curl -sL https://github.com/totallywp/buddy-classic/releases/latest/download/update.json` shows `"version": "x.y.z"`. Sites see it within a day (WordPress checks twice a day; the updater caches for 6 hours), or at once with "Check for updates now".
 
 ### What the Release workflow does
 
@@ -212,8 +212,8 @@ An agent working on this repo cuts releases itself; don't wait to be asked.
 
 Every installed copy carries its own updater (`inc/class-buddy-classic-updater.php`) and reads releases the same way, so these must never change, or sites stop updating:
 
-- The repository `aronprins/buddy-classic` (`Buddy_Classic_Updater::REPO`) and the `Update URI: https://github.com/aronprins/buddy-classic` header in `style.css`. If the repository ever moves, keep GitHub's redirect working.
-- The release asset names `buddy-classic.zip` and `update.json`, attached to every release, and the URL `https://github.com/aronprins/buddy-classic/releases/latest/download/update.json`.
+- The repository `totallywp/buddy-classic` (`Buddy_Classic_Updater::REPO`) and the `Update URI: https://github.com/totallywp/buddy-classic` header in `style.css`. The repository moved from `aronprins/buddy-classic` in December 2026; releases before the move still read the old path through GitHub's redirect, so never create a repository at `aronprins/buddy-classic`. If the repository ever moves again, keep GitHub's redirect working.
+- The release asset names `buddy-classic.zip` and `update.json`, attached to every release, and the URL `https://github.com/totallywp/buddy-classic/releases/latest/download/update.json`.
 - The zip's single top folder `buddy-classic/`, with `style.css` and `inc/class-buddy-classic-updater.php` (the updater checks that file is in the package).
 - The fields of `update.json`: `version`, `tag`, `package`, `requires`, `tested`, `requires_php`, `published`, `notes`, `sections`. Only add fields; never rename or remove one or change its meaning.
 - The plain tag format `vX.Y.Z`, and pre-releases only with a hyphen.

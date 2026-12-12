@@ -43,7 +43,7 @@ final class Buddy_Classic_Updater {
 	/**
 	 * GitHub repository (owner/name). Part of the updater contract.
 	 */
-	const REPO = 'aronprins/buddy-classic';
+	const REPO = 'totallywp/buddy-classic';
 
 	/**
 	 * Release asset WordPress installs. Part of the updater contract.
