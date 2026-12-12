@@ -6,7 +6,7 @@
 import fs from 'node:fs';
 import { test, expect } from '../lib/fixtures.js';
 import { PHOTO, createMembers, deleteUsers, php, setExtrasModules, uniq, wp } from '../lib/wp.js';
-import { createSlide, deleteSlide, makeFriends } from '../lib/data.js';
+import { createGroup, createSlide, deleteSlide, makeFriends } from '../lib/data.js';
 
 const ALL_ON = { wall: true, photos: true, slides: true };
 
@@ -187,6 +187,45 @@ test.describe('with Buddy Classic Extras', () => {
 		await expect(button).toBeHidden();
 
 		php('bp_activity_delete( array( "id" => (int) $args ) ); return true;', id);
+	});
+
+	// Each style and width (release tier): the plugin's group Photos tab
+	// (Buddy Classic Extras 1.1.0) with its count, its Uploads and Albums
+	// subnav, the post form with the uploader, the grid, and on phones the
+	// Photos icon in the group's nav carousel.
+	test('group Photos tab: count, subnav, posting and the nav icon', { tag: '@phone' }, async ({ as }, testInfo) => {
+		const group = createGroup(A.id, uniq('xg'));
+		try {
+			const page = await as(A);
+			const tabUrl = group.url.replace(/\/?$/, '/') + photosSlug() + '/';
+			await page.goto(tabUrl);
+			const subnav = page.getByRole('navigation', { name: 'Group photos' });
+			await expect(subnav.getByRole('link', { name: 'Uploads' })).toBeVisible();
+			await expect(subnav.getByRole('link', { name: 'Albums' })).toBeVisible();
+			await page.locator('#whats-new-icons .bc-extras-uploader input[type=file]').first().setInputFiles([photoFile('e2e-theme-group.jpg')]);
+			await expect(page.locator('#whats-new-icons .bc-extras-uploader__item.is-done')).toHaveCount(1);
+			await page.locator('#whats-new').click();
+			await page.locator('#whats-new').fill('Group photo ' + tag);
+			await page.locator('#aw-whats-new-submit').click();
+			await expect(page.locator('#photos-grid a[data-bc-extras-photo]')).toHaveCount(1);
+			await page.reload();
+			// (On phones the nav is there twice: the carousel copies it.)
+			await expect(page.locator('#nav-' + photosSlug() + '-groups-li .count').first()).toHaveText('1');
+			await expect(page.locator('#photos-grid a[data-bc-extras-photo]')).toHaveCount(1);
+			expect(php('return array_map( function ( $p ) { return (int) $p->group_id; }, bc_extras_get_photos( array( "group_id" => (int) $args, "viewer_id" => false ) )["photos"] );', group.id)).toEqual([group.id]);
+
+			if (testInfo.project.use.isMobile) {
+				const icon = await page.locator('#mobile-item-nav li[id="nav-' + photosSlug() + '-groups-li"]').evaluate((li) => [getComputedStyle(li, '::before').content, getComputedStyle(li).backgroundImage]);
+				const generic = await page.locator('#mobile-item-nav li[id="invite-groups-li"], #mobile-item-nav li[id="members-groups-li"]').first().evaluate((li) => [getComputedStyle(li, '::before').content, getComputedStyle(li).backgroundImage]);
+				expect(icon.join(' ')).toMatch(/\uf030|g_photos\.svg/);
+				expect(icon).not.toEqual(generic);
+			}
+
+			await subnav.getByRole('link', { name: 'Albums' }).click();
+			await expect(page.getByRole('link', { name: 'Create album' })).toBeVisible();
+		} finally {
+			php('groups_delete_group( (int) $args ); return true;', group.id);
+		}
 	});
 
 	test('homepage slideshow with a slide', async ({ page }) => {
