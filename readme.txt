@@ -65,6 +65,7 @@ On GitHub: https://github.com/totallywp/buddy-classic/issues
 * Changed: the theme no longer styles the photo viewer's buttons; Buddy Classic Extras' new viewer looks the same in both styles.
 * New: the post form is shown above the photos on your own Photos tab (needs Buddy Classic Extras 1.1.0), so you can post photos from there.
 * Changed: the "Album" button Buddy Classic Extras 1.1.0 adds to photo posts (move the photos into an album) looks like the post's other links in both styles, on desktop and phone.
+* Changed: the group Photos tab Buddy Classic Extras 1.1.0 adds has the photos icon in the phone menu, like the profile Photos tab.
 
 = 1.0.0 =
 * First public release of the community-maintained fork of BuddyBoss 3.1.3.
