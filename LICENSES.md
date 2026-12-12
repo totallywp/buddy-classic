@@ -62,6 +62,8 @@ The Wall, Photos and Slides moved to the companion plugin Buddy Classic Extras i
 | `inc/pics/css/pics.css`, the "photoswipe.css" part (MIT) | `assets/css/photos.css` |
 | `inc/pics/images/loader.gif`, `error.gif` (were UNVERIFIED; now verified as PhotoSwipe 3's own MIT images) | `assets/images/` |
 
+Buddy Classic Extras 1.1.0 replaced PhotoSwipe 3.0.5, Klass, the "photoswipe.css" part and the two images with PhotoSwipe 5 (MIT, listed in the plugin's `LICENSES.md`).
+
 `css/extras.css` (the Buddy Classic look of the plugin's Photos and slideshow) is theme code, GPLv3 or later.
 
 ## Loaded from outside the theme

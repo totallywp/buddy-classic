@@ -62,6 +62,7 @@ On GitHub: https://github.com/totallywp/buddy-classic/issues
 
 = 1.1.0 =
 * Changed: styles for Buddy Classic Extras' new photo uploader (several photos per post with thumbnails, and photos in replies) in both styles, on desktop and phone.
+* Changed: the theme no longer styles the photo viewer's buttons; Buddy Classic Extras' new viewer looks the same in both styles.
 
 = 1.0.0 =
 * First public release of the community-maintained fork of BuddyBoss 3.1.3.

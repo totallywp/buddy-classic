@@ -30,7 +30,7 @@ Buddy Classic is a community-maintained, GPL fork of the abandoned BuddyBoss 3.x
 | `inc/` | Theme code: setup (`init.php`), `theme-functions.php`, admin, Customizer, widgets, BP legacy loader (`bp-legacy/`), and the Buddy Classic Extras integration (`extras.php`). One class per file, named `class-buddy-classic-*.php` and required by the loader next to it (`init.php` loads `class-buddy-classic-theme.php`) |
 | `inc/deprecated.php` | Back-compat for BuddyBoss 3.x child themes (old hooks, functions, constants, globals). Loaded first |
 | `inc/class-buddy-classic-migration.php`, `inc/class-buddy-classic-cli.php` | Migration of BuddyBoss 3.x theme settings, and the `wp buddy-classic migrate` command |
-| `css/extras.css` | The theme's look for the plugin's Photos button, progress bar, grid, viewer icons and slideshow. Loaded only while the plugin is active |
+| `css/extras.css` | The theme's look for the plugin's Photos button, progress bar, grid and slideshow (the photo viewer is styled by the plugin alone). Loaded only while the plugin is active |
 | `inc/styles.php`, `css/styles/<style>/` | Styles (Customizer > Buddy Classic > Style): `default` uses `css/`; `classic-306` ("Classic (3.0)") loads its own copies of the stylesheets from `css/styles/classic-306/` plus `classic-306.css`, the layer that adapts 3.0.6's CSS to the current markup. See "Styles" below |
 | `template-parts/<style>/` | The few template parts where a style's markup must differ (only `classic-306/entry-meta.php`) |
 | `buddypress/`, `bbpress/` | Template overrides for BuddyPress (legacy pack) and bbPress |
