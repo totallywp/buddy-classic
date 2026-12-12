@@ -4,7 +4,8 @@
  *
  * Based on bp-legacy activity/post-form.php (BuddyPress 12.0.0), plus the
  * Wall rules (who may post on a profile) and a place for the photo uploader,
- * both from the Buddy Classic Extras plugin when it is active.
+ * both from the Buddy Classic Extras plugin when it is active. Also shown on
+ * the plugin's Photos tab (Buddy Classic Extras 1.1.0 or newer).
  *
  * @package BuddyPress
  * @subpackage Buddy_Classic
@@ -14,7 +15,7 @@
 $buddy_classic_mention = isset( $_GET['r'] ) ? sanitize_user( wp_unslash( $_GET['r'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only prefill, no state change.
 ?>
 
-<?php if ( bp_is_group() || bp_is_current_component( 'activity' ) ) : ?>
+<?php if ( bp_is_group() || bp_is_current_component( 'activity' ) || buddy_classic_extras_is_photos_screen() ) : ?>
 
 	<?php if ( ! is_user_logged_in() ) : ?>
 

@@ -45,6 +45,22 @@ function buddy_classic_extras_active( $module ) {
 }
 
 /**
+ * Whether the current page is a screen of the plugin's Photos tab on a member
+ * profile, where the post form is shown above the photos (Buddy Classic
+ * Extras 1.1.0 or newer; older versions have no bc_extras_photos_slug()).
+ *
+ * @since 1.1.0
+ *
+ * @return bool
+ */
+function buddy_classic_extras_is_photos_screen() {
+	return buddy_classic_extras_active( 'photos' )
+		&& function_exists( 'bc_extras_photos_slug' )
+		&& bp_is_user()
+		&& bp_is_current_component( bc_extras_photos_slug() );
+}
+
+/**
  * Tells the plugin that the theme places its markup itself (Like buttons,
  * photo uploader, slideshow) and reads the Wall's JSON like responses.
  *
