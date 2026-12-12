@@ -3,7 +3,8 @@ Buddy Classic: the look of the Buddy Classic Extras plugin
 (Photos and the homepage slideshow).
 
 The plugin's own stylesheets make these work with any theme; this file
-gives them the Buddy Classic look on top. Loaded only when the plugin is
+gives them the Buddy Classic look on top. The photo viewer (PhotoSwipe 5)
+is styled by the plugin alone. Loaded only when the plugin is
 active. Colours and fonts set in the Customizer still apply (see
 inc/customizer/css.php).
 
@@ -13,7 +14,6 @@ inc/customizer/css.php).
 1.0 - Photos
 	1.1 - "Add Photo" button and upload progress
 	1.2 - Photo grid
-	1.3 - Photo viewer toolbar icons
 2.0 - Homepage slideshow
 3.0 - Responsive media queries (mobile styles)
 --------------------------------------------------------------*/
@@ -187,33 +187,6 @@ button#whats-new-pic:focus-visible,
 }
 .paged-navigation {
   padding: 15px 0 0 5px;
-}
-
-/*--------------------------------------------------------------
-1.3 - Photo viewer toolbar icons
---------------------------------------------------------------*/
-
-div.ps-toolbar div div.ps-toolbar-content:before {
-  font-family: 'FontAwesome';
-  font-weight: normal;
-  font-style: normal;
-  text-rendering: auto;
-  text-decoration: inherit;
-  speak: none;
-  font-size: 21px;
-  -webkit-font-smoothing: antialiased;
-}
-div.ps-toolbar-close div.ps-toolbar-content:before {
-  content: "\f057";
-}
-div.ps-toolbar-comments div.ps-toolbar-content:before {
-  content: "\f14b";
-}
-div.ps-toolbar-previous div.ps-toolbar-content:before {
-  content: "\f0a8";
-}
-div.ps-toolbar-next div.ps-toolbar-content:before {
-  content: "\f0a9";
 }
 
 /*--------------------------------------------------------------

@@ -96,9 +96,24 @@ test.describe('with Buddy Classic Extras', () => {
 		await expect(streamItem.locator('.activity-header')).toContainText(/posted a photo/);
 		// The raw link to the file in the post text is not shown.
 		await expect(streamItem.locator('.activity-inner a:not(.photos-picture-wrap)')).toHaveCount(0);
-		await streamItem.locator('a.photos-picture-wrap').first().click();
-		await expect(page.locator('.ps-toolbar')).toBeVisible();
+		// The photo viewer (PhotoSwipe 5): with the theme's Like buttons,
+		// favorites are "Like"; the post's text is the caption.
+		const photoLink = streamItem.locator('a.photos-picture-wrap').first();
+		await photoLink.click();
+		const dialog = page.getByRole('dialog', { name: 'Photo viewer' });
+		await expect(dialog).toBeVisible();
+		await expect(page.locator('.pswp')).toHaveClass(/bc-extras-pswp--open/);
+		await expect(page.locator('.pswp .bc-extras-pswp__caption')).toHaveText('Photo post ' + tag);
+		const like = dialog.getByRole('button', { name: 'Like', exact: true });
+		await like.click();
+		await expect(like).toHaveAttribute('aria-pressed', 'true');
+		await expect(dialog.getByRole('button', { name: 'Delete photo' })).toBeVisible();
 		await page.keyboard.press('Escape');
+		await expect(dialog).toHaveCount(0);
+		await expect(photoLink).toBeFocused();
+		// The post's own Like button follows.
+		await expect(streamItem.locator('a.unfav')).toHaveCount(1);
+		expect(php('return in_array( (int) $args[1], array_map( "intval", bp_activity_get_user_favorites( (int) $args[0] ) ), true );', [A.id, id])).toBe(true);
 
 		// Photos tab.
 		const res = await page.goto(A.url + '/pictures/');
@@ -106,13 +121,14 @@ test.describe('with Buddy Classic Extras', () => {
 		const grid = page.locator('#photos-grid .gallery-item');
 		await expect(grid.first()).toBeVisible();
 		await page.locator('#photos-grid .gallery-icon > a').first().click();
-		await expect(page.locator('.ps-toolbar')).toBeVisible();
+		await expect(dialog).toBeVisible();
 
-		// The single-photo page.
+		// The single-photo page of Photos 1.0 opens the post with the viewer.
 		const viewer = await as(A);
 		const vr = await viewer.goto(A.url + '/activity/' + id + '/?bc_extras_photo_page=true');
 		expect(vr.status()).toBe(200);
-		await expect(viewer.locator('.photos-popup-content img')).toBeVisible();
+		await expect(viewer.getByRole('dialog', { name: 'Photo viewer' })).toBeVisible();
+		await expect(viewer.locator('#activity-' + id)).toHaveCount(1);
 
 		// Delete the photo post.
 		await page.goto(A.url + '/');
