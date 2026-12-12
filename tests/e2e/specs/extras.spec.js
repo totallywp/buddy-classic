@@ -82,8 +82,10 @@ test.describe('with Buddy Classic Extras', () => {
 		// The stream shows the photo and opens it in the viewer.
 		await page.reload();
 		const streamItem = page.locator('#activity-' + id);
-		await expect(streamItem.locator('a.photos-picture-wrap img.photos-picture')).toBeVisible();
-		await expect(streamItem.locator('.activity-header')).toContainText(/posted a new picture/);
+		await expect(streamItem.locator('.bc-extras-photo-grid--1 a.photos-picture-wrap img.photos-picture')).toBeVisible();
+		await expect(streamItem.locator('.activity-header')).toContainText(/posted a photo/);
+		// The raw link to the file in the post text is not shown.
+		await expect(streamItem.locator('.activity-inner a:not(.photos-picture-wrap)')).toHaveCount(0);
 		await streamItem.locator('a.photos-picture-wrap').first().click();
 		await expect(page.locator('.ps-toolbar')).toBeVisible();
 		await page.keyboard.press('Escape');
