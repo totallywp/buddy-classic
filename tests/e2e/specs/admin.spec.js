@@ -110,10 +110,15 @@ test('menus: create a primary menu and see it on the site', async ({ page }) => 
 	await expect(page).toHaveURL(/[?&]menu=\d+/);
 
 	// Add the Sample Page.
+	// nav-menus.js opens the first section after load; check its class only
+	// then, or a click meant to open it closes it again.
 	const box = page.locator('#posttype-page');
-	if (!(await box.isVisible())) {
-		await page.locator('#add-post-type-page .accordion-section-title').click();
+	const section = page.locator('#add-post-type-page');
+	await page.waitForLoadState('load');
+	if (!(await section.evaluate((el) => el.classList.contains('open')))) {
+		await section.locator('.accordion-section-title').click();
 	}
+	await expect(box).toBeVisible();
 	await box.locator('label', { hasText: 'Sample Page' }).first().locator('input').check();
 	await box.locator('.submit-add-to-menu').click();
 	await expect(page.locator('#menu-to-edit li', { hasText: 'Sample Page' })).toBeVisible();

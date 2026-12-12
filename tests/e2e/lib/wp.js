@@ -45,8 +45,25 @@ export const WP_CLI = (() => {
 	}
 })();
 
-/** The site address, without a trailing slash. */
-export const SITE_URL = (process.env.SITE_URL || 'http://buddyboss-27.local').replace(/\/$/, '');
+/**
+ * The site address, without a trailing slash: SITE_URL, else the site's own
+ * home URL from WP-CLI (so the tests follow whichever site WP_CLI_BIN points
+ * at), else the Local site. Saved in SITE_URL so workers and child processes
+ * don't ask again.
+ */
+export const SITE_URL = (() => {
+	if (!process.env.SITE_URL) {
+		let home = '';
+		try {
+			const out = execFileSync(WP_CLI, ['option', 'get', 'home'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+			home = (out.split('\n').map((l) => l.trim()).filter((l) => /^https?:\/\//.test(l)).pop() || '');
+		} catch (e) {
+			// Falls back below.
+		}
+		process.env.SITE_URL = home || 'http://buddyboss-27.local';
+	}
+	return process.env.SITE_URL.replace(/\/$/, '');
+})();
 
 /**
  * Runs WP-CLI and returns its output (trimmed).
