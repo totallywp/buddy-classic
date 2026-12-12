@@ -262,8 +262,10 @@ form#whats-new-form #whats-new-pic.ajax-loader {
 
 @media screen and (min-width: 721px) {
 
-	/* A post's "Album" button (move its photos): the size of the meta links beside it. */
-	#buddypress div.activity-meta button.bc-extras-album-button {
+	/* A post's "Album" button (move its photos) and its tag buttons: the size of the meta links beside them. */
+	#buddypress div.activity-meta button.bc-extras-album-button,
+	#buddypress div.activity-meta button.bc-extras-tag-button,
+	#buddypress div.activity-meta button.bc-extras-untag-button {
 		padding: 4px 8px;
 		font-size: 11px;
 		line-height: 12px;
@@ -290,8 +292,10 @@ form#whats-new-form #whats-new-pic.ajax-loader {
 
 @media screen and (max-width: 720px) {
 
-	/* A post's "Album" button (move its photos) looks like the meta links next to it. */
-	#buddypress ul#activity-stream li.activity-item div.activity-meta button.bc-extras-album-button {
+	/* A post's "Album" button (move its photos) and its tag buttons look like the meta links next to them. */
+	#buddypress ul#activity-stream li.activity-item div.activity-meta button.bc-extras-album-button,
+	#buddypress ul#activity-stream li.activity-item div.activity-meta button.bc-extras-tag-button,
+	#buddypress ul#activity-stream li.activity-item div.activity-meta button.bc-extras-untag-button {
 		float: left;
 		width: auto;
 		margin: 0;
@@ -304,11 +308,15 @@ form#whats-new-form #whats-new-pic.ajax-loader {
 		color: #9d9ea3;
 		font: bold 13px/20px Arial, Tahoma, Verdana, sans-serif;
 	}
-	#buddypress ul#activity-stream li.activity-item div.activity-meta button.bc-extras-album-button:active {
+	#buddypress ul#activity-stream li.activity-item div.activity-meta button.bc-extras-album-button:active,
+	#buddypress ul#activity-stream li.activity-item div.activity-meta button.bc-extras-tag-button:active,
+	#buddypress ul#activity-stream li.activity-item div.activity-meta button.bc-extras-untag-button:active {
 		background: #eee;
 	}
 	/* It needs JavaScript: keep it hidden without (buddypress.css makes every button a block here). */
-	html:not(.bc-extras-albums-js) #buddypress div.activity-meta button.bc-extras-album-button[hidden] {
+	html:not(.bc-extras-albums-js) #buddypress div.activity-meta button.bc-extras-album-button[hidden],
+	html:not(.bc-extras-tags-js) #buddypress div.activity-meta button.bc-extras-tag-button[hidden],
+	html:not(.bc-extras-tags-js) #buddypress div.activity-meta button.bc-extras-untag-button[hidden] {
 		display: none;
 	}
 

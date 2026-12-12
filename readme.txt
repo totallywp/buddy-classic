@@ -67,6 +67,7 @@ On GitHub: https://github.com/totallywp/buddy-classic/issues
 * Changed: the "Album" button Buddy Classic Extras 1.1.0 adds to photo posts (move the photos into an album) looks like the post's other links in both styles, on desktop and phone.
 * Changed: the group Photos tab Buddy Classic Extras 1.1.0 adds has the photos icon in the phone menu, like the profile Photos tab.
 * New: the post form is shown on the photos page of Buddy Classic Extras 1.1.0 (its "Photos page" setting) for members, so they can post photos from there.
+* Changed: the "Tag friends" and "Remove tag" buttons Buddy Classic Extras 1.1.0 adds to photo posts look like the post's other links in both styles, on desktop and phone.
 
 = 1.0.0 =
 * First public release of the community-maintained fork of BuddyBoss 3.1.3.
