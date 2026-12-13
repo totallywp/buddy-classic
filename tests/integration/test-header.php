@@ -59,7 +59,7 @@ function h_out( $callback, ...$args ) {
 	return (string) ob_get_clean();
 }
 
-$h_mods = array( 'buddy_classic_header_banner', 'buddy_classic_header_banner_image', 'buddy_classic_header_banner_link', 'buddy_classic_header_banner_alt', 'buddy_classic_header_cta', 'buddy_classic_header_cta_text', 'buddy_classic_header_cta_link', 'buddy_classic_logo_phone', 'buddy_classic_logo_phone_image', 'buddy_classic_logo' );
+$h_mods  = array( 'buddy_classic_header_banner', 'buddy_classic_header_banner_image', 'buddy_classic_header_banner_link', 'buddy_classic_header_banner_alt', 'buddy_classic_header_cta', 'buddy_classic_header_cta_text', 'buddy_classic_header_cta_link', 'buddy_classic_logo_phone', 'buddy_classic_logo_phone_image', 'buddy_classic_logo' );
 $h_saved = array();
 foreach ( $h_mods as $h_mod ) {
 	$h_saved[ $h_mod ] = get_theme_mod( $h_mod, null );
