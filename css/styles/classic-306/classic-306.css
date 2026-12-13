@@ -19,7 +19,7 @@ loads this file by accident does not change the default style.
 	3.2 - Member and group cards in the activity stream
 4.0 - Responsive media queries (mobile styles)
 5.0 - Header extras (banner, sign-up button, logo on phones)
-6.0 - Navigation bar as wide as the page: corners
+6.0 - Navigation bar as wide as the page: corners, sign-up button
 --------------------------------------------------------------*/
 
 /*--------------------------------------------------------------
@@ -550,7 +550,8 @@ look: a light Toolbar-like button on the dark bar.
 6.0 - Navigation bar as wide as the page
 (Customizer > Buddy Classic > Style > Navigation bar width and corners)
 The same rules as in the default style (css/wordpress.css): rounded
-corners, 3.0.6's button radius by default.
+corners, 3.0.6's button radius by default, and the sign-up button next
+to the bar instead of in it, as a 3.0.6 button.
 --------------------------------------------------------------*/
 
 /* The radius of 3.0.6's buttons and tabs. */
@@ -573,4 +574,45 @@ body.buddy-classic-style-classic-306 {
 		border-bottom-right-radius: var(--buddy-classic-nav-radius, var(--buddy-classic-button-radius));
 	}
 
+	/* The sign-up button next to the bar, as tall as the bar: the menu
+	   paints the bar then. */
+	body.buddy-classic-style-classic-306.buddy-classic-nav-boxed .main-navigation:has(> .nav-inner > .buddy-classic-header-cta-nav) {
+		background: none;
+		border-radius: 0;
+		-webkit-box-shadow: none;
+		box-shadow: none;
+	}
+	body.buddy-classic-style-classic-306.buddy-classic-nav-boxed .main-navigation .nav-inner:has(> .buddy-classic-header-cta-nav) {
+		align-items: stretch;
+		gap: 30px;
+	}
+	body.buddy-classic-style-classic-306.buddy-classic-nav-boxed .main-navigation .nav-inner:has(> .buddy-classic-header-cta-nav) > div:not(.buddy-classic-header-cta),
+	body.buddy-classic-style-classic-306.buddy-classic-nav-boxed .main-navigation .nav-inner:has(> .buddy-classic-header-cta-nav) > ul {
+		background-color: #3c3c3c;
+		background-color: var(--buddy-classic-navigation-color, #3c3c3c);
+		border-radius: var(--buddy-classic-nav-radius, var(--buddy-classic-button-radius));
+		-webkit-box-shadow: 0 2px 2px rgba(0, 0, 0, 0.2);
+		box-shadow: 0 2px 2px rgba(0, 0, 0, 0.2);
+	}
+	body.buddy-classic-style-classic-306.buddy-classic-nav-boxed .main-navigation .nav-inner:has(> .buddy-classic-header-cta-nav) > div > ul {
+		border-radius: inherit;
+	}
+	body.buddy-classic-style-classic-306.buddy-classic-nav-boxed .main-navigation .buddy-classic-header-cta-nav {
+		display: flex;
+		margin: 0;
+	}
+	/* :where() keeps these as specific as the rules in 5.0 they replace, so
+	   a site's own colours for the button (Additional CSS) still apply. */
+	.buddy-classic-style-classic-306:where(.buddy-classic-nav-boxed) .main-navigation .buddy-classic-header-cta-nav a.buddy-classic-header-cta-link {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		box-sizing: border-box;
+		min-width: 160px;
+		padding: 0 20px;
+		border-radius: var(--buddy-classic-nav-radius, var(--buddy-classic-button-radius));
+	}
+	.buddy-classic-style-classic-306:where(.buddy-classic-nav-boxed) .main-navigation .buddy-classic-header-cta-nav a.buddy-classic-header-cta-link:focus-visible {
+		outline-color: #333;
+	}
 }

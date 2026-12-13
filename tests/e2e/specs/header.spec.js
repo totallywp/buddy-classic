@@ -9,6 +9,12 @@
 //   phones), the sign-up button at the end of the navigation bar (large
 //   screens) or as a bar under the phone header, to logged-out visitors only
 //   while registration is open, and the phone header shows the logo.
+// - With a bar as wide as the page, the sign-up button stands next to the
+//   bar, as tall as it, at the right edge of the page, and comes right after
+//   the menu for the keyboard; members get the whole width, with the Toolbar
+//   on and off. The bar has the style's button radius (3px), or the
+//   Customizer's, also on the first and last items and the button; a
+//   full-width bar stays square.
 // - The member card is a compact row: small photo, name, @handle, button;
 //   its links are not underlined.
 // - A 700 x 250 login logo shows at 320 x 114.
@@ -22,7 +28,7 @@ import { expectNoSideScroll } from '../lib/layout.js';
 
 test.describe.configure({ mode: 'serial' });
 
-const MODS = ['buddy_classic_header_banner', 'buddy_classic_header_banner_image', 'buddy_classic_header_banner_link', 'buddy_classic_header_banner_alt', 'buddy_classic_header_cta', 'buddy_classic_header_cta_text', 'buddy_classic_header_cta_link', 'buddy_classic_logo_phone', 'buddy_classic_logo_phone_image', 'buddy_classic_logo'];
+const MODS = ['buddy_classic_header_banner', 'buddy_classic_header_banner_image', 'buddy_classic_header_banner_link', 'buddy_classic_header_banner_alt', 'buddy_classic_header_cta', 'buddy_classic_header_cta_text', 'buddy_classic_header_cta_link', 'buddy_classic_logo_phone', 'buddy_classic_logo_phone_image', 'buddy_classic_logo', 'buddy_classic_nav_width', 'buddy_classic_nav_radius'];
 
 let undoRegistration;
 let saved;
@@ -144,6 +150,150 @@ test.describe('header extras', { tag: ['@phone', '@style'] }, () => {
 		const results = await new AxeBuilder({ page }).include('#masthead').include('#mobile-header').include('#main-wrap > .buddy-classic-header-cta-phone').withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
 		const serious = results.violations.filter((v) => ['serious', 'critical'].includes(v.impact) && !(bcStyle === 'classic-306' && v.id === 'color-contrast'));
 		expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
+	});
+
+	test('bar as wide as the page: the sign-up button stands next to it, with the bar\'s corners', async ({ page, bcStyle }, testInfo) => {
+		setMods({ buddy_classic_nav_width: 'boxed', buddy_classic_header_cta: true });
+		const res = await page.goto('/');
+		expect(res.status()).toBe(200);
+		await expectThemePage(page, bcStyle);
+		const navCta = page.locator('.main-navigation .buddy-classic-header-cta-nav a');
+		const phoneCta = page.locator('#main-wrap > .buddy-classic-header-cta-phone a');
+		await expect(page.getByRole('link', { name: 'Create Your Account' })).toHaveCount(1);
+
+		if (isPhone(testInfo)) {
+			// Phones keep the bar under the coloured header.
+			await expect(navCta).toBeHidden();
+			await expect(phoneCta).toBeVisible();
+			const bar = await page.locator('#main-wrap > .buddy-classic-header-cta-phone').boundingBox();
+			const header = await page.locator('#mobile-header').boundingBox();
+			expect(Math.abs(bar.y - (header.y + header.height))).toBeLessThan(2);
+			await expectNoSideScroll(page, 'sign-up button with a bar as wide as the page');
+			return;
+		}
+
+		// The painted bar (the menu) and the button, side by side in the navigation.
+		const geometry = () => page.evaluate(() => {
+			const box = (el) => {
+				const r = el.getBoundingClientRect();
+				return { x: r.x, y: r.y, w: r.width, h: r.height, right: r.right, bottom: r.bottom };
+			};
+			const nav = document.querySelector('#site-navigation');
+			const bar = nav.querySelector('.nav-inner > div:not(.buddy-classic-header-cta), .nav-inner > ul');
+			const cta = nav.querySelector('.buddy-classic-header-cta-nav a');
+			const cs = (el) => getComputedStyle(el);
+			const first = nav.querySelector('.nav-inner > div > ul > li:first-child > a, .nav-inner > ul > li:first-child > a');
+			const last = nav.querySelector('.nav-inner > div > ul > li:last-child > a, .nav-inner > ul > li:last-child > a');
+			return {
+				nav: box(nav), bar: box(bar), cta: box(cta),
+				navBg: cs(nav).backgroundImage === 'none' ? cs(nav).backgroundColor : 'image',
+				barBg: cs(bar).backgroundColor,
+				ctaBg: cs(cta).backgroundImage !== 'none' ? 'image' : cs(cta).backgroundColor,
+				radius: { bar: cs(bar).borderTopLeftRadius, barEnd: cs(bar).borderBottomRightRadius, cta: cs(cta).borderTopRightRadius, first: cs(first).borderTopLeftRadius, firstRight: cs(first).borderTopRightRadius, last: cs(last).borderBottomRightRadius, nav: cs(nav).borderTopLeftRadius },
+			};
+		});
+		const expectBeside = (g, label) => {
+			// The bar starts at the page's left edge, the button ends at its right edge.
+			expect(Math.abs(g.bar.x - g.nav.x), `${label}: bar at the left edge`).toBeLessThan(1);
+			expect(Math.abs(g.cta.right - g.nav.right), `${label}: button at the right edge`).toBeLessThan(1);
+			// A gap between them, no overlap.
+			expect(g.cta.x - g.bar.right, `${label}: gap between bar and button`).toBeGreaterThanOrEqual(20);
+			// As tall as the bar, on the same line.
+			expect(Math.abs(g.cta.y - g.bar.y), `${label}: button top`).toBeLessThan(1);
+			expect(Math.abs(g.cta.h - g.bar.h), `${label}: button height`).toBeLessThan(1);
+			// The navigation keeps the page's width; it is not painted, the menu is.
+			expect(g.nav.w, `${label}: navigation as wide as the page`).toBeLessThanOrEqual(1040.5);
+			expect(g.navBg, `${label}: the navigation itself is not painted`).toBe('rgba(0, 0, 0, 0)');
+			expect(g.barBg, `${label}: the bar is painted`).not.toBe('rgba(0, 0, 0, 0)');
+			expect(g.ctaBg, `${label}: the button is painted`).not.toBe('rgba(0, 0, 0, 0)');
+		};
+
+		let g = await geometry();
+		expectBeside(g, '1440px');
+		expect(g.nav.w).toBeGreaterThan(1039);
+		// The style's button radius by default (3px in both styles), on the
+		// bar, its first and last items' outer corners and the button.
+		expect(g.radius).toEqual({ bar: '3px', barEnd: '3px', cta: '3px', first: '3px', firstRight: '0px', last: '3px', nav: '0px' });
+
+		// The keyboard reaches the button right after the menu, then leaves the navigation.
+		await page.locator('#site-navigation .nav-menu > li > a').last().focus();
+		let reached = false;
+		for (let i = 0; i < 12 && !reached; i++) {
+			await page.keyboard.press('Tab');
+			const where = await page.evaluate(() => {
+				const a = document.activeElement;
+				return a.classList.contains('buddy-classic-header-cta-link') ? 'cta' : (a.closest('#site-navigation .nav-menu') ? 'menu' : 'elsewhere');
+			});
+			expect(where, 'Tab from the last menu item stays in the menu until the button').not.toBe('elsewhere');
+			reached = where === 'cta';
+		}
+		expect(reached, 'Tab from the menu reaches the sign-up button').toBe(true);
+		expect(await navCta.evaluate((a) => getComputedStyle(a).outlineStyle)).not.toBe('none');
+		await page.keyboard.press('Tab');
+		expect(await page.evaluate(() => !document.activeElement.closest('#site-navigation'))).toBe(true);
+
+		// Other widths: still beside the bar, as tall (also when the menu wraps), no sideways scroll.
+		for (const width of [1920, 1280, 1024, 800]) {
+			await page.setViewportSize({ width, height: 900 });
+			await expectNoSideScroll(page, `sign-up button next to the bar at ${width}px`);
+			expectBeside(await geometry(), `${width}px`);
+		}
+		await page.setViewportSize(testInfo.project.use.viewport);
+
+		const results = await new AxeBuilder({ page }).include('#masthead').withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+		const serious = results.violations.filter((v) => ['serious', 'critical'].includes(v.impact) && !(bcStyle === 'classic-306' && v.id === 'color-contrast'));
+		expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
+
+		// That is the radius of the style's BuddyPress tabs and buttons.
+		await page.goto('/members/');
+		const tab = await page.locator('#buddypress div.item-list-tabs ul li a').first().evaluate((a) => getComputedStyle(a).borderTopLeftRadius);
+		expect((await geometry()).radius.bar).toBe(tab);
+
+		// The corner setting: a number of pixels, or square.
+		for (const [value, px] of [['12', '12px'], ['0', '0px']]) {
+			setMods({ buddy_classic_nav_radius: value });
+			await page.reload();
+			g = await geometry();
+			expect(g.radius, `corners "${value}"`).toEqual({ bar: px, barEnd: px, cta: px, first: px, firstRight: '0px', last: px, nav: '0px' });
+			expectBeside(g, `corners "${value}"`);
+		}
+
+		// A full-width bar stays square, with the button inside it.
+		setMods({ buddy_classic_nav_width: null, buddy_classic_nav_radius: '12' });
+		await page.reload();
+		const nav = await page.locator('#site-navigation').boundingBox();
+		const cta = await navCta.boundingBox();
+		expect(await page.locator('#site-navigation').evaluate((n) => getComputedStyle(n).borderTopLeftRadius)).toBe('0px');
+		expect(await page.locator('#site-navigation .nav-menu > li > a').first().evaluate((a) => getComputedStyle(a).borderTopLeftRadius)).toBe('0px');
+		expect(cta.y).toBeGreaterThanOrEqual(nav.y);
+		expect(cta.y + cta.height).toBeLessThanOrEqual(nav.y + nav.height + 0.5);
+	});
+
+	test('bar as wide as the page: members get the whole bar, with the Toolbar on and off', async ({ as }, testInfo) => {
+		setMods({ buddy_classic_nav_width: 'boxed', buddy_classic_header_cta: true });
+		try {
+			for (const toolbar of [true, false]) {
+				php("update_user_meta( (int) $args[0], 'show_admin_bar_front', $args[1] ? 'true' : 'false' ); return true;", [member.id, toolbar]);
+				const p = await as(member);
+				await p.goto('/');
+				await expect(p.locator('.buddy-classic-header-cta')).toHaveCount(0);
+				await expectNoSideScroll(p, `member, Toolbar ${toolbar ? 'on' : 'off'}`);
+				if (isPhone(testInfo)) {
+					continue;
+				}
+				// (The Classic (3.0) style floats it into the header's corner.)
+				await expect(p.locator('body.admin-bar #wpadminbar')).toHaveCount(toolbar ? 1 : 0);
+				const nav = await p.locator('#site-navigation').boundingBox();
+				expect(nav.width, 'the bar takes the page width').toBeGreaterThan(1039);
+				expect(nav.width).toBeLessThanOrEqual(1040.5);
+				const style = await p.locator('#site-navigation').evaluate((n) => ({ bg: getComputedStyle(n).backgroundColor, r: getComputedStyle(n).borderTopLeftRadius }));
+				expect(style.bg).not.toBe('rgba(0, 0, 0, 0)');
+				expect(style.r).toBe('3px');
+				expect(await p.locator('#site-navigation .nav-menu > li > a').first().evaluate((a) => getComputedStyle(a).borderBottomLeftRadius)).toBe('3px');
+			}
+		} finally {
+			php("delete_user_meta( (int) $args, 'show_admin_bar_front' ); return true;", member.id);
+		}
 	});
 
 	test('sign-up button: own text and link; hidden from members and while registration is closed', async ({ page, as }, testInfo) => {

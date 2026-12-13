@@ -70,9 +70,9 @@ On GitHub: https://github.com/totallywp/buddy-classic/issues
 * New: a large logo on the login page is shown at most 320 pixels wide (the width of the login form), keeping its proportions, instead of at its full size.
 * New: the cards BuddyPress adds under "became a registered member", "changed their profile photo" and "created the group" in the activity stream are a compact row in both styles: a small photo, the name and @handle, and the button.
 * New: an optional banner in the header (Customize > Buddy Classic > Header): an image next to the logo on large screens, with an optional link and a text for screen readers. Off by default.
-* New: an optional sign-up button for logged-out visitors while registration is open (Customize > Buddy Classic > Header): at the end of the navigation bar on large screens, and as a bar under the header on phones. The text and link can be changed; it links to the registration page by default. Off by default.
+* New: an optional sign-up button for logged-out visitors while registration is open (Customize > Buddy Classic > Header): on large screens at the end of a full-width navigation bar, or on its own next to a bar as wide as the page (as tall as the bar, at the right edge of the page; the bar makes room for it), and as a bar under the header on phones. The text and link can be changed; it links to the registration page by default. Off by default.
 * New: the logo can be shown in the phone header in place of the site title (Customize > Buddy Classic > Logo), with an optional separate image that reads well on the coloured bar. Off by default.
-* New: a navigation bar as wide as the page has rounded corners, like the buttons and tabs of the chosen style, also on the highlight of its first and last items. Customize > Buddy Classic > Style > "Navigation bar corners" makes them square or rounder. A full-width bar stays square.
+* New: a navigation bar as wide as the page has rounded corners, like the buttons and tabs of the chosen style, also on the highlight of its first and last items. Customize > Buddy Classic > Style > "Navigation bar corners" makes them square or rounder; the sign-up button follows. A full-width bar stays square.
 * Fix: in bp-classic's Groups and Members widgets, the "Active ..." line sat 50 pixels to the right of the name; it now lines up under it, in both styles.
 
 = 1.1.1 =

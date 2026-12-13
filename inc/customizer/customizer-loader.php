@@ -313,7 +313,7 @@ function buddy_classic_customize_register( $wp_customize ) {
 			'default'  => '',
 			'sanitize' => 'buddy_classic_sanitize_checkbox',
 			'label'    => __( 'Show a sign-up button', 'buddy-classic' ),
-			'desc'     => __( 'For visitors who are not logged in, while registration is open: at the end of the navigation bar on large screens, and as a bar under the header on phones. To see it here while you are logged in, it is always shown in this preview.', 'buddy-classic' ),
+			'desc'     => __( 'For visitors who are not logged in, while registration is open: on large screens at the end of the navigation bar, or next to it when the bar is as wide as the page; on phones as a bar under the header. To see it here while you are logged in, it is always shown in this preview.', 'buddy-classic' ),
 			'type'     => 'checkbox',
 		),
 		'buddy_classic_header_cta_text'     => array(

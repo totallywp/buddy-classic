@@ -252,6 +252,8 @@ try {
 		// The sign-up button is for visitors, but the preview always shows it.
 		check(await frame.evaluate(() => (document.querySelector('.buddy-classic-header-cta-nav a') || {}).textContent === 'Test sign up'), `${style} preview: the sign-up button is missing`);
 		check(await radiusActive(), `${style}: the corner control is hidden after the preview reloaded`);
+		// Next to the bar as wide as the page, with its corners.
+		check((await frame.evaluate(() => getComputedStyle(document.querySelector('.buddy-classic-header-cta-nav a')).borderTopLeftRadius)) === '12px', `${style} preview: the sign-up button does not have the bar's corners`);
 
 		// Selective refresh of the header extras: the button text and the phone logo.
 		await frame.evaluate(() => { window.buddyClassicNoReload = true; });

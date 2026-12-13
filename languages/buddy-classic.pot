@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-13T18:50:51+00:00\n"
+"POT-Creation-Date: 2026-12-13T18:55:05+00:00\n"
 "Project-Id-Version: Buddy Classic 1.1.1\n"
 "Report-Msgid-Bugs-To: https://github.com/totallywp/buddy-classic/issues\n"
 "X-Domain: buddy-classic\n"
@@ -1343,7 +1343,7 @@ msgid "Show a sign-up button"
 msgstr ""
 
 #: inc/customizer/customizer-loader.php:316
-msgid "For visitors who are not logged in, while registration is open: at the end of the navigation bar on large screens, and as a bar under the header on phones. To see it here while you are logged in, it is always shown in this preview."
+msgid "For visitors who are not logged in, while registration is open: on large screens at the end of the navigation bar, or next to it when the bar is as wide as the page; on phones as a bar under the header. To see it here while you are logged in, it is always shown in this preview."
 msgstr ""
 
 #: inc/customizer/customizer-loader.php:322

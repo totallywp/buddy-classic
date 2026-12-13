@@ -2681,9 +2681,11 @@ the banner, the sign-up button and the logo on phones
 	}
 }
 
-/* The sign-up button: at the end of the navigation bar on large screens,
-   a bar under the coloured header on phones. Only one of the two shows at
-   a time, so the keyboard and screen readers meet it once. */
+/* The sign-up button: on large screens at the end of a full-width
+   navigation bar, or next to a bar as wide as the page, which then makes
+   room for it; a bar under the coloured header on phones. Only one of the
+   two shows at a time, so the keyboard and screen readers meet it once,
+   after the menu. */
 .buddy-classic-header-cta a.buddy-classic-header-cta-link {
 	display: inline-block;
 	font-size: 14px;
@@ -2729,6 +2731,60 @@ the banner, the sign-up button and the logo on phones
 	}
 	.buddy-classic-header-cta-phone {
 		display: none;
+	}
+
+	/* A bar as wide as the page: the button stands next to it, as tall as
+	   the bar, at the right edge of the page. The menu paints the bar then
+	   (its colour, corners and shadow), so the button sits outside it while
+	   staying in the navigation, right after the menu. */
+	body.buddy-classic-nav-boxed .main-navigation:has(> .nav-inner > .buddy-classic-header-cta-nav) {
+		background: none;
+		border-radius: 0;
+		-webkit-box-shadow: none;
+		box-shadow: none;
+	}
+	body.buddy-classic-nav-boxed .main-navigation .nav-inner:has(> .buddy-classic-header-cta-nav) {
+		align-items: stretch;
+		gap: 30px;
+	}
+	body.buddy-classic-nav-boxed .main-navigation .nav-inner:has(> .buddy-classic-header-cta-nav) > div:not(.buddy-classic-header-cta),
+	body.buddy-classic-nav-boxed .main-navigation .nav-inner:has(> .buddy-classic-header-cta-nav) > ul {
+		background-color: #137790;
+		background-color: var(--buddy-classic-navigation-color, #137790);
+		border-radius: var(--buddy-classic-nav-radius, var(--buddy-classic-button-radius));
+	}
+	/* The Customizer's navigation colour also paints the list: same corners. */
+	body.buddy-classic-nav-boxed .main-navigation .nav-inner:has(> .buddy-classic-header-cta-nav) > div > ul {
+		border-radius: inherit;
+	}
+	body.buddy-classic-nav-boxed .main-navigation .buddy-classic-header-cta-nav {
+		display: flex;
+		margin: 0;
+	}
+	/* :where() keeps these as specific as the rules above they replace, so
+	   a site's own colours for the button (Additional CSS) still apply. */
+	:where(body.buddy-classic-nav-boxed) .main-navigation .buddy-classic-header-cta-nav a.buddy-classic-header-cta-link {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		box-sizing: border-box;
+		min-width: 160px;
+		padding: 0 20px;
+		background-color: #137790;
+		background-color: var(--buddy-classic-links-color, #137790);
+		border-radius: var(--buddy-classic-nav-radius, var(--buddy-classic-button-radius));
+		color: #fff;
+		font-weight: 700;
+	}
+	:where(body.buddy-classic-nav-boxed) .main-navigation .buddy-classic-header-cta-nav a.buddy-classic-header-cta-link:hover {
+		background-color: #137790;
+		background-color: var(--buddy-classic-links-color, #137790);
+		-webkit-box-shadow: inset 0 0 0 100px rgba(0, 0, 0, 0.15); /* darken */
+		box-shadow: inset 0 0 0 100px rgba(0, 0, 0, 0.15);
+	}
+	:where(body.buddy-classic-nav-boxed) .main-navigation .buddy-classic-header-cta-nav a.buddy-classic-header-cta-link:focus-visible {
+		outline-color: #137790;
+		outline-color: var(--buddy-classic-links-color, #137790);
 	}
 }
 
