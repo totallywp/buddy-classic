@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import { FIXTURES_FILE, STATE_FILE, restoreState } from './lib/state.js';
 import { sweepTestData } from './lib/data.js';
 import { forgetSite, siteChanged } from './lib/site-watch.js';
+import { removeBridge } from './lib/bridge.js';
 
 export default async function globalTeardown() {
 	const changed = siteChanged();
@@ -19,9 +20,14 @@ export default async function globalTeardown() {
 		fs.rmSync(FIXTURES_FILE, { force: true });
 		forgetSite();
 	} finally {
-		const removed = sweepTestData();
-		if (Object.values(removed).some(Boolean)) {
-			console.log('Removed leftover test data: ' + JSON.stringify(removed));
+		try {
+			const removed = sweepTestData();
+			if (Object.values(removed).some(Boolean)) {
+				console.log('Removed leftover test data: ' + JSON.stringify(removed));
+			}
+		} finally {
+			// Last, whatever happened: the site keeps no bridge.
+			removeBridge();
 		}
 	}
 }

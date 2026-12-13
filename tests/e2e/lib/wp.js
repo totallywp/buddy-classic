@@ -1,8 +1,16 @@
 // WP-CLI helpers for the end-to-end tests.
 //
-// Every call goes through WP_CLI_BIN (default: the local dev wrapper
-// ../../../../dev/wp next to the site, then a bare `wp`). PHP snippets run
-// with `wp eval-file -`, so several steps cost one WP-CLI start.
+// php() and wp() go through the test bridge when global setup installed it
+// (lib/bridge.js: BC_E2E_BRIDGE holds this run's token): one HTTP request
+// to the site, about 0.05 s. Otherwise, and for what the bridge does not
+// do (php() with extra WP-CLI arguments, WP-CLI commands other than plugin
+// activate/deactivate, theme activate and option get), they run WP-CLI
+// through WP_CLI_BIN (default: the local dev wrapper ../../../../dev/wp
+// next to the site, then a bare `wp`), about 1 s a call on WordPress
+// Studio. Both ways give the same output and throw the same way on an
+// error. PHP snippets run as `wp eval-file -` would run them, so several
+// steps in one snippet still cost one call. E2E_CALL_LOG=<file> logs every
+// call with its time.
 
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -65,14 +73,90 @@ export const SITE_URL = (() => {
 	return process.env.SITE_URL.replace(/\/$/, '');
 })();
 
+/** Appends a call and its time to E2E_CALL_LOG, if set. */
+function logCall(route, what, start) {
+	if (process.env.E2E_CALL_LOG) {
+		fs.appendFileSync(process.env.E2E_CALL_LOG, `${route} ${Date.now() - start} ${what}\n`);
+	}
+}
+
 /**
- * Runs WP-CLI and returns its output (trimmed).
+ * Sends a request to the test bridge (lib/bridge.php) and returns its
+ * answer: { exit, stdout, stderr }, or { unsupported: true }.
+ *
+ * @param {object} body { php: code } or { wp: args }.
+ * @returns {object}
+ */
+function viaBridge(body) {
+	const start = Date.now();
+	let raw = '';
+	try {
+		raw = execFileSync('curl', ['-sS', '--max-time', '900', '-H', 'X-BC-E2E-Bridge: ' + process.env.BC_E2E_BRIDGE, '-H', 'Content-Type: application/json', '--data-binary', '@-', SITE_URL + '/'], {
+			input: JSON.stringify(body),
+			encoding: 'utf8',
+			stdio: ['pipe', 'pipe', 'pipe'],
+			maxBuffer: 64 * 1024 * 1024,
+		});
+	} catch (e) {
+		throw new Error('The test bridge could not be reached: ' + String(e.stderr || e.message).trim());
+	}
+	// The answer follows a marker; PHP may have flushed output before it.
+	const marker = '\n@@BC_E2E_BRIDGE@@';
+	const i = raw.lastIndexOf(marker);
+	let answer = null;
+	try {
+		answer = i < 0 ? null : JSON.parse(raw.slice(i + marker.length));
+	} catch (e) {
+		// Not the bridge's answer: reported below.
+	}
+	if (!answer || answer.bridge !== 1) {
+		throw new Error('The test bridge did not answer (was it removed?): ' + raw.slice(0, 1000));
+	}
+	if (i > 0) {
+		answer.stdout = raw.slice(0, i) + (answer.stdout || '');
+	}
+	logCall('bridge', body.php ? 'eval-file' : body.wp.slice(0, 2).join(' '), start);
+	return answer;
+}
+
+/**
+ * Runs WP-CLI, or the same through the test bridge, and returns its
+ * standard output. Throws like execFileSync when the command fails (the
+ * message has its standard error).
+ *
+ * @param {string[]} args   WP-CLI arguments.
+ * @param {string}   input  Standard input.
+ * @param {?object}  bridge The bridge request, or null to use WP-CLI.
+ * @returns {string}
+ */
+function run(args, input, bridge) {
+	if (bridge && process.env.BC_E2E_BRIDGE) {
+		const answer = viaBridge(bridge);
+		if (!answer.unsupported) {
+			if (answer.exit !== 0) {
+				const err = new Error(`Command failed: wp ${args.join(' ')} (test bridge)\n${answer.stderr}`);
+				Object.assign(err, { status: answer.exit, stdout: answer.stdout, stderr: answer.stderr });
+				throw err;
+			}
+			return answer.stdout;
+		}
+	}
+	const start = Date.now();
+	try {
+		return execFileSync(WP_CLI, args, { input, encoding: 'utf8', stdio: ['pipe', 'pipe', 'pipe'], maxBuffer: 64 * 1024 * 1024 });
+	} finally {
+		logCall('wp-cli', args.slice(0, 2).join(' '), start);
+	}
+}
+
+/**
+ * Runs a WP-CLI command and returns its output (trimmed).
  *
  * @param {...string} args WP-CLI arguments.
  * @returns {string}
  */
 export function wp(...args) {
-	return execFileSync(WP_CLI, args, { encoding: 'utf8', stdio: ['pipe', 'pipe', 'pipe'], maxBuffer: 64 * 1024 * 1024 }).trim();
+	return run(args, '', { wp: args }).trim();
 }
 
 /**
@@ -97,7 +181,8 @@ export function wpQuiet(...args) {
  *
  * @param {string} code      PHP code (no opening tag).
  * @param {*}      args      Any JSON value, available as $args.
- * @param {string[]} extra   Extra WP-CLI arguments (for example --skip-plugins).
+ * @param {string[]} extra   Extra WP-CLI arguments (for example
+ *                           --skip-plugins); with any, the call uses WP-CLI.
  * @returns {*}
  */
 export function php(code, args = null, extra = []) {
@@ -105,7 +190,7 @@ export function php(code, args = null, extra = []) {
 	const src = `<?php $args = json_decode( base64_decode( '${Buffer.from(JSON.stringify(args)).toString('base64')}' ), true );\n` +
 		`$bc_e2e_result = ( function () use ( $args ) { ${code}\n } )();\n` +
 		`echo "\\n${marker}" . wp_json_encode( $bc_e2e_result );`;
-	const out = execFileSync(WP_CLI, ['eval-file', '-', ...extra], { input: src, encoding: 'utf8', stdio: ['pipe', 'pipe', 'pipe'], maxBuffer: 64 * 1024 * 1024 });
+	const out = run(['eval-file', '-', ...extra], src, extra.length ? null : { php: src });
 	const i = out.lastIndexOf(marker);
 	if (i < 0) {
 		throw new Error('No result from PHP: ' + out.slice(-2000));
