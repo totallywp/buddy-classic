@@ -76,6 +76,7 @@ On GitHub: https://github.com/totallywp/buddy-classic/issues
 * Fix: on the album screens of Buddy Classic Extras, "Create album", "Edit album" and "Delete album" no longer show a link underline, and the cover choices of the album form no longer run off the screen on phones.
 * Fix: on phones, the photos you add to a post line up with the rest of the post form.
 * Changed: the "Move to album" and "Tag friends" dialogs and the upload progress of Buddy Classic Extras use the font and colours of the chosen Buddy Classic style.
+* Fix: on phones, screen readers now read the account menu button with the number of unread notifications it shows.
 
 = 1.0.0 =
 * First public release of the community-maintained fork of BuddyBoss 3.1.3.

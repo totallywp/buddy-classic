@@ -70,9 +70,9 @@
 		<div class="mobile-header-inner">
 			<div class="left-btn">
 				<?php if ( is_user_logged_in() ) : ?>
-					<a href="#" id="user-nav" class="closed " aria-label="<?php esc_attr_e( 'Account menu', 'buddy-classic' ); ?>"></a>
+					<a href="#" id="user-nav" class="closed "><span class="screen-reader-text"><?php esc_html_e( 'Account menu', 'buddy-classic' ); ?></span></a>
 				<?php elseif ( ! is_user_logged_in() && buddy_classic_is_bp_active() && ! bp_hide_loggedout_adminbar( false ) ) : ?>
-					<a href="#" id="user-nav" class="closed " aria-label="<?php esc_attr_e( 'Account menu', 'buddy-classic' ); ?>"></a>
+					<a href="#" id="user-nav" class="closed "><span class="screen-reader-text"><?php esc_html_e( 'Account menu', 'buddy-classic' ); ?></span></a>
 				<?php endif; ?>
 			</div>
 
