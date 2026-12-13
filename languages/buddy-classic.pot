@@ -2,20 +2,20 @@
 # This file is distributed under the GNU General Public License v3 or later.
 msgid ""
 msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-13T02:00:48+00:00\n"
 "Project-Id-Version: Buddy Classic 1.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/totallywp/buddy-classic/issues\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-05T14:02:47+00:00\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: buddy-classic\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Theme Name of the theme
-#: style.css
+#: style.css:2
 #: inc/admin.php:31
 #: inc/admin.php:32
 #: inc/admin.php:217
@@ -25,18 +25,18 @@ msgid "Buddy Classic"
 msgstr ""
 
 #. Theme URI of the theme
-#: style.css
+#: style.css:3
 msgid "https://github.com/totallywp/buddy-classic"
 msgstr ""
 
 #. Description of the theme
-#: style.css
+#: style.css:4
 #: inc/admin.php:225
 msgid "A community-maintained fork of the BuddyBoss 3.x theme for BuddyPress and bbPress. Not affiliated with or endorsed by BuddyBoss."
 msgstr ""
 
 #. Author of the theme
-#: style.css
+#: style.css:5
 msgid "Aron Prins, based on work by BuddyBoss.com"
 msgstr ""
 
@@ -268,6 +268,7 @@ msgstr ""
 
 #: buddypress/activity/index.php:197
 #: buddypress/members/single/activity.php:23
+#: inc/deprecated.php:527
 #: inc/theme-functions.php:195
 msgid "Show:"
 msgstr ""
@@ -278,72 +279,73 @@ msgid "Everything"
 msgstr ""
 
 #. translators: %s: login URL
-#: buddypress/activity/post-form.php:24
+#: buddypress/activity/post-form.php:25
 #, php-format
 msgid "You need to <a href=\"%s\" title=\"Log in\">log in</a>"
 msgstr ""
 
 #. translators: %s: registration URL
-#: buddypress/activity/post-form.php:26
+#: buddypress/activity/post-form.php:27
 #, php-format
 msgid " or <a class=\"create-account\" href=\"%s\" title=\"Create an account\">create an account</a>"
 msgstr ""
 
-#: buddypress/activity/post-form.php:28
+#: buddypress/activity/post-form.php:29
 msgid " to post to this user's Wall."
 msgstr ""
 
 #. translators: %s: member name
-#: buddypress/activity/post-form.php:39
+#: buddypress/activity/post-form.php:40
 #, php-format
 msgid "You and %s are not friends. Request friendship to post to their Wall."
 msgstr ""
 
 #. translators: %s: member name
-#: buddypress/activity/post-form.php:53
+#: buddypress/activity/post-form.php:54
 #, php-format
 msgid "You are mentioning %s in a new update, this user will be sent a notification of your message."
 msgstr ""
 
 #. translators: 1: group name. 2: member name.
-#: buddypress/activity/post-form.php:76
+#: buddypress/activity/post-form.php:77
 #, php-format
 msgid "What's new in %1$s, %2$s?"
 msgstr ""
 
 #. translators: %s: member name
-#: buddypress/activity/post-form.php:83
+#: buddypress/activity/post-form.php:84
 #, php-format
 msgid "What's new, %s?"
 msgstr ""
 
 #. translators: %s: member name
-#: buddypress/activity/post-form.php:90
+#: buddypress/activity/post-form.php:91
 #, php-format
 msgid "Write something to %s?"
 msgstr ""
 
 #. translators: %s: member name
-#: buddypress/activity/post-form.php:97
+#: buddypress/activity/post-form.php:98
 #, php-format
 msgid "Add a photo, %s"
 msgstr ""
 
 #. translators: accessibility text
-#: buddypress/activity/post-form.php:122
+#: buddypress/activity/post-form.php:123
 msgid "Post what's new"
 msgstr ""
 
-#: buddypress/activity/post-form.php:134
+#: buddypress/activity/post-form.php:135
 msgid "Post Update"
 msgstr ""
 
-#: buddypress/activity/post-form.php:144
+#: buddypress/activity/post-form.php:145
+#: inc/deprecated.php:528
 #: inc/theme-functions.php:196
 msgid "Post in:"
 msgstr ""
 
-#: buddypress/activity/post-form.php:146
+#: buddypress/activity/post-form.php:147
 msgid "My Profile"
 msgstr ""
 
@@ -831,6 +833,7 @@ msgid "Continue reading <span class=\"meta-nav\">&rarr;</span>"
 msgstr ""
 
 #. Template Name of the theme
+#: front-page.php:3
 msgid "Front Page Template"
 msgstr ""
 
@@ -1451,19 +1454,19 @@ msgstr ""
 msgid "Email address"
 msgstr ""
 
-#: inc/extras.php:116
+#: inc/extras.php:140
 msgid "Activate Buddy Classic Extras"
 msgstr ""
 
-#: inc/extras.php:127
+#: inc/extras.php:151
 msgid "Download Buddy Classic Extras"
 msgstr ""
 
-#: inc/extras.php:211
+#: inc/extras.php:235
 msgid "Member Walls with likes, photo uploads and the homepage slideshow of Buddy Classic are now in the companion plugin Buddy Classic Extras."
 msgstr ""
 
-#: inc/extras.php:215
+#: inc/extras.php:239
 msgid "Dismiss"
 msgstr ""
 
@@ -1677,18 +1680,23 @@ msgid "Ready to publish your first post? <a href=\"%s\">Get started here</a>."
 msgstr ""
 
 #. Template Name of the theme
+#: page-fullwidth.php:3
 msgid "Full Width Content"
 msgstr ""
 
 #. Template Name of the theme
+#: page-left-sidebar.php:3
 msgid "Left Sidebar"
 msgstr ""
 
 #. Template Name of the theme
+#: page-right-sidebar.php:3
+#: page-sidebar-right.php:3
 msgid "Right Sidebar"
 msgstr ""
 
 #. Template Name of the theme
+#: page-three-columns.php:3
 msgid "Three Columns (two sidebars)"
 msgstr ""
 
