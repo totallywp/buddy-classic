@@ -3,7 +3,7 @@ Contributors: aronprins
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.1
+Stable tag: 1.2.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -75,6 +75,7 @@ On GitHub: https://github.com/totallywp/buddy-classic/issues
 * New: a navigation bar as wide as the page has rounded corners, like the buttons and tabs of the chosen style, also on the highlight of its first and last items. Customize > Buddy Classic > Style > "Navigation bar corners" makes them square or rounder; the sign-up button follows. A full-width bar stays square.
 * Fix: in bp-classic's Groups and Members widgets, the "Active ..." line sat 50 pixels to the right of the name; it now lines up under it, in both styles.
 * New: with Buddy Classic Extras 1.2.0, the Edit button of its Edit Activity feature looks like the other links under a post, in both styles and on phones.
+* Requires: Buddy Classic Extras 1.2.0 or newer for the styling of its Edit Activity button. With an older version or without the plugin the theme works as before.
 
 = 1.1.1 =
 * Fix: when you switch from BuddyBoss 3.x or 4.x, widgets that WordPress had moved out of a widget area (such as the BuddyBoss login widget) go back to their old place in it instead of to the end, also in widget areas added by a plugin.
