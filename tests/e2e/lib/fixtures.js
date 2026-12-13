@@ -22,7 +22,9 @@ import { checkSite, siteChanged } from './site-watch.js';
 
 const ASSET = /\.(css|js|mjs|png|jpe?g|gif|svg|webp|ico|woff2?|ttf|eot|otf)(\?|$)/i;
 const PHP_LINE = /PHP (Fatal|Parse|Warning|Notice|Deprecated|Recoverable)/;
-const PHP_IN_PAGE = /<b>(Fatal error|Warning|Notice|Deprecated|Parse error)<\/b>:[^<]*/;
+// PHP's HTML error: the message, then the file and line in <b> tags. The
+// file is kept, so a test can allow a known message by the file it comes from.
+const PHP_IN_PAGE = /<b>(Fatal error|Warning|Notice|Deprecated|Parse error)<\/b>:[^<]*(?:<b>[^<]*<\/b>[^<]*){0,2}/;
 const SITE_HOST = new URL(SITE_URL).host;
 // 1x1 transparent GIF.
 const GIF = Buffer.from('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7', 'base64');
@@ -93,7 +95,7 @@ class Guard {
 				const body = await r.text().catch(() => '');
 				const m = body.match(PHP_IN_PAGE);
 				if (m) {
-					this.push(`PHP error in ${url}: ${m[0]}`);
+					this.push(`PHP error in ${url}: ${m[0].replace(/<\/?b>/g, '').replace(/\s+/g, ' ').trim()}`);
 				}
 			}
 		});
