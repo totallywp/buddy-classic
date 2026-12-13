@@ -19,6 +19,7 @@ loads this file by accident does not change the default style.
 	3.2 - Member and group cards in the activity stream
 4.0 - Responsive media queries (mobile styles)
 5.0 - Header extras (banner, sign-up button, logo on phones)
+6.0 - Navigation bar as wide as the page: corners
 --------------------------------------------------------------*/
 
 /*--------------------------------------------------------------
@@ -471,6 +472,7 @@ look: a light Toolbar-like button on the dark bar.
 	text-align: center;
 	text-decoration: none;
 	border-radius: 3px;
+	border-radius: var(--buddy-classic-button-radius, 3px);
 }
 
 @media screen and (min-width: 721px) {
@@ -542,4 +544,33 @@ look: a light Toolbar-like button on the dark bar.
 		max-width: 100%;
 		max-height: 33px;
 	}
+}
+
+/*--------------------------------------------------------------
+6.0 - Navigation bar as wide as the page
+(Customizer > Buddy Classic > Style > Navigation bar width and corners)
+The same rules as in the default style (css/wordpress.css): rounded
+corners, 3.0.6's button radius by default.
+--------------------------------------------------------------*/
+
+/* The radius of 3.0.6's buttons and tabs. */
+body.buddy-classic-style-classic-306 {
+	--buddy-classic-button-radius: 3px;
+}
+
+@media screen and (min-width: 721px) {
+	body.buddy-classic-style-classic-306.buddy-classic-nav-boxed .main-navigation {
+		border-radius: var(--buddy-classic-nav-radius, var(--buddy-classic-button-radius));
+	}
+	body.buddy-classic-style-classic-306.buddy-classic-nav-boxed .main-navigation .nav-inner > div > ul > li:first-child > a,
+	body.buddy-classic-style-classic-306.buddy-classic-nav-boxed .main-navigation .nav-inner > ul > li:first-child > a {
+		border-top-left-radius: var(--buddy-classic-nav-radius, var(--buddy-classic-button-radius));
+		border-bottom-left-radius: var(--buddy-classic-nav-radius, var(--buddy-classic-button-radius));
+	}
+	body.buddy-classic-style-classic-306.buddy-classic-nav-boxed .main-navigation .nav-inner > div > ul > li:last-child > a,
+	body.buddy-classic-style-classic-306.buddy-classic-nav-boxed .main-navigation .nav-inner > ul > li:last-child > a {
+		border-top-right-radius: var(--buddy-classic-nav-radius, var(--buddy-classic-button-radius));
+		border-bottom-right-radius: var(--buddy-classic-nav-radius, var(--buddy-classic-button-radius));
+	}
+
 }

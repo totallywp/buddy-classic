@@ -1,5 +1,5 @@
 /**
- * Customizer live preview for the colour and font settings.
+ * Customizer live preview for the colour, font and corner settings.
  *
  * The theme prints one stylesheet from these settings (inc/customizer/css.php).
  * PHP passes the same rule table here (buddyClassicCustomizer), so while a
@@ -31,6 +31,15 @@
 
 		if ( 'font' === data.settings[ id ].type ) {
 			return data.fonts[ value ] || data.defaultFont || '';
+		}
+
+		// The navigation bar's corners: whole pixels, as buddy_classic_sanitize_nav_radius().
+		if ( 'radius' === data.settings[ id ].type ) {
+			value = value.toLowerCase().replace( /px$/, '' );
+			if ( 'square' === value ) {
+				return '0px';
+			}
+			return /^\d+$/.test( value ) ? Math.min( 30, parseInt( value, 10 ) ) + 'px' : '';
 		}
 
 		return hex.test( value ) ? value : '';

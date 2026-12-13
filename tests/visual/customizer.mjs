@@ -4,7 +4,8 @@
 // and changes each setting the way a user would (through wp.customize):
 //   - colours and fonts must update the preview live (no reload), in the
 //     generated stylesheet and in the computed style of an element they
-//     colour, where the page has one;
+//     colour, where the page has one; so must the navigation bar's width
+//     and corners, whose control shows only for a bar as wide as the page;
 //   - the logo, footer text, theme credit and social links must update
 //     through selective refresh;
 //   - the default avatars and the Toolbar layout must show after the preview
@@ -42,7 +43,7 @@ const THEME_URL = evalPhp('echo get_template_directory_uri();');
 const COLORS = {
 	buddy_classic_adminbar_bg_color: ['#a01010', '#wpadminbar', 'backgroundColor'],
 	buddy_classic_header_bg_color: ['#a02020', '.site-header', 'backgroundColor'],
-	buddy_classic_navigation_color: ['#a03030', '.main-navigation', 'backgroundColor'],
+	buddy_classic_navigation_color: ['#a03030', '.main-navigation ul.nav-menu', 'backgroundColor'],
 	buddy_classic_links_color: ['#a04040', '#group-admins a', 'color'],
 	buddy_classic_icon_color: ['#a05050', '#buddypress div#item-nav .item-list-tabs ul li a span', 'backgroundColor'],
 	buddy_classic_body_bg_color: ['#a06060', '#main-wrap', 'backgroundColor'],
@@ -60,7 +61,7 @@ const FONTS = {
 	buddy_classic_site_title_font_family: ['times', 'Times New Roman', '.site-header h1.site-title'],
 	buddy_classic_slideshow_font_family: ['verdana', 'Verdana', '#fwslider .slide .title'],
 };
-const MODS = [...Object.keys(FONTS), 'buddy_classic_logo', 'buddy_classic_footer_text', 'buddy_classic_footer_credit', 'buddy_classic_link_facebook', 'buddy_classic_link_email', 'buddy_classic_member_avatar', 'buddy_classic_group_avatar', 'buddy_classic_adminbar_layout', 'buddy_classic_header_banner', 'buddy_classic_header_banner_image', 'buddy_classic_header_banner_link', 'buddy_classic_header_banner_alt', 'buddy_classic_header_cta', 'buddy_classic_header_cta_text', 'buddy_classic_header_cta_link', 'buddy_classic_logo_phone', 'buddy_classic_logo_phone_image'];
+const MODS = [...Object.keys(FONTS), 'buddy_classic_logo', 'buddy_classic_footer_text', 'buddy_classic_footer_credit', 'buddy_classic_link_facebook', 'buddy_classic_link_email', 'buddy_classic_member_avatar', 'buddy_classic_group_avatar', 'buddy_classic_adminbar_layout', 'buddy_classic_header_banner', 'buddy_classic_header_banner_image', 'buddy_classic_header_banner_link', 'buddy_classic_header_banner_alt', 'buddy_classic_header_cta', 'buddy_classic_header_cta_text', 'buddy_classic_header_cta_link', 'buddy_classic_logo_phone', 'buddy_classic_logo_phone_image', 'buddy_classic_nav_width', 'buddy_classic_nav_radius'];
 const LOGO = THEME_URL + '/images/avatar-group.png';
 
 const rgb = (hex) => 'rgb(' + [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(', ') + ')';
@@ -183,6 +184,21 @@ try {
 		check(await frame.evaluate(() => window.buddyClassicNoReload === true), `${style}: colours and fonts reloaded the preview instead of updating it live`);
 		await checkPage(frame, `${style} preview`);
 
+		// The bar's corners: shown and applied only for a bar as wide as the page.
+		const radiusActive = () => page.evaluate(() => wp.customize.control('buddy_classic_nav_radius').active());
+		const navRadius = () => frame.evaluate(() => getComputedStyle(document.querySelector('.main-navigation')).borderTopLeftRadius);
+		check(!(await radiusActive()), `${style}: the corner control shows for a full-width bar`);
+		check((await navRadius()) === '0px', `${style} preview: a full-width bar has rounded corners`);
+		await set('buddy_classic_nav_width', 'boxed');
+		await page.waitForTimeout(300);
+		check(await radiusActive(), `${style}: the corner control does not show for a bar as wide as the page`);
+		check((await navRadius()) === '3px', `${style} preview: the bar as wide as the page does not have the style's corners (${await navRadius()})`);
+		await set('buddy_classic_nav_radius', '12');
+		await page.waitForTimeout(300);
+		check((await frame.evaluate(() => document.getElementById('buddy_classic_customizer-inline-css').textContent)).includes('--buddy-classic-nav-radius: 12px;'), `${style} preview: the corners are not in the stylesheet`);
+		check((await navRadius()) === '12px', `${style} preview: the corners did not update live (${await navRadius()})`);
+		check(await frame.evaluate(() => window.buddyClassicNoReload === true), `${style}: the bar's width or corners reloaded the preview`);
+
 		// Clearing a colour removes its rules (the style's own colour comes back).
 		await set('buddy_classic_header_bg_color', '');
 		await page.waitForTimeout(300);
@@ -235,6 +251,7 @@ try {
 		check(await frame.evaluate(() => !!document.querySelector('#masthead .buddy-classic-header-banner a[href="https://example.com/banner"] img[alt="Test banner"]')), `${style} preview: the header banner is missing`);
 		// The sign-up button is for visitors, but the preview always shows it.
 		check(await frame.evaluate(() => (document.querySelector('.buddy-classic-header-cta-nav a') || {}).textContent === 'Test sign up'), `${style} preview: the sign-up button is missing`);
+		check(await radiusActive(), `${style}: the corner control is hidden after the preview reloaded`);
 
 		// Selective refresh of the header extras: the button text and the phone logo.
 		await frame.evaluate(() => { window.buddyClassicNoReload = true; });
@@ -261,7 +278,9 @@ try {
 			banner: !!document.querySelector('#masthead .buddy-classic-header-banner img[alt="Test banner"]'),
 			cta: !!document.querySelector('.buddy-classic-header-cta'),
 			phoneLogo: (document.querySelector('#mobile-header a.mobile-site-logo img') || {}).src || '',
+			radius: getComputedStyle(document.querySelector('.main-navigation')).borderTopLeftRadius,
 		}));
+		check(fe.radius === '12px', `${style} front end: the bar's corners are ${fe.radius}, expected 12px`);
 		check(fe.banner, `${style} front end: the header banner is missing`);
 		check(!fe.cta, `${style} front end: the sign-up button shows to a logged-in member`);
 		check(fe.phoneLogo === LOGO, `${style} front end: the phone logo is "${fe.phoneLogo}"`);

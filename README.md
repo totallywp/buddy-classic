@@ -39,7 +39,7 @@ Everything the theme lets you set is under Appearance > Customize > **Buddy Clas
 
 | Section | Settings |
 | --- | --- |
-| Style | Default or Classic (3.0), see below |
+| Style | Default or Classic (3.0), see below; the navigation bar full width or as wide as the page, and for the latter its corners (rounded like the style's buttons by default, square, or 2 to 20 pixels) |
 | Logo | An image in place of the site title, also on the login page (at most 320 pixels wide there); optionally in the phone header too, with an optional version for its coloured bar |
 | Header | Off by default, each on its own: a banner image (with a link and a text for screen readers) next to the logo on large screens, and a sign-up button for logged-out visitors while registration is open (your text and link; the registration page by default), at the end of the navigation bar or as a bar under the phone header |
 | Layout colours, Text colours | Toolbar, header, navigation, links and buttons, icons, page background, footer top and bottom, site title, slideshow text, headings, body text |
@@ -49,11 +49,11 @@ Everything the theme lets you set is under Appearance > Customize > **Buddy Clas
 | Social links | Footer icons for Facebook, X (Twitter), LinkedIn, YouTube, Instagram, Pinterest and an e-mail address |
 | Toolbar | The Toolbar layout on desktop (full width or floating on the right) |
 
-Colours and fonts change the preview as you edit; the logo, header extras, footer and social links refresh only their part of the page (turning the banner or the button on reloads the preview once). The sign-up button always shows in the preview, also while you are logged in. A colour or font left empty keeps the style's own, so each style keeps its look until you change something.
+Colours, fonts and the navigation bar's width and corners change the preview as you edit; the logo, header extras, footer and social links refresh only their part of the page (turning the banner or the button on reloads the preview once). The sign-up button always shows in the preview, also while you are logged in. A colour or font left empty keeps the style's own, so each style keeps its look until you change something.
 
 The site icon (favicon) is WordPress's Site Icon (Customize > Site Identity), and one-off CSS goes in Customize > **Additional CSS**: neither needs a child theme. This replaces the BuddyBoss 3.x child theme's `images/favicon.ico`, `images/avatar-*.jpg` and `css/custom.css`; Buddy Classic does not read those files.
 
-The colours and fonts end up in one inline stylesheet (handle `buddy_classic_customizer`), printed after the theme's stylesheets. The values are CSS custom properties on `:root`, so child-theme CSS can use them: `--buddy-classic-links-color`, `--buddy-classic-header-bg-color` and so on (one per colour setting, named after it), and `--buddy-classic-body-font`, `--buddy-classic-heading-font`, `--buddy-classic-site-title-font`, `--buddy-classic-slideshow-font`. A property exists only while its setting has a value.
+The colours and fonts end up in one inline stylesheet (handle `buddy_classic_customizer`), printed after the theme's stylesheets. The values are CSS custom properties on `:root`, so child-theme CSS can use them: `--buddy-classic-links-color`, `--buddy-classic-header-bg-color` and so on (one per colour setting, named after it), and `--buddy-classic-body-font`, `--buddy-classic-heading-font`, `--buddy-classic-site-title-font`, `--buddy-classic-slideshow-font`, and `--buddy-classic-nav-radius` (the corners of a bar as wide as the page, e.g. `12px`). A property exists only while its setting has a value. The theme's stylesheets also set `--buddy-classic-button-radius`, the radius of the style's buttons and tabs (3px in both styles), which the bar uses when no corners are chosen.
 
 Filters for child themes and plugins:
 

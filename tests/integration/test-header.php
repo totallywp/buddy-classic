@@ -11,6 +11,9 @@
  * - The banner needs an image, names its link for screen readers and drops
  *   unsafe links (the settings' sanitize callbacks).
  * - The login logo is at most 320 pixels wide and keeps its proportions.
+ * - The corners of a navigation bar as wide as the page: the setting's
+ *   default (the style's radius), its sanitizing, when the Customizer shows
+ *   it, and the custom property it prints.
  *
  * Run through tests/integration/run.sh. Restores every theme mod and option
  * it touches.
@@ -59,7 +62,7 @@ function h_out( $callback, ...$args ) {
 	return (string) ob_get_clean();
 }
 
-$h_mods  = array( 'buddy_classic_header_banner', 'buddy_classic_header_banner_image', 'buddy_classic_header_banner_link', 'buddy_classic_header_banner_alt', 'buddy_classic_header_cta', 'buddy_classic_header_cta_text', 'buddy_classic_header_cta_link', 'buddy_classic_logo_phone', 'buddy_classic_logo_phone_image', 'buddy_classic_logo' );
+$h_mods  = array( 'buddy_classic_header_banner', 'buddy_classic_header_banner_image', 'buddy_classic_header_banner_link', 'buddy_classic_header_banner_alt', 'buddy_classic_header_cta', 'buddy_classic_header_cta_text', 'buddy_classic_header_cta_link', 'buddy_classic_logo_phone', 'buddy_classic_logo_phone_image', 'buddy_classic_logo', 'buddy_classic_nav_width', 'buddy_classic_nav_radius' );
 $h_saved = array();
 foreach ( $h_mods as $h_mod ) {
 	$h_saved[ $h_mod ] = get_theme_mod( $h_mod, null );
@@ -176,6 +179,65 @@ try {
 	$h_css = h_out( 'buddy_classic_custom_login_logo' );
 	h_assert( false !== strpos( $h_css, 'width: 320px' ) && false !== strpos( $h_css, 'background-size: contain' ), 'the login logo CSS has the capped width and keeps the proportions' );
 	h_assert( false === strpos( $h_css, 'min-width' ), 'the login logo CSS has no minimum width wider than the cap' );
+
+	// 7. The corners of a navigation bar as wide as the page.
+	$h_radius = $h_manager->get_setting( 'buddy_classic_nav_radius' );
+	h_assert( null !== $h_radius && '' === $h_radius->default, 'the corner setting exists and defaults to the style\'s radius (empty)' );
+	h_assert( 'postMessage' === $h_radius->transport && 'edit_theme_options' === $h_radius->capability, 'the corner setting previews live and needs edit_theme_options' );
+	$h_choices = $h_manager->get_control( 'buddy_classic_nav_radius' )->choices;
+	h_assert( isset( $h_choices[''], $h_choices['0'], $h_choices['8'] ), 'the corner choices offer the theme default, square and pixel sizes' );
+	$h_cases = array(
+		array( '', '' ),
+		array( null, '' ),
+		array( 'square', '0' ),
+		array( 'Square', '0' ),
+		array( '0', '0' ),
+		array( 0, '0' ),
+		array( '8', '8' ),
+		array( 8, '8' ),
+		array( '8px', '8' ),
+		array( ' 12 ', '12' ),
+		array( '99', '30' ),
+		array( 99, '30' ),
+		array( '-4', '' ),
+		array( -4, '' ),
+		array( '3.5', '' ),
+		array( 'abc', '' ),
+		array( '8; } body { display: none', '' ),
+		array( true, '' ),
+		array( array( 8 ), '' ),
+	);
+	foreach ( $h_cases as $h_case ) {
+		h_assert( $h_case[1] === $h_radius->sanitize( $h_case[0] ), 'the corner setting sanitizes ' . wp_json_encode( $h_case[0] ) . ' to "' . $h_case[1] . '"' );
+	}
+	foreach ( array_keys( $h_choices ) as $h_choice ) {
+		h_assert( (string) $h_choice === $h_radius->sanitize( (string) $h_choice ), "the corner choice \"$h_choice\" is kept" );
+	}
+
+	// Shown only for a bar as wide as the page.
+	$h_control = $h_manager->get_control( 'buddy_classic_nav_radius' );
+	remove_theme_mod( 'buddy_classic_nav_width' );
+	h_assert( ! $h_control->active(), 'the corner setting is hidden for a full-width bar (the default)' );
+	set_theme_mod( 'buddy_classic_nav_width', 'boxed' );
+	h_assert( $h_control->active(), 'the corner setting shows for a bar as wide as the page' );
+	h_assert( in_array( 'buddy-classic-nav-boxed', get_body_class(), true ), 'a bar as wide as the page adds its body class' );
+
+	// The custom property: none by default (the stylesheets fall back to
+	// the style's button radius), the number of pixels when set.
+	remove_theme_mod( 'buddy_classic_nav_radius' );
+	h_assert( false === strpos( buddy_classic_customizer_css(), '--buddy-classic-nav-radius' ), 'no corner property by default' );
+	set_theme_mod( 'buddy_classic_nav_radius', '0' );
+	h_assert( false !== strpos( buddy_classic_customizer_css(), '--buddy-classic-nav-radius: 0px;' ), 'square corners print 0px' );
+	set_theme_mod( 'buddy_classic_nav_radius', '12' );
+	h_assert( false !== strpos( buddy_classic_customizer_css(), '--buddy-classic-nav-radius: 12px;' ), '12 prints 12px' );
+	set_theme_mod( 'buddy_classic_nav_radius', '12px; } body { display: none' );
+	h_assert( false === strpos( buddy_classic_customizer_css(), '--buddy-classic-nav-radius' ), 'a stored value that is not a number prints nothing' );
+
+	// The style's default radius is that of its buttons and tabs (3px in both).
+	$h_default = (string) file_get_contents( get_template_directory() . '/css/wordpress.css' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Reads a local theme file in a test.
+	$h_classic = (string) file_get_contents( get_template_directory() . '/css/styles/classic-306/classic-306.css' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Reads a local theme file in a test.
+	h_assert( false !== strpos( $h_default, '--buddy-classic-button-radius: 3px;' ), 'the default style sets its button radius (3px)' );
+	h_assert( false !== strpos( $h_classic, '--buddy-classic-button-radius: 3px;' ), 'the Classic (3.0) style sets its button radius (3px)' );
 } finally {
 	foreach ( $h_saved as $h_mod => $h_value ) {
 		if ( null === $h_value ) {

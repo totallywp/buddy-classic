@@ -2583,6 +2583,12 @@ Navigation bar as wide as the page
 (Customizer > Buddy Classic > Style > Navigation bar width)
 --------------------------------------------------------------*/
 
+/* The radius of the style's buttons and tabs: the default corners of a
+   navigation bar as wide as the page and of the sign-up button. */
+:root {
+	--buddy-classic-button-radius: 3px;
+}
+
 @media screen and (min-width: 721px) {
 	body.buddy-classic-nav-boxed .main-navigation {
 		box-sizing: border-box;
@@ -2601,6 +2607,25 @@ Navigation bar as wide as the page
 	body.buddy-classic-nav-boxed .site-header {
 		-webkit-box-shadow: none;
 		box-shadow: none;
+	}
+
+	/* Rounded corners (Customizer > Buddy Classic > Style > Navigation bar
+	   corners): --buddy-classic-nav-radius when set (inc/customizer/css.php),
+	   else the radius of the style's buttons and tabs. The first and last
+	   items' highlight follows the corners, so it doesn't stick out of them;
+	   no overflow: hidden, which would cut off the dropdowns. */
+	body.buddy-classic-nav-boxed .main-navigation {
+		border-radius: var(--buddy-classic-nav-radius, var(--buddy-classic-button-radius));
+	}
+	body.buddy-classic-nav-boxed .main-navigation .nav-inner > div > ul > li:first-child > a,
+	body.buddy-classic-nav-boxed .main-navigation .nav-inner > ul > li:first-child > a {
+		border-top-left-radius: var(--buddy-classic-nav-radius, var(--buddy-classic-button-radius));
+		border-bottom-left-radius: var(--buddy-classic-nav-radius, var(--buddy-classic-button-radius));
+	}
+	body.buddy-classic-nav-boxed .main-navigation .nav-inner > div > ul > li:last-child > a,
+	body.buddy-classic-nav-boxed .main-navigation .nav-inner > ul > li:last-child > a {
+		border-top-right-radius: var(--buddy-classic-nav-radius, var(--buddy-classic-button-radius));
+		border-bottom-right-radius: var(--buddy-classic-nav-radius, var(--buddy-classic-button-radius));
 	}
 }
 
@@ -2667,6 +2692,7 @@ the banner, the sign-up button and the logo on phones
 	text-align: center;
 	text-decoration: none;
 	border-radius: 3px;
+	border-radius: var(--buddy-classic-button-radius, 3px);
 }
 .buddy-classic-header-cta a.buddy-classic-header-cta-link:hover {
 	text-decoration: none;

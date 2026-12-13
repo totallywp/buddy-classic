@@ -30,11 +30,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * The colour and font settings that feed the stylesheet.
  *
- * Colours are stored as options (as in BuddyBoss 3.1), fonts as theme mods.
+ * Colours are stored as options (as in BuddyBoss 3.1), fonts and the
+ * navigation bar's corner radius (since 1.2.0) as theme mods.
  *
  * @since 1.0.0
  *
- * @return array<string, array{type: string, var: string}> Setting id => type ('color' or 'font') and custom property.
+ * @return array<string, array{type: string, var: string}> Setting id => type ('color', 'font' or 'radius') and custom property.
  */
 function buddy_classic_customizer_css_settings() {
 	$settings = array();
@@ -52,6 +53,13 @@ function buddy_classic_customizer_css_settings() {
 			'var'  => '--buddy-classic-' . str_replace( '_', '-', $font ) . '-font',
 		);
 	}
+
+	// The corners of a navigation bar as wide as the page. The stylesheets use
+	// it with the style's own radius as the fallback, so it has no rules here.
+	$settings['buddy_classic_nav_radius'] = array(
+		'type' => 'radius',
+		'var'  => '--buddy-classic-nav-radius',
+	);
 
 	return $settings;
 }
@@ -164,7 +172,8 @@ function buddy_classic_customizer_css_rules_classic_306() {
  * The CSS value of each setting that has one.
  *
  * Colours are hex colours; fonts are font stacks from the fixed font list
- * (see buddy_classic_get_fontstack()). Settings without a value are left out.
+ * (see buddy_classic_get_fontstack()); the radius is a whole number of
+ * pixels. Settings without a value are left out.
  *
  * @since 1.0.0
  *
@@ -176,6 +185,9 @@ function buddy_classic_customizer_css_values() {
 	foreach ( buddy_classic_customizer_css_settings() as $id => $setting ) {
 		if ( 'font' === $setting['type'] ) {
 			$value = buddy_classic_get_fontstack( $id );
+		} elseif ( 'radius' === $setting['type'] ) {
+			$value = buddy_classic_sanitize_nav_radius( get_theme_mod( $id, '' ) );
+			$value = '' === $value ? '' : $value . 'px';
 		} else {
 			$value = (string) sanitize_hex_color( (string) get_option( $id, '' ) );
 		}

@@ -56,6 +56,17 @@ function buddy_classic_customizer_live_preview() {
 }
 add_action( 'customize_preview_init', 'buddy_classic_customizer_live_preview' );
 
+/**
+ * Loads the script that shows or hides controls while a live setting they
+ * depend on changes (e.g. the bar's corners with the bar's width).
+ *
+ * @since 1.2.0
+ */
+function buddy_classic_customizer_controls_script() {
+	wp_enqueue_script( 'buddy_classic_customizer_controls', get_template_directory_uri() . '/inc/customizer/js/customizer-controls.js', array( 'customize-controls' ), BUDDY_CLASSIC_VERSION, true );
+}
+add_action( 'customize_controls_enqueue_scripts', 'buddy_classic_customizer_controls_script' );
+
 /*************************************************************
  * 2 - SETTINGS AND CONTROLS
  */
@@ -131,6 +142,32 @@ function buddy_classic_customize_register( $wp_customize ) {
 				'full'  => __( 'Full width', 'buddy-classic' ),
 				'boxed' => __( 'Same width as the page', 'buddy-classic' ),
 			),
+		)
+	);
+
+	// Corners of the bar when it is as wide as the page. A custom property
+	// (inc/customizer/css.php), so the preview updates live; empty keeps the
+	// style's own radius, the one of its buttons and tabs.
+	$wp_customize->add_setting(
+		'buddy_classic_nav_radius',
+		array(
+			'default'           => '',
+			'transport'         => 'postMessage',
+			'sanitize_callback' => 'buddy_classic_sanitize_nav_radius',
+			'capability'        => 'edit_theme_options',
+		)
+	);
+	$wp_customize->add_control(
+		'buddy_classic_nav_radius',
+		array(
+			'label'           => __( 'Navigation bar corners', 'buddy-classic' ),
+			'description'     => __( 'Also used for the sign-up button next to the bar (Header section). A full-width bar keeps square corners.', 'buddy-classic' ),
+			'section'         => 'buddy_classic_style_section',
+			'type'            => 'select',
+			'choices'         => buddy_classic_nav_radius_choices(),
+			'active_callback' => static function ( $control ) {
+				return 'boxed' === $control->manager->get_setting( 'buddy_classic_nav_width' )->value();
+			},
 		)
 	);
 
@@ -736,6 +773,59 @@ function buddy_classic_sanitize_font_dropdown( $input ) {
  */
 function buddy_classic_sanitize_nav_width( $input ) {
 	return 'boxed' === $input ? 'boxed' : 'full';
+}
+
+/**
+ * The corner choices of a navigation bar as wide as the page.
+ *
+ * '' is the style's own radius (that of its buttons and tabs, 3 pixels in
+ * both styles that ship), '0' square, any other number a radius in pixels.
+ *
+ * @since 1.2.0
+ *
+ * @return array<int|string, string> Value => label (PHP stores the numbers as integer keys).
+ */
+function buddy_classic_nav_radius_choices() {
+	$choices = array(
+		''  => __( 'Rounded (theme default)', 'buddy-classic' ),
+		'0' => __( 'Square', 'buddy-classic' ),
+	);
+
+	foreach ( array( 2, 4, 6, 8, 10, 12, 16, 20 ) as $px ) {
+		/* translators: %d: corner radius in pixels. */
+		$choices[ (string) $px ] = sprintf( _n( '%d pixel', '%d pixels', $px, 'buddy-classic' ), $px );
+	}
+
+	return $choices;
+}
+
+/**
+ * Sanitizes the corner radius of a navigation bar as wide as the page.
+ *
+ * Takes a value of the list or any whole number of pixels (e.g. from WP-CLI);
+ * "square" is 0, numbers are kept between 0 and 30. Anything else is the
+ * style default.
+ *
+ * @since 1.2.0
+ *
+ * @param mixed $input Value.
+ * @return string '' (style default), or a number of pixels from '0' to '30'.
+ */
+function buddy_classic_sanitize_nav_radius( $input ) {
+	if ( is_string( $input ) ) {
+		$input = strtolower( trim( $input ) );
+		if ( 'square' === $input ) {
+			return '0';
+		}
+		// "8" or "8px".
+		$input = preg_match( '/^\d+(px)?$/', $input ) ? (int) $input : null;
+	}
+
+	if ( ! is_int( $input ) || $input < 0 ) {
+		return '';
+	}
+
+	return (string) min( 30, $input );
 }
 
 /**
