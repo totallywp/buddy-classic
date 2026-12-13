@@ -62,6 +62,7 @@ Only loads if the BuddyPress plugin is activated.
 15.0 - Legacy BuddyPress (below BuddyPress 1.7)
 16.0 - Screen reader text
 17.0 - Message stars
+18.0 - Member and group cards in the activity stream
 --------------------------------------------------------------*/
 
 /*--------------------------------------------------------------
@@ -4041,4 +4042,109 @@ a.message-action-star:hover {
 .message-action-unstar span.icon:before {
 	color: #fcdd77;
 	content: "\f155";
+}
+
+/*--------------------------------------------------------------
+18.0 - Member and group cards in the activity stream
+BuddyPress adds a card under "became a registered member", "changed
+their profile photo" and "created the group" items. A compact row: small
+photo, name and @handle, and the button on the right. The cover image is
+left out (its link repeats the card's and is hidden from screen readers).
+--------------------------------------------------------------*/
+
+#buddypress .bp-member-activity-preview,
+#buddypress .bp-group-activity-preview {
+	box-sizing: border-box;
+	max-width: 460px;
+	margin: 10px 0 4px;
+	background-color: #fafafa;
+	border: 1px solid #e3e3e3;
+	border-radius: 4px;
+}
+#buddypress .bp-member-preview-cover,
+#buddypress .bp-group-preview-cover {
+	display: none;
+}
+#buddypress .bp-member-short-description,
+#buddypress .bp-group-short-description {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	grid-template-areas: "photo name button" "photo handle button";
+	align-items: center;
+	column-gap: 12px;
+	padding: 10px 12px;
+	text-align: left;
+}
+#buddypress .bp-group-short-description {
+	grid-template-areas: "photo name button";
+}
+#buddypress .bp-member-avatar-content,
+#buddypress .bp-group-avatar-content {
+	grid-area: photo;
+	margin: 0;
+}
+#buddypress .bp-member-avatar-content a,
+#buddypress .bp-group-avatar-content a {
+	display: block;
+}
+/* Also above the phone rule that moves the stream's avatars to the left. */
+#buddypress ul#activity-stream li .bp-member-avatar-content img.avatar,
+#buddypress ul#activity-stream li .bp-group-avatar-content img.avatar,
+#buddypress .bp-member-avatar-content img.avatar,
+#buddypress .bp-group-avatar-content img.avatar {
+	display: block;
+	position: static;
+	float: none;
+	width: 40px;
+	height: 40px;
+	max-width: none;
+	margin: 0;
+	border-radius: 3px;
+	object-fit: cover;
+}
+#buddypress .bp-member-activity-preview p,
+#buddypress .bp-group-activity-preview p {
+	margin: 0;
+	line-height: 1.35;
+	overflow-wrap: anywhere;
+}
+#buddypress .bp-member-short-description-title,
+#buddypress .bp-group-short-description-title {
+	grid-area: name;
+	align-self: end;
+	font-size: 14px;
+	font-weight: 600;
+}
+#buddypress .bp-group-short-description-title {
+	align-self: center;
+}
+#buddypress .bp-member-nickname {
+	grid-area: handle;
+	align-self: start;
+	font-size: 12px;
+}
+#buddypress .bp-member-nickname a {
+	color: #6b6b6b;
+}
+#buddypress .bp-member-activity-preview a,
+#buddypress .bp-group-activity-preview a {
+	text-decoration: none;
+}
+#buddypress .bp-member-activity-preview p a:hover,
+#buddypress .bp-group-activity-preview p a:hover {
+	text-decoration: underline;
+}
+#buddypress .bp-member-activity-preview .bp-profile-button,
+#buddypress .bp-group-activity-preview .bp-profile-button {
+	grid-area: button;
+	margin: 0;
+}
+#buddypress .bp-member-activity-preview .bp-profile-button a.button,
+#buddypress .bp-group-activity-preview .bp-profile-button a.button {
+	display: inline-block;
+	margin: 0;
+	padding: 6px 12px;
+	font-size: 12px;
+	line-height: 1.4;
+	white-space: nowrap;
 }

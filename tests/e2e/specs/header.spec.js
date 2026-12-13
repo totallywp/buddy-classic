@@ -1,5 +1,5 @@
-// The optional header extras (Customizer > Buddy Classic > Header and Logo)
-// and the login logo size.
+// The optional header extras (Customizer > Buddy Classic > Header and Logo),
+// BuddyPress's member card in the activity stream, and the login logo size.
 // Their looks depend on the style and the width, so every test is tagged
 // @style and @phone: the release tier runs them in both styles at 1440 and
 // 390 px, the quick tier once (default style, 1440 px).
@@ -9,6 +9,8 @@
 //   phones), the sign-up button at the end of the navigation bar (large
 //   screens) or as a bar under the phone header, to logged-out visitors only
 //   while registration is open, and the phone header shows the logo.
+// - The member card is a compact row: small photo, name, @handle, button;
+//   its links are not underlined.
 // - A 700 x 250 login logo shows at 320 x 114.
 // - axe finds nothing serious in the header with everything on.
 
@@ -163,6 +165,49 @@ test.describe('header extras', { tag: ['@phone', '@style'] }, () => {
 			await expect(page.locator('.buddy-classic-header-cta')).toHaveCount(0);
 		} finally {
 			php("update_option( 'users_can_register', 1 ); return true;");
+		}
+	});
+
+	test('member card in the activity stream: compact, links not underlined', async ({ page }, testInfo) => {
+		const activity = php("return bp_activity_add( array( 'user_id' => (int) $args, 'component' => 'members', 'type' => 'new_member', 'recorded_time' => bp_core_current_time() ) );", member.id);
+		try {
+			await page.goto('/activity/');
+			const item = page.locator(`#activity-${activity}`);
+			const card = item.locator('.bp-member-activity-preview');
+			await expect(card).toBeVisible();
+			const photo = card.locator('.bp-member-avatar-content img');
+			const name = card.locator('.bp-member-short-description-title a');
+			const handle = card.locator('.bp-member-nickname a');
+			const button = card.locator('.bp-profile-button a');
+			for (const l of [photo, name, handle, button]) {
+				await expect(l).toBeVisible();
+			}
+			await expect(handle).toHaveText('@' + member.slug);
+			await expect(photo).toHaveAttribute('alt', /E2E/);
+			const c = await card.boundingBox();
+			const p = await photo.boundingBox();
+			const n = await name.boundingBox();
+			const h = await handle.boundingBox();
+			const b = await button.boundingBox();
+			// Small photo, one compact row: photo, then name over handle, then the button.
+			expect(p.width).toBeLessThanOrEqual(44);
+			// (On phones the test member's long login wraps onto more lines.)
+			expect(c.height).toBeLessThan(isPhone(testInfo) ? 140 : 80);
+			expect(n.x).toBeGreaterThan(p.x + p.width);
+			expect(h.y).toBeGreaterThan(n.y);
+			expect(b.x).toBeGreaterThan(n.x);
+			expect(b.y).toBeLessThan(p.y + p.height);
+			expect(c.x + c.width).toBeLessThanOrEqual((await item.boundingBox()).x + (await item.boundingBox()).width + 0.5);
+			// Not underlined (only links inside sentences are), not even the photo.
+			for (const l of [name, handle, button]) {
+				expect(await l.evaluate((a) => getComputedStyle(a).textDecorationLine)).toBe('none');
+			}
+			await expectNoSideScroll(page, 'activity stream with a member card');
+			const results = await new AxeBuilder({ page }).include(`#activity-${activity}`).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+			const serious = results.violations.filter((v) => ['serious', 'critical'].includes(v.impact) && v.id !== 'color-contrast');
+			expect(serious.map((v) => `${v.id}: ${v.nodes.map((x) => x.target.join(' ')).join(', ')}`)).toEqual([]);
+		} finally {
+			php('bp_activity_delete( array( "id" => (int) $args ) ); return true;', activity);
 		}
 	});
 
