@@ -16,21 +16,31 @@ npm run test:e2e        # this repo's release tier only
 | --- | --- | --- |
 | quick | `default-desktop` | `visitor`, `member`, `forums`, `extras` (without `@slow`), `layout` |
 | quick | `default-phone`, `classic-306-desktop`, `classic-306-phone` | `layout` |
-| release | `default-desktop` | `visitor`, `member`, `forums`, `extras`, `layout` |
-| release | `classic-306-desktop` | the same without `@once` (the Extras plugin and module switches, which don't depend on the style) |
-| release | `<style>-phone` | `layout` and the `@phone` tests: every visitor test, "post an update, comment on it and like it", the forum flow |
-| release | `site` | `a11y` (both styles and widths), `admin` (with the Customizer's every-setting test), `migration`, `updates`, `resilience` |
+| release | `default-desktop` | every test of `visitor`, `member`, `forums`, `extras`, `layout` and `a11y` |
+| release | `classic-306-desktop` | `layout` and the `@style` tests: those whose result depends on the style (visitor pages, the forum flow, a logged-in update, the photo uploader, buttons and tabs, the slideshow, axe) |
+| release | `default-phone` | `layout` and the `@phone` tests: every visitor test, "post an update, comment on it and like it", the forum flow, the photo buttons and tabs, axe |
+| release | `classic-306-phone` | `layout` and the tests tagged both `@phone` and `@style` |
+| release | `site` | `admin` (with the Customizer's every-setting test), `migration`, `updates`, `resilience` |
 
-Tags: `@slow` is left out of the quick tier, `@once` runs only in the first
-desktop project, `@phone` also runs at phone width in the release tier,
-`@layout` marks the layout pass. `E2E_TIER=quick|release` picks the tier (the npm scripts set it;
-default `release`). Pick a spec by name (`npm run test:quick -- forums`) or a
-project with `--project`. `tests/e2e/changed.mjs` holds the table of paths
-and specs for `test:changed`.
+Every check runs in exactly one place: a test with no tag runs once, in
+`default-desktop`; the plugin's suite (chained by `test:release`) tests the
+plugin's own settings page and modules, so this suite doesn't repeat them.
+
+Tags: `@slow` is left out of the quick tier; `@style` also runs in the other
+styles; `@phone` also runs at phone width (in the other styles only with
+`@style`); `@layout` marks the layout pass, which runs in every project. Tag a
+new test `@style` only if its result can differ between the styles, and
+`@phone` only if it can differ at phone width. `E2E_TIER=quick|release`
+picks the tier (the npm scripts set it; default `release`). Pick a spec by
+name (`npm run test:quick -- forums`) or a project with `--project`.
+`tests/e2e/changed.mjs` holds the table of paths and specs for `test:changed`.
 
 Measured on the local site (December 2026, with the review content): quick
-about 2.5 minutes (3.2 with one axe run, which is why axe is release-only);
-release 12.0 minutes for this repo plus 2.1 for the plugin's suite. Before the split, the one full run took 26 minutes.
+about 2.5 minutes; release about 10 minutes for this repo plus 6 for the
+plugin's suite. Before the test bridge and the trimmed matrix (same checks),
+release took 28 + 21 minutes and quick 3.3 minutes.
+About 3 of the 10 minutes are WP-CLI's own: both repos' `composer test` and
+`composer test-update`, and the Customizer test.
 
 Environment:
 
@@ -43,6 +53,8 @@ Environment:
 | `WIDTHS` | `desktop phone` | Widths for the page projects |
 | `PHP` | WP-CLI's PHP | PHP for the release builds of `updates.spec.js` |
 | `E2E_MAX_FAILURES` | `10` | Stop the run after this many failures; `0` runs everything |
+| `E2E_BRIDGE` | on | `0` sends every call through WP-CLI instead of the test bridge |
+| `E2E_CALL_LOG` | none | A file to append one line per call to: route (`bridge` or `wp-cli`), milliseconds, the command |
 
 How they work:
 
@@ -68,11 +80,27 @@ How they work:
   widget in its sidebar, a primary menu item with children, a slide).
   Global teardown restores the state, also after a failed run; after a
   killed run the next setup restores it first.
-- Every WP-CLI call boots WordPress. `lib/wp.js` turns on PHP's opcache file
-  cache for them (`PHP_INI_SCAN_DIR`, cache in `test-results/php/`), which
-  halves the cost, and makes one login session per user. Prefer one `php()`
-  call doing several steps over several calls, and shared fixtures from
-  global setup over per-project `beforeAll` data.
+- The test bridge: a WP-CLI call boots WordPress from scratch (about 0.6 s
+  on the local site), and a run makes over a thousand. So global setup copies
+  `lib/bridge.php` to `wp-content/mu-plugins/bc-e2e-bridge.php` and `php()`
+  and `wp()` send their PHP or command to the site over HTTP instead (about
+  0.05 s). The bridge answers only when `wp_get_environment_type()` is
+  `local`, only POST requests from 127.0.0.1/::1, and only with the run's
+  random token (its SHA-256 and a 12-hour expiry are written into the copy;
+  the token is in a 0600 file in the system temp folder, and in
+  `BC_E2E_BRIDGE` for the tests). It runs the PHP in the site's own request,
+  after `wp_loaded`, and answers like WP-CLI: output, exit status, and a
+  fatal error or uncaught exception as `PHP Fatal error: ...` with status 255.
+  It knows `plugin activate|deactivate`, `theme activate` and `option get`;
+  any other command, `php()` with `eval-file` arguments, or a failed install
+  falls back to WP-CLI. Global teardown removes the copy, global setup removes
+  one a killed run left behind, and the release build (`build.sh`) fails if
+  the zip contains it. WP-CLI itself still runs `composer test`,
+  `composer test-update` and the Customizer test. `lib/wp.js` turns on PHP's
+  opcache file cache for those (`PHP_INI_SCAN_DIR`, cache in
+  `test-results/php/`) and makes one login session per user. Prefer one
+  `php()` call doing several steps over several calls, and shared fixtures
+  from global setup over per-project `beforeAll` data.
 - Tests create their own members, content, groups, forums and slides with
   WP-CLI (`lib/wp.js`, `lib/data.js`) and delete them afterwards. Their
   names start with `e2e` (logins, group slugs) or `E2E ` (post titles, nav
@@ -88,10 +116,13 @@ How they work:
   "photo screens" tests scan every Photos 2.0 screen of Buddy Classic Extras
   (tabs, albums, the photos page, a forum topic, the album form, a queued
   upload, the viewer, the tag dialog, the settings page and the Media copy
-  card) in both styles and widths.
+  card) in every page project of the release tier (both styles, both widths).
+  Read-only page scans run in parallel tabs inside a test (axe, the layout
+  widths, the resilience pages, the privacy matrix); never in parallel
+  workers, because tests change the shared site.
 - `extras.spec.js` "Photos 2.0 with Buddy Classic" checks albums, the viewer
-  by keyboard, the tag dialog and (`@slow`) who sees which album's photos, in
-  both styles at both widths.
+  by keyboard, the tag dialog and (`@slow`, once) who sees which album's photos; the screens whose looks depend on
+  the style or width (`@style`, `@phone`) also in the other projects.
 - `admin.spec.js` runs `tests/visual/customizer.mjs`, `migration.spec.js`
   runs `composer test` of both repos and `updates.spec.js` runs
   `composer test-update` of both repos (port 8080 must be free).
