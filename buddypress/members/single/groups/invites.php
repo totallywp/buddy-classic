@@ -46,7 +46,7 @@ do_action( 'bp_before_group_invites_content' );
 						<span class="small"> -
 							<?php
 							/* translators: %s: group members count */
-							printf( esc_html( _nx( '%s member', '%s members', (int) bp_get_group_total_members( false ), 'Group member count', 'buddy-classic' ) ), esc_html( number_format_i18n( (int) bp_get_group_total_members( false ) ) ) );
+							printf( esc_html( _nx( '%s member', '%s members', buddy_classic_count( bp_get_group_total_members( false ) ), 'Group member count', 'buddy-classic' ) ), esc_html( number_format_i18n( buddy_classic_count( bp_get_group_total_members( false ) ) ) ) );
 							?>
 						</span>
 					</div>

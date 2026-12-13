@@ -365,6 +365,30 @@ function buddy_classic_get_loop_activity_id() {
 }
 
 /**
+ * Turns a BuddyPress count back into a number.
+ *
+ * BuddyPress formats most of its counts for display before it returns them
+ * (`bp_get_total_member_count()`, `bp_get_total_friend_count()`, the group,
+ * favourite and mention counts): from 1,000 on they are strings such as
+ * "1,011" or "1.011". number_format_i18n() on such a string is a fatal
+ * error on PHP 8, and (int) or absint() reads it as 1. A formatted count is
+ * a whole number with only thousands separators, so its digits are the
+ * number.
+ *
+ * @since 1.1.1
+ *
+ * @param int|string $count A count, formatted or not.
+ * @return int
+ */
+function buddy_classic_count( $count ) {
+	if ( is_int( $count ) ) {
+		return max( 0, $count );
+	}
+
+	return (int) preg_replace( '/\D/', '', (string) $count );
+}
+
+/**
  * Determines if the currently logged in user is a site administrator.
  *
  * Checks the manage_options capability, which administrators have, instead

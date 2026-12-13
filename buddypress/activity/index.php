@@ -62,7 +62,7 @@ do_action( 'bp_before_directory_activity' ); ?>
 				<a href="<?php bp_activity_directory_permalink(); ?>">
 					<?php
 					/* translators: %s: number of members */
-					printf( esc_html__( 'All Members %s', 'buddy-classic' ), '<span>' . esc_html( number_format_i18n( bp_get_total_member_count() ) ) . '</span>' );
+					printf( esc_html__( 'All Members %s', 'buddy-classic' ), '<span>' . esc_html( number_format_i18n( buddy_classic_count( bp_get_total_member_count() ) ) ) . '</span>' );
 					?>
 				</a>
 			</li>
@@ -86,7 +86,7 @@ do_action( 'bp_before_directory_activity' ); ?>
 							<a href="<?php bp_loggedin_user_link( array( bp_get_activity_slug(), bp_get_friends_slug() ) ); ?>">
 								<?php
 								/* translators: %s: number of friends */
-								printf( esc_html__( 'My Friends %s', 'buddy-classic' ), '<span>' . esc_html( number_format_i18n( bp_get_total_friend_count( bp_loggedin_user_id() ) ) ) . '</span>' );
+								printf( esc_html__( 'My Friends %s', 'buddy-classic' ), '<span>' . esc_html( number_format_i18n( buddy_classic_count( bp_get_total_friend_count( bp_loggedin_user_id() ) ) ) ) . '</span>' );
 								?>
 							</a>
 						</li>
@@ -112,7 +112,7 @@ do_action( 'bp_before_directory_activity' ); ?>
 							<a href="<?php bp_loggedin_user_link( array( bp_get_activity_slug(), bp_get_groups_slug() ) ); ?>">
 								<?php
 								/* translators: %s: current user groups count */
-								printf( esc_html__( 'My Groups %s', 'buddy-classic' ), '<span>' . esc_html( number_format_i18n( absint( bp_get_total_group_count_for_user( bp_loggedin_user_id() ) ) ) ) . '</span>' );
+								printf( esc_html__( 'My Groups %s', 'buddy-classic' ), '<span>' . esc_html( number_format_i18n( buddy_classic_count( bp_get_total_group_count_for_user( bp_loggedin_user_id() ) ) ) ) . '</span>' );
 								?>
 							</a>
 						</li>
@@ -134,7 +134,7 @@ do_action( 'bp_before_directory_activity' ); ?>
 
 					<li id="activity-favorites">
 						<a href="<?php bp_loggedin_user_link( array( bp_get_activity_slug(), 'favorites' ) ); ?>">
-							<?php echo esc_html( $buddy_classic_fav_tab_text ); ?> <span><?php echo esc_html( number_format_i18n( bp_get_total_favorite_count_for_user( bp_loggedin_user_id() ) ) ); ?></span>
+							<?php echo esc_html( $buddy_classic_fav_tab_text ); ?> <span><?php echo esc_html( number_format_i18n( buddy_classic_count( bp_get_total_favorite_count_for_user( bp_loggedin_user_id() ) ) ) ); ?></span>
 						</a>
 					</li>
 
@@ -157,7 +157,7 @@ do_action( 'bp_before_directory_activity' ); ?>
 							<?php if ( bp_get_total_mention_count_for_user( bp_loggedin_user_id() ) ) : ?>
 								<strong><span>
 									<?php
-									$buddy_classic_new_mentions = bp_get_total_mention_count_for_user( bp_loggedin_user_id() );
+									$buddy_classic_new_mentions = buddy_classic_count( bp_get_total_mention_count_for_user( bp_loggedin_user_id() ) );
 
 									/* translators: %s: new mentions count */
 									printf( esc_html( _nx( '%s new', '%s new', $buddy_classic_new_mentions, 'Number of new activity mentions', 'buddy-classic' ) ), esc_html( number_format_i18n( $buddy_classic_new_mentions ) ) );

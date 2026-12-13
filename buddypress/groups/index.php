@@ -55,7 +55,7 @@ do_action( 'bp_before_directory_groups_page' ); ?>
 					<a href="<?php bp_groups_directory_url(); ?>">
 						<?php
 						/* translators: %s: all groups count */
-						printf( esc_html__( 'All Groups %s', 'buddy-classic' ), '<span>' . esc_html( number_format_i18n( bp_get_total_group_count() ) ) . '</span>' );
+						printf( esc_html__( 'All Groups %s', 'buddy-classic' ), '<span>' . esc_html( number_format_i18n( buddy_classic_count( bp_get_total_group_count() ) ) ) . '</span>' );
 						?>
 					</a>
 				</li>
@@ -65,7 +65,7 @@ do_action( 'bp_before_directory_groups_page' ); ?>
 						<a href="<?php bp_loggedin_user_link( array( bp_get_groups_slug(), 'my-groups' ) ); ?>">
 							<?php
 							/* translators: %s: current user groups count */
-							printf( esc_html__( 'My Groups %s', 'buddy-classic' ), '<span>' . esc_html( number_format_i18n( absint( bp_get_total_group_count_for_user( bp_loggedin_user_id() ) ) ) ) . '</span>' );
+							printf( esc_html__( 'My Groups %s', 'buddy-classic' ), '<span>' . esc_html( number_format_i18n( buddy_classic_count( bp_get_total_group_count_for_user( bp_loggedin_user_id() ) ) ) ) . '</span>' );
 							?>
 						</a>
 					</li>

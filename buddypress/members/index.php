@@ -57,7 +57,7 @@ do_action( 'bp_before_directory_members_page' ); ?>
 					<a href="<?php bp_members_directory_permalink(); ?>">
 						<?php
 						/* translators: %s: number of members */
-						printf( esc_html__( 'All Members %s', 'buddy-classic' ), '<span>' . esc_html( number_format_i18n( bp_get_total_member_count() ) ) . '</span>' );
+						printf( esc_html__( 'All Members %s', 'buddy-classic' ), '<span>' . esc_html( number_format_i18n( buddy_classic_count( bp_get_total_member_count() ) ) ) . '</span>' );
 						?>
 					</a>
 				</li>
@@ -67,7 +67,7 @@ do_action( 'bp_before_directory_members_page' ); ?>
 						<a href="<?php bp_loggedin_user_link( array( bp_get_friends_slug(), 'my-friends' ) ); ?>">
 							<?php
 							/* translators: %s: number of friends */
-							printf( esc_html__( 'My Friends %s', 'buddy-classic' ), '<span>' . esc_html( number_format_i18n( bp_get_total_friend_count( bp_loggedin_user_id() ) ) ) . '</span>' );
+							printf( esc_html__( 'My Friends %s', 'buddy-classic' ), '<span>' . esc_html( number_format_i18n( buddy_classic_count( bp_get_total_friend_count( bp_loggedin_user_id() ) ) ) ) . '</span>' );
 							?>
 						</a>
 					</li>

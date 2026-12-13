@@ -54,7 +54,7 @@ do_action( 'bp_before_directory_blogs' ); ?>
 					<a href="<?php bp_blogs_directory_url(); ?>">
 						<?php
 						/* translators: %s: all blogs count */
-						printf( esc_html__( 'All Sites %s', 'buddy-classic' ), '<span>' . esc_html( number_format_i18n( bp_get_total_blog_count() ) ) . '</span>' );
+						printf( esc_html__( 'All Sites %s', 'buddy-classic' ), '<span>' . esc_html( number_format_i18n( buddy_classic_count( bp_get_total_blog_count() ) ) ) . '</span>' );
 						?>
 					</a>
 				</li>
@@ -65,7 +65,7 @@ do_action( 'bp_before_directory_blogs' ); ?>
 						<a href="<?php bp_loggedin_user_link( array( bp_get_blogs_slug() ) ); ?>">
 							<?php
 							/* translators: %s: current user blogs count */
-							printf( esc_html__( 'My Sites %s', 'buddy-classic' ), '<span>' . esc_html( number_format_i18n( bp_get_total_blog_count_for_user( bp_loggedin_user_id() ) ) ) . '</span>' );
+							printf( esc_html__( 'My Sites %s', 'buddy-classic' ), '<span>' . esc_html( number_format_i18n( buddy_classic_count( bp_get_total_blog_count_for_user( bp_loggedin_user_id() ) ) ) ) . '</span>' );
 							?>
 						</a>
 					</li>
