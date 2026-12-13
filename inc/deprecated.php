@@ -1,11 +1,13 @@
 <?php
 /**
- * Back-compat layer for child themes written for BuddyBoss 3.x.
+ * Back-compat layer for child themes written for BuddyBoss 3.x and 4.x.
  *
  * Buddy Classic renamed every buddyboss_* / BuddyBoss_* / BUDDYBOSS_* identifier
  * to buddy_classic_* / Buddy_Classic_* / BUDDY_CLASSIC_* (version 1.0.0). This
  * file keeps the old public names working for child themes that were pointed at
- * Buddy Classic (`Template: buddy-classic`):
+ * Buddy Classic (`Template: buddy-classic`). BuddyBoss 4.x has the same
+ * template helpers, hooks, constant and globals as 3.1; what it added that a
+ * child theme can use is at the end of this file (since 1.1.0).
  *
  * - the old custom hooks still fire, through do_action_deprecated() and
  *   apply_filters_deprecated() (they only emit a notice when something is hooked);
@@ -355,6 +357,185 @@ function buddy_classic_legacy_js_params() {
 function buddy_classic_legacy_constant( $old, $fallback ) {
 	return defined( $old ) ? constant( $old ) : $fallback;
 }
+
+/*
+ * Helpers a child theme's functions.php may call (BuddyBoss 3.x and 4.x).
+ */
+
+if ( ! function_exists( 'buddyboss_is_plugin_active' ) ) {
+	/**
+	 * Deprecated, use buddy_classic_is_plugin_active().
+	 *
+	 * @since 1.1.0
+	 * @deprecated 1.1.0
+	 *
+	 * @param string $plugin Plugin file, e.g. buddypress/bp-loader.php.
+	 * @return bool
+	 */
+	function buddyboss_is_plugin_active( $plugin ) {
+		_deprecated_function( __FUNCTION__, '1.1.0', 'buddy_classic_is_plugin_active' );
+		return buddy_classic_is_plugin_active( $plugin );
+	}
+}
+
+if ( ! function_exists( 'buddyboss_is_login_page' ) ) {
+	/**
+	 * Deprecated, use buddy_classic_is_login_page().
+	 *
+	 * @since 1.1.0
+	 * @deprecated 1.1.0
+	 *
+	 * @return bool
+	 */
+	function buddyboss_is_login_page() {
+		_deprecated_function( __FUNCTION__, '1.1.0', 'buddy_classic_is_login_page' );
+		return buddy_classic_is_login_page();
+	}
+}
+
+if ( ! function_exists( 'buddyboss_get_fontstack' ) ) {
+	/**
+	 * Deprecated, use buddy_classic_get_fontstack(). Takes a Buddy Classic
+	 * font setting; an old boss_* one is read under its new name.
+	 *
+	 * @since 1.1.0
+	 * @deprecated 1.1.0
+	 *
+	 * @param string $fontkey Font setting, e.g. boss_body_font_family.
+	 * @return string CSS font stack.
+	 */
+	function buddyboss_get_fontstack( $fontkey ) {
+		_deprecated_function( __FUNCTION__, '1.1.0', 'buddy_classic_get_fontstack' );
+		return buddy_classic_get_fontstack( preg_replace( '/^boss_/', 'buddy_classic_', (string) $fontkey ) );
+	}
+}
+
+if ( ! function_exists( 'buddyboss_sanitize_text' ) ) {
+	/**
+	 * Deprecated. The sanitize callback BuddyBoss 3.x and 4.x gave their text
+	 * settings; a child theme that registers its own Customizer setting with
+	 * it keeps working (a missing callback would be a fatal error).
+	 *
+	 * @since 1.1.0
+	 * @deprecated 1.1.0
+	 *
+	 * @param string $input Value.
+	 * @return string
+	 */
+	function buddyboss_sanitize_text( $input ) {
+		_deprecated_function( __FUNCTION__, '1.1.0', 'wp_kses_post' );
+		return wp_kses_post( force_balance_tags( (string) $input ) );
+	}
+}
+
+/*
+ * BuddyBoss 4.x.
+ */
+
+if ( ! function_exists( 'buddyboss_post_featured_image_sizes' ) ) {
+	/**
+	 * Deprecated. The choices of BuddyBoss 4.x's "Featured Image Size" setting,
+	 * through its buddyboss_post_featured_image_size filter. Buddy Classic has
+	 * no such setting: it shows the thumbnail in post lists only.
+	 *
+	 * @since 1.1.0
+	 * @deprecated 1.1.0
+	 *
+	 * @return array<string, string> Image size => label.
+	 */
+	function buddyboss_post_featured_image_sizes() {
+		_deprecated_function( __FUNCTION__, '1.1.0' );
+		$sizes = array(
+			'large'     => 'Large',
+			'medium'    => 'Medium',
+			'thumbnail' => 'Thumbnail',
+		);
+		return apply_filters_deprecated( 'buddyboss_post_featured_image_size', array( $sizes ), '1.1.0' );
+	}
+}
+
+/**
+ * Runs a child theme's buddyboss_dequeue_styles() where BuddyBoss 4.x did.
+ *
+ * BuddyBoss 4.2.5 made that function pluggable and hooked it to
+ * wp_enqueue_scripts. Buddy Classic does not define it, so if it exists it
+ * is the child theme's own version.
+ *
+ * @since 1.1.0
+ */
+function buddy_classic_legacy_dequeue_styles() {
+	if ( function_exists( 'buddyboss_dequeue_styles' ) ) {
+		buddyboss_dequeue_styles();
+	}
+}
+add_action( 'wp_enqueue_scripts', 'buddy_classic_legacy_dequeue_styles', 20 );
+
+/**
+ * Old style and script handles a child theme may list as dependencies, and
+ * the Buddy Classic handles they stand for.
+ *
+ * A child stylesheet that depends on a handle that is not registered is not
+ * loaded at all, so the old handles are registered as empty aliases that
+ * load the new ones.
+ *
+ * @since 1.1.0
+ *
+ * @return array{styles: array<string, string>, scripts: array<string, string>}
+ */
+function buddy_classic_legacy_handles() {
+	return array(
+		'styles'  => array(
+			'buddyboss-wp-frontend'      => 'buddy_classic_wp_frontend',
+			'buddyboss-bp-frontend'      => 'buddy_classic_bp_frontend',
+			'buddyboss-bbpress-frontend' => 'buddy_classic_bbpress_frontend',
+			'buddyboss-wp-plugins'       => 'buddy_classic_wp_plugins',
+		),
+		'scripts' => array(
+			'buddyboss-main'          => 'buddy_classic_main',
+			'buddyboss-buddypress-js' => 'buddy_classic_buddypress_js',
+		),
+	);
+}
+
+/**
+ * Registers the old handles (after the theme's own, before child themes,
+ * which BuddyBoss told to use priority 9999), and gives a child theme's
+ * scripts BuddyBoss 4.x's BuddyBossOptions JavaScript object.
+ *
+ * @since 1.1.0
+ */
+function buddy_classic_register_legacy_handles() {
+	if ( is_admin() ) {
+		return;
+	}
+
+	$handles = buddy_classic_legacy_handles();
+	foreach ( $handles['styles'] as $old => $new ) {
+		if ( wp_style_is( $new, 'registered' ) && ! wp_style_is( $old, 'registered' ) ) {
+			wp_register_style( $old, false, array( $new ), BUDDY_CLASSIC_VERSION );
+		}
+	}
+	foreach ( $handles['scripts'] as $old => $new ) {
+		if ( wp_script_is( $new, 'registered' ) && ! wp_script_is( $old, 'registered' ) ) {
+			wp_register_script( $old, false, array( $new ), BUDDY_CLASSIC_VERSION, false );
+		}
+	}
+
+	// Only a child theme can have scripts that read it.
+	if ( is_child_theme() && wp_script_is( 'buddy_classic_main', 'registered' ) ) {
+		$options = array(
+			'select_label'  => __( 'Show:', 'buddy-classic' ),
+			'post_in_label' => __( 'Post in:', 'buddy-classic' ),
+			'tpl_url'       => get_template_directory_uri(),
+			'child_url'     => get_stylesheet_directory_uri(),
+			'user_profile'  => function_exists( 'bp_displayed_user_url' ) && bp_displayed_user_id() ? bp_displayed_user_url() : null,
+		);
+		$options = apply_filters_deprecated( 'buddyboss_js_vars', array( $options ), '1.1.0' );
+
+		wp_add_inline_script( 'buddy_classic_main', 'var BuddyBossOptions = ' . wp_json_encode( $options ) . ';', 'before' );
+	}
+}
+add_action( 'wp_enqueue_scripts', 'buddy_classic_register_legacy_handles', 11 );
 
 // A BUDDYBOSS_DEBUG defined in wp-config.php still turns on debugging.
 if ( ! defined( 'BUDDY_CLASSIC_DEBUG' ) && defined( 'BUDDYBOSS_DEBUG' ) ) {

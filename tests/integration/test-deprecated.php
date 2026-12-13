@@ -111,6 +111,38 @@ d_assert( defined( 'BUDDYBOSS_WALL_ENABLED' ) && buddy_classic_extras_active( 'w
 d_assert( defined( 'BUDDYBOSS_PICS_ENABLED' ) && buddy_classic_extras_active( 'photos' ) === constant( 'BUDDYBOSS_PICS_ENABLED' ), 'BUDDYBOSS_PICS_ENABLED matches whether Photos is active' );
 d_assert( buddy_classic()->is_active( 'wall' ) === buddy_classic_extras_active( 'wall' ), 'buddy_classic()->is_active( \'wall\' ) follows the plugin' );
 
+// BuddyBoss 3.x and 4.x helpers a child theme's functions.php may call.
+d_assert( buddyboss_is_plugin_active( 'buddypress/bp-loader.php' ) === buddy_classic_is_plugin_active( 'buddypress/bp-loader.php' ), 'buddyboss_is_plugin_active() wraps the new function' );
+d_assert( buddyboss_is_login_page() === buddy_classic_is_login_page(), 'buddyboss_is_login_page() wraps the new function' );
+d_assert( buddyboss_get_fontstack( 'boss_body_font_family' ) === buddy_classic_get_fontstack( 'buddy_classic_body_font_family' ), 'buddyboss_get_fontstack() reads the old font setting under its new name' );
+d_assert( 'a <b>b</b>' === buddyboss_sanitize_text( 'a <b>b</b><script>x</script>' ), 'buddyboss_sanitize_text() still sanitizes as before (allowed HTML kept, scripts removed)' );
+d_assert( in_array( 'buddyboss_sanitize_text', $d_deprecated, true ), 'buddyboss_sanitize_text() is reported as deprecated' );
+
+// BuddyBoss 4.x: the featured image sizes and their filter.
+add_filter(
+	'buddyboss_post_featured_image_size',
+	function ( $sizes ) {
+		$sizes['full'] = 'Full';
+		return $sizes;
+	}
+);
+$d_sizes = buddyboss_post_featured_image_sizes();
+d_assert( array( 'large', 'medium', 'thumbnail', 'full' ) === array_keys( $d_sizes ), 'buddyboss_post_featured_image_sizes() returns 4.x\'s sizes through its filter' );
+d_assert( in_array( 'buddyboss_post_featured_image_size', $d_deprecated, true ), 'its filter is reported as deprecated' );
+
+// BuddyBoss 4.x: the child theme's pluggable buddyboss_dequeue_styles() runs where 4.x hooked it.
+d_assert( 20 === has_action( 'wp_enqueue_scripts', 'buddy_classic_legacy_dequeue_styles' ), 'the child theme\'s buddyboss_dequeue_styles() is hooked at priority 20' );
+buddy_classic_legacy_dequeue_styles();
+d_assert( 1 === ( $GLOBALS['child_dequeue_styles_ran'] ?? 0 ), 'the child theme\'s buddyboss_dequeue_styles() runs' );
+
+// Old style and script handles are aliases of the new ones.
+wp_register_style( 'buddy_classic_wp_frontend', 'https://example.org/wordpress.css', array(), '1' );
+wp_register_script( 'buddy_classic_main', 'https://example.org/buddy-classic.js', array(), '1', false );
+buddy_classic_register_legacy_handles();
+d_assert( wp_style_is( 'buddyboss-wp-frontend', 'registered' ) && array( 'buddy_classic_wp_frontend' ) === wp_styles()->registered['buddyboss-wp-frontend']->deps, 'buddyboss-wp-frontend loads buddy_classic_wp_frontend' );
+d_assert( wp_script_is( 'buddyboss-main', 'registered' ) && array( 'buddy_classic_main' ) === wp_scripts()->registered['buddyboss-main']->deps, 'buddyboss-main loads buddy_classic_main' );
+d_assert( ! wp_style_is( 'buddyboss-bp-frontend', 'registered' ) || wp_style_is( 'buddy_classic_bp_frontend', 'registered' ), 'no alias for a handle the theme did not register' );
+
 // @phpstan-ignore if.alwaysFalse ($d_failures is filled by d_assert() through a global.)
 if ( $d_failures ) {
 	WP_CLI::error( sprintf( 'Back-compat tests: %d passed, %d failed.', $d_passes, count( $d_failures ) ) );
