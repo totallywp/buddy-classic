@@ -424,6 +424,70 @@ try {
 	$rows = ( new Buddy_Classic_Migration() )->run();
 	v_equals( array( 'buddy_classic_logo' => 'https://example.org/x.png' ), v_option( 'theme_mods_' . $self_child ), 'a plain Buddy Classic child theme\'s mods are untouched' );
 
+	/*
+	 * -----------------------------------------------------------------------
+	 * 8. Found by the collectorplayingcards.com rehearsal: the login widgets
+	 *    WordPress dropped at the switch go back where they were (not last),
+	 *    also in a widget area a plugin registered.
+	 * -----------------------------------------------------------------------
+	 */
+	WP_CLI::log( '8. Dropped login widgets: their place, and plugin widget areas' );
+	remove_all_filters( 'pre_option_stylesheet' );
+	delete_option( 'theme_mods_' . $self_child );
+	update_option( 'theme_switched', $child );
+	register_sidebar(
+		array(
+			'id'   => 'e2e-plugin-area',
+			'name' => 'E2E plugin area',
+		)
+	);
+	update_option(
+		'widget_buddybossloginwidget',
+		array(
+			2              => array( 'title' => 'Your Account' ),
+			3              => array( 'title' => 'Your Account' ),
+			'_multiwidget' => 1,
+		)
+	);
+	delete_option( 'widget_buddy_classic_login_widget' );
+	// The layout the child theme had (WordPress saves it in its mods at the switch),
+	// with one of its 4.x settings, which marks the deleted theme as BuddyBoss...
+	update_option(
+		'theme_mods_' . $child,
+		array(
+			'buddyboss_post_featured_image_size' => 'large',
+			'sidebars_widgets'                   => array(
+				'time' => time(),
+				'data' => array(
+					'activity'        => array( 'buddybossloginwidget-2', 'search-91', 'recent-posts-91' ),
+					'e2e-plugin-area' => array( 'buddybossloginwidget-3', 'categories-91' ),
+				),
+			),
+		)
+	);
+	// ... and what WordPress leaves once it dropped the widgets whose class is gone.
+	update_option(
+		'sidebars_widgets',
+		array(
+			'wp_inactive_widgets' => array(),
+			'activity'            => array( 'search-91', 'recent-posts-91' ),
+			'e2e-plugin-area'     => array( 'categories-91' ),
+			'array_version'       => 3,
+		)
+	);
+	wp_cache_flush();
+
+	$rows     = ( new Buddy_Classic_Migration() )->run();
+	$sidebars = v_option( 'sidebars_widgets' );
+	v_equals( array( 'buddy_classic_login_widget-2', 'search-91', 'recent-posts-91' ), $sidebars['activity'] ?? null, 'a dropped login widget goes back first, where it was' );
+	v_equals( array( 'buddy_classic_login_widget-3', 'categories-91' ), $sidebars['e2e-plugin-area'] ?? null, 'a login widget in a plugin\'s widget area goes back too' );
+	v_assert( in_array( 'legacy:e2e-plugin-area', v_rows( $rows, 'placed' ), true ), 'the plugin\'s widget area is reported' );
+
+	$again = new Buddy_Classic_Migration();
+	$rows  = $again->run();
+	v_equals( array(), array_values( array_filter( $rows, array( $again, 'is_change' ) ) ), 'second run: the widgets are not placed twice' );
+	unregister_sidebar( 'e2e-plugin-area' );
+
 } catch ( Throwable $e ) {
 	v_assert( false, 'exception: ' . $e->getMessage() . ' at ' . $e->getFile() . ':' . $e->getLine() );
 }

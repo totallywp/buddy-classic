@@ -66,6 +66,9 @@ On GitHub: https://github.com/totallywp/buddy-classic/issues
 
 == Changelog ==
 
+= 1.1.1 =
+* Fix: when you switch from BuddyBoss 3.x or 4.x, widgets that WordPress had moved out of a widget area (such as the BuddyBoss login widget) go back to their old place in it instead of to the end, also in widget areas added by a plugin.
+
 = 1.1.0 =
 * New: sites coming from the BuddyBoss 4.x theme keep their settings. The same colours, fonts, logo, Toolbar layout, social links, menus and widgets are copied as from 3.x, also from a 4.x child theme, even one that was deleted since. 4.x's Custom CSS is added once at the end of Customize > Additional CSS.
 * New: child themes made for BuddyBoss 4.x work on Buddy Classic once their `Template:` line says `buddy-classic` and they are activated again: 4.x's helper functions, its pluggable "dequeue styles" function, the `BuddyBossOptions` JavaScript object and stylesheets or scripts that depend on the old BuddyBoss handles keep working. A BuddyBoss 3.x or 4.x child theme's own settings are now copied when it runs on Buddy Classic.

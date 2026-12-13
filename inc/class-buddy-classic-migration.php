@@ -706,7 +706,9 @@ class Buddy_Classic_Migration {
 	 * WordPress maps sidebars itself on a direct theme switch, but drops widgets
 	 * whose class no longer exists (the renamed login widget), and does nothing
 	 * if Buddy Classic was active before. This fills sidebars that are empty in
-	 * Buddy Classic, and puts back login widgets that were dropped.
+	 * Buddy Classic, and puts back login widgets that were dropped, where they
+	 * were (after the widget that preceded them), in the theme's sidebars and
+	 * in sidebars registered by plugins.
 	 */
 	protected function migrate_sidebars() {
 		$legacy = $this->legacy_sidebars();
@@ -718,7 +720,7 @@ class Buddy_Classic_Migration {
 		$current = is_array( $current ) ? $current : array( 'array_version' => 3 );
 		$changed = false;
 
-		foreach ( self::sidebar_ids() as $sidebar_id ) {
+		foreach ( $this->registered_sidebar_ids() as $sidebar_id ) {
 			if ( empty( $legacy[ $sidebar_id ] ) || ! is_array( $legacy[ $sidebar_id ] ) ) {
 				continue;
 			}
@@ -726,21 +728,32 @@ class Buddy_Classic_Migration {
 			$placed = $this->placed_widget_ids( $current );
 			$empty  = empty( $current[ $sidebar_id ] );
 			$added  = 0;
+			$old    = array_values( array_map( array( $this, 'map_widget_id' ), $legacy[ $sidebar_id ] ) );
 
-			foreach ( $legacy[ $sidebar_id ] as $widget_id ) {
-				$widget_id = $this->map_widget_id( $widget_id );
-
+			foreach ( $old as $index => $widget_id ) {
 				// Into an empty sidebar every widget goes back; otherwise only dropped login widgets.
-				if ( ! $empty && 0 !== strpos( $widget_id, self::NEW_WIDGET_BASE . '-' ) ) {
+				if ( ! $empty && ( ! is_string( $widget_id ) || 0 !== strpos( $widget_id, self::NEW_WIDGET_BASE . '-' ) ) ) {
 					continue;
 				}
 				if ( in_array( $widget_id, $placed, true ) || ! $this->widget_instance_exists( $widget_id ) ) {
 					continue;
 				}
 
-				$current[ $sidebar_id ]   = isset( $current[ $sidebar_id ] ) && is_array( $current[ $sidebar_id ] ) ? $current[ $sidebar_id ] : array();
-				$current[ $sidebar_id ][] = $widget_id;
-				$placed[]                 = $widget_id;
+				$list = isset( $current[ $sidebar_id ] ) && is_array( $current[ $sidebar_id ] ) ? array_values( $current[ $sidebar_id ] ) : array();
+
+				// After the nearest widget that preceded it and is still there, or first.
+				$at = 0;
+				for ( $before = $index - 1; $before >= 0; $before-- ) {
+					$found = array_search( $old[ $before ], $list, true );
+					if ( false !== $found ) {
+						$at = (int) $found + 1;
+						break;
+					}
+				}
+				array_splice( $list, $at, 0, array( $widget_id ) );
+
+				$current[ $sidebar_id ] = $list;
+				$placed[]               = $widget_id;
 				++$added;
 
 				// A widget WordPress parked as inactive is now placed again.
@@ -916,6 +929,23 @@ class Buddy_Classic_Migration {
 		}
 
 		return $widget_id;
+	}
+
+	/**
+	 * The theme's sidebar ids and those plugins registered (a site plugin's
+	 * widget area keeps its widgets across the switch too).
+	 *
+	 * @return string[]
+	 */
+	protected function registered_sidebar_ids() {
+		global $wp_registered_sidebars;
+
+		$ids = self::sidebar_ids();
+		if ( is_array( $wp_registered_sidebars ) ) {
+			$ids = array_merge( $ids, array_map( 'strval', array_keys( $wp_registered_sidebars ) ) );
+		}
+
+		return array_values( array_diff( array_unique( $ids ), array( 'wp_inactive_widgets' ) ) );
 	}
 
 	/**
