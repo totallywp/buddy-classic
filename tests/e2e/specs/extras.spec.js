@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import { test, expect } from '../lib/fixtures.js';
 import { PHOTO, createMembers, deleteUsers, php, setExtrasModules, uniq, wp } from '../lib/wp.js';
 import { createForum, createGroup, createSlide, deleteForum, deleteSlide, makeFriends } from '../lib/data.js';
+import { expectNoSideScroll } from '../lib/layout.js';
 
 const ALL_ON = { wall: true, photos: true, slides: true };
 
@@ -360,6 +361,202 @@ test.describe('with Buddy Classic Extras', () => {
 		await expect(slider.locator('.slide img').first()).toBeAttached();
 		await expect(slider).toContainText('E2E slide ' + tag);
 		await expect(slider).toContainText('Slide subtitle ' + tag);
+	});
+});
+
+// Photos 2.0 (Buddy Classic Extras 1.1.0) in each style and width: an album
+// made with the form and filled from its page, the viewer and the tag
+// dialog of a photo post, and (release tier) who sees which photos and
+// albums: a visitor, a member, a friend, the owner and a site admin. The
+// plugin's own suite checks the same rules in depth with another theme;
+// here they are checked inside Buddy Classic's templates, with the layout
+// check of layout.spec.js on each screen.
+test.describe('Photos 2.0 with Buddy Classic', () => {
+	let O; // Owner.
+	let F; // O's friend.
+	let S; // Another member.
+	let D; // Site admin.
+	const ptag = uniq('xp');
+	const posts = [];
+
+	test.beforeAll(() => {
+		test.skip(!php('return function_exists( "bc_extras_photos_set_tags" ) && bp_is_active( "friends" );'), 'needs Buddy Classic Extras 1.1.0 and the Friends component');
+		[O, F, S, D] = createMembers(4, 'e2exp');
+		makeFriends(O.id, F.id);
+		php('( new WP_User( (int) $args ) )->set_role( "administrator" ); return true;', D.id);
+		setExtrasModules({ ...ALL_ON, photos_layout: 'grid', photos_albums: true, photos_tagging: true });
+	});
+
+	test.afterAll(() => {
+		php('foreach ( $args as $id ) { bp_activity_delete( array( "id" => (int) $id ) ); } return true;', posts);
+		php('if ( $args ) { BC_Extras_Album::delete_by( "user_id", array( (int) $args ) ); } return true;', O ? O.id : 0);
+		deleteUsers([O && O.id, F && F.id, S && S.id, D && D.id]);
+	});
+
+	/**
+	 * A photo post of O with `count` real images, its first photo in
+	 * `album` (0: none). Returns the activity id.
+	 */
+	function seedPost(count, album, text) {
+		const id = php(
+			`require_once ABSPATH . 'wp-admin/includes/image.php';
+			require_once ABSPATH . 'wp-admin/includes/file.php';
+			require_once ABSPATH . 'wp-admin/includes/media.php';
+			list( $user, $count, $album, $text, $photo ) = $args;
+			$activity = bp_activity_post_update( array( 'user_id' => $user, 'content' => $text ) );
+			for ( $i = 0; $i < $count; $i++ ) {
+				$tmp = wp_tempnam( 'e2e-theme-p2.jpg' );
+				copy( $photo, $tmp );
+				$att = media_handle_sideload( array( 'name' => 'e2e-theme-p2-' . $activity . '-' . $i . '.jpg', 'tmp_name' => $tmp ), 0, null, array( 'post_author' => $user ) );
+				if ( is_wp_error( $att ) ) { throw new Exception( $att->get_error_message() ); }
+				bc_extras_add_photo( array( 'attachment_id' => $att, 'user_id' => $user, 'activity_id' => $activity, 'position' => $i, 'album_id' => 0 === $i ? (int) $album : 0 ) );
+			}
+			return (int) $activity;`,
+			[O.id, count, album, text, PHOTO]
+		);
+		posts.push(id);
+		return id;
+	}
+
+	const albumsUrl = () => O.url + '/' + photosSlug() + '/albums/';
+	const tiles = (page) => page.locator('#photos-grid a[data-bc-extras-photo]');
+
+	test('albums: create one with the form, post photos on its page, open them', { tag: '@phone' }, async ({ as }) => {
+		const page = await as(O);
+		await page.goto(O.url + '/' + photosSlug() + '/');
+		await page.locator('#subnav').getByRole('link', { name: 'Albums' }).click();
+		await expect(page).toHaveURL(albumsUrl());
+		await page.getByRole('link', { name: 'Create album' }).click();
+		await expect(page.getByRole('heading', { name: 'Create an album' })).toBeVisible();
+		await expectNoSideScroll(page, 'album form');
+		await page.getByLabel('Title (required)').fill('Theme album ' + ptag);
+		await page.getByLabel('Description').fill('Made in the theme test.');
+		await page.getByLabel('Who can see this album').selectOption({ label: 'Logged-in members' });
+		await page.getByRole('button', { name: 'Create album' }).click();
+		await expect(page.getByRole('heading', { name: 'Theme album ' + ptag })).toBeVisible();
+		await expect(page.locator('.bc-extras-album__privacy')).toContainText('Logged-in members');
+		const album = php('$a = bc_extras_get_albums( array( "user_id" => (int) $args, "viewer_id" => false ) )["albums"]; return $a ? (int) $a[0]->id : 0;', O.id);
+		expect(album).toBeGreaterThan(0);
+
+		// The album page's post form (the theme's icon row) puts the photos in the album.
+		const form = page.locator('.bc-extras-album #whats-new-form');
+		await expect(form.locator('#whats-new-icons .bc-extras-uploader')).toHaveCount(1);
+		await page.locator('#whats-new').click();
+		await form.locator('.bc-extras-uploader input[type=file]').first().setInputFiles([photoFile('e2e-theme-p2-a.jpg'), photoFile('e2e-theme-p2-b.jpg')]);
+		await expect(form.locator('.bc-extras-uploader__item.is-done')).toHaveCount(2);
+		await page.locator('#whats-new').fill('Into the theme album ' + ptag);
+		await page.locator('#aw-whats-new-submit').click();
+		await expect(tiles(page)).toHaveCount(2);
+		await expect(page.locator('.bc-extras-album__count')).toHaveText('2 photos');
+		posts.push(...php('return array_values( array_unique( array_map( function ( $p ) { return (int) $p->activity_id; }, bc_extras_get_photos( array( "album_id" => (int) $args, "viewer_id" => false ) )["photos"] ) ) );', album));
+		await page.reload();
+		await expectNoSideScroll(page, 'album page');
+		await tiles(page).first().click();
+		await expect(page.getByRole('dialog', { name: 'Photo viewer' })).toBeVisible();
+		await expect(page.locator('.pswp')).toHaveClass(/bc-extras-pswp--open/);
+		await expect(page.locator('.pswp .pswp__counter')).toHaveText('1 / 2');
+		await expect(page.locator('.pswp').getByRole('button', { name: 'Move to album' })).toBeVisible();
+		await page.keyboard.press('Escape');
+		await expect(page.getByRole('dialog', { name: 'Photo viewer' })).toHaveCount(0);
+
+		// The directory lists it with its cover and count.
+		await page.goto(albumsUrl());
+		const card = page.locator('#bc-extras-album-card-' + album);
+		await expect(card.locator('.bc-extras-album-card__count')).toHaveText('2 photos');
+		await expect(card.locator('img').first()).toBeVisible();
+		await expectNoSideScroll(page, 'albums directory');
+	});
+
+	test('a photo post: the viewer by keyboard and the tag dialog', { tag: '@phone' }, async ({ as }) => {
+		const id = seedPost(3, 0, 'Viewer and tags ' + ptag);
+		const page = await as(O);
+		await page.goto(O.url + '/');
+		const item = page.locator('#activity-' + id);
+		const first = item.locator('a[data-bc-extras-photo]').first();
+		await first.click();
+		const viewer = page.getByRole('dialog', { name: 'Photo viewer' });
+		await expect(viewer).toBeVisible();
+		await expect(page.locator('.pswp')).toHaveClass(/bc-extras-pswp--open/);
+		await expect(page.locator('.pswp .pswp__counter')).toHaveText('1 / 3');
+		await page.keyboard.press('ArrowRight');
+		await expect(page.locator('.pswp .pswp__counter')).toHaveText('2 / 3');
+		// Every button of the toolbar is inside the screen.
+		const off = await page.locator('.pswp button:visible, .pswp a:visible').evaluateAll((els) => els.filter((el) => { const r = el.getBoundingClientRect(); return r.left < 0 || r.right > document.documentElement.clientWidth; }).map((el) => el.getAttribute('aria-label') || el.textContent));
+		expect(off, 'viewer buttons off the screen').toEqual([]);
+		await page.keyboard.press('Escape');
+		await expect(viewer).toHaveCount(0);
+		await expect(first).toBeFocused();
+
+		// The tag dialog: search, tick, save; the action names the friend.
+		const button = item.getByRole('button', { name: 'Tag friends' });
+		await button.click();
+		const dialog = page.getByRole('dialog', { name: 'Tag friends' });
+		await expect(dialog).toBeVisible();
+		const search = dialog.getByRole('searchbox', { name: 'Search friends' });
+		await expect(search).toBeFocused();
+		const box = await dialog.boundingBox();
+		expect(box.x).toBeGreaterThanOrEqual(0);
+		expect(box.x + box.width).toBeLessThanOrEqual(await page.evaluate(() => document.documentElement.clientWidth) + 1);
+		await search.fill(F.login);
+		await expect(dialog.getByRole('status')).toHaveText('1 friend found');
+		await page.keyboard.press('Tab');
+		await page.keyboard.press('Space');
+		await expect(dialog.getByRole('list', { name: 'Tagged' }).getByRole('listitem')).toHaveCount(1);
+		await dialog.getByRole('button', { name: 'Save tags' }).click();
+		await expect(dialog).toHaveCount(0);
+		await expect(button).toBeFocused();
+		await expect(item.locator('.activity-header')).toContainText('posted 3 photos with E2E ' + F.login);
+	});
+
+	// The matrix (release tier only): who sees what, in each style and width.
+	test('privacy: a visitor, a member, a friend, the owner and an admin see what the albums allow', { tag: ['@slow', '@phone'] }, async ({ as }) => {
+		const levels = ['public', 'loggedin', 'friends', 'onlyme'];
+		const albums = php(
+			'$o = array(); foreach ( $args[1] as $p ) { $o[ $p ] = (int) bc_extras_add_album( array( "user_id" => (int) $args[0], "title" => "Theme " . $p . " " . $args[2], "privacy" => $p ) ); } return $o;',
+			[O.id, levels, ptag]
+		);
+		const photo = {}; // Level => activity id.
+		const row = {}; // Level => photo id.
+		for (const level of levels) {
+			photo[level] = seedPost(1, albums[level], 'Privacy ' + level + ' ' + ptag);
+			row[level] = php('return (int) bc_extras_get_photos( array( "activity_id" => (int) $args, "viewer_id" => false ) )["photos"][0]->id;', photo[level]);
+		}
+		const sees = {
+			visitor: ['public'],
+			member: ['public', 'loggedin'],
+			friend: ['public', 'loggedin', 'friends'],
+			owner: levels,
+			admin: levels,
+		};
+		const who = { visitor: null, member: S, friend: F, owner: O, admin: D };
+		for (const [name, user] of Object.entries(who)) {
+			const page = await as(user);
+			// The Photos tab's grid.
+			await page.goto(O.url + '/' + photosSlug() + '/');
+			for (const level of levels) {
+				const tile = page.locator('#photos-grid [data-bc-extras-photo-id="' + row[level] + '"]');
+				await expect(tile, name + ' / Photos tab / ' + level).toHaveCount(sees[name].includes(level) ? 1 : 0);
+			}
+			await expectNoSideScroll(page, name + ' Photos tab');
+			// The albums directory and the album pages.
+			await page.goto(albumsUrl());
+			for (const level of levels) {
+				await expect(page.locator('#bc-extras-album-card-' + albums[level]), name + ' / albums / ' + level).toHaveCount(sees[name].includes(level) ? 1 : 0);
+			}
+			await expectNoSideScroll(page, name + ' albums');
+			const statuses = await Promise.all(levels.map((level) => page.request.get(albumsUrl() + albums[level] + '/').then((res) => res.status())));
+			expect(statuses, name + ' / album pages').toEqual(levels.map((level) => (sees[name].includes(level) ? 200 : 404)));
+			// The post in the stream: the grid only where the album allows.
+			await page.goto(O.url + '/');
+			for (const level of levels) {
+				const post = page.locator('#activity-' + photo[level]);
+				if (await post.count()) {
+					await expect(post.locator('a[data-bc-extras-photo]'), name + ' / stream / ' + level).toHaveCount(sees[name].includes(level) ? 1 : 0);
+				} else {
+					expect(sees[name].includes(level), name + ' / stream / ' + level + ' missing').toBe(false);
+				}
+			}
+		}
 	});
 });
 
