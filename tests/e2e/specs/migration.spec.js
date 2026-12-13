@@ -135,12 +135,17 @@ test('switch from BuddyBoss 3.1.3 to Buddy Classic on the Themes screen, with Bu
 const BB4_CSS = '.site-header { outline: 3px solid rgb(1, 2, 3); } /* e2e-bb4 */';
 
 // The Additional CSS of a stylesheet ('' for none), to put back afterwards.
-const customCss = (slug) => php('$p = wp_get_custom_css_post( $args ); return $p ? $p->post_content : "";', slug);
+// Looked up by post name: the theme mod that points at the post is restored
+// separately (restoreState), so it may point at an older post or at none.
+const CSS_POSTS = `get_posts( array( 'post_type' => 'custom_css', 'post_status' => 'any', 'name' => sanitize_title( $args['slug'] ), 'numberposts' => -1, 'orderby' => 'ID', 'order' => 'ASC' ) )`;
+const customCss = (slug) => php(`$p = ${CSS_POSTS}; return $p ? $p[0]->post_content : '';`, { slug });
 const putCustomCss = (slug, css) =>
 	php(
-		`$p = wp_get_custom_css_post( $args['slug'] );
-		if ( '' === $args['css'] ) { if ( $p ) { wp_delete_post( $p->ID, true ); } }
-		else { wp_update_custom_css_post( $args['css'], array( 'stylesheet' => $args['slug'] ) ); }
+		`foreach ( ${CSS_POSTS} as $p ) { wp_delete_post( $p->ID, true ); }
+		if ( '' !== $args['css'] ) {
+			$id = wp_insert_post( array( 'post_type' => 'custom_css', 'post_status' => 'publish', 'post_title' => $args['slug'], 'post_name' => sanitize_title( $args['slug'] ), 'post_content' => $args['css'] ) );
+			if ( get_stylesheet() === $args['slug'] ) { set_theme_mod( 'custom_css_post_id', $id ); }
+		}
 		return true;`,
 		{ slug, css }
 	);
@@ -311,22 +316,28 @@ add_filter( 'buddyboss_js_vars', function ( $vars ) {
 		await page.goto('/');
 		await expect(page.locator('#e2e-bb4-before-header')).toHaveCSS('width', '7px');
 	} finally {
-		if (php('return get_stylesheet();') !== 'buddy-classic') {
-			wp('theme', 'activate', 'buddy-classic');
-		}
-		restoreState();
-		putCustomCss(CHILD, '');
-		putCustomCss('buddy-classic', cssBefore);
+		// Remove the child theme and its data first, then switch back in the
+		// same request without a pending theme switch: WordPress runs
+		// after_switch_theme on the next request after a switch (WP-CLI ones
+		// too), and the migration would copy the child theme's settings into
+		// Buddy Classic's.
+		// (switch_theme() also saves the outgoing theme's mods, so they are deleted after it.)
 		php(
-			`require_once ABSPATH . 'wp-admin/includes/file.php';
+			`$p = wp_get_custom_css_post( $args );
+			if ( 'buddy-classic' !== get_option( 'stylesheet' ) ) { switch_theme( 'buddy-classic' ); }
+			delete_option( 'theme_switched' );
+			if ( $p ) { wp_delete_post( $p->ID, true ); }
+			delete_option( 'theme_mods_' . $args );
+			require_once ABSPATH . 'wp-admin/includes/file.php';
 			WP_Filesystem();
 			global $wp_filesystem;
 			$wp_filesystem->delete( get_theme_root() . '/' . $args, true );
-			delete_option( 'theme_mods_' . $args );
 			wp_clean_themes_cache();
 			return true;`,
 			CHILD
 		);
-		expect(php('return wp_get_theme( $args )->exists();', CHILD), 'the temporary child theme is deleted').toBe(false);
+		restoreState();
+		putCustomCss('buddy-classic', cssBefore);
+		expect(php('return array( wp_get_theme( $args )->exists(), get_option( "theme_mods_" . $args ) );', CHILD), 'the temporary child theme and its settings are deleted').toEqual([false, false]);
 	}
 });

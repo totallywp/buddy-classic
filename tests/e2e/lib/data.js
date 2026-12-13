@@ -231,11 +231,14 @@ export function sweepTestData() {
 		// The same for BuddyBoss 4.3.4 (its Custom CSS ends up in Additional CSS).
 		$old = get_option( 'theme_mods_buddyboss-4.3.4' );
 		if ( is_array( $old ) && isset( $old['boss_link_facebook'] ) && 'https://example.com/e2e-facebook-4x' === $old['boss_link_facebook'] ) { delete_option( 'theme_mods_buddyboss-4.3.4' ); $done['options'] = ( isset( $done['options'] ) ? $done['options'] : 0 ) + 1; }
-		$css = wp_get_custom_css_post( 'buddy-classic' );
-		if ( $css && false !== strpos( $css->post_content, '/* e2e-bb4 */' ) && class_exists( 'Buddy_Classic_Migration' ) ) {
-			$block = Buddy_Classic_Migration::CUSTOM_CSS_HEADER . "\n" . '.site-header { outline: 3px solid rgb(1, 2, 3); } /* e2e-bb4 */' . "\n";
-			$rest  = trim( str_replace( $block, '', $css->post_content ) );
-			if ( '' === $rest ) { wp_delete_post( $css->ID, true ); } else { wp_update_custom_css_post( $rest, array( 'stylesheet' => 'buddy-classic' ) ); }
+		foreach ( get_posts( array( 'post_type' => 'custom_css', 'post_status' => 'any', 'numberposts' => -1, 's' => 'e2e-bb4' ) ) as $css ) {
+			if ( false === strpos( $css->post_content, 'e2e-bb4' ) || ! class_exists( 'Buddy_Classic_Migration' ) ) { continue; }
+			$rest = $css->post_content;
+			foreach ( array( '.site-header { outline: 3px solid rgb(1, 2, 3); } /* e2e-bb4 */', '#e2e-bb4-before-header { outline: 2px solid rgb(4, 5, 6); }' ) as $seeded ) {
+				$rest = str_replace( Buddy_Classic_Migration::CUSTOM_CSS_HEADER . "\n" . $seeded . "\n", '', $rest );
+			}
+			$rest = trim( $rest );
+			if ( '' === $rest ) { wp_delete_post( $css->ID, true ); } else { wp_update_post( array( 'ID' => $css->ID, 'post_content' => $rest ) ); }
 			$done['options'] = ( isset( $done['options'] ) ? $done['options'] : 0 ) + 1;
 		}
 		// The temporary BuddyBoss 4.x child theme of migration.spec.js.
@@ -250,6 +253,9 @@ export function sweepTestData() {
 				if ( $p ) { wp_delete_post( $p->ID, true ); }
 				$done['themes'] = ( isset( $done['themes'] ) ? $done['themes'] : 0 ) + 1;
 			}
+		}
+		foreach ( $wpdb->get_col( $wpdb->prepare( 'SELECT option_name FROM %i WHERE option_name LIKE %s', $wpdb->options, $wpdb->esc_like( 'theme_mods_e2e-bb4-child-' ) . '%' ) ) as $o ) {
+			if ( ! wp_get_theme( substr( $o, strlen( 'theme_mods_' ) ) )->exists() ) { delete_option( $o ); }
 		}
 		$mods = get_option( 'theme_mods_buddy-classic' );
 		if ( is_array( $mods ) && isset( $mods['buddy_classic_link_facebook'] ) && 'https://example.com/e2e-facebook' === $mods['buddy_classic_link_facebook'] ) {

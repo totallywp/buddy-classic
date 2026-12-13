@@ -83,7 +83,8 @@ if ( ! function_exists( 'bp_activity_add' ) ) {
 }
 
 $stylesheet = get_stylesheet();
-$legacy     = array( 'buddyboss-3.1.3-child', 'buddyboss-3.1.3', 'buddyboss-3.0.6' );
+// The seeded ones, plus other BuddyBoss copies a site may hold (kept out of the way).
+$legacy = array( 'buddyboss-3.1.3-child', 'buddyboss-3.1.3', 'buddyboss-3.0.6', 'buddyboss-4.3.4', 'buddyboss' );
 
 /*
  * ---------------------------------------------------------------------------
