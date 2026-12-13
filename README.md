@@ -75,15 +75,21 @@ For child themes:
 - The only template difference is the post meta, which Classic (3.0) prints under the post in 3.0's wording (`template-parts/classic-306/entry-meta.php`, which a child theme can override).
 - The `buddy_classic_style` filter forces a style, for example `add_filter( 'buddy_classic_style', fn() => 'classic-306' );`. `buddy_classic_get_style()` and `buddy_classic_is_style( 'classic-306' )` tell which one is active.
 
-## Switching from BuddyBoss 3.x
+## Switching from BuddyBoss 3.x or 4.x
 
-Activate Buddy Classic (or a child theme of it). On activation, and on the next page load after an update, the theme copies your BuddyBoss 3.x settings and content to the Buddy Classic names:
+Activate Buddy Classic (or a child theme of it). On activation, and on the next page load after an update, the theme copies your BuddyBoss 3.x or 4.x settings and content to the Buddy Classic names:
 
 - theme options, Customizer colours, fonts, logo, Toolbar layout and social links;
 - menu locations, widgets in the theme's sidebars, and the login widget;
 - the "BuddyBoss Man" picture under Settings > Discussion > Default Avatar, which becomes the "Buddy Classic silhouette" (the one setting changed in place, because WordPress keeps it in a single option; the old value is kept in the option `buddy_classic_migrated_avatar_default`).
 
-Settings are read from the BuddyBoss theme and from any BuddyBoss child theme you used. The migration only copies: old values are never deleted, and anything already set in Buddy Classic is never overwritten, so it is safe to run more than once and you can switch back.
+BuddyBoss 4.x stores the same settings as 3.1, plus a few of its own:
+
+- its Custom CSS (Customize > Custom CSS) is added at the end of Customize > Additional CSS, under a comment saying where it came from, and only once;
+- its logo, which 4.x saved as a relative URL, becomes a full URL;
+- the front page slider shortcode, the featured image size of single posts, infinite scrolling of the activity stream and the minify switches have no equivalent in Buddy Classic. They are left where they are and `wp buddy-classic migrate` lists them as "no equivalent". To keep a slider, put its shortcode in the front page's content or in a Shortcode block in a Homepage widget area.
+
+Settings are read from the BuddyBoss theme (installed as `buddyboss` for 4.x) and from any BuddyBoss child theme you used, also one you deleted since; the theme that was active before the switch wins. A BuddyBoss child theme that now runs on Buddy Classic (see "Child themes") has its own settings copied when you activate it. The migration only copies: old values are never deleted, and anything already set in Buddy Classic is never overwritten, so it is safe to run more than once and you can switch back.
 
 The Wall and Photos switches, Wall and Photos activity data, the homepage slides and the metadata of uploaded photos are copied by Buddy Classic Extras when you activate it (see its readme); the two never touch each other's data.
 
@@ -105,7 +111,7 @@ A child theme must name Buddy Classic as its parent:
 Template: buddy-classic
 ```
 
-A child theme with `Template: buddyboss` cannot work with Buddy Classic. WordPress looks the parent up by folder name, and Buddy Classic lives in `buddy-classic`. Renaming the Buddy Classic folder to `buddyboss` is not supported either: it would clash with the original theme and break updates. Change the `Template:` line in your child theme's `style.css`.
+A child theme with `Template: buddyboss` (every BuddyBoss 4.x child theme) cannot work with Buddy Classic. WordPress looks the parent up by folder name, and Buddy Classic lives in `buddy-classic`. Renaming the Buddy Classic folder to `buddyboss` is not supported either: it would clash with the original theme and break updates. Change the `Template:` line in your child theme's `style.css`, then activate the child theme again under Appearance > Themes: until then WordPress keeps the parent it had. On that activation the theme copies the child theme's own BuddyBoss settings to the Buddy Classic names.
 
 All theme code was renamed to the `buddy_classic_` / `Buddy_Classic_` / `BUDDY_CLASSIC_` prefixes and the `buddy-classic` text domain. To give child themes time to update, the old names keep working for now and emit a deprecation notice when `WP_DEBUG` is on. The back-compat code lives in `inc/deprecated.php`:
 
@@ -113,12 +119,14 @@ All theme code was renamed to the `buddy_classic_` / `Buddy_Classic_` / `BUDDY_C
 - **Pluggable functions:** if your child theme defines `buddyboss_entry_meta()`, `buddyboss_comment()`, `buddyboss_content_nav()` or `buddyboss_addgravatar()`, it still overrides the theme's version.
 - **Functions:** `buddyboss()`, `buddyboss_pagination()`, `buddyboss_is_admin()`, `buddyboss_is_bp_active()` and `buddyboss_log()` call their `buddy_classic_` replacements.
 - **Constants and globals:** `BUDDYBOSS_DEBUG`, `$buddyboss` and `$buddyboss_js_params` still work; a `BUDDYBOSS_DEBUG` defined in `wp-config.php` still sets the new constant. `BUDDYBOSS_WALL_ENABLED`, `BUDDYBOSS_PICS_ENABLED` and `BUDDYBOSS_PICS_SLUG` always exist: Buddy Classic Extras defines them (and the `$buddyboss_wall` and `$buddyboss_pics` globals) when it is active, otherwise the theme defines them as `false` (and `'pictures'`). A `BUDDYBOSS_WALL_ENABLED` or `BUDDYBOSS_PICS_ENABLED` defined in `wp-config.php` still switches the module on or off; one defined in a child theme's `functions.php` comes too late now, because the plugin loads before themes.
+- **More helpers** (since 1.1.0): `buddyboss_is_plugin_active()`, `buddyboss_is_login_page()`, `buddyboss_get_fontstack()` and `buddyboss_sanitize_text()` (still usable as a Customizer `sanitize_callback`).
+- **BuddyBoss 4.x** (since 1.1.0): `buddyboss_post_featured_image_sizes()` and its `buddyboss_post_featured_image_size` filter; a child theme's own `buddyboss_dequeue_styles()` (pluggable since 4.2.5) runs on `wp_enqueue_scripts` as in 4.x; while a child theme is active the `BuddyBossOptions` JavaScript object (`select_label`, `post_in_label`, `tpl_url`, `child_url`, `user_profile`) is printed, through the `buddyboss_js_vars` filter. 4.x's `buddyboss_guard()` (slides need a featured image) is not run: the slides are Buddy Classic Extras'.
 - **Photos and Wall template helpers** of 3.x templates copied into a child theme (`buddyboss_has_pics()`, `buddyboss_the_pic()`, `get_buddyboss_pic_*()`, `buddyboss_pics_pagination()`, `wall_add_likes_comments()`) are kept by Buddy Classic Extras.
 
 Other things to check in a child theme:
 
 - The theme code moved from `buddyboss-inc/` to `inc/` (for example `buddyboss-inc/theme-functions.php` is now `inc/theme-functions.php`), and `js/buddyboss.js` is now `js/buddy-classic.js`.
-- Script and style handles were renamed (for example `buddyboss-main` is now `buddy_classic_main`). Update any `wp_dequeue_script()` / `wp_dequeue_style()` calls.
+- Script and style handles were renamed (for example `buddyboss-main` is now `buddy_classic_main`). The old names `buddyboss-wp-frontend`, `buddyboss-bp-frontend`, `buddyboss-bbpress-frontend`, `buddyboss-wp-plugins`, `buddyboss-main` and `buddyboss-buddypress-js` are registered as aliases that load the new ones, so a child theme's stylesheet or script that depends on them still loads after them. Dequeueing an old name does not remove the new one: update any `wp_dequeue_script()` / `wp_dequeue_style()` calls.
 - Most CSS classes and ids are unchanged (`#item-nav`, `#mobile-header`, `.activity-wall`, …). The ones that carried the BuddyBoss name were renamed; update child-theme CSS and scripts that use them:
 
   | Old | New |

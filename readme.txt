@@ -13,7 +13,7 @@ A community-maintained fork of the BuddyBoss 3.x theme for BuddyPress and bbPres
 
 Buddy Classic is the BuddyBoss 3.x theme for BuddyPress and bbPress, updated to run on current PHP, WordPress and BuddyPress. It needs BuddyPress 12 or newer with the "legacy" template pack; bbPress is optional.
 
-Sites that used BuddyBoss 3.x can switch to Buddy Classic and keep their settings and content: on activation the theme copies them to its own names, without deleting or overwriting anything. Child themes keep working once their `Template:` line is `buddy-classic`.
+Sites that used BuddyBoss 3.x or 4.x can switch to Buddy Classic and keep their settings and content: on activation the theme copies them to its own names, without deleting or overwriting anything. Child themes keep working once their `Template:` line is `buddy-classic`.
 
 Two styles are available under Appearance > Customize > Buddy Classic > Style: "Default", which carries on the 3.1 look, and "Classic (3.0)", the look of BuddyBoss 3.0. The other settings in that panel (logo, colours, fonts, default avatars, footer text, social links and Toolbar layout) work in both. For small CSS changes use Customize > Additional CSS; no child theme is needed.
 
@@ -32,19 +32,21 @@ New versions then show up under Dashboard > Updates like any other theme update.
 
 == Frequently Asked Questions ==
 
-= I use BuddyBoss 3.x. How do I switch? =
+= I use BuddyBoss 3.x or 4.x. How do I switch? =
 
 Install Buddy Classic next to it and activate it. On activation (and once after each update) the theme copies the BuddyBoss 3.x options, Customizer colours, fonts, logo, Toolbar layout, social links, menu locations, sidebar widgets and the login widget to its own names, from the BuddyBoss theme and from a BuddyBoss child theme. It never deletes the old values or overwrites one you already set in Buddy Classic, so you can switch back. If you had chosen "BuddyBoss Man" under Settings > Discussion > Default Avatar, it becomes the "Buddy Classic silhouette"; the old value is kept in the option `buddy_classic_migrated_avatar_default`.
 
-With WP-CLI, `wp buddy-classic migrate --dry-run` shows what would be copied and `wp buddy-classic migrate` copies it.
+From BuddyBoss 4.x the same settings are copied, and its Custom CSS (Customize > Custom CSS) is added at the end of Customize > Additional CSS. A few 4.x settings have no equivalent in Buddy Classic and are not copied: the front page "Slider" shortcode (put the shortcode in your front page's content, or in a Shortcode block in a Homepage widget area), the featured image size of single posts (Buddy Classic shows the featured image as a thumbnail in post lists only), infinite scrolling of the activity stream (Buddy Classic has a "Load More" button) and the minify switches.
+
+With WP-CLI, `wp buddy-classic migrate --dry-run` shows what would be copied and `wp buddy-classic migrate` copies it; both also list the settings that have no equivalent.
 
 = Where did the Wall, Photos and the slideshow go? =
 
 They moved into the companion plugin Buddy Classic Extras. Install and activate it: it copies the Wall and Photos switches, the Wall and photo data of existing posts and the slides, and the theme places and styles them as before. Without the plugin, Buddy Classic works as a plain BuddyPress theme, and the Dashboard shows a dismissible notice with a link to it.
 
-= Does my BuddyBoss 3.x child theme still work? =
+= Does my BuddyBoss 3.x or 4.x child theme still work? =
 
-Mostly, after one change: its `style.css` must say `Template: buddy-classic`. Old hooks, pluggable functions, helper functions, constants and globals still work and show a deprecation notice when `WP_DEBUG` is on. A few CSS classes and JavaScript globals that carried the BuddyBoss name were renamed; the README on GitHub lists them.
+Mostly, after one change: its `style.css` must say `Template: buddy-classic` (BuddyBoss 4.x child themes say `Template: buddyboss`). Then activate the child theme again under Appearance > Themes, so WordPress uses Buddy Classic as its parent and the theme copies the child theme's settings. Old hooks, pluggable functions, helper functions, constants, globals, stylesheet and script names and 4.x's `BuddyBossOptions` JavaScript object still work and show a deprecation notice when `WP_DEBUG` is on. A few CSS classes and JavaScript globals that carried the BuddyBoss name were renamed; the README on GitHub lists them.
 
 = How do updates work? =
 
@@ -68,6 +70,12 @@ On GitHub: https://github.com/totallywp/buddy-classic/issues
 * Changed: the group Photos tab Buddy Classic Extras 1.1.0 adds has the photos icon in the phone menu, like the profile Photos tab.
 * New: the post form is shown on the photos page of Buddy Classic Extras 1.1.0 (its "Photos page" setting) for members, so they can post photos from there.
 * Changed: the "Tag friends" and "Remove tag" buttons Buddy Classic Extras 1.1.0 adds to photo posts look like the post's other links in both styles, on desktop and phone.
+* New: sites coming from the BuddyBoss 4.x theme keep their settings. The same colours, fonts, logo, Toolbar layout, social links, menus and widgets are copied as from 3.x, also from a 4.x child theme, even one that was deleted since. 4.x's Custom CSS is added once at the end of Customize > Additional CSS.
+* Changed: the BuddyBoss 4.x settings Buddy Classic has no equivalent for (the front page slider shortcode, the featured image size of single posts, infinite scrolling of the activity stream and the minify switches) are left where they are; `wp buddy-classic migrate` lists them. To keep a slider, put its shortcode in the front page's content or in a Shortcode block in a Homepage widget area.
+* New: child themes made for BuddyBoss 4.x work on Buddy Classic once their `Template:` line says `buddy-classic` and they are activated again: 4.x's helper functions, its pluggable "dequeue styles" function, the `BuddyBossOptions` JavaScript object and stylesheets or scripts that depend on the old BuddyBoss handles keep working. A BuddyBoss 3.x or 4.x child theme's own settings are now copied when it runs on Buddy Classic.
+* Fix: on the album screens of Buddy Classic Extras, "Create album", "Edit album" and "Delete album" no longer show a link underline, and the cover choices of the album form no longer run off the screen on phones.
+* Fix: on phones, the photos you add to a post line up with the rest of the post form.
+* Changed: the "Move to album" and "Tag friends" dialogs and the upload progress of Buddy Classic Extras use the font and colours of the chosen Buddy Classic style.
 
 = 1.0.0 =
 * First public release of the community-maintained fork of BuddyBoss 3.1.3.
