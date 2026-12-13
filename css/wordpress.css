@@ -2556,19 +2556,6 @@ textarea:focus-visible,
 	outline-offset: 2px;
 }
 
-/* Links inside running text are underlined, not told apart by colour alone. */
-.entry-content p a,
-.entry-content li a,
-.activity-item p a,
-.comment-content a,
-.comment-form a,
-.logged-in-as a,
-.comment-notes a,
-.bbp-breadcrumb a,
-#buddypress p a {
-	text-decoration: underline;
-}
-
 /*--------------------------------------------------------------
 Navigation bar as wide as the page
 (Customizer > Buddy Classic > Style > Navigation bar width)
@@ -2586,5 +2573,11 @@ Navigation bar as wide as the page
 		max-width: none;
 		padding-left: 0;
 		padding-right: 0;
+	}
+	/* The header's shadow runs the full width of the window; under a bar as
+	   wide as the page it reads as a stray line. */
+	body.buddy-classic-nav-boxed .site-header {
+		-webkit-box-shadow: none;
+		box-shadow: none;
 	}
 }
