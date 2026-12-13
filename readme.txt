@@ -70,7 +70,7 @@ On GitHub: https://github.com/totallywp/buddy-classic/issues
 * Fix: when you switch from BuddyBoss 3.x or 4.x, widgets that WordPress had moved out of a widget area (such as the BuddyBoss login widget) go back to their old place in it instead of to the end, also in widget areas added by a plugin.
 * Fix: on sites with 1,000 or more members, groups, friends, favorites or mentions, the activity, members, groups and sites pages no longer stop with "There has been a critical error", and counts from 1,000 on no longer show as 1.
 * Fix: the forum topic lists no longer stop with "There has been a critical error" with bbPress 2.6.14 and other earlier 2.6 releases.
-* Changed: links in posts, activity, forums and comments are no longer underlined all the time, as in BuddyBoss; they are underlined when you point at them.
+* Changed: member names, forum and topic lists, profile cards and other links outside running text are no longer underlined, as in BuddyBoss; they are underlined when you point at them. Links inside the text of posts, updates, forum posts and comments stay underlined, so they can be told apart without relying on colour.
 * Fix: with the navigation bar as wide as the page, the thin line under the header that ran the full width of the window is gone.
 
 = 1.1.0 =

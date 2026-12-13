@@ -2556,6 +2556,27 @@ textarea:focus-visible,
 	outline-offset: 2px;
 }
 
+/* Links inside sentences (the text of posts, updates, forum posts and
+   comments, notices, breadcrumbs) are underlined, so they don't differ from
+   the text by colour alone (WCAG 1.4.1). Names, lists, menus and meta links
+   are not, as in BuddyBoss. */
+.entry-content > p a,
+.entry-content > ul > li a,
+.entry-content > ol > li a,
+.entry-content > blockquote a,
+#buddypress .activity-inner > p a,
+#buddypress .acomment-content > p a,
+.bbp-reply-content p a,
+.bbp-topic-content p a,
+.comment-content a,
+.logged-in-as a,
+div#message p a,
+.wp-block-bp-latest-activities .activity-item > p a,
+.bbp-breadcrumb a,
+.comment-notes a {
+	text-decoration: underline;
+}
+
 /*--------------------------------------------------------------
 Navigation bar as wide as the page
 (Customizer > Buddy Classic > Style > Navigation bar width)
