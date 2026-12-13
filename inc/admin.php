@@ -104,6 +104,11 @@ function buddy_classic_admin_tiles() {
 			'text'  => __( 'Your logo in the header and on small screens.', 'buddy-classic' ),
 			'icon'  => 'format-image',
 		),
+		'buddy_classic_header_section'        => array(
+			'title' => __( 'Header', 'buddy-classic' ),
+			'text'  => __( 'An optional banner and sign-up button.', 'buddy-classic' ),
+			'icon'  => 'megaphone',
+		),
 		'buddy_classic_colors_layout_section' => array(
 			'title' => __( 'Colors', 'buddy-classic' ),
 			'text'  => __( 'Colors of the layout, text and links.', 'buddy-classic' ),

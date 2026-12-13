@@ -1,6 +1,6 @@
 #!/bin/sh
-# Integration tests for the BuddyBoss 3.x and 4.x migration, the back-compat layer
-# and the counts in the directory tabs.
+# Integration tests for the BuddyBoss 3.x and 4.x migration, the back-compat layer,
+# the counts in the directory tabs, and the header extras.
 #
 # Runs against a real WordPress site through WP-CLI (no Docker, no test database):
 # Buddy Classic must be the active theme and BuddyPress (activity component) active.
@@ -24,3 +24,6 @@ echo "== Back-compat (deprecated.php)"
 
 echo "== Counts in the directory tabs"
 "$WP" eval-file "$DIR/test-counts.php"
+
+echo "== Header extras and the login logo"
+"$WP" eval-file "$DIR/test-header.php"

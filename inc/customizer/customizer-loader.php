@@ -174,6 +174,183 @@ function buddy_classic_customize_register( $wp_customize ) {
 		)
 	);
 
+	// Phones show the site title in the coloured header bar unless this is on.
+	$wp_customize->add_setting(
+		'buddy_classic_logo_phone',
+		array(
+			'default'           => '',
+			'transport'         => 'postMessage',
+			'sanitize_callback' => 'buddy_classic_sanitize_checkbox',
+			'capability'        => 'edit_theme_options',
+		)
+	);
+	$wp_customize->add_control(
+		'buddy_classic_logo_phone',
+		array(
+			'label'       => __( 'Show the logo on phones', 'buddy-classic' ),
+			'description' => __( 'In the coloured bar at the top of the page on phones, in place of the site title. To preview it, use the phone button at the bottom of this panel.', 'buddy-classic' ),
+			'section'     => 'buddy_classic_logo_section',
+			'type'        => 'checkbox',
+		)
+	);
+
+	$wp_customize->add_setting(
+		'buddy_classic_logo_phone_image',
+		array(
+			'default'           => '',
+			'transport'         => 'postMessage',
+			'sanitize_callback' => 'esc_url_raw',
+			'capability'        => 'edit_theme_options',
+		)
+	);
+	$wp_customize->add_control(
+		new WP_Customize_Image_Control(
+			$wp_customize,
+			'buddy_classic_logo_phone_image',
+			array(
+				'label'           => __( 'Phone logo (optional)', 'buddy-classic' ),
+				'description'     => __( 'A version of the logo that reads well on the coloured bar, for example in white. Leave empty to use the logo above.', 'buddy-classic' ),
+				'section'         => 'buddy_classic_logo_section',
+				'active_callback' => static function ( $control ) {
+					return (bool) $control->manager->get_setting( 'buddy_classic_logo_phone' )->value();
+				},
+			)
+		)
+	);
+	$wp_customize->selective_refresh->add_partial(
+		'buddy_classic_phone_title',
+		array(
+			'selector'            => '#mobile-header .mobile-site-title',
+			'settings'            => array( 'buddy_classic_logo_phone', 'buddy_classic_logo_phone_image', 'buddy_classic_logo' ),
+			'container_inclusive' => true,
+			'render_callback'     => 'buddy_classic_phone_site_title',
+		)
+	);
+
+	/****************************** HEADER */
+
+	// A banner in the header and a sign-up button. Both off by default.
+	$wp_customize->add_section(
+		'buddy_classic_header_section',
+		array(
+			'title'       => __( 'Header', 'buddy-classic' ),
+			'panel'       => 'buddy_classic',
+			'priority'    => 25,
+			'description' => __( 'Optional extras for the header. Each one can be turned on by itself.', 'buddy-classic' ),
+		)
+	);
+
+	$header = array(
+		'buddy_classic_header_banner'       => array(
+			'default'  => '',
+			'sanitize' => 'buddy_classic_sanitize_checkbox',
+			'label'    => __( 'Show a banner in the header', 'buddy-classic' ),
+			'desc'     => __( 'An image next to the logo on large screens, for example a promotion. It is not shown on phones.', 'buddy-classic' ),
+			'type'     => 'checkbox',
+		),
+		'buddy_classic_header_banner_image' => array(
+			'default'  => '',
+			'sanitize' => 'esc_url_raw',
+			'label'    => __( 'Banner image', 'buddy-classic' ),
+			'desc'     => __( 'Up to 90 pixels high is shown at full size; a taller image is scaled down.', 'buddy-classic' ),
+			'type'     => 'image',
+			'parent'   => 'buddy_classic_header_banner',
+		),
+		'buddy_classic_header_banner_link'  => array(
+			'default'  => '',
+			'sanitize' => 'esc_url_raw',
+			'label'    => __( 'Banner link', 'buddy-classic' ),
+			'desc'     => __( 'Where the banner leads. Leave empty for an image without a link.', 'buddy-classic' ),
+			'type'     => 'url',
+			'parent'   => 'buddy_classic_header_banner',
+		),
+		'buddy_classic_header_banner_alt'   => array(
+			'default'  => '',
+			'sanitize' => 'sanitize_text_field',
+			'label'    => __( 'Banner text for screen readers', 'buddy-classic' ),
+			'desc'     => __( 'What the banner says, or where it leads, for visitors who can\'t see it.', 'buddy-classic' ),
+			'type'     => 'text',
+			'parent'   => 'buddy_classic_header_banner',
+		),
+		'buddy_classic_header_cta'          => array(
+			'default'  => '',
+			'sanitize' => 'buddy_classic_sanitize_checkbox',
+			'label'    => __( 'Show a sign-up button', 'buddy-classic' ),
+			'desc'     => __( 'For visitors who are not logged in, while registration is open: at the end of the navigation bar on large screens, and as a bar under the header on phones. To see it here while you are logged in, it is always shown in this preview.', 'buddy-classic' ),
+			'type'     => 'checkbox',
+		),
+		'buddy_classic_header_cta_text'     => array(
+			'default'     => '',
+			'sanitize'    => 'sanitize_text_field',
+			'label'       => __( 'Button text', 'buddy-classic' ),
+			'desc'        => '',
+			'type'        => 'text',
+			'parent'      => 'buddy_classic_header_cta',
+			'placeholder' => buddy_classic_header_cta_default_text(),
+		),
+		'buddy_classic_header_cta_link'     => array(
+			'default'  => '',
+			'sanitize' => 'esc_url_raw',
+			'label'    => __( 'Button link', 'buddy-classic' ),
+			'desc'     => __( 'Leave empty for the registration page.', 'buddy-classic' ),
+			'type'     => 'url',
+			'parent'   => 'buddy_classic_header_cta',
+		),
+	);
+
+	foreach ( $header as $id => $field ) {
+		$wp_customize->add_setting(
+			$id,
+			array(
+				'default'           => $field['default'],
+				'transport'         => 'postMessage',
+				'sanitize_callback' => $field['sanitize'],
+				'capability'        => 'edit_theme_options',
+			)
+		);
+
+		$args = array(
+			'label'       => $field['label'],
+			'description' => $field['desc'],
+			'section'     => 'buddy_classic_header_section',
+		);
+		if ( ! empty( $field['parent'] ) ) {
+			$parent                  = $field['parent'];
+			$args['active_callback'] = static function ( $control ) use ( $parent ) {
+				return (bool) $control->manager->get_setting( $parent )->value();
+			};
+		}
+
+		if ( 'image' === $field['type'] ) {
+			$wp_customize->add_control( new WP_Customize_Image_Control( $wp_customize, $id, $args ) );
+		} else {
+			$args['type'] = $field['type'];
+			if ( ! empty( $field['placeholder'] ) ) {
+				$args['input_attrs'] = array( 'placeholder' => $field['placeholder'] );
+			}
+			$wp_customize->add_control( $id, $args );
+		}
+	}
+
+	$wp_customize->selective_refresh->add_partial(
+		'buddy_classic_header_banner',
+		array(
+			'selector'            => '#masthead .buddy-classic-header-banner',
+			'settings'            => array( 'buddy_classic_header_banner', 'buddy_classic_header_banner_image', 'buddy_classic_header_banner_link', 'buddy_classic_header_banner_alt' ),
+			'container_inclusive' => true,
+			'render_callback'     => 'buddy_classic_header_banner',
+		)
+	);
+	$wp_customize->selective_refresh->add_partial(
+		'buddy_classic_header_cta',
+		array(
+			'selector'            => '.buddy-classic-header-cta',
+			'settings'            => array( 'buddy_classic_header_cta', 'buddy_classic_header_cta_text', 'buddy_classic_header_cta_link' ),
+			'container_inclusive' => true,
+			'render_callback'     => 'buddy_classic_header_cta_partial',
+		)
+	);
+
 	/****************************** COLORS */
 
 	$color_description = __( 'Leave a colour empty to keep the colour of the selected style. To preview the phone layout, use the device buttons at the bottom of this panel.', 'buddy-classic' );

@@ -262,10 +262,8 @@ function buddy_classic_scripts_styles() {
 			// Mobile
 			wp_enqueue_style( 'buddy_classic_wp_adminbar_mobile', buddy_classic_style_css_uri( 'adminbar-mobile.css' ), array(), BUDDY_CLASSIC_VERSION, 'all' );
 			// Fixed or Floating (defaults to Fixed, Floating in the Classic (3.0)
-			// style). The value may have been copied from an old theme by the
-			// migration, so only the two known layouts.
-			$adminbar_layout = buddy_classic_sanitize_adminbar_dropdown( get_theme_mod( 'buddy_classic_adminbar_layout', buddy_classic_default_adminbar_layout() ) );
-			$adminbar_layout = '' === $adminbar_layout ? buddy_classic_default_adminbar_layout() : $adminbar_layout;
+			// style).
+			$adminbar_layout = buddy_classic_adminbar_layout();
 			wp_enqueue_style( 'buddy_classic_wp_adminbar_desktop_' . $adminbar_layout, buddy_classic_style_css_uri( 'adminbar-desktop-' . $adminbar_layout . '.css' ), array(), BUDDY_CLASSIC_VERSION, 'all' );
 		}
 }
@@ -1399,6 +1397,172 @@ function buddy_classic_site_branding() {
 		</div>
 		<?php
 	endif;
+}
+
+/**
+ * Prints the site title link of the phone header: the site title, or the
+ * logo when "Show the logo on phones" is on (Customizer > Buddy Classic >
+ * Logo) and a logo is set.
+ *
+ * Also the render callback of its Customizer partial.
+ *
+ * @since 1.2.0
+ */
+function buddy_classic_phone_site_title() {
+	$name = get_bloginfo( 'name', 'display' );
+	$logo = '';
+
+	if ( get_theme_mod( 'buddy_classic_logo_phone', false ) ) {
+		$logo = (string) get_theme_mod( 'buddy_classic_logo_phone_image', '' );
+		if ( '' === $logo ) {
+			$logo = (string) get_theme_mod( 'buddy_classic_logo', '' );
+		}
+	}
+
+	if ( '' !== $logo ) :
+		?>
+		<a class="mobile-site-title mobile-site-logo" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home"><img src="<?php echo esc_url( $logo ); ?>" alt="<?php echo esc_attr( $name ); ?>"></a>
+	<?php else : ?>
+		<a class="mobile-site-title" href="<?php echo esc_url( home_url( '/' ) ); ?>" title="<?php echo esc_attr( $name ); ?>" rel="home"><?php bloginfo( 'name' ); ?></a>
+		<?php
+	endif;
+}
+
+/**
+ * Prints the header banner (Customizer > Buddy Classic > Header), when it is
+ * on and has an image. Large screens only; the CSS hides it on phones.
+ *
+ * Also the render callback of its Customizer partial.
+ *
+ * @since 1.2.0
+ */
+function buddy_classic_header_banner() {
+	$image = (string) get_theme_mod( 'buddy_classic_header_banner_image', '' );
+
+	if ( ! get_theme_mod( 'buddy_classic_header_banner', false ) || '' === $image ) {
+		return;
+	}
+
+	$link = (string) get_theme_mod( 'buddy_classic_header_banner_link', '' );
+	$alt  = trim( (string) get_theme_mod( 'buddy_classic_header_banner_alt', '' ) );
+
+	// A linked image needs a name for screen readers; fall back to the site title.
+	if ( '' === $alt && '' !== $link ) {
+		$alt = get_bloginfo( 'name', 'display' );
+	}
+
+	$img = '<img src="' . esc_url( $image ) . '" alt="' . esc_attr( $alt ) . '">';
+	?>
+	<div class="buddy-classic-header-banner">
+		<?php if ( '' !== $link ) : ?>
+			<a href="<?php echo esc_url( $link ); ?>"><?php echo $img; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built above from escaped parts. ?></a>
+		<?php else : ?>
+			<?php echo $img; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built above from escaped parts. ?>
+		<?php endif; ?>
+	</div>
+	<?php
+}
+
+/**
+ * The sign-up button's text when none is set.
+ *
+ * @since 1.2.0
+ *
+ * @return string
+ */
+function buddy_classic_header_cta_default_text() {
+	return __( 'Create Your Account', 'buddy-classic' );
+}
+
+/**
+ * Whether the sign-up button (Customizer > Buddy Classic > Header) shows on
+ * this page: it is on, the visitor is not logged in and registration is open
+ * (BuddyPress's setting, or WordPress's when BuddyPress is off). The
+ * Customizer preview always shows it, so the admin can see it there.
+ *
+ * @since 1.2.0
+ *
+ * @return bool
+ */
+function buddy_classic_header_cta_visible() {
+	if ( ! get_theme_mod( 'buddy_classic_header_cta', false ) ) {
+		return false;
+	}
+
+	if ( is_customize_preview() ) {
+		return true;
+	}
+
+	if ( is_user_logged_in() ) {
+		return false;
+	}
+
+	$open = function_exists( 'bp_get_signup_allowed' ) ? bp_get_signup_allowed() : (bool) get_option( 'users_can_register' );
+
+	/**
+	 * Filters whether the header sign-up button shows to this visitor.
+	 *
+	 * @since 1.2.0
+	 *
+	 * @param bool $open Whether registration is open.
+	 */
+	return (bool) apply_filters( 'buddy_classic_header_cta_visible', $open );
+}
+
+/**
+ * The sign-up button's link: the one set in the Customizer, or the
+ * registration page (BuddyPress's, or WordPress's when BuddyPress is off).
+ *
+ * @since 1.2.0
+ *
+ * @return string URL.
+ */
+function buddy_classic_header_cta_url() {
+	$url = (string) get_theme_mod( 'buddy_classic_header_cta_link', '' );
+
+	if ( '' === $url ) {
+		$url = function_exists( 'bp_get_signup_page' ) ? bp_get_signup_page() : wp_registration_url();
+	}
+
+	return $url;
+}
+
+/**
+ * Prints the sign-up button.
+ *
+ * It is printed twice: in the navigation bar ('nav', large screens) and as a
+ * bar under the phone header ('phone'). The CSS shows one of them for each
+ * width, so screen readers and the keyboard meet it once.
+ *
+ * @since 1.2.0
+ *
+ * @param string $where 'nav' or 'phone'.
+ */
+function buddy_classic_header_cta( $where = 'nav' ) {
+	if ( ! buddy_classic_header_cta_visible() ) {
+		return;
+	}
+
+	$where = 'phone' === $where ? 'phone' : 'nav';
+	$text  = trim( (string) get_theme_mod( 'buddy_classic_header_cta_text', '' ) );
+	$text  = '' === $text ? buddy_classic_header_cta_default_text() : $text;
+	?>
+	<div class="buddy-classic-header-cta buddy-classic-header-cta-<?php echo esc_attr( $where ); ?>" data-customize-partial-placement-context="<?php echo esc_attr( (string) wp_json_encode( array( 'where' => $where ) ) ); ?>">
+		<a href="<?php echo esc_url( buddy_classic_header_cta_url() ); ?>" class="buddy-classic-header-cta-link"><?php echo esc_html( $text ); ?></a>
+	</div>
+	<?php
+}
+
+/**
+ * Render callback of the sign-up button's Customizer partial.
+ *
+ * @since 1.2.0
+ *
+ * @param WP_Customize_Partial|null $partial Partial.
+ * @param array<string, mixed>|null $context Placement context: 'where'.
+ */
+function buddy_classic_header_cta_partial( $partial = null, $context = null ) {
+	buddy_classic_header_cta( is_array( $context ) && isset( $context['where'] ) ? (string) $context['where'] : 'nav' );
 }
 
 /**

@@ -8,7 +8,9 @@
 //   - the logo, footer text, theme credit and social links must update
 //     through selective refresh;
 //   - the default avatars and the Toolbar layout must show after the preview
-//     reloads.
+//     reloads, as must the header banner and sign-up button (they have no
+//     element to refresh while off); a change of the button's text then
+//     updates through selective refresh, and the phone logo too.
 // It then publishes, loads the page outside the Customizer (logged in) and
 // checks the same things on the front end. It fails on JavaScript errors and
 // new PHP errors in debug.log. Every setting it touched is removed at the end,
@@ -58,7 +60,7 @@ const FONTS = {
 	buddy_classic_site_title_font_family: ['times', 'Times New Roman', '.site-header h1.site-title'],
 	buddy_classic_slideshow_font_family: ['verdana', 'Verdana', '#fwslider .slide .title'],
 };
-const MODS = [...Object.keys(FONTS), 'buddy_classic_logo', 'buddy_classic_footer_text', 'buddy_classic_footer_credit', 'buddy_classic_link_facebook', 'buddy_classic_link_email', 'buddy_classic_member_avatar', 'buddy_classic_group_avatar', 'buddy_classic_adminbar_layout'];
+const MODS = [...Object.keys(FONTS), 'buddy_classic_logo', 'buddy_classic_footer_text', 'buddy_classic_footer_credit', 'buddy_classic_link_facebook', 'buddy_classic_link_email', 'buddy_classic_member_avatar', 'buddy_classic_group_avatar', 'buddy_classic_adminbar_layout', 'buddy_classic_header_banner', 'buddy_classic_header_banner_image', 'buddy_classic_header_banner_link', 'buddy_classic_header_banner_alt', 'buddy_classic_header_cta', 'buddy_classic_header_cta_text', 'buddy_classic_header_cta_link', 'buddy_classic_logo_phone', 'buddy_classic_logo_phone_image'];
 const LOGO = THEME_URL + '/images/avatar-group.png';
 
 const rgb = (hex) => 'rgb(' + [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(', ') + ')';
@@ -163,7 +165,7 @@ try {
 
 		// Panel and sections.
 		const sections = await page.evaluate(() => wp.customize.panel('buddy_classic').sections().map((s) => s.id));
-		for (const s of ['buddy_classic_style_section', 'buddy_classic_logo_section', 'buddy_classic_colors_layout_section', 'buddy_classic_colors_text_section', 'buddy_classic_body_font_section', 'buddy_classic_avatars_section', 'buddy_classic_footer_section', 'buddy_classic_social_section', 'buddy_classic_adminbar_section']) {
+		for (const s of ['buddy_classic_style_section', 'buddy_classic_logo_section', 'buddy_classic_header_section', 'buddy_classic_colors_layout_section', 'buddy_classic_colors_text_section', 'buddy_classic_body_font_section', 'buddy_classic_avatars_section', 'buddy_classic_footer_section', 'buddy_classic_social_section', 'buddy_classic_adminbar_section']) {
 			check(sections.includes(s), `${style}: section ${s} missing from the Buddy Classic panel`);
 		}
 
@@ -213,6 +215,12 @@ try {
 		await set('buddy_classic_group_avatar', 'buddypress');
 		await set('buddy_classic_member_avatar', 'theme');
 		await set('buddy_classic_adminbar_layout', layout);
+		await set('buddy_classic_header_banner', true);
+		await set('buddy_classic_header_banner_image', LOGO);
+		await set('buddy_classic_header_banner_link', 'https://example.com/banner');
+		await set('buddy_classic_header_banner_alt', 'Test banner');
+		await set('buddy_classic_header_cta', true);
+		await set('buddy_classic_header_cta_text', 'Test sign up');
 		await page.waitForFunction(() => !document.querySelector('#customize-preview iframe:last-child').contentWindow.buddyClassicNoReload, null, { timeout: 30000 });
 		await page.waitForTimeout(500);
 		frame = await preview();
@@ -224,6 +232,17 @@ try {
 		check(avatars.admin.includes('/images/avatar-member.png'), `${style} preview: the member avatar is not the bundled silhouette (${avatars.admin})`);
 		check(await frame.evaluate((l) => !!document.getElementById(`buddy_classic_wp_adminbar_desktop_${l}-css`), layout), `${style} preview: the Toolbar layout ${layout} is not loaded`);
 		await checkPage(frame, `${style} preview after reload`);
+		check(await frame.evaluate(() => !!document.querySelector('#masthead .buddy-classic-header-banner a[href="https://example.com/banner"] img[alt="Test banner"]')), `${style} preview: the header banner is missing`);
+		// The sign-up button is for visitors, but the preview always shows it.
+		check(await frame.evaluate(() => (document.querySelector('.buddy-classic-header-cta-nav a') || {}).textContent === 'Test sign up'), `${style} preview: the sign-up button is missing`);
+
+		// Selective refresh of the header extras: the button text and the phone logo.
+		await frame.evaluate(() => { window.buddyClassicNoReload = true; });
+		await set('buddy_classic_header_cta_text', 'Test join');
+		await set('buddy_classic_logo_phone', true);
+		await partial(() => (document.querySelector('.buddy-classic-header-cta-nav a') || {}).textContent === 'Test join' && (document.querySelector('.buddy-classic-header-cta-phone a') || {}).textContent === 'Test join', null, `${style} preview: the sign-up button text did not update`);
+		await partial((u) => { const i = document.querySelector('#mobile-header a.mobile-site-logo img'); return i && i.src === u; }, LOGO, `${style} preview: the phone logo did not update`);
+		check(await frame.evaluate(() => window.buddyClassicNoReload === true), `${style}: the header extras reloaded the preview instead of a selective refresh`);
 
 		// Publish, then check the front end.
 		await page.evaluate(() => wp.customize.previewer.save());
@@ -239,7 +258,13 @@ try {
 			facebook: !!document.querySelector('#footer-icons a.link-facebook'),
 			group: (document.querySelector('#item-header-avatar img') || {}).src || '',
 			admin: (document.querySelector('#group-admins img') || {}).src || '',
+			banner: !!document.querySelector('#masthead .buddy-classic-header-banner img[alt="Test banner"]'),
+			cta: !!document.querySelector('.buddy-classic-header-cta'),
+			phoneLogo: (document.querySelector('#mobile-header a.mobile-site-logo img') || {}).src || '',
 		}));
+		check(fe.banner, `${style} front end: the header banner is missing`);
+		check(!fe.cta, `${style} front end: the sign-up button shows to a logged-in member`);
+		check(fe.phoneLogo === LOGO, `${style} front end: the phone logo is "${fe.phoneLogo}"`);
 		check(fe.footer.includes('Test footer ' + year) && !fe.footer.includes('Powered by'), `${style} front end: footer is "${fe.footer.trim()}"`);
 		check(fe.logo === LOGO, `${style} front end: logo is "${fe.logo}"`);
 		check(fe.facebook, `${style} front end: the Facebook link is missing`);

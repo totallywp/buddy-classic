@@ -40,7 +40,8 @@ Everything the theme lets you set is under Appearance > Customize > **Buddy Clas
 | Section | Settings |
 | --- | --- |
 | Style | Default or Classic (3.0), see below |
-| Logo | An image in place of the site title |
+| Logo | An image in place of the site title; optionally in the phone header too, with an optional version for its coloured bar |
+| Header | Off by default, each on its own: a banner image (with a link and a text for screen readers) next to the logo on large screens, and a sign-up button for logged-out visitors while registration is open (your text and link; the registration page by default), at the end of the navigation bar or as a bar under the phone header |
 | Layout colours, Text colours | Toolbar, header, navigation, links and buttons, icons, page background, footer top and bottom, site title, slideshow text, headings, body text |
 | Fonts | Site title, slideshow, headings and body text, from a fixed list of system and bundled fonts |
 | Default avatars | The picture for members and groups without one of their own: BuddyPress's default (Gravatar, or its "mystery person"), the bundled silhouette and globe, or your own image |
@@ -48,7 +49,7 @@ Everything the theme lets you set is under Appearance > Customize > **Buddy Clas
 | Social links | Footer icons for Facebook, X (Twitter), LinkedIn, YouTube, Instagram, Pinterest and an e-mail address |
 | Toolbar | The Toolbar layout on desktop (full width or floating on the right) |
 
-Colours and fonts change the preview as you edit; the logo, footer and social links refresh only their part of the page. A colour or font left empty keeps the style's own, so each style keeps its look until you change something.
+Colours and fonts change the preview as you edit; the logo, header extras, footer and social links refresh only their part of the page (turning the banner or the button on reloads the preview once). The sign-up button always shows in the preview, also while you are logged in. A colour or font left empty keeps the style's own, so each style keeps its look until you change something.
 
 The site icon (favicon) is WordPress's Site Icon (Customize > Site Identity), and one-off CSS goes in Customize > **Additional CSS**: neither needs a child theme. This replaces the BuddyBoss 3.x child theme's `images/favicon.ico`, `images/avatar-*.jpg` and `css/custom.css`; Buddy Classic does not read those files.
 

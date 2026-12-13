@@ -1,0 +1,189 @@
+<?php
+/**
+ * Integration test for the header extras (Customizer > Buddy Classic >
+ * Header and Logo).
+ *
+ * - The banner, the sign-up button and the phone logo are off by default and
+ *   print nothing until turned on.
+ * - The sign-up button shows to logged-out visitors only while registration
+ *   is open, links to the registration page unless a link is set, and
+ *   escapes its text.
+ * - The banner needs an image, names its link for screen readers and drops
+ *   unsafe links (the settings' sanitize callbacks).
+ *
+ * Run through tests/integration/run.sh. Restores every theme mod and option
+ * it touches.
+ *
+ * @package Buddy_Classic
+ */
+
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals -- Test script run by wp eval-file, not theme code.
+
+if ( ! defined( 'WP_CLI' ) || ! WP_CLI ) {
+	exit( 1 );
+}
+
+// wp eval-file runs this file inside a function: make the shared state real globals.
+global $h_failures, $h_passes;
+
+$h_failures = array();
+$h_passes   = 0;
+
+/**
+ * Records an assertion.
+ *
+ * @param bool   $condition Assertion.
+ * @param string $message   What is being checked.
+ */
+function h_assert( $condition, $message ) {
+	global $h_failures, $h_passes;
+	if ( $condition ) {
+		++$h_passes;
+	} else {
+		$h_failures[] = $message;
+		WP_CLI::warning( 'FAIL: ' . $message );
+	}
+}
+
+/**
+ * Output of a function.
+ *
+ * @param callable $callback Function.
+ * @param mixed    ...$args  Arguments.
+ * @return string
+ */
+function h_out( $callback, ...$args ) {
+	ob_start();
+	call_user_func_array( $callback, $args );
+	return (string) ob_get_clean();
+}
+
+$h_mods = array( 'buddy_classic_header_banner', 'buddy_classic_header_banner_image', 'buddy_classic_header_banner_link', 'buddy_classic_header_banner_alt', 'buddy_classic_header_cta', 'buddy_classic_header_cta_text', 'buddy_classic_header_cta_link', 'buddy_classic_logo_phone', 'buddy_classic_logo_phone_image', 'buddy_classic_logo' );
+$h_saved = array();
+foreach ( $h_mods as $h_mod ) {
+	$h_saved[ $h_mod ] = get_theme_mod( $h_mod, null );
+	remove_theme_mod( $h_mod );
+}
+$h_saved_register = get_option( 'users_can_register', null );
+
+/**
+ * Opens or closes registration (BuddyPress reads WordPress's option on a single site).
+ *
+ * @param bool $open Open.
+ */
+function h_registration( $open ) {
+	update_option( 'users_can_register', $open ? 1 : 0 );
+}
+
+wp_set_current_user( 0 );
+h_registration( true );
+
+try {
+	// 1. Off by default.
+	h_assert( '' === trim( h_out( 'buddy_classic_header_banner' ) ), 'the banner prints nothing by default' );
+	h_assert( '' === trim( h_out( 'buddy_classic_header_cta', 'nav' ) ), 'the sign-up button prints nothing by default' );
+	h_assert( false === strpos( h_out( 'buddy_classic_phone_site_title' ), '<img' ), 'the phone header shows the site title by default' );
+
+	// 2. The banner.
+	set_theme_mod( 'buddy_classic_header_banner', true );
+	h_assert( '' === trim( h_out( 'buddy_classic_header_banner' ) ), 'the banner prints nothing without an image' );
+
+	set_theme_mod( 'buddy_classic_header_banner_image', 'https://example.com/banner.png' );
+	$h_html = h_out( 'buddy_classic_header_banner' );
+	h_assert( false !== strpos( $h_html, 'class="buddy-classic-header-banner"' ) && false !== strpos( $h_html, 'src="https://example.com/banner.png"' ), 'the banner shows its image' );
+	h_assert( false === strpos( $h_html, '<a ' ), 'a banner without a link is not a link' );
+	h_assert( false !== strpos( $h_html, 'alt=""' ), 'a banner without a link or text is decorative (empty alt)' );
+
+	set_theme_mod( 'buddy_classic_header_banner_link', 'https://example.com/shop/?a=1&b=2' );
+	$h_html = h_out( 'buddy_classic_header_banner' );
+	h_assert( false !== strpos( $h_html, 'href="https://example.com/shop/?a=1&#038;b=2"' ), 'the banner links to its link, escaped' );
+	h_assert( false !== strpos( $h_html, 'alt="' . esc_attr( get_bloginfo( 'name', 'display' ) ) . '"' ), 'a linked banner without text is named after the site' );
+
+	set_theme_mod( 'buddy_classic_header_banner_alt', 'Shop "now" <b>' );
+	$h_html = h_out( 'buddy_classic_header_banner' );
+	h_assert( false !== strpos( $h_html, 'alt="Shop &quot;now&quot; &lt;b&gt;"' ), 'the banner text is the alt text, escaped' );
+
+	set_theme_mod( 'buddy_classic_header_banner', false );
+	h_assert( '' === trim( h_out( 'buddy_classic_header_banner' ) ), 'the banner turned off prints nothing' );
+
+	// 3. The sign-up button.
+	set_theme_mod( 'buddy_classic_header_cta', true );
+	$h_signup = function_exists( 'bp_get_signup_page' ) ? bp_get_signup_page() : wp_registration_url();
+	$h_nav    = h_out( 'buddy_classic_header_cta', 'nav' );
+	$h_phone  = h_out( 'buddy_classic_header_cta', 'phone' );
+	h_assert( false !== strpos( $h_nav, 'buddy-classic-header-cta-nav' ) && false !== strpos( $h_phone, 'buddy-classic-header-cta-phone' ), 'the button prints its navigation bar and phone versions' );
+	h_assert( false !== strpos( $h_nav, 'href="' . esc_url( $h_signup ) . '"' ), 'the button links to the registration page by default (' . $h_signup . ')' );
+	h_assert( false !== strpos( $h_nav, '>' . esc_html( buddy_classic_header_cta_default_text() ) . '</a>' ), 'the button has its default text' );
+
+	set_theme_mod( 'buddy_classic_header_cta_text', 'Join <em>us</em> & more' );
+	set_theme_mod( 'buddy_classic_header_cta_link', 'https://example.com/join/' );
+	$h_nav = h_out( 'buddy_classic_header_cta', 'nav' );
+	h_assert( false !== strpos( $h_nav, '>Join &lt;em&gt;us&lt;/em&gt; &amp; more</a>' ), 'the button text is escaped' );
+	h_assert( false !== strpos( $h_nav, 'href="https://example.com/join/"' ), 'the button uses its own link when set' );
+
+	h_registration( false );
+	h_assert( ! buddy_classic_header_cta_visible() && '' === trim( h_out( 'buddy_classic_header_cta', 'nav' ) ), 'the button is hidden while registration is closed' );
+	h_registration( true );
+
+	$h_admin = get_users(
+		array(
+			'role'   => 'administrator',
+			'number' => 1,
+			'fields' => 'ID',
+		)
+	);
+	wp_set_current_user( $h_admin ? (int) $h_admin[0] : 1 );
+	h_assert( ! buddy_classic_header_cta_visible() && '' === trim( h_out( 'buddy_classic_header_cta', 'phone' ) ), 'the button is hidden from logged-in members' );
+	wp_set_current_user( 0 );
+
+	set_theme_mod( 'buddy_classic_header_cta', false );
+	h_assert( ! buddy_classic_header_cta_visible(), 'the button turned off is hidden' );
+
+	// 4. The phone logo.
+	set_theme_mod( 'buddy_classic_logo_phone', true );
+	h_assert( false === strpos( h_out( 'buddy_classic_phone_site_title' ), '<img' ), 'the phone logo needs a logo: without one the site title stays' );
+	set_theme_mod( 'buddy_classic_logo', 'https://example.com/logo.png' );
+	$h_html = h_out( 'buddy_classic_phone_site_title' );
+	h_assert( false !== strpos( $h_html, 'src="https://example.com/logo.png"' ) && false !== strpos( $h_html, 'alt="' . esc_attr( get_bloginfo( 'name', 'display' ) ) . '"' ), 'the phone header shows the logo, named after the site' );
+	set_theme_mod( 'buddy_classic_logo_phone_image', 'https://example.com/logo-white.png' );
+	h_assert( false !== strpos( h_out( 'buddy_classic_phone_site_title' ), 'src="https://example.com/logo-white.png"' ), 'the phone logo image is used when set' );
+	set_theme_mod( 'buddy_classic_logo_phone', false );
+	h_assert( false === strpos( h_out( 'buddy_classic_phone_site_title' ), '<img' ), 'the phone logo turned off shows the site title' );
+
+	// 5. The settings' sanitize callbacks (as registered in the Customizer).
+	require_once ABSPATH . 'wp-includes/class-wp-customize-manager.php';
+	$h_manager = new WP_Customize_Manager();
+	buddy_classic_customize_register( $h_manager );
+	foreach ( array_slice( $h_mods, 0, 9 ) as $h_mod ) {
+		h_assert( null !== $h_manager->get_setting( $h_mod ), "the Customizer has the setting $h_mod" );
+	}
+	h_assert( null !== $h_manager->get_section( 'buddy_classic_header_section' ), 'the Customizer has the Header section' );
+	h_assert( '' === $h_manager->get_setting( 'buddy_classic_header_banner_link' )->sanitize( 'javascript:alert(1)' ), 'a javascript: banner link is dropped' );
+	h_assert( '' === $h_manager->get_setting( 'buddy_classic_header_cta_link' )->sanitize( 'javascript:alert(1)' ), 'a javascript: button link is dropped' );
+	h_assert( 'Hello' === $h_manager->get_setting( 'buddy_classic_header_cta_text' )->sanitize( '<script>x</script>Hello' ), 'tags are removed from the button text' );
+	h_assert( empty( $h_manager->get_setting( 'buddy_classic_header_cta' )->sanitize( 'false' ) ), 'a switch saved as "false" is off' );
+	h_assert( ! empty( $h_manager->get_setting( 'buddy_classic_header_banner' )->sanitize( '1' ) ), 'a switch saved as "1" is on' );
+	foreach ( array( 'buddy_classic_header_banner', 'buddy_classic_header_cta', 'buddy_classic_logo_phone' ) as $h_mod ) {
+		h_assert( empty( $h_manager->get_setting( $h_mod )->default ), "$h_mod is off by default" );
+	}
+} finally {
+	foreach ( $h_saved as $h_mod => $h_value ) {
+		if ( null === $h_value ) {
+			remove_theme_mod( $h_mod );
+		} else {
+			set_theme_mod( $h_mod, $h_value );
+		}
+	}
+	if ( null === $h_saved_register ) {
+		delete_option( 'users_can_register' );
+	} else {
+		update_option( 'users_can_register', $h_saved_register );
+	}
+	wp_set_current_user( 0 );
+}
+
+// @phpstan-ignore if.alwaysFalse ($h_failures is filled by h_assert() through a global.)
+if ( $h_failures ) {
+	WP_CLI::error( sprintf( 'Header tests: %d passed, %d failed.', $h_passes, count( $h_failures ) ) );
+}
+WP_CLI::success( sprintf( 'Header tests: %d passed.', $h_passes ) );

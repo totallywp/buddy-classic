@@ -112,6 +112,22 @@ function buddy_classic_default_adminbar_layout() {
 }
 
 /**
+ * The Toolbar layout in use: the Customizer's choice, or the style's default.
+ *
+ * The value may have been copied from an old theme by the migration, so only
+ * the two known layouts.
+ *
+ * @since 1.2.0
+ *
+ * @return string 'fixed' or 'floating'.
+ */
+function buddy_classic_adminbar_layout() {
+	$layout = buddy_classic_sanitize_adminbar_dropdown( get_theme_mod( 'buddy_classic_adminbar_layout', buddy_classic_default_adminbar_layout() ) );
+
+	return '' === $layout ? buddy_classic_default_adminbar_layout() : $layout;
+}
+
+/**
  * Adds the style's body class.
  *
  * @since 1.0.0
@@ -125,6 +141,12 @@ function buddy_classic_style_body_class( $classes ) {
 	// Navigation bar as wide as the page (Customizer > Buddy Classic > Style).
 	if ( 'boxed' === get_theme_mod( 'buddy_classic_nav_width', 'full' ) ) {
 		$classes[] = 'buddy-classic-nav-boxed';
+	}
+
+	// The floating Toolbar sits in the header's top right corner; the header
+	// banner moves out of its way (css/wordpress.css, classic-306.css).
+	if ( 'floating' === buddy_classic_adminbar_layout() ) {
+		$classes[] = 'buddy-classic-toolbar-floating';
 	}
 
 	return $classes;

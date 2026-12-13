@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-13T02:00:48+00:00\n"
-"Project-Id-Version: Buddy Classic 1.0.0\n"
+"POT-Creation-Date: 2026-12-13T17:11:17+00:00\n"
+"Project-Id-Version: Buddy Classic 1.1.1\n"
 "Report-Msgid-Bugs-To: https://github.com/totallywp/buddy-classic/issues\n"
 "X-Domain: buddy-classic\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -18,9 +18,9 @@ msgstr ""
 #: style.css:2
 #: inc/admin.php:31
 #: inc/admin.php:32
-#: inc/admin.php:217
+#: inc/admin.php:222
 #: inc/customizer/customizer-loader.php:75
-#: inc/theme-functions.php:1413
+#: inc/theme-functions.php:1648
 msgid "Buddy Classic"
 msgstr ""
 
@@ -31,7 +31,7 @@ msgstr ""
 
 #. Description of the theme
 #: style.css:4
-#: inc/admin.php:225
+#: inc/admin.php:230
 msgid "A community-maintained fork of the BuddyBoss 3.x theme for BuddyPress and bbPress. Not affiliated with or endorsed by BuddyBoss."
 msgstr ""
 
@@ -354,7 +354,7 @@ msgid "View group"
 msgstr ""
 
 #: buddypress/activity/type-parts/content-new-avatar.php:43
-#: inc/theme-functions.php:1303
+#: inc/theme-functions.php:1372
 msgid "View Profile"
 msgstr ""
 
@@ -549,7 +549,7 @@ msgid "Promote to Admin"
 msgstr ""
 
 #: buddypress/groups/single/admin/manage-members.php:136
-#: inc/customizer/customizer-loader.php:300
+#: inc/customizer/customizer-loader.php:477
 msgid "Members"
 msgstr ""
 
@@ -782,7 +782,7 @@ msgstr ""
 #: content-page.php:30
 #: content.php:101
 #: image.php:42
-#: inc/theme-functions.php:761
+#: inc/theme-functions.php:783
 #: template-parts/classic-306/entry-meta.php:48
 msgid "Edit"
 msgstr ""
@@ -841,25 +841,25 @@ msgstr ""
 msgid "Buddy Classic cannot find the starter file, should be located at: *wp root*/wp-content/themes/buddy-classic/inc/init.php"
 msgstr ""
 
-#: header.php:40
+#: header.php:42
 #: inc/widgets/class-buddy-classic-login-widget.php:92
 msgid "Register"
 msgstr ""
 
-#: header.php:43
+#: header.php:45
 msgid "Login"
 msgstr ""
 
-#: header.php:53
+#: header.php:55
 msgid "Skip to content"
 msgstr ""
 
-#: header.php:73
-#: header.php:75
+#: header.php:77
+#: header.php:79
 msgid "Account menu"
 msgstr ""
 
-#: header.php:84
+#: header.php:88
 msgid "Site menu"
 msgstr ""
 
@@ -902,155 +902,165 @@ msgid "Your logo in the header and on small screens."
 msgstr ""
 
 #: inc/admin.php:108
-msgid "Colors"
+#: inc/customizer/customizer-loader.php:236
+#: inc/customizer/customizer-loader.php:379
+msgid "Header"
 msgstr ""
 
 #: inc/admin.php:109
-msgid "Colors of the layout, text and links."
+msgid "An optional banner and sign-up button."
 msgstr ""
 
 #: inc/admin.php:113
-#: inc/customizer/customizer-loader.php:247
-msgid "Typography"
+msgid "Colors"
 msgstr ""
 
 #: inc/admin.php:114
-msgid "Fonts for text and headings."
+msgid "Colors of the layout, text and links."
 msgstr ""
 
 #: inc/admin.php:118
-msgid "Default avatars"
+#: inc/customizer/customizer-loader.php:424
+msgid "Typography"
 msgstr ""
 
 #: inc/admin.php:119
-msgid "For members and groups without a picture."
+msgid "Fonts for text and headings."
 msgstr ""
 
 #: inc/admin.php:123
-#: inc/customizer/customizer-loader.php:374
-msgid "Footer"
+msgid "Default avatars"
 msgstr ""
 
 #: inc/admin.php:124
-msgid "Footer text and the credit line."
+msgid "For members and groups without a picture."
 msgstr ""
 
 #: inc/admin.php:128
-msgid "Social links"
+#: inc/customizer/customizer-loader.php:551
+msgid "Footer"
 msgstr ""
 
 #: inc/admin.php:129
-msgid "Icons that link to your social profiles."
+msgid "Footer text and the credit line."
 msgstr ""
 
 #: inc/admin.php:133
-msgid "Toolbar"
+msgid "Social links"
 msgstr ""
 
 #: inc/admin.php:134
-msgid "The WordPress Toolbar on the front end."
+msgid "Icons that link to your social profiles."
 msgstr ""
 
 #: inc/admin.php:138
-msgid "Site icon"
+msgid "Toolbar"
 msgstr ""
 
 #: inc/admin.php:139
-msgid "The favicon, under Site Identity."
+msgid "The WordPress Toolbar on the front end."
 msgstr ""
 
 #: inc/admin.php:143
-msgid "Additional CSS"
+msgid "Site icon"
 msgstr ""
 
 #: inc/admin.php:144
+msgid "The favicon, under Site Identity."
+msgstr ""
+
+#: inc/admin.php:148
+msgid "Additional CSS"
+msgstr ""
+
+#: inc/admin.php:149
 msgid "Your own CSS on top of the theme."
 msgstr ""
 
-#: inc/admin.php:159
+#: inc/admin.php:164
 msgid "Wall, Photos and Slideshow"
 msgstr ""
 
-#: inc/admin.php:163
+#: inc/admin.php:168
 msgid "Member Walls with likes, photo uploads and the homepage slideshow come from the Buddy Classic Extras plugin, which is active."
 msgstr ""
 
-#: inc/admin.php:171
+#: inc/admin.php:176
 #: inc/class-buddy-classic-updater.php:835
 msgid "On"
 msgstr ""
 
-#: inc/admin.php:171
+#: inc/admin.php:176
 #: inc/class-buddy-classic-updater.php:844
 msgid "Off"
 msgstr ""
 
-#: inc/admin.php:179
+#: inc/admin.php:184
 msgid "Open Buddy Classic Extras settings"
 msgstr ""
 
-#: inc/admin.php:185
+#: inc/admin.php:190
 msgid "Buddy Classic Extras is installed but not active. Activate it to add member Walls with likes, photo uploads and the homepage slideshow."
 msgstr ""
 
-#: inc/admin.php:189
+#: inc/admin.php:194
 msgid "Go to Plugins"
 msgstr ""
 
-#: inc/admin.php:195
+#: inc/admin.php:200
 msgid "The companion plugin Buddy Classic Extras adds member Walls with likes, photo uploads and a homepage slideshow. The theme works without it."
 msgstr ""
 
-#: inc/admin.php:218
+#: inc/admin.php:223
 msgid "Version"
 msgstr ""
 
-#: inc/admin.php:221
-#: inc/admin.php:272
+#: inc/admin.php:226
+#: inc/admin.php:277
 msgid "Documentation"
 msgstr ""
 
-#: inc/admin.php:222
-#: inc/admin.php:273
+#: inc/admin.php:227
+#: inc/admin.php:278
 msgid "Report a problem"
 msgstr ""
 
-#: inc/admin.php:223
+#: inc/admin.php:228
 msgid "Releases"
 msgstr ""
 
-#: inc/admin.php:233
+#: inc/admin.php:238
 msgid "Customize"
 msgstr ""
 
-#: inc/admin.php:234
+#: inc/admin.php:239
 msgid "All theme settings are in the Customizer, where you can preview changes before you publish them."
 msgstr ""
 
-#: inc/admin.php:236
+#: inc/admin.php:241
 msgid "Open the Customizer"
 msgstr ""
 
 #. translators: %s: name of the selected style, e.g. Classic (3.0).
-#: inc/admin.php:249
+#: inc/admin.php:254
 #, php-format
 msgid "Current: %s"
 msgstr ""
 
-#: inc/admin.php:270
+#: inc/admin.php:275
 msgid "Help"
 msgstr ""
 
-#: inc/admin.php:274
+#: inc/admin.php:279
 msgid "Releases and release notes"
 msgstr ""
 
-#: inc/admin.php:275
+#: inc/admin.php:280
 msgid "Child themes"
 msgstr ""
 
 #: inc/avatars.php:165
-#: inc/customizer/customizer-loader.php:305
+#: inc/customizer/customizer-loader.php:482
 msgid "Buddy Classic silhouette"
 msgstr ""
 
@@ -1256,7 +1266,7 @@ msgid "On large screens. Phones and tablets keep the mobile menu."
 msgstr ""
 
 #: inc/customizer/customizer-loader.php:131
-#: inc/customizer/customizer-loader.php:608
+#: inc/customizer/customizer-loader.php:785
 msgid "Full width"
 msgstr ""
 
@@ -1268,189 +1278,257 @@ msgstr ""
 msgid "Shown in place of the site title and tagline, and on the login page."
 msgstr ""
 
-#: inc/customizer/customizer-loader.php:179
-msgid "Leave a colour empty to keep the colour of the selected style. To preview the phone layout, use the device buttons at the bottom of this panel."
+#: inc/customizer/customizer-loader.php:190
+msgid "Show the logo on phones"
 msgstr ""
 
-#: inc/customizer/customizer-loader.php:184
-msgid "Colors: Layout"
-msgstr ""
-
-#: inc/customizer/customizer-loader.php:193
-msgid "Colors: Text"
-msgstr ""
-
-#: inc/customizer/customizer-loader.php:201
-msgid "WordPress Toolbar (large screens)"
-msgstr ""
-
-#: inc/customizer/customizer-loader.php:202
-msgid "Header"
-msgstr ""
-
-#: inc/customizer/customizer-loader.php:203
-msgid "Navigation"
-msgstr ""
-
-#: inc/customizer/customizer-loader.php:204
-msgid "Links and buttons"
-msgstr ""
-
-#: inc/customizer/customizer-loader.php:205
-msgid "Icons and indicators"
-msgstr ""
-
-#: inc/customizer/customizer-loader.php:206
-msgid "Background (large screens)"
-msgstr ""
-
-#: inc/customizer/customizer-loader.php:207
-msgid "Footer widget area"
-msgstr ""
-
-#: inc/customizer/customizer-loader.php:208
-msgid "Footer bottom bar"
-msgstr ""
-
-#: inc/customizer/customizer-loader.php:209
-msgid "Site title and tagline"
-msgstr ""
-
-#: inc/customizer/customizer-loader.php:210
-#: inc/customizer/customizer-loader.php:256
-msgid "Slide titles"
+#: inc/customizer/customizer-loader.php:191
+msgid "In the coloured bar at the top of the page on phones, in place of the site title. To preview it, use the phone button at the bottom of this panel."
 msgstr ""
 
 #: inc/customizer/customizer-loader.php:211
-#: inc/customizer/customizer-loader.php:257
-msgid "Headings"
+msgid "Phone logo (optional)"
 msgstr ""
 
 #: inc/customizer/customizer-loader.php:212
-#: inc/customizer/customizer-loader.php:258
-msgid "Body text"
+msgid "A version of the logo that reads well on the coloured bar, for example in white. Leave empty to use the logo above."
 msgstr ""
 
-#: inc/customizer/customizer-loader.php:250
-msgid "\"Style default\" keeps the fonts of the selected style: Open Sans in the Default style, Helvetica or Arial in Classic (3.0)."
+#: inc/customizer/customizer-loader.php:239
+msgid "Optional extras for the header. Each one can be turned on by itself."
+msgstr ""
+
+#: inc/customizer/customizer-loader.php:247
+msgid "Show a banner in the header"
+msgstr ""
+
+#: inc/customizer/customizer-loader.php:248
+msgid "An image next to the logo on large screens, for example a promotion. It is not shown on phones."
+msgstr ""
+
+#: inc/customizer/customizer-loader.php:254
+msgid "Banner image"
 msgstr ""
 
 #: inc/customizer/customizer-loader.php:255
-msgid "Site title"
+msgid "Up to 90 pixels high is shown at full size; a taller image is scaled down."
+msgstr ""
+
+#: inc/customizer/customizer-loader.php:262
+msgid "Banner link"
+msgstr ""
+
+#: inc/customizer/customizer-loader.php:263
+msgid "Where the banner leads. Leave empty for an image without a link."
+msgstr ""
+
+#: inc/customizer/customizer-loader.php:270
+msgid "Banner text for screen readers"
+msgstr ""
+
+#: inc/customizer/customizer-loader.php:271
+msgid "What the banner says, or where it leads, for visitors who can't see it."
+msgstr ""
+
+#: inc/customizer/customizer-loader.php:278
+msgid "Show a sign-up button"
 msgstr ""
 
 #: inc/customizer/customizer-loader.php:279
+msgid "For visitors who are not logged in, while registration is open: at the end of the navigation bar on large screens, and as a bar under the header on phones. To see it here while you are logged in, it is always shown in this preview."
+msgstr ""
+
+#: inc/customizer/customizer-loader.php:285
+msgid "Button text"
+msgstr ""
+
+#: inc/customizer/customizer-loader.php:294
+msgid "Button link"
+msgstr ""
+
+#: inc/customizer/customizer-loader.php:295
+msgid "Leave empty for the registration page."
+msgstr ""
+
+#: inc/customizer/customizer-loader.php:356
+msgid "Leave a colour empty to keep the colour of the selected style. To preview the phone layout, use the device buttons at the bottom of this panel."
+msgstr ""
+
+#: inc/customizer/customizer-loader.php:361
+msgid "Colors: Layout"
+msgstr ""
+
+#: inc/customizer/customizer-loader.php:370
+msgid "Colors: Text"
+msgstr ""
+
+#: inc/customizer/customizer-loader.php:378
+msgid "WordPress Toolbar (large screens)"
+msgstr ""
+
+#: inc/customizer/customizer-loader.php:380
+msgid "Navigation"
+msgstr ""
+
+#: inc/customizer/customizer-loader.php:381
+msgid "Links and buttons"
+msgstr ""
+
+#: inc/customizer/customizer-loader.php:382
+msgid "Icons and indicators"
+msgstr ""
+
+#: inc/customizer/customizer-loader.php:383
+msgid "Background (large screens)"
+msgstr ""
+
+#: inc/customizer/customizer-loader.php:384
+msgid "Footer widget area"
+msgstr ""
+
+#: inc/customizer/customizer-loader.php:385
+msgid "Footer bottom bar"
+msgstr ""
+
+#: inc/customizer/customizer-loader.php:386
+msgid "Site title and tagline"
+msgstr ""
+
+#: inc/customizer/customizer-loader.php:387
+#: inc/customizer/customizer-loader.php:433
+msgid "Slide titles"
+msgstr ""
+
+#: inc/customizer/customizer-loader.php:388
+#: inc/customizer/customizer-loader.php:434
+msgid "Headings"
+msgstr ""
+
+#: inc/customizer/customizer-loader.php:389
+#: inc/customizer/customizer-loader.php:435
+msgid "Body text"
+msgstr ""
+
+#: inc/customizer/customizer-loader.php:427
+msgid "\"Style default\" keeps the fonts of the selected style: Open Sans in the Default style, Helvetica or Arial in Classic (3.0)."
+msgstr ""
+
+#: inc/customizer/customizer-loader.php:432
+msgid "Site title"
+msgstr ""
+
+#: inc/customizer/customizer-loader.php:456
 msgid "Style default"
 msgstr ""
 
-#: inc/customizer/customizer-loader.php:290
+#: inc/customizer/customizer-loader.php:467
 msgid "Default Avatars"
 msgstr ""
 
-#: inc/customizer/customizer-loader.php:293
+#: inc/customizer/customizer-loader.php:470
 msgid "The picture shown for members and groups that have not uploaded one. Uploaded pictures are never replaced."
 msgstr ""
 
-#: inc/customizer/customizer-loader.php:301
+#: inc/customizer/customizer-loader.php:478
 msgid "Custom member avatar"
 msgstr ""
 
-#: inc/customizer/customizer-loader.php:302
+#: inc/customizer/customizer-loader.php:479
 msgid "With the bundled or a custom picture, BuddyPress stops looking up Gravatar for members, so members who have only a Gravatar show this picture too."
 msgstr ""
 
-#: inc/customizer/customizer-loader.php:304
+#: inc/customizer/customizer-loader.php:481
 msgid "BuddyPress default (Gravatar, or its \"mystery person\")"
 msgstr ""
 
-#: inc/customizer/customizer-loader.php:306
-#: inc/customizer/customizer-loader.php:316
+#: inc/customizer/customizer-loader.php:483
+#: inc/customizer/customizer-loader.php:493
 msgid "Custom picture"
 msgstr ""
 
-#: inc/customizer/customizer-loader.php:310
+#: inc/customizer/customizer-loader.php:487
 msgid "Groups"
 msgstr ""
 
-#: inc/customizer/customizer-loader.php:311
+#: inc/customizer/customizer-loader.php:488
 msgid "Custom group avatar"
 msgstr ""
 
-#: inc/customizer/customizer-loader.php:314
+#: inc/customizer/customizer-loader.php:491
 msgid "Buddy Classic globe"
 msgstr ""
 
-#: inc/customizer/customizer-loader.php:315
+#: inc/customizer/customizer-loader.php:492
 msgid "BuddyPress default"
 msgstr ""
 
-#: inc/customizer/customizer-loader.php:359
+#: inc/customizer/customizer-loader.php:536
 msgid "A square picture, at least 150 by 150 pixels."
 msgstr ""
 
-#: inc/customizer/customizer-loader.php:392
+#: inc/customizer/customizer-loader.php:569
 msgid "Footer text"
 msgstr ""
 
 #. translators: 1: {year}, 2: {site}. Keep the placeholders untranslated.
-#: inc/customizer/customizer-loader.php:394
+#: inc/customizer/customizer-loader.php:571
 #, php-format
 msgid "Leave empty for the copyright line. %1$s is replaced by the current year and %2$s by the site title. Links and bold or italic text are allowed."
 msgstr ""
 
-#: inc/customizer/customizer-loader.php:415
+#: inc/customizer/customizer-loader.php:592
 msgid "Show \"Powered by Buddy Classic\""
 msgstr ""
 
-#: inc/customizer/customizer-loader.php:435
+#: inc/customizer/customizer-loader.php:612
 msgid "Social Links"
 msgstr ""
 
-#: inc/customizer/customizer-loader.php:438
+#: inc/customizer/customizer-loader.php:615
 msgid "Icons for these links show in the footer. Leave a field empty to hide its icon."
 msgstr ""
 
-#: inc/customizer/customizer-loader.php:485
+#: inc/customizer/customizer-loader.php:662
 msgid "WordPress Toolbar"
 msgstr ""
 
-#: inc/customizer/customizer-loader.php:488
+#: inc/customizer/customizer-loader.php:665
 msgid "Dock a full-width Toolbar to the top of the page, or float it to the right. The Toolbar only shows to logged-in members."
 msgstr ""
 
-#: inc/customizer/customizer-loader.php:504
+#: inc/customizer/customizer-loader.php:681
 msgid "Toolbar layout"
 msgstr ""
 
-#: inc/customizer/customizer-loader.php:609
+#: inc/customizer/customizer-loader.php:786
 msgid "Float right"
 msgstr ""
 
-#: inc/customizer/customizer-loader.php:687
+#: inc/customizer/customizer-loader.php:864
 msgid "Facebook"
 msgstr ""
 
-#: inc/customizer/customizer-loader.php:688
+#: inc/customizer/customizer-loader.php:865
 msgid "X (Twitter)"
 msgstr ""
 
-#: inc/customizer/customizer-loader.php:689
+#: inc/customizer/customizer-loader.php:866
 msgid "LinkedIn"
 msgstr ""
 
-#: inc/customizer/customizer-loader.php:690
+#: inc/customizer/customizer-loader.php:867
 msgid "YouTube"
 msgstr ""
 
-#: inc/customizer/customizer-loader.php:691
+#: inc/customizer/customizer-loader.php:868
 msgid "Instagram"
 msgstr ""
 
-#: inc/customizer/customizer-loader.php:692
+#: inc/customizer/customizer-loader.php:869
 msgid "Pinterest"
 msgstr ""
 
-#: inc/customizer/customizer-loader.php:693
+#: inc/customizer/customizer-loader.php:870
 msgid "Email address"
 msgstr ""
 
@@ -1568,83 +1646,87 @@ msgstr ""
 msgid "Unstar"
 msgstr ""
 
-#: inc/theme-functions.php:696
+#: inc/theme-functions.php:718
 #: single.php:23
 msgid "Post navigation"
 msgstr ""
 
-#: inc/theme-functions.php:697
+#: inc/theme-functions.php:719
 msgid "<span class=\"meta-nav\">&larr;</span> Older posts"
 msgstr ""
 
-#: inc/theme-functions.php:698
+#: inc/theme-functions.php:720
 msgid "Newer posts <span class=\"meta-nav\">&rarr;</span>"
 msgstr ""
 
-#: inc/theme-functions.php:724
+#: inc/theme-functions.php:746
 msgid "Pingback:"
 msgstr ""
 
-#: inc/theme-functions.php:724
+#: inc/theme-functions.php:746
 msgid "(Edit)"
 msgstr ""
 
-#: inc/theme-functions.php:740
+#: inc/theme-functions.php:762
 msgid "Post author"
 msgstr ""
 
 #. translators: 1: date, 2: time
-#: inc/theme-functions.php:747
+#: inc/theme-functions.php:769
 #, php-format
 msgid "%1$s at %2$s"
 msgstr ""
 
-#: inc/theme-functions.php:753
+#: inc/theme-functions.php:775
 msgid "Your comment is awaiting moderation."
 msgstr ""
 
-#: inc/theme-functions.php:767
+#: inc/theme-functions.php:789
 msgid "Reply <span>&darr;</span>"
 msgstr ""
 
 #. Translators: used between list items, there is a space after the comma.
-#: inc/theme-functions.php:792
-#: inc/theme-functions.php:795
+#: inc/theme-functions.php:814
+#: inc/theme-functions.php:817
 #: template-parts/classic-306/entry-meta.php:13
 #: template-parts/classic-306/entry-meta.php:16
 msgid ", "
 msgstr ""
 
 #. translators: %s: author name.
-#: inc/theme-functions.php:809
+#: inc/theme-functions.php:831
 #: template-parts/classic-306/entry-meta.php:30
 #, php-format
 msgid "View all posts by %s"
 msgstr ""
 
 #. translators: 3: date, 4: author name
-#: inc/theme-functions.php:815
-#: inc/theme-functions.php:818
-#: inc/theme-functions.php:821
+#: inc/theme-functions.php:837
+#: inc/theme-functions.php:840
+#: inc/theme-functions.php:843
 #, php-format
 msgid "%3$s <span class=\"by-author\"> by %4$s</span>"
 msgstr ""
 
-#: inc/theme-functions.php:1199
+#: inc/theme-functions.php:1245
 msgid "Topic text"
 msgstr ""
 
-#: inc/theme-functions.php:1209
+#: inc/theme-functions.php:1255
 msgid "Reply text"
 msgstr ""
 
+#: inc/theme-functions.php:1498
+msgid "Create Your Account"
+msgstr ""
+
 #. translators: Footer copyright line. Keep {year} (the current year) and {site} (the site title) untranslated.
-#: inc/theme-functions.php:1366
+#: inc/theme-functions.php:1601
 msgid "Copyright &copy; {year} {site}"
 msgstr ""
 
 #. translators: %s: the theme name, linked to its website.
-#: inc/theme-functions.php:1412
+#: inc/theme-functions.php:1647
 #, php-format
 msgid "Powered by %s"
 msgstr ""

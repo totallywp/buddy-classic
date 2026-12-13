@@ -37,7 +37,7 @@ Buddy Classic is a community-maintained, GPL fork of the abandoned BuddyBoss 3.x
 | `css/`, `js/`, `images/` | Assets. Bundled third-party libraries are excluded from PHPCS |
 | `languages/buddy-classic.pot` | Translation template. Regenerate after changing strings, from the theme folder: `../../../../dev/wp i18n make-pot "$PWD" "$PWD/languages/buddy-classic.pot" --slug=buddy-classic --domain=buddy-classic --exclude=vendor,tests,dev,.phpstan-cache,node_modules,build --headers='{"Report-Msgid-Bugs-To":"https://github.com/totallywp/buddy-classic/issues"}'` |
 | `tests/phpstan/bootstrap.php` | Constants defined at runtime, declared for PHPStan only |
-| `tests/integration/` | WP-CLI integration tests for the migration from 3.x and 4.x, back-compat and the counts in the directory tabs (`composer test`) |
+| `tests/integration/` | WP-CLI integration tests for the migration from 3.x and 4.x, back-compat, the counts in the directory tabs, and the header extras size (`composer test`) |
 | `tests/http/` | HTTP tests for the login redirect, the settings page and the Buddy Classic Extras notice (`composer test-http`) |
 | `inc/customizer/` | The Customizer panel and settings (`customizer-loader.php`), the generated colour and font stylesheet (`css.php`) and its live preview (`js/customizer.js`). See "Customizer" below |
 | `inc/avatars.php` | Default member and group avatars (BuddyPress default-avatar filters) |
@@ -99,7 +99,8 @@ Rules for the checks:
 - All theme settings live in the Customizer panel `buddy_classic`, one section per topic. Appearance > Buddy Classic is an overview with links into it; don't add options there.
 - Every setting has a `sanitize_callback` and `capability => 'edit_theme_options'`. Colours are options (`type => 'option'`, the names BuddyBoss 3.x used, which the migration maps); everything else is a theme mod.
 - Colours and fonts go through `inc/customizer/css.php` only: add a setting to `buddy_classic_customizer_css_settings()` (it becomes a `--buddy-classic-*` custom property) and its rules to `buddy_classic_customizer_css_rules()`, or to `..._classic_306()` for rules only the 3.0 style needs (scope those with `.buddy-classic-style-classic-306` when 3.0's own rule is more specific). `js/customizer.js` builds the same stylesheet from the same table in the preview, so new colours preview live without JS changes. A setting left empty prints nothing, which keeps each style's own look; keep defaults empty.
-- Settings that change markup use selective refresh with a render function in `inc/theme-functions.php` (`buddy_classic_site_branding()`, `buddy_classic_footer_credits()`, `buddy_classic_social_links()`), also called by the templates.
+- Settings that change markup use selective refresh with a render function in `inc/theme-functions.php` (`buddy_classic_site_branding()`, `buddy_classic_phone_site_title()`, `buddy_classic_header_banner()`, `buddy_classic_header_cta()`, `buddy_classic_footer_credits()`, `buddy_classic_social_links()`), also called by the templates.
+- The header extras (Header section: banner, sign-up button; Logo section: logo on phones) are off by default and are not copied by the migration: BuddyBoss had no such settings (a child theme's hard-coded banner or button is the site's to set up again).
 
 ## The plugin split
 

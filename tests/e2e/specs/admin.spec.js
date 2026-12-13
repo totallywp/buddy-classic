@@ -146,7 +146,7 @@ test('Appearance > Buddy Classic: header, tiles into the Customizer, Extras stat
 	await expect(page.locator('.wp-header-end')).toHaveCount(1);
 	await expect(page.getByRole('link', { name: 'Open the Customizer' })).toHaveAttribute('href', /autofocus%5Bpanel%5D=buddy_classic|autofocus\[panel\]=buddy_classic/);
 	const tiles = page.locator('a.buddy-classic-admin-tile');
-	await expect(tiles).toHaveCount(10);
+	await expect(tiles).toHaveCount(11);
 	const styles = php('return buddy_classic_styles();');
 	const style = php('return buddy_classic_get_style();');
 	await expect(tiles.first()).toContainText('Current: ' + styles[style]);

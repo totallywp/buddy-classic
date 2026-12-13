@@ -15,7 +15,7 @@ Buddy Classic is the BuddyBoss 3.x theme for BuddyPress and bbPress, updated to 
 
 Sites that used BuddyBoss 3.x or 4.x can switch to Buddy Classic and keep their settings and content: on activation the theme copies them to its own names, without deleting or overwriting anything. Child themes keep working once their `Template:` line is `buddy-classic`.
 
-Two styles are available under Appearance > Customize > Buddy Classic > Style: "Default", which carries on the 3.1 look, and "Classic (3.0)", the look of BuddyBoss 3.0. The other settings in that panel (logo, colours, fonts, default avatars, footer text, social links and Toolbar layout) work in both. For small CSS changes use Customize > Additional CSS; no child theme is needed.
+Two styles are available under Appearance > Customize > Buddy Classic > Style: "Default", which carries on the 3.1 look, and "Classic (3.0)", the look of BuddyBoss 3.0. The other settings in that panel (logo, header banner and sign-up button, colours, fonts, default avatars, footer text, social links and Toolbar layout) work in both. For small CSS changes use Customize > Additional CSS; no child theme is needed.
 
 Member Walls with likes, photo uploads and the homepage slideshow are in the companion plugin Buddy Classic Extras, which the theme recommends but does not need.
 
@@ -65,6 +65,11 @@ Any 1.x of each. If a release of one needs a newer version of the other, its cha
 On GitHub: https://github.com/totallywp/buddy-classic/issues
 
 == Changelog ==
+
+= 1.2.0 =
+* New: an optional banner in the header (Customize > Buddy Classic > Header): an image next to the logo on large screens, with an optional link and a text for screen readers. Off by default.
+* New: an optional sign-up button for logged-out visitors while registration is open (Customize > Buddy Classic > Header): at the end of the navigation bar on large screens, and as a bar under the header on phones. The text and link can be changed; it links to the registration page by default. Off by default.
+* New: the logo can be shown in the phone header in place of the site title (Customize > Buddy Classic > Logo), with an optional separate image that reads well on the coloured bar. Off by default.
 
 = 1.1.1 =
 * Fix: when you switch from BuddyBoss 3.x or 4.x, widgets that WordPress had moved out of a widget area (such as the BuddyBoss login widget) go back to their old place in it instead of to the end, also in widget areas added by a plugin.

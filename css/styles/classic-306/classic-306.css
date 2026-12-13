@@ -17,6 +17,7 @@ loads this file by accident does not change the default style.
 3.0 - BuddyPress
 	3.1 - Activity filter (moved into the tab bar in 3.1)
 4.0 - Responsive media queries (mobile styles)
+5.0 - Header extras (banner, sign-up button, logo on phones)
 --------------------------------------------------------------*/
 
 /*--------------------------------------------------------------
@@ -299,5 +300,142 @@ tabs, so it is moved there.
 @media screen and (max-width: 720px) {
 	.buddy-classic-style-classic-306 #buddypress .activity-list .activity-content .activity-header a:has(> img.avatar) {
 		display: none;
+	}
+}
+
+/*--------------------------------------------------------------
+5.0 - Header extras (Customizer > Buddy Classic > Header and Logo)
+The same parts as in the default style (css/wordpress.css), in 3.0.6's
+look: a light Toolbar-like button on the dark bar.
+--------------------------------------------------------------*/
+
+.buddy-classic-style-classic-306 .site-header .header-inner:has(> .buddy-classic-header-banner) {
+	display: flex;
+	align-items: center;
+	gap: 30px;
+}
+.buddy-classic-style-classic-306 .site-header .header-inner:has(> .buddy-classic-header-banner) > #logo,
+.buddy-classic-style-classic-306 .site-header .header-inner:has(> .buddy-classic-header-banner) > .site-name {
+	flex: 0 0 auto;
+}
+.buddy-classic-style-classic-306 .site-header .header-inner:has(> .buddy-classic-header-banner) > .header-account {
+	flex: 0 0 auto;
+	margin: 0;
+	white-space: nowrap;
+}
+.buddy-classic-style-classic-306 .site-header .buddy-classic-header-banner {
+	flex: 0 1 auto;
+	min-width: 0;
+	margin-left: auto;
+}
+.buddy-classic-style-classic-306 .site-header .buddy-classic-header-banner a {
+	display: block;
+}
+.buddy-classic-style-classic-306 .site-header .buddy-classic-header-banner img {
+	display: block;
+	width: auto;
+	height: auto;
+	max-width: 100%;
+	max-height: 90px;
+}
+
+/* The floating Toolbar sits in the header's top right corner: there the
+   banner takes its own row under it, on the right. */
+@media screen and (min-width: 721px) {
+	body.buddy-classic-style-classic-306.admin-bar.buddy-classic-toolbar-floating .site-header .header-inner:has(> .buddy-classic-header-banner) {
+		flex-wrap: wrap;
+		row-gap: 10px;
+	}
+	/* "Register" stays under the Toolbar, as without a banner. */
+	body.buddy-classic-style-classic-306.admin-bar.buddy-classic-toolbar-floating .site-header .header-inner:has(> .buddy-classic-header-banner) > .header-account {
+		align-self: flex-end;
+		margin-left: auto;
+	}
+	body.buddy-classic-style-classic-306.admin-bar.buddy-classic-toolbar-floating .site-header .buddy-classic-header-banner {
+		display: flex;
+		flex: 1 0 100%;
+		justify-content: flex-end;
+		order: 3;
+	}
+}
+
+.buddy-classic-style-classic-306 .buddy-classic-header-cta a.buddy-classic-header-cta-link {
+	display: inline-block;
+	font-size: 13px;
+	font-weight: bold;
+	line-height: 1.2;
+	text-align: center;
+	text-decoration: none;
+	border-radius: 3px;
+}
+
+@media screen and (min-width: 721px) {
+	.buddy-classic-style-classic-306 .main-navigation .nav-inner:has(> .buddy-classic-header-cta) {
+		display: flex;
+		align-items: center;
+	}
+	.buddy-classic-style-classic-306 .main-navigation .nav-inner:has(> .buddy-classic-header-cta) > div:not(.buddy-classic-header-cta),
+	.buddy-classic-style-classic-306 .main-navigation .nav-inner:has(> .buddy-classic-header-cta) > ul {
+		flex: 1 1 auto;
+		min-width: 0;
+	}
+	.buddy-classic-style-classic-306 .main-navigation .buddy-classic-header-cta-nav {
+		flex: 0 0 auto;
+		margin: 0 7px 0 12px;
+	}
+	.buddy-classic-style-classic-306 .main-navigation .buddy-classic-header-cta-nav a.buddy-classic-header-cta-link {
+		padding: 7px 16px;
+		background: #f5f5f5;
+		background-image: linear-gradient(to bottom, #fefefe, #e9e9e9);
+		border: 1px solid #ccc;
+		color: #333;
+		text-shadow: 0 1px 0 #fff;
+	}
+	.buddy-classic-style-classic-306 .main-navigation .buddy-classic-header-cta-nav a.buddy-classic-header-cta-link:hover {
+		background-image: linear-gradient(to bottom, #fff, #f3f3f3);
+	}
+	.buddy-classic-style-classic-306 .main-navigation .buddy-classic-header-cta-nav a.buddy-classic-header-cta-link:focus-visible {
+		outline-color: #fff;
+	}
+	.buddy-classic-style-classic-306 .buddy-classic-header-cta-phone {
+		display: none;
+	}
+}
+
+@media screen and (max-width: 720px) {
+	.buddy-classic-style-classic-306 .main-navigation .buddy-classic-header-cta-nav {
+		display: none;
+	}
+	.buddy-classic-style-classic-306 #main-wrap .buddy-classic-header-cta-phone {
+		padding: 10px 15px;
+		background: #f0f0f0;
+		border-bottom: 1px solid #ccc;
+	}
+	.buddy-classic-style-classic-306 #main-wrap .buddy-classic-header-cta-phone a.buddy-classic-header-cta-link {
+		display: block;
+		padding: 11px 10px;
+		font-size: 15px;
+		background-color: var(--buddy-classic-links-color, #2e6b9e);
+		background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0.12), rgba(0, 0, 0, 0.08));
+		border: 1px solid rgba(0, 0, 0, 0.2);
+		color: #fff;
+		text-shadow: none;
+	}
+
+	.buddy-classic-style-classic-306 #main-wrap #mobile-header .mobile-header-content a.mobile-site-logo {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		box-sizing: border-box;
+		height: 45px;
+		margin-left: 0;
+		padding: 6px 0;
+	}
+	.buddy-classic-style-classic-306 #main-wrap #mobile-header .mobile-header-content a.mobile-site-logo img {
+		display: block;
+		width: auto;
+		height: auto;
+		max-width: 100%;
+		max-height: 33px;
 	}
 }

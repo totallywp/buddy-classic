@@ -32,6 +32,8 @@
 
 		<?php buddy_classic_site_branding(); ?>
 
+		<?php buddy_classic_header_banner(); ?>
+
 		<!-- Register/Login links for logged out users -->
 		<?php if ( ! is_user_logged_in() && buddy_classic_is_bp_active() && ! bp_hide_loggedout_adminbar( false ) ) : ?>
 
@@ -58,6 +60,8 @@
 					'menu_class'     => 'nav-menu clearfix',
 				)
 			);
+
+			buddy_classic_header_cta( 'nav' );
 			?>
 		</div>
 	</nav><!-- #site-navigation -->
@@ -77,7 +81,7 @@
 			</div>
 
 			<div class="mobile-header-content">
-				<a class="mobile-site-title" href="<?php echo esc_url( home_url( '/' ) ); ?>" title="<?php echo esc_attr( get_bloginfo( 'name', 'display' ) ); ?>" rel="home"><?php bloginfo( 'name' ); ?></a>
+				<?php buddy_classic_phone_site_title(); ?>
 			</div>
 
 			<div class="right-btn">
@@ -85,6 +89,8 @@
 			</div>
 		</div>
 	</div><!-- #mobile-header -->
+
+	<?php buddy_classic_header_cta( 'phone' ); ?>
 
 	<div id="inner-wrap"> <!-- Inner Wrap for Mobile -->
 		<?php do_action( 'buddy_classic_inside_wrapper' ); ?>

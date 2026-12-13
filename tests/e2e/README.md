@@ -14,11 +14,11 @@ npm run test:e2e        # this repo's release tier only
 
 | Tier | Project | Runs |
 | --- | --- | --- |
-| quick | `default-desktop` | `visitor`, `member`, `forums`, `extras` (without `@slow`), `layout` |
+| quick | `default-desktop` | `visitor`, `member`, `forums`, `header`, `extras` (without `@slow`), `layout` |
 | quick | `default-phone`, `classic-306-desktop`, `classic-306-phone` | `layout` |
-| release | `default-desktop` | every test of `visitor`, `member`, `forums`, `extras`, `layout` and `a11y` |
-| release | `classic-306-desktop` | `layout` and the `@style` tests: those whose result depends on the style (visitor pages, the forum flow, a logged-in update, the photo uploader, buttons and tabs, the slideshow, axe) |
-| release | `default-phone` | `layout` and the `@phone` tests: every visitor test, "post an update, comment on it and like it", the forum flow, the photo buttons and tabs, axe |
+| release | `default-desktop` | every test of `visitor`, `member`, `forums`, `header`, `extras`, `layout` and `a11y` |
+| release | `classic-306-desktop` | `layout` and the `@style` tests: those whose result depends on the style (visitor pages, the forum flow, a logged-in update, the photo uploader, buttons and tabs, the slideshow, the header extras, axe) |
+| release | `default-phone` | `layout` and the `@phone` tests: every visitor test, "post an update, comment on it and like it", the forum flow, the photo buttons and tabs, the header extras, axe |
 | release | `classic-306-phone` | `layout` and the tests tagged both `@phone` and `@style` |
 | release | `site` | `admin` (with the Customizer's every-setting test), `migration`, `updates`, `resilience` |
 
