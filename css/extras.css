@@ -15,6 +15,7 @@ inc/customizer/css.php).
 	1.1 - "Add Photo" button and upload progress
 	1.2 - Photo grid
 	1.3 - The "Album" button of photo posts
+	1.4 - Albums
 2.0 - Homepage slideshow
 3.0 - Responsive media queries (mobile styles)
 --------------------------------------------------------------*/
@@ -285,6 +286,20 @@ button#whats-new-pic:focus-visible,
 }
 
 /*--------------------------------------------------------------
+1.4 - Albums
+--------------------------------------------------------------*/
+
+/* "Create album", "Edit album" and "Delete album" are buttons: no link underline (wordpress.css underlines links in text). */
+#buddypress p.bc-extras-albums__create a.button,
+#buddypress p.bc-extras-album__actions a.button {
+  text-decoration: none;
+}
+/* The cover choices of the album form sit in a grid: not indented like a list in a post (wordpress.css). */
+.entry-content .bc-extras-album-form__cover {
+  margin: 0;
+}
+
+/*--------------------------------------------------------------
 3.0 - Responsive media queries (mobile styles)
 --------------------------------------------------------------*/
 
@@ -312,6 +327,11 @@ button#whats-new-pic:focus-visible,
   #buddypress ul#activity-stream li.activity-item div.activity-meta button.bc-extras-tag-button:active,
   #buddypress ul#activity-stream li.activity-item div.activity-meta button.bc-extras-untag-button:active {
     background: #eee;
+  }
+
+  /* Queued photos line up with the greeting, "Add Photos" and the text box (buddypress.css indents them by 15px here). */
+  #buddypress form#whats-new-form #whats-new-icons .bc-extras-uploader__queue {
+    margin: 0 15px 10px;
   }
 
   .photos-progress .photos-progress-bar {
