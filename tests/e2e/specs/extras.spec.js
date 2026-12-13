@@ -367,6 +367,87 @@ test.describe('with Buddy Classic Extras', () => {
 	});
 });
 
+// Edit Activity and Profile & Group Tabs (Buddy Classic Extras 1.2.0)
+// inside Buddy Classic, in each style and at phone width (release tier):
+// the Edit button looks like the post's meta links, the post is edited in
+// place without side scrolling, and the profile and group tabs (also in
+// the phone menu) and the Toolbar follow the chosen order.
+test.describe('Edit Activity and Profile & Group Tabs with Buddy Classic', () => {
+	test.beforeAll(() => {
+		test.skip(!php('return function_exists( "bc_extras_edit_activity_setup" ) && function_exists( "bc_extras_tabs_setup" );'), 'needs Buddy Classic Extras 1.2.0');
+		setExtrasModules({ ...ALL_ON, edit_activity: true, edit_activity_access: 'author', edit_activity_updates: true, edit_activity_comments: true, edit_activity_timeout: 0, tabs: true });
+		php('delete_option( "bc_extras_tabs" ); return true;');
+	});
+
+	test.afterAll(() => {
+		php('delete_option( "bc_extras_tabs" ); return true;');
+	});
+
+	test('the Edit button looks like the meta links and edits the post in place', { tag: ['@phone', '@style'] }, async ({ as }) => {
+		const id = php('return (int) bp_activity_post_update( array( "user_id" => $args[0], "content" => $args[1] ) );', [A.id, 'Edit me ' + tag]);
+		try {
+			const page = await as(A);
+			await page.goto(A.url + '/');
+			const item = page.locator('#activity-' + id);
+			const meta = item.locator('.activity-meta');
+			const button = meta.getByRole('button', { name: 'Edit', exact: true });
+			await expect(button).toBeVisible();
+			const look = (el) => {
+				const st = getComputedStyle(el);
+				return { fontSize: st.fontSize, color: st.color, background: st.backgroundColor, border: st.borderTopStyle, height: Math.round(el.getBoundingClientRect().height) };
+			};
+			const link = await meta.locator('a.fav').evaluate(look);
+			const own = await button.evaluate(look);
+			expect(own.fontSize, 'font size').toBe(link.fontSize);
+			expect(own.color, 'colour').toBe(link.color);
+			expect(own.background, 'background').toBe(link.background);
+			expect(own.border, 'border').toBe(link.border);
+			expect(Math.abs(own.height - link.height), 'height').toBeLessThanOrEqual(2);
+
+			await button.click();
+			const box = item.getByRole('textbox', { name: 'Edit your update' });
+			await expect(box).toBeFocused();
+			await expectNoSideScroll(page, 'edit form');
+			await box.fill('Edited 漢字 😀 ' + tag);
+			await item.getByRole('button', { name: 'Save' }).click();
+			await expect(item.locator('.activity-inner')).toContainText('Edited 漢字 😀 ' + tag);
+			await expect(item.locator('.bc-extras-edited')).toBeVisible();
+			await expect(meta.getByRole('button', { name: 'Edit', exact: true })).toBeFocused();
+		} finally {
+			php('bp_activity_delete( array( "id" => (int) $args ) ); return true;', id);
+		}
+	});
+
+	test('profile and group tabs, and the Toolbar, in the chosen order', { tag: ['@phone', '@style'] }, async ({ as }) => {
+		const group = createGroup(A.id, uniq('xt'));
+		php('update_option( "bc_extras_tabs", array( "profile" => array( "order" => array( "friends", "activity" ), "subnavs" => array(), "default" => "friends" ), "groups" => array( "order" => array( "members", "home" ), "default" => "" ), "toolbar" => true ) ); return true;');
+		try {
+			const page = await as(A);
+			await page.goto(B.url + '/');
+			// Opens on Friends, the first tab in every copy of the nav (phones
+			// also have the carousel's).
+			const firsts = (id) => page.locator('ul:has(> li#' + id + ')').evaluateAll((uls) => uls.map((ul) => ul.querySelector(':scope > li[id]').id));
+			const profileNavs = await firsts('friends-personal-li');
+			expect(profileNavs.length).toBeGreaterThan(0);
+			expect(profileNavs.every((id) => id === 'friends-personal-li'), profileNavs.join()).toBe(true);
+			await expect(page.locator('#object-nav #friends-personal-li').first()).toHaveClass(/current|selected/);
+			await expectNoSideScroll(page, 'profile');
+
+			await page.goto(group.url);
+			const groupNavs = await firsts('members-groups-li');
+			expect(groupNavs.length).toBeGreaterThan(0);
+			expect(groupNavs.every((id) => id === 'members-groups-li'), groupNavs.join()).toBe(true);
+
+			// The Toolbar's account menu follows the profile order.
+			await page.goto('/wp-admin/profile.php');
+			const bar = page.locator('#wp-admin-bar-my-account-buddypress > li').first();
+			expect(await bar.getAttribute('id')).toBe('wp-admin-bar-my-account-friends');
+		} finally {
+			php('groups_delete_group( (int) $args ); return true;', group.id);
+		}
+	});
+});
+
 // Photos 2.0 (Buddy Classic Extras 1.1.0), also at phone width: an album made with the form and filled from its page, the viewer
 // and the tag dialog of a photo post, and (release tier, once) who sees
 // which photos and albums: a visitor, a member, a friend, the owner and a site admin. The

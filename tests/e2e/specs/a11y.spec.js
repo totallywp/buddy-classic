@@ -323,8 +323,20 @@ test.describe('photo screens', () => {
 		if ('default' === style) {
 			({ ctx, page } = await open(browser, guard, testInfo, width, phone, 1));
 			await page.goto('/wp-admin/options-general.php?page=buddy-classic-extras');
-			await expect(page.locator('#bc-extras-photos_slug, [name="bc_extras_settings[photos_slug]"]').first()).toBeVisible();
 			await scan(page, 'admin settings', found);
+			// The settings page is in tabs since Buddy Classic Extras 1.2.0.
+			const tabbed = php('return method_exists( "BC_Extras_Settings", "tabs" );');
+			const settingsUrl = (tab) => '/wp-admin/options-general.php?page=buddy-classic-extras' + (tabbed ? '&tab=' + tab : '');
+			await page.goto(settingsUrl('photos'));
+			await expect(page.locator('#bc-extras-photos_slug, [name="bc_extras_settings[photos_slug]"]').first()).toBeVisible();
+			await scan(page, 'admin settings: Photos', found);
+			if (tabbed) {
+				for (const tab of ['wall', 'slides', 'tabs', 'edit-activity', 'tools']) {
+					await page.goto(settingsUrl(tab));
+					await expect(page.locator('#bc-extras-tab-' + tab)).toHaveAttribute('aria-current', 'page');
+					await scan(page, 'admin settings: ' + tab, found);
+				}
+			}
 
 			// The BuddyBoss Media copy card, before and after a copy
 			// (the plugin's fixture dataset, Media inactive).
@@ -333,7 +345,7 @@ test.describe('photo screens', () => {
 			const saved = php('$o = array(); foreach ( $args as $k ) { $o[ $k ] = get_option( $k, null ); } foreach ( array_slice( $args, 1 ) as $k ) { delete_option( $k ); } return $o;', keep);
 			const media = php('require_once $args; return bcx_media_seed( "e2ea" );', fixture);
 			try {
-				await page.goto('/wp-admin/options-general.php?page=buddy-classic-extras');
+				await page.goto(settingsUrl('tools'));
 				const card = page.locator('#bc-extras-media');
 				await expect(card.getByRole('button', { name: 'Copy BuddyBoss Media data' })).toBeVisible();
 				await scan(page, 'admin Media copy', found);

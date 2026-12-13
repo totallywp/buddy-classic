@@ -152,7 +152,7 @@ test('Appearance > Buddy Classic: header, tiles into the Customizer, Extras stat
 	await expect(tiles.first()).toContainText('Current: ' + styles[style]);
 	await expect(tiles.first()).toHaveAttribute('href', /buddy_classic_style_section/);
 	// The plugin is active in the site's normal state.
-	await expect(page.locator('.buddy-classic-admin-features li')).toHaveCount(3);
+	await expect(page.locator('.buddy-classic-admin-features li')).toHaveCount(Object.keys(php('return bc_extras_modules();')).length);
 	await expect(page.getByRole('link', { name: 'Open Buddy Classic Extras settings' })).toHaveAttribute('href', /page=buddy-classic-extras/);
 	await expect(page.locator('#buddy-classic-updates .buddy-classic-admin-status').first()).toBeVisible();
 	await expect(page.locator('#buddy-classic-updates a.button', { hasText: 'Check for updates now' })).toHaveAttribute('href', /action=buddy_classic_check_updates.*_wpnonce=/);
