@@ -44,6 +44,11 @@ if grep -v "^$SLUG/" <<< "$LIST" | grep -q .; then echo "::error::$SLUG.zip has 
 if grep -E "^$SLUG/(\.git/|\.github/|vendor/|node_modules/|tests/|build/|composer\.json|AGENTS\.md|README\.md)" <<< "$LIST"; then
 	echo "::error::$SLUG.zip contains development files (see above); check .distignore"; exit 1
 fi
+# The end-to-end tests' bridge (tests/e2e/lib/bridge.php) runs any PHP it is sent: no copy of it,
+# under any name, may ship.
+if grep -rlF 'BC_E2E_BRIDGE' "build/$SLUG"; then
+	echo "::error::$SLUG.zip contains the end-to-end test bridge (see above); check .distignore"; exit 1
+fi
 unzip -p "build/$SLUG.zip" "$SLUG/$MAIN_FILE" | grep -qE "^[ *]*Version:[[:space:]]+$VERSION\$" || { echo "::error::The zipped $MAIN_FILE is not version $VERSION"; exit 1; }
 
 echo "Built build/$SLUG.zip ($(wc -c < "build/$SLUG.zip" | tr -d ' ') bytes, $(wc -l < build/files.txt | tr -d ' ') files), build/update.json and build/notes.md for $TAG."
