@@ -37,7 +37,7 @@ Buddy Classic is a community-maintained, GPL fork of the abandoned BuddyBoss 3.x
 | `css/`, `js/`, `images/` | Assets. Bundled third-party libraries are excluded from PHPCS |
 | `languages/buddy-classic.pot` | Translation template. Regenerate after changing strings, from the theme folder: `../../../../dev/wp i18n make-pot "$PWD" "$PWD/languages/buddy-classic.pot" --slug=buddy-classic --domain=buddy-classic --exclude=vendor,tests,dev,.phpstan-cache,node_modules,build --headers='{"Report-Msgid-Bugs-To":"https://github.com/totallywp/buddy-classic/issues"}'` |
 | `tests/phpstan/bootstrap.php` | Constants defined at runtime, declared for PHPStan only |
-| `tests/integration/` | WP-CLI integration tests for the migration from 3.x and 4.x, back-compat, the counts in the directory tabs, and the header extras size (`composer test`) |
+| `tests/integration/` | WP-CLI integration tests for the migration from 3.x and 4.x, back-compat, the counts in the directory tabs, and the header extras and login logo size (`composer test`) |
 | `tests/http/` | HTTP tests for the login redirect, the settings page and the Buddy Classic Extras notice (`composer test-http`) |
 | `inc/customizer/` | The Customizer panel and settings (`customizer-loader.php`), the generated colour and font stylesheet (`css.php`) and its live preview (`js/customizer.js`). See "Customizer" below |
 | `inc/avatars.php` | Default member and group avatars (BuddyPress default-avatar filters) |

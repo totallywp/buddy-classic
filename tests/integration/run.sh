@@ -1,6 +1,6 @@
 #!/bin/sh
 # Integration tests for the BuddyBoss 3.x and 4.x migration, the back-compat layer,
-# the counts in the directory tabs, and the header extras.
+# the counts in the directory tabs, and the header extras and login logo.
 #
 # Runs against a real WordPress site through WP-CLI (no Docker, no test database):
 # Buddy Classic must be the active theme and BuddyPress (activity component) active.

@@ -1,4 +1,5 @@
-// The optional header extras (Customizer > Buddy Classic > Header and Logo).
+// The optional header extras (Customizer > Buddy Classic > Header and Logo)
+// and the login logo size.
 // Their looks depend on the style and the width, so every test is tagged
 // @style and @phone: the release tier runs them in both styles at 1440 and
 // 390 px, the quick tier once (default style, 1440 px).
@@ -8,11 +9,12 @@
 //   phones), the sign-up button at the end of the navigation bar (large
 //   screens) or as a bar under the phone header, to logged-out visitors only
 //   while registration is open, and the phone header shows the logo.
+// - A 700 x 250 login logo shows at 320 x 114.
 // - axe finds nothing serious in the header with everything on.
 
 import AxeBuilder from '@axe-core/playwright';
 import { test, expect, expectThemePage, isPhone } from '../lib/fixtures.js';
-import { createMembers, deleteUsers, php } from '../lib/wp.js';
+import { createMembers, deleteUsers, php, uniq } from '../lib/wp.js';
 import { enableRegistration } from '../lib/data.js';
 import { expectNoSideScroll } from '../lib/layout.js';
 
@@ -161,6 +163,34 @@ test.describe('header extras', { tag: ['@phone', '@style'] }, () => {
 			await expect(page.locator('.buddy-classic-header-cta')).toHaveCount(0);
 		} finally {
 			php("update_option( 'users_can_register', 1 ); return true;");
+		}
+	});
+
+	test('a large login logo shows at most 320 pixels wide', async ({ page }) => {
+		const tag = uniq('logo');
+		const logo = php(
+			`$up = wp_upload_dir();
+			$file = $up['path'] . '/e2e-' . $args . '.png';
+			$im = imagecreatetruecolor( 700, 250 );
+			imagefill( $im, 0, 0, imagecolorallocate( $im, 20, 20, 20 ) );
+			imagepng( $im, $file );
+			imagedestroy( $im );
+			$id = wp_insert_attachment( array( 'post_title' => 'E2E logo ' . $args, 'post_mime_type' => 'image/png', 'post_status' => 'inherit' ), $file );
+			wp_update_attachment_metadata( $id, array( 'width' => 700, 'height' => 250, 'file' => _wp_relative_upload_path( $file ) ) );
+			set_theme_mod( 'buddy_classic_logo', wp_get_attachment_url( $id ) );
+			return $id;`,
+			tag
+		);
+		try {
+			const res = await page.goto('/wp-login.php');
+			expect(res.status()).toBe(200);
+			const box = await page.locator('#login h1 a').boundingBox();
+			expect(box.width).toBeLessThanOrEqual(320);
+			expect(Math.abs(box.height - (box.width * 250) / 700)).toBeLessThan(1.5);
+			expect(await page.locator('#login h1 a').evaluate((a) => getComputedStyle(a).backgroundSize)).toBe('contain');
+			await expectNoSideScroll(page, 'login page with a large logo');
+		} finally {
+			php('wp_delete_attachment( (int) $args, true ); return true;', logo);
 		}
 	});
 });

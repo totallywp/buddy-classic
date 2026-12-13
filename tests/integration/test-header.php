@@ -1,7 +1,7 @@
 <?php
 /**
  * Integration test for the header extras (Customizer > Buddy Classic >
- * Header and Logo).
+ * Header and Logo) and the login logo size.
  *
  * - The banner, the sign-up button and the phone logo are off by default and
  *   print nothing until turned on.
@@ -10,6 +10,7 @@
  *   escapes its text.
  * - The banner needs an image, names its link for screen readers and drops
  *   unsafe links (the settings' sanitize callbacks).
+ * - The login logo is at most 320 pixels wide and keeps its proportions.
  *
  * Run through tests/integration/run.sh. Restores every theme mod and option
  * it touches.
@@ -166,6 +167,15 @@ try {
 	foreach ( array( 'buddy_classic_header_banner', 'buddy_classic_header_cta', 'buddy_classic_logo_phone' ) as $h_mod ) {
 		h_assert( empty( $h_manager->get_setting( $h_mod )->default ), "$h_mod is off by default" );
 	}
+
+	// 6. The login logo size.
+	h_assert( array( 320, 114 ) === buddy_classic_login_logo_size( 700, 250 ), 'a 700 x 250 login logo shows at 320 x 114' );
+	h_assert( array( 200, 80 ) === buddy_classic_login_logo_size( 200, 80 ), 'a small login logo keeps its size' );
+	h_assert( array( 320, 87 ) === buddy_classic_login_logo_size( 320, 87 ), 'a 320 pixel wide login logo keeps its size' );
+	set_theme_mod( 'buddy_classic_logo', 'https://example.com/no-such-logo.png' );
+	$h_css = h_out( 'buddy_classic_custom_login_logo' );
+	h_assert( false !== strpos( $h_css, 'width: 320px' ) && false !== strpos( $h_css, 'background-size: contain' ), 'the login logo CSS has the capped width and keeps the proportions' );
+	h_assert( false === strpos( $h_css, 'min-width' ), 'the login logo CSS has no minimum width wider than the cap' );
 } finally {
 	foreach ( $h_saved as $h_mod => $h_value ) {
 		if ( null === $h_value ) {

@@ -40,7 +40,7 @@ Everything the theme lets you set is under Appearance > Customize > **Buddy Clas
 | Section | Settings |
 | --- | --- |
 | Style | Default or Classic (3.0), see below |
-| Logo | An image in place of the site title; optionally in the phone header too, with an optional version for its coloured bar |
+| Logo | An image in place of the site title, also on the login page (at most 320 pixels wide there); optionally in the phone header too, with an optional version for its coloured bar |
 | Header | Off by default, each on its own: a banner image (with a link and a text for screen readers) next to the logo on large screens, and a sign-up button for logged-out visitors while registration is open (your text and link; the registration page by default), at the end of the navigation bar or as a bar under the phone header |
 | Layout colours, Text colours | Toolbar, header, navigation, links and buttons, icons, page background, footer top and bottom, site title, slideshow text, headings, body text |
 | Fonts | Site title, slideshow, headings and body text, from a fixed list of system and bundled fonts |

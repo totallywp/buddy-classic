@@ -1064,6 +1064,27 @@ function buddy_classic_redirect_previous_page( $redirect_to, $request, $user ) {
 
 
 /**
+ * The logo's size on the login page: its own size, scaled down to at most
+ * 320 pixels wide (the width of the login form), keeping its proportions.
+ *
+ * @since 1.2.0
+ *
+ * @param int $width  Image width in pixels.
+ * @param int $height Image height in pixels.
+ * @return array{0: int, 1: int} Width and height to show.
+ */
+function buddy_classic_login_logo_size( $width, $height ) {
+	$max = 320;
+
+	if ( $width > $max ) {
+		$height = (int) max( 1, round( $height * $max / $width ) );
+		$width  = $max;
+	}
+
+	return array( (int) $width, (int) $height );
+}
+
+/**
  * Custom Login Logo
  *
  * @since BuddyBoss 1.0
@@ -1084,13 +1105,16 @@ function buddy_classic_custom_login_logo() {
 			$height = (int) $meta['height'];
 		}
 
+		// A large logo (say 700 x 250) is scaled to fit the login form.
+		list( $width, $height ) = buddy_classic_login_logo_size( $width, $height );
+
 		echo '<style type="text/css">
 		        #login h1 a {
 		        	background-image: url("' . esc_url( $logo ) . '");
-					    background-size: ' . intval( $width ) . 'px ' . intval( $height ) . 'px;
-					    min-height: 87px;
-		        	min-width: 326px;
+		        	background-size: contain;
+		        	background-position: center;
 		        	width: ' . intval( $width ) . 'px;
+		        	max-width: 100%;
 		        	height: ' . intval( $height ) . 'px;
 		        	overflow: hidden;
 		        }
