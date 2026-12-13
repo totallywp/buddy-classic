@@ -228,6 +228,29 @@ export function sweepTestData() {
 		foreach ( $markers as $k => $v ) { if ( get_option( $k ) === $v ) { delete_option( $k ); $done['options'] = ( isset( $done['options'] ) ? $done['options'] : 0 ) + 1; } }
 		$old = get_option( 'theme_mods_buddyboss-3.1.3' );
 		if ( is_array( $old ) && isset( $old['boss_link_facebook'] ) && 'https://example.com/e2e-facebook' === $old['boss_link_facebook'] ) { delete_option( 'theme_mods_buddyboss-3.1.3' ); $done['options'] = ( isset( $done['options'] ) ? $done['options'] : 0 ) + 1; }
+		// The same for BuddyBoss 4.3.4 (its Custom CSS ends up in Additional CSS).
+		$old = get_option( 'theme_mods_buddyboss-4.3.4' );
+		if ( is_array( $old ) && isset( $old['boss_link_facebook'] ) && 'https://example.com/e2e-facebook-4x' === $old['boss_link_facebook'] ) { delete_option( 'theme_mods_buddyboss-4.3.4' ); $done['options'] = ( isset( $done['options'] ) ? $done['options'] : 0 ) + 1; }
+		$css = wp_get_custom_css_post( 'buddy-classic' );
+		if ( $css && false !== strpos( $css->post_content, '/* e2e-bb4 */' ) && class_exists( 'Buddy_Classic_Migration' ) ) {
+			$block = Buddy_Classic_Migration::CUSTOM_CSS_HEADER . "\n" . '.site-header { outline: 3px solid rgb(1, 2, 3); } /* e2e-bb4 */' . "\n";
+			$rest  = trim( str_replace( $block, '', $css->post_content ) );
+			if ( '' === $rest ) { wp_delete_post( $css->ID, true ); } else { wp_update_custom_css_post( $rest, array( 'stylesheet' => 'buddy-classic' ) ); }
+			$done['options'] = ( isset( $done['options'] ) ? $done['options'] : 0 ) + 1;
+		}
+		// The temporary BuddyBoss 4.x child theme of migration.spec.js.
+		foreach ( (array) glob( get_theme_root() . '/e2e-bb4-child-*', GLOB_ONLYDIR ) as $dir ) {
+			$slug = basename( $dir );
+			if ( get_stylesheet() !== $slug ) {
+				require_once ABSPATH . 'wp-admin/includes/file.php';
+				WP_Filesystem();
+				$GLOBALS['wp_filesystem']->delete( $dir, true );
+				delete_option( 'theme_mods_' . $slug );
+				$p = wp_get_custom_css_post( $slug );
+				if ( $p ) { wp_delete_post( $p->ID, true ); }
+				$done['themes'] = ( isset( $done['themes'] ) ? $done['themes'] : 0 ) + 1;
+			}
+		}
 		$mods = get_option( 'theme_mods_buddy-classic' );
 		if ( is_array( $mods ) && isset( $mods['buddy_classic_link_facebook'] ) && 'https://example.com/e2e-facebook' === $mods['buddy_classic_link_facebook'] ) {
 			unset( $mods['buddy_classic_link_facebook'] );
