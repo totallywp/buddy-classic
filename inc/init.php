@@ -13,7 +13,7 @@ require_once __DIR__ . '/deprecated.php';
  * Theme version. Keep equal to "Version" in style.css; also used to bust the
  * browser cache of the theme's own scripts and styles.
  */
-define( 'BUDDY_CLASSIC_VERSION', '1.0.0' );
+define( 'BUDDY_CLASSIC_VERSION', '1.1.0' );
 
 // Buddy Classic Extras (Wall, Photos, Slides): read by the theme options.
 require_once __DIR__ . '/extras.php';

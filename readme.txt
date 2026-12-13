@@ -3,7 +3,7 @@ Contributors: aronprins
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -74,6 +74,7 @@ On GitHub: https://github.com/totallywp/buddy-classic/issues
 * New: with Buddy Classic Extras 1.1.0, the post form is shown above the photos on your own Photos tab and, for members, on the photos page, so you can post photos from there.
 * Changed: the theme no longer styles the photo viewer's buttons; the new viewer of Buddy Classic Extras looks the same in both styles.
 * Fix: on phones, screen readers now read the account menu button with the number of unread notifications it shows.
+* Requires: Buddy Classic Extras 1.1.0 or newer for the Photos 2.0 screens and styles above. With an older version or without the plugin the theme works as before.
 
 = 1.0.0 =
 * First public release of the community-maintained fork of BuddyBoss 3.1.3.
