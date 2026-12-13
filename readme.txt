@@ -72,6 +72,7 @@ On GitHub: https://github.com/totallywp/buddy-classic/issues
 * New: an optional banner in the header (Customize > Buddy Classic > Header): an image next to the logo on large screens, with an optional link and a text for screen readers. Off by default.
 * New: an optional sign-up button for logged-out visitors while registration is open (Customize > Buddy Classic > Header): at the end of the navigation bar on large screens, and as a bar under the header on phones. The text and link can be changed; it links to the registration page by default. Off by default.
 * New: the logo can be shown in the phone header in place of the site title (Customize > Buddy Classic > Logo), with an optional separate image that reads well on the coloured bar. Off by default.
+* Fix: in bp-classic's Groups and Members widgets, the "Active ..." line sat 50 pixels to the right of the name; it now lines up under it, in both styles.
 
 = 1.1.1 =
 * Fix: when you switch from BuddyBoss 3.x or 4.x, widgets that WordPress had moved out of a widget area (such as the BuddyBoss login widget) go back to their old place in it instead of to the end, also in widget areas added by a plugin.

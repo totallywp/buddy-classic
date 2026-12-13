@@ -6,6 +6,8 @@
 // - the forum index search field is visible and clear of the breadcrumb;
 // - a block Search button in a sidebar has readable text;
 // - "Create a Group" in the groups directory opens the create screen;
+// - in a BuddyPress list widget (bp-classic's Groups, Members) the details
+//   line up under the name, also with bp-classic's own widget CSS loaded;
 // - nothing scrolls sideways at 1920, 1280, 1024 and 390 px;
 // - a menu dropdown opens above the homepage slideshow.
 //
@@ -101,6 +103,28 @@ test.describe('layout', { tag: '@layout' }, () => {
 		// 3:1 (large text / UI component) in Classic (3.0), whose palette
 		// is 3.0.6's (see KNOWN in a11y.spec.js); 4.5:1 in the default style.
 		expect(ratio, `${bcStyle}: text ${c.color} on ${c.background}`).toBeGreaterThanOrEqual(bcStyle === 'default' ? 4.5 : 3);
+	});
+
+	test('list widget: the details line up under the name', async ({ page }) => {
+		// bp-classic is not on the test site: put its widget markup and the
+		// rule of its widgets-legacy.css that indents the details in a sidebar.
+		await page.goto('/groups/');
+		const sidebar = page.locator('#secondary').first();
+		await expect(sidebar).toBeAttached();
+		await sidebar.evaluate((el) => {
+			const style = document.createElement('style');
+			style.textContent = '.widget.buddypress div.item-meta, .widget.buddypress div.item-content { font-size: 11px; margin-left: 50px; }';
+			document.head.appendChild(style);
+			el.insertAdjacentHTML(
+				'beforeend',
+				'<aside id="e2e-list-widget" class="widget widget_bp_groups_widget buddypress widget"><h3 class="widgettitle">Groups</h3><ul id="groups-list" class="item-list"><li class="odd public group-has-avatar"><div class="item-avatar"><a href="#"><img class="avatar" width="50" height="50" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></a></div><div class="item"><div class="item-title"><a href="#">A group</a></div><div class="item-meta"><span class="activity">Active 2 days ago</span></div></div></li></ul></aside>'
+			);
+		});
+		const widget = page.locator('#e2e-list-widget');
+		await widget.scrollIntoViewIfNeeded();
+		const title = await widget.locator('.item-title').boundingBox();
+		const meta = await widget.locator('.item-meta').boundingBox();
+		expect(Math.abs(meta.x - title.x), `details at x ${meta.x}, name at x ${title.x}`).toBeLessThanOrEqual(1);
 	});
 
 	test('groups directory: Create a Group opens the create screen', async ({ as }) => {

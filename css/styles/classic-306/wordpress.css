@@ -726,6 +726,7 @@ section[role="banner"] {
 	color: #999;
 	font-size: 11px;
 	margin-top: 4px;
+	margin-left: 0; /* bp-classic's widget CSS indents it 50px */
 }
 .widget-area .widget dl {
 	width: 100%;
