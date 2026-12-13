@@ -30,15 +30,19 @@ const widths = (testInfo) => (isPhone(testInfo) ? [testInfo.project.use.viewport
 test.describe('layout', { tag: '@layout' }, () => {
 	test('visitor pages: no sideways scroll at any width', async ({ page, bcStyle }, testInfo) => {
 		const urls = ['/', fx.blog, fx.page.url, '/activity/', '/members/', '/groups/', fx.member.url + '/', '/forums/'];
-		for (const width of widths(testInfo)) {
-			await page.setViewportSize({ width, height: 900 });
-			for (const url of urls) {
-				const res = await page.goto(url);
-				expect(res.status(), url).toBe(200);
-				await expectThemePage(page, bcStyle);
-				await expectNoSideScroll(page, `${url} at ${width}px`);
-			}
-		}
+		// Each width in its own tab, all at once (the pages only read the site).
+		await Promise.all(
+			widths(testInfo).map(async (width, i) => {
+				const tab = i ? await page.context().newPage() : page;
+				await tab.setViewportSize({ width, height: 900 });
+				for (const url of urls) {
+					const res = await tab.goto(url);
+					expect(res.status(), url).toBe(200);
+					await expectThemePage(tab, bcStyle);
+					await expectNoSideScroll(tab, `${url} at ${width}px`);
+				}
+			})
+		);
 	});
 
 	test('member pages: no sideways scroll', async ({ as, bcStyle }, testInfo) => {

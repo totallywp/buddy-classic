@@ -42,20 +42,21 @@ for (const combo of COMBOS) {
 			reactivate();
 		});
 
-		test('front end, logged out and as the administrator', async ({ page, context }) => {
+		test('front end, logged out and as the administrator', async ({ page, as }) => {
 			const urls = ['/', content.post.url, ...content.pages.map((p) => p.url), '/?s=E2E', '/e2e-not-found/', '/members/', '/groups/', '/activity/', '/forums/', '/wp-login.php'];
-			for (const who of ['visitor', 'admin']) {
-				if (who === 'admin') {
-					await context.addCookies(cookiesFor(1));
-				}
-				for (const url of urls) {
-					const res = await page.goto(url);
-					expect([200, 404], `${who} ${url}: HTTP ${res.status()}`).toContain(res.status());
-					await expect(page.locator('body')).toBeVisible();
-				}
-				await page.goto(content.post.url);
-				await expect(page.locator('.entry-title, h1').first()).toBeVisible();
-			}
+			// Both at once, each in its own context (the pages only read the site).
+			await Promise.all(
+				['visitor', 'admin'].map(async (who) => {
+					const tab = who === 'admin' ? await as(1) : page;
+					for (const url of urls) {
+						const res = await tab.goto(url);
+						expect([200, 404], `${who} ${url}: HTTP ${res.status()}`).toContain(res.status());
+						await expect(tab.locator('body')).toBeVisible();
+					}
+					await tab.goto(content.post.url);
+					await expect(tab.locator('.entry-title, h1').first()).toBeVisible();
+				})
+			);
 		});
 
 		test('wp-admin and the Customizer', async ({ page, context, guard }) => {
