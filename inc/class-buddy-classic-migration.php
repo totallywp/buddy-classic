@@ -1,10 +1,16 @@
 <?php
 /**
- * Migration from BuddyBoss 3.x (and older Buddy Classic data) to Buddy Classic.
+ * Migration from BuddyBoss 3.x and 4.x (and older Buddy Classic data) to Buddy Classic.
  *
  * Buddy Classic 1.0.0 renamed every stored key (options, theme mods, the login
  * widget). This class copies the old values to the new keys so a site that
- * switches from BuddyBoss 3.x keeps its settings.
+ * switches from BuddyBoss 3.x or 4.x keeps its settings.
+ *
+ * BuddyBoss 4.x stores the same options, theme mods, menu locations, sidebars
+ * and login widget as 3.1, plus a few of its own (see v4_theme_mods() and
+ * v4_options()): its Custom CSS is appended to WordPress's Additional CSS, its
+ * relative logo URL is made absolute, and the settings Buddy Classic has no
+ * equivalent for are reported, not copied.
  *
  * The Wall, Photos and Slides data (module switches, activity meta, the slides
  * post type, image sizes) is copied by the Buddy Classic Extras plugin, which
@@ -40,7 +46,7 @@ class Buddy_Classic_Migration {
 	/**
 	 * Version of the data layout. Bump it when a new migration step is added.
 	 */
-	const DB_VERSION = 2;
+	const DB_VERSION = 3;
 
 	/**
 	 * Option that stores the migrated data version (the done-flag).
@@ -62,6 +68,11 @@ class Buddy_Classic_Migration {
 	 */
 	const OLD_WIDGET_BASE = 'buddybossloginwidget';
 	const NEW_WIDGET_BASE = 'buddy_classic_login_widget';
+
+	/**
+	 * Comment put above the BuddyBoss 4.x Custom CSS in Additional CSS.
+	 */
+	const CUSTOM_CSS_HEADER = '/* Custom CSS from the BuddyBoss theme (Customize > Custom CSS), copied by Buddy Classic. */';
 
 	/**
 	 * Whether to only report what would change.
@@ -180,7 +191,7 @@ class Buddy_Classic_Migration {
 	 * @return bool
 	 */
 	public function is_change( $row ) {
-		return in_array( $row['result'], array( 'copied', 'would copy', 'renamed', 'would rename', 'placed', 'would place', 'replaced', 'would replace' ), true );
+		return in_array( $row['result'], array( 'copied', 'would copy', 'renamed', 'would rename', 'placed', 'would place', 'replaced', 'would replace', 'appended', 'would append' ), true );
 	}
 
 	/*
@@ -273,6 +284,42 @@ class Buddy_Classic_Migration {
 	}
 
 	/**
+	 * Theme mods only BuddyBoss 4.x has, and what the migration does with them.
+	 *
+	 * - buddyboss_custom_css (Customize > Custom CSS): appended to Additional CSS.
+	 * - buddyboss_slider_shortcode (Customize > Slider): a shortcode the Front
+	 *   Page template ran instead of the slideshow. Buddy Classic has no such
+	 *   setting; the shortcode can go in the front page's content or a widget.
+	 * - buddyboss_post_featured_image_size (Customize > Post): the size of the
+	 *   featured image 4.x showed above single posts. Buddy Classic shows the
+	 *   thumbnail in post lists only, as BuddyBoss 3.x did.
+	 *
+	 * The ones without an equivalent stay in the old theme's mods and are
+	 * reported as "no equivalent".
+	 *
+	 * @return array<string, string> Mod => 'custom_css' or 'none'.
+	 */
+	public static function v4_theme_mods() {
+		return array(
+			'buddyboss_custom_css'               => 'custom_css',
+			'buddyboss_slider_shortcode'         => 'none',
+			'buddyboss_post_featured_image_size' => 'none',
+		);
+	}
+
+	/**
+	 * Options only BuddyBoss 4.x has. Buddy Classic has no equivalent: the
+	 * activity stream loads more with its "Load More" button (no infinite
+	 * scrolling), and the theme ships one copy of each stylesheet and script
+	 * (no minify switches). They are reported as "no equivalent".
+	 *
+	 * @return string[]
+	 */
+	public static function v4_options() {
+		return array( 'buddyboss_activity_infinite', 'buddyboss_optimization_minify_css', 'buddyboss_optimization_minify_js' );
+	}
+
+	/**
 	 * Sidebar ids registered by the theme (unchanged from BuddyBoss 3.x).
 	 *
 	 * @return string[]
@@ -314,10 +361,20 @@ class Buddy_Classic_Migration {
 			}
 			$this->add_log( 'option', $old, $new, $this->dry_run ? 'would copy' : 'copied' );
 		}
+
+		foreach ( self::v4_options() as $old ) {
+			if ( null !== $this->get_existing_option( $old ) ) {
+				$this->add_log( 'option', $old, '', 'no equivalent' );
+			}
+		}
 	}
 
 	/**
 	 * Copies theme mods from legacy themes into the active Buddy Classic stylesheet.
+	 *
+	 * A BuddyBoss child theme whose `Template:` now says buddy-classic is itself
+	 * the active stylesheet: its own mods still carry the old names, so they
+	 * are renamed in place (the old keys stay).
 	 */
 	protected function migrate_theme_mods() {
 		$target_slug = get_stylesheet();
@@ -326,10 +383,18 @@ class Buddy_Classic_Migration {
 		$target      = is_array( $target ) ? $target : array();
 		$changed     = false;
 		$map         = self::theme_mod_map();
+		$v4          = self::v4_theme_mods();
 		$css_source  = '';
+		$v4_css      = null;
 
-		foreach ( $this->legacy_theme_slugs() as $slug ) {
-			$mods = get_option( 'theme_mods_' . $slug );
+		$sources = $this->legacy_theme_slugs();
+		if ( $this->is_legacy_child_of_buddy_classic( $target_slug, $target ) ) {
+			array_unshift( $sources, $target_slug );
+		}
+
+		foreach ( $sources as $slug ) {
+			$is_self = ( $slug === $target_slug );
+			$mods    = $is_self ? $target : get_option( 'theme_mods_' . $slug );
 			if ( ! is_array( $mods ) ) {
 				continue;
 			}
@@ -337,6 +402,22 @@ class Buddy_Classic_Migration {
 			foreach ( $mods as $key => $value ) {
 				// Skip the stray numeric keys some old themes left, and WordPress's own per-theme state.
 				if ( is_int( $key ) || 'sidebars_widgets' === $key ) {
+					continue;
+				}
+
+				if ( isset( $v4[ $key ] ) ) {
+					if ( 'custom_css' === $v4[ $key ] ) {
+						if ( null === $v4_css && is_string( $value ) && '' !== trim( $value ) ) {
+							$v4_css = array( $slug, $value );
+						}
+					} else {
+						$this->add_log( 'theme_mod', $slug . ':' . $key, '', 'no equivalent' );
+					}
+					continue;
+				}
+
+				// The active child's own mods: only the renamed keys are new.
+				if ( $is_self && ! isset( $map[ $key ] ) ) {
 					continue;
 				}
 
@@ -357,6 +438,10 @@ class Buddy_Classic_Migration {
 				if ( array_key_exists( $new_key, $target ) ) {
 					$this->add_log( 'theme_mod', $slug . ':' . $key, $new_key, 'exists' );
 					continue;
+				}
+
+				if ( 'buddy_classic_logo' === $new_key ) {
+					$value = self::absolute_url( $value );
 				}
 
 				$target[ $new_key ] = $value;
@@ -395,6 +480,63 @@ class Buddy_Classic_Migration {
 		if ( '' !== $css_source ) {
 			$this->copy_custom_css( $css_source, $target_slug );
 		}
+
+		if ( null !== $v4_css ) {
+			$this->append_custom_css( $v4_css[1], $v4_css[0], $target_slug );
+		}
+	}
+
+	/**
+	 * Whether the active stylesheet is a child theme of Buddy Classic that
+	 * holds BuddyBoss theme mods: a BuddyBoss 3.x or 4.x child theme whose
+	 * `Template:` was changed to buddy-classic.
+	 *
+	 * @param string $slug Active stylesheet.
+	 * @param array  $mods Its theme mods.
+	 * @return bool
+	 */
+	protected function is_legacy_child_of_buddy_classic( $slug, $mods ) {
+		return get_template() !== $slug && self::has_legacy_mods( $mods );
+	}
+
+	/**
+	 * Whether a set of theme mods was written by BuddyBoss 3.x or 4.x: it has
+	 * at least one of their own keys.
+	 *
+	 * @param mixed $mods Theme mods.
+	 * @return bool
+	 */
+	public static function has_legacy_mods( $mods ) {
+		if ( ! is_array( $mods ) ) {
+			return false;
+		}
+
+		$keys = array_merge( array_keys( self::theme_mod_map() ), array_keys( self::v4_theme_mods() ) );
+
+		return array() !== array_intersect( $keys, array_keys( $mods ) );
+	}
+
+	/**
+	 * Makes a root-relative URL absolute on this site's host.
+	 *
+	 * BuddyBoss 4.x stored its logo as a root-relative URL
+	 * ("/wp-content/uploads/..."); Buddy Classic's logo, its login-page logo
+	 * and the Customizer's image control expect a full URL.
+	 *
+	 * @param mixed $url URL.
+	 * @return mixed The absolute URL, or the value unchanged.
+	 */
+	public static function absolute_url( $url ) {
+		if ( ! is_string( $url ) || '' === $url || '/' !== $url[0] || 0 === strpos( $url, '//' ) ) {
+			return $url;
+		}
+
+		$home = wp_parse_url( home_url() );
+		if ( empty( $home['scheme'] ) || empty( $home['host'] ) ) {
+			return $url;
+		}
+
+		return $home['scheme'] . '://' . $home['host'] . ( isset( $home['port'] ) ? ':' . $home['port'] : '' ) . $url;
 	}
 
 	/**
@@ -461,6 +603,44 @@ class Buddy_Classic_Migration {
 			);
 		}
 		$this->add_log( 'custom_css', $source_slug, $target_slug, $this->dry_run ? 'would copy' : 'copied' );
+	}
+
+	/**
+	 * Appends BuddyBoss 4.x's Custom CSS to Buddy Classic's Additional CSS.
+	 *
+	 * BuddyBoss 4.x printed the theme mod buddyboss_custom_css on every page.
+	 * It goes at the end of the Additional CSS of the active stylesheet, under
+	 * a comment, unless that already contains it, so a rerun adds nothing.
+	 *
+	 * @param string $css         The Custom CSS.
+	 * @param string $source_slug Theme slug it was read from, for the report.
+	 * @param string $target_slug Buddy Classic stylesheet.
+	 */
+	protected function append_custom_css( $css, $source_slug, $target_slug ) {
+		$css      = trim( $css );
+		$existing = wp_get_custom_css_post( $target_slug );
+		$current  = $existing ? (string) $existing->post_content : '';
+		$from     = $source_slug . ':buddyboss_custom_css';
+
+		if ( false !== strpos( $current, $css ) ) {
+			$this->add_log( 'custom_css', $from, $target_slug, 'exists' );
+			return;
+		}
+
+		if ( ! $this->dry_run ) {
+			$block        = self::CUSTOM_CSS_HEADER . "\n" . $css . "\n";
+			$preprocessed = $existing ? (string) $existing->post_content_filtered : '';
+
+			wp_update_custom_css_post(
+				'' === trim( $current ) ? $block : rtrim( $current ) . "\n\n" . $block,
+				array(
+					'stylesheet'   => $target_slug,
+					// A preprocessor's source (where one is used) gets the plain CSS too.
+					'preprocessed' => '' === trim( $preprocessed ) ? '' : rtrim( $preprocessed ) . "\n\n" . $block,
+				)
+			);
+		}
+		$this->add_log( 'custom_css', $from, $target_slug, $this->dry_run ? 'would append' : 'appended' );
 	}
 
 	/**
@@ -622,8 +802,15 @@ class Buddy_Classic_Migration {
 	 * Legacy theme slugs whose theme mods are copied, most relevant first.
 	 *
 	 * Order: the theme that was active before Buddy Classic, installed child
-	 * themes of a legacy parent, the known BuddyBoss folder names, then any other
-	 * theme_mods_buddyboss* option. Only slugs that have theme mods are returned.
+	 * themes of a legacy parent, the theme mods of themes that are no longer
+	 * installed but hold BuddyBoss settings (a deleted BuddyBoss child theme
+	 * with its own folder name), the known BuddyBoss folder names, then any
+	 * other theme_mods_buddyboss* option. Only slugs that have theme mods are
+	 * returned; never Buddy Classic's own.
+	 *
+	 * BuddyBoss 4.x is installed in the folder "buddyboss" (its child themes
+	 * say `Template: buddyboss`), so its mods are in theme_mods_buddyboss, or
+	 * in the child theme's.
 	 *
 	 * @return string[]
 	 */
@@ -635,11 +822,12 @@ class Buddy_Classic_Migration {
 		$parents  = array();
 
 		$previous = get_option( 'theme_switched' );
-		if ( is_string( $previous ) && '' !== $previous && $this->is_legacy_theme( $previous ) ) {
+		if ( is_string( $previous ) && '' !== $previous && ( $this->is_legacy_theme( $previous ) || self::has_legacy_mods( get_option( 'theme_mods_' . $previous ) ) ) ) {
 			$slugs[] = $previous;
 		}
 
-		foreach ( wp_get_themes( array( 'errors' => null ) ) as $slug => $theme ) {
+		$installed = wp_get_themes( array( 'errors' => null ) );
+		foreach ( $installed as $slug => $theme ) {
 			$slug = (string) $slug;
 			if ( ! $this->is_legacy_theme( $slug ) ) {
 				continue;
@@ -651,22 +839,29 @@ class Buddy_Classic_Migration {
 			}
 		}
 
-		$known = array( 'buddyboss', 'buddyboss-3.1.3', 'buddyboss-3.0.6' );
+		$known = array( 'buddyboss', 'buddyboss-4.3.4', 'buddyboss-3.1.3', 'buddyboss-3.0.6' );
 
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Finds theme mods of BuddyBoss copies that are no longer installed.
-		$options = $wpdb->get_col( $wpdb->prepare( "SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE %s", $wpdb->esc_like( 'theme_mods_buddyboss' ) . '%' ) );
+		$options = $wpdb->get_col( $wpdb->prepare( "SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE %s", $wpdb->esc_like( 'theme_mods_' ) . '%' ) );
 		$others  = array();
+		$orphans = array();
 		foreach ( $options as $option ) {
-			$others[] = substr( $option, strlen( 'theme_mods_' ) );
+			$slug = substr( $option, strlen( 'theme_mods_' ) );
+			if ( 0 === strpos( $slug, 'buddyboss' ) ) {
+				$others[] = $slug;
+			} elseif ( ! isset( $installed[ $slug ] ) && get_template() !== $slug && self::has_legacy_mods( get_option( $option ) ) ) {
+				$orphans[] = $slug;
+			}
 		}
 
 		sort( $children );
 		sort( $parents );
-		$slugs = array_merge( $slugs, $children, array_intersect( $known, array_merge( $parents, $others ) ), $parents, $others );
+		sort( $orphans );
+		$slugs = array_merge( $slugs, $children, $orphans, array_intersect( $known, array_merge( $parents, $others ) ), $parents, $others );
 
 		$result = array();
 		foreach ( array_unique( $slugs ) as $slug ) {
-			if ( get_stylesheet() !== $slug && is_array( get_option( 'theme_mods_' . $slug ) ) ) {
+			if ( get_stylesheet() !== $slug && get_template() !== $slug && is_array( get_option( 'theme_mods_' . $slug ) ) ) {
 				$result[] = $slug;
 			}
 		}
@@ -675,7 +870,7 @@ class Buddy_Classic_Migration {
 	}
 
 	/**
-	 * Whether a theme slug is BuddyBoss 3.x or a child theme of it.
+	 * Whether a theme slug is BuddyBoss 3.x or 4.x, or a child theme of it.
 	 *
 	 * @param string $slug Theme folder name.
 	 * @return bool

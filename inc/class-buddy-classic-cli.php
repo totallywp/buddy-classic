@@ -17,10 +17,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Buddy_Classic_CLI {
 
 	/**
-	 * Copies settings and content from BuddyBoss 3.x into Buddy Classic.
+	 * Copies settings and content from BuddyBoss 3.x or 4.x into Buddy Classic.
 	 *
-	 * Copies old options, theme mods (from every BuddyBoss 3.x theme or child
-	 * theme found), menu locations and widgets to their Buddy Classic names. Old
+	 * Copies old options, theme mods (from every BuddyBoss 3.x or 4.x theme or
+	 * child theme found), menu locations and widgets to their Buddy Classic
+	 * names, and appends BuddyBoss 4.x's Custom CSS to Additional CSS. BuddyBoss
+	 * 4.x settings Buddy Classic has no equivalent for are listed as
+	 * "no equivalent" and left where they are. Old
 	 * values are never deleted and values already set in Buddy Classic are never
 	 * overwritten. Safe to run more than once. Runs automatically when the theme
 	 * is activated; Buddy Classic (or a child of it) must be the active theme.
@@ -68,7 +71,14 @@ class Buddy_Classic_CLI {
 		$rows      = $migration->run();
 
 		$changes = array_values( array_filter( $rows, array( $migration, 'is_change' ) ) );
-		$shown   = $show_all ? $rows : $changes;
+		$shown   = $show_all ? $rows : array_values(
+			array_filter(
+				$rows,
+				static function ( $row ) use ( $migration ) {
+					return $migration->is_change( $row ) || 'no equivalent' === $row['result'];
+				}
+			)
+		);
 
 		if ( ! empty( $shown ) ) {
 			\WP_CLI\Utils\format_items( $format, $shown, array( 'step', 'from', 'to', 'result', 'count' ) );
