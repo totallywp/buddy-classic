@@ -1,11 +1,12 @@
 // The admin side, as the administrator (user 1): the Customizer, widgets,
-// menus, the Buddy Classic Extras settings page and the notice that
-// recommends the plugin.
+// menus, Appearance > Buddy Classic and the notice that recommends Buddy
+// Classic Extras. (Saving the plugin's settings page is tested by the
+// plugin's own suite, settings.spec.js.)
 
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { test, expect } from '../lib/fixtures.js';
-import { THEME_DIR, WP_CLI, cookiesFor, createMembers, deleteUsers, php, setExtrasModules, wp } from '../lib/wp.js';
+import { THEME_DIR, WP_CLI, cookiesFor, createMembers, deleteUsers, php, wp } from '../lib/wp.js';
 import { createGroup } from '../lib/data.js';
 
 const ADMIN = 1;
@@ -135,20 +136,6 @@ test('menus: create a primary menu and see it on the site', async ({ page }) => 
 	} finally {
 		php('wp_delete_nav_menu( (int) $args ); $l = get_theme_mod( "nav_menu_locations", array() ); unset( $l["primary-menu"] ); set_theme_mod( "nav_menu_locations", $l ); return true;', menuId);
 	}
-});
-
-test('Buddy Classic Extras settings page saves the modules', async ({ page }) => {
-	setExtrasModules({ wall: true, photos: true, slides: true });
-	await page.goto('/wp-admin/options-general.php?page=buddy-classic-extras');
-	await expect(page.locator('#bc-extras-slides')).toBeChecked();
-	await page.locator('#bc-extras-slides').uncheck();
-	await page.locator('#submit').click();
-	await expect(page.locator('#setting-error-settings_updated, .notice-success, .updated').first()).toBeVisible();
-	expect(php('return get_option( "bc_extras_settings" )["slides"];')).toBe(false);
-	await expect(page.locator('#bc-extras-slides')).not.toBeChecked();
-	await page.locator('#bc-extras-slides').check();
-	await page.locator('#submit').click();
-	expect(php('return get_option( "bc_extras_settings" )["slides"];')).toBe(true);
 });
 
 test('Appearance > Buddy Classic: header, tiles into the Customizer, Extras state and Updates', async ({ page }) => {
