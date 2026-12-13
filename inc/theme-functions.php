@@ -1234,6 +1234,29 @@ function buddy_classic_bbp_reply_content_label() {
 }
 add_action( 'bbp_theme_before_reply_form_content', 'buddy_classic_bbp_reply_content_label' );
 
+/**
+ * Whether the current user may remove topics and forums from the displayed
+ * user's favorites and subscriptions.
+ *
+ * Uses bbp_current_user_can_manage_engagements(), which newer releases of
+ * bbPress 2.6 have. Earlier 2.6 releases (2.6.14, for one) don't have it:
+ * calling it there was a fatal error on every topic list. Their own
+ * templates show the links on the user's own profile only, and so does the
+ * fallback.
+ *
+ * @since 1.1.1
+ *
+ * @param string $engagement 'favorite', 'subscription' or '' for the current view.
+ * @return bool
+ */
+function buddy_classic_bbp_can_manage_engagements( $engagement = '' ) {
+	if ( function_exists( 'bbp_current_user_can_manage_engagements' ) ) {
+		return bbp_current_user_can_manage_engagements( $engagement );
+	}
+
+	return function_exists( 'bbp_is_user_home' ) && bbp_is_user_home();
+}
+
 // Default avatars: inc/avatars.php.
 
 

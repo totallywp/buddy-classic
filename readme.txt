@@ -69,6 +69,7 @@ On GitHub: https://github.com/totallywp/buddy-classic/issues
 = 1.1.1 =
 * Fix: when you switch from BuddyBoss 3.x or 4.x, widgets that WordPress had moved out of a widget area (such as the BuddyBoss login widget) go back to their old place in it instead of to the end, also in widget areas added by a plugin.
 * Fix: on sites with 1,000 or more members, groups, friends, favorites or mentions, the activity, members, groups and sites pages no longer stop with "There has been a critical error", and counts from 1,000 on no longer show as 1.
+* Fix: the forum topic lists no longer stop with "There has been a critical error" with bbPress 2.6.14 and other earlier 2.6 releases.
 
 = 1.1.0 =
 * New: sites coming from the BuddyBoss 4.x theme keep their settings. The same colours, fonts, logo, Toolbar layout, social links, menus and widgets are copied as from 3.x, also from a 4.x child theme, even one that was deleted since. 4.x's Custom CSS is added once at the end of Customize > Additional CSS.

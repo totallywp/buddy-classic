@@ -18,7 +18,7 @@ defined( 'ABSPATH' ) || exit;
 		
 		<div class="bbp-topic-title-content">
 		
-			<?php if ( bbp_current_user_can_manage_engagements() ) : ?>
+			<?php if ( buddy_classic_bbp_can_manage_engagements() ) : ?>
 	
 				<?php if ( bbp_is_favorites() ) : ?>
 	

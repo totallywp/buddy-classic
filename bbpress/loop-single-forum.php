@@ -18,7 +18,7 @@ defined( 'ABSPATH' ) || exit;
 	
 		<div class="bbp-forum-info-content">
 
-			<?php if ( bbp_is_subscriptions() && bbp_current_user_can_manage_engagements( 'subscription' ) ) : ?>
+			<?php if ( bbp_is_subscriptions() && buddy_classic_bbp_can_manage_engagements( 'subscription' ) ) : ?>
 
 				<span class="bbp-topic-action">
 
