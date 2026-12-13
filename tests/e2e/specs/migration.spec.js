@@ -267,6 +267,9 @@ add_filter( 'buddyboss_js_vars', function ( $vars ) {
 `,
 		'css/custom.css': '#e2e-bb4-before-header { display: block; width: 7px; height: 1px; }\n',
 		'js/custom.js': "document.documentElement.setAttribute( 'data-e2e-bb4', window.BuddyBossOptions ? BuddyBossOptions.e2e + '|' + BuddyBossOptions.tpl_url : 'none' );\n",
+		// 4.x child themes often carry bp-legacy's post form, without
+		// Buddy Classic's icons action.
+		'buddypress/activity/post-form.php': php('return file_get_contents( buddypress()->plugin_dir . "bp-templates/bp-legacy/buddypress/activity/post-form.php" );'),
 	};
 
 	try {
@@ -312,6 +315,12 @@ add_filter( 'buddyboss_js_vars', function ( $vars ) {
 			await expect(page.locator('html')).toHaveAttribute('data-e2e-bb4', 'child|' + php('return get_template_directory_uri();'));
 		}
 		await expect(page.locator('#masthead #logo img, #mastlogo img, .site-header img').first()).toHaveAttribute('src', LOGO);
+		// Its own post form still gets the photo uploader of Buddy Classic Extras (1.1.0).
+		if (php('return function_exists( "bc_extras_photos_fallback_post_form_button" ) && bc_extras_is_module_active( "photos" );')) {
+			await page.goto('/activity/');
+			await expect(page.locator('#whats-new-form #whats-new-icons')).toHaveCount(0);
+			await expect(page.locator('#whats-new-form .bc-extras-photo-tools #whats-new-pic')).toHaveCount(1);
+		}
 		await context.clearCookies();
 		await page.goto('/');
 		await expect(page.locator('#e2e-bb4-before-header')).toHaveCSS('width', '7px');
