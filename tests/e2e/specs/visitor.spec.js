@@ -29,8 +29,9 @@ test.afterAll(() => {
 	}
 });
 
-// Every visitor test also runs at phone width in the release tier (@phone).
-test.describe('visitor', { tag: '@phone' }, () => {
+// Every visitor test also runs at phone width (@phone) and in the other
+// styles (@style) in the release tier: each page type in each style.
+test.describe('visitor', { tag: ['@phone', '@style'] }, () => {
 	test('home page', async ({ page, bcStyle }) => {
 		const res = await page.goto('/');
 		expect(res.status()).toBe(200);

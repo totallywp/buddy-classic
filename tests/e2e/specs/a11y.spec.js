@@ -1,5 +1,7 @@
-// Accessibility of the key pages with axe-core (WCAG 2.1 A and AA rules), in
-// both styles, at desktop and phone width, logged out and as a member.
+// Accessibility of the key pages with axe-core (WCAG 2.1 A and AA rules),
+// logged out and as a member. Release tier only (@slow); the result depends
+// on the style and the width, so it runs in every page project (@style,
+// @phone): each test scans in its project's style, at its width.
 //
 // The test fails on any serious or critical violation that is not listed in
 // KNOWN below. KNOWN holds the issues that are not cheap to fix (each with
@@ -9,7 +11,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import fs from 'node:fs';
 import { test, expect } from '../lib/fixtures.js';
-import { PHOTO, cookiesFor, createMembers, deleteUsers, php, setStyle, uniq } from '../lib/wp.js';
+import { PHOTO, cookiesFor, createMembers, deleteUsers, php, uniq } from '../lib/wp.js';
 import { createForum, createGroup, deleteForum } from '../lib/data.js';
 
 // Known serious/critical findings that are not cheap to fix, node by node.
@@ -47,6 +49,45 @@ const KNOWN = [
 		reason: 'WordPress core\'s "Collapse Main menu" button in wp-admin (aria-label differs from its visible text).',
 	},
 ];
+// Release tier only, in every style and width (see the header).
+const TAGS = ['@slow', '@style', '@phone'];
+
+/** The width the project scans at, and whether it is a phone. */
+const scanSize = (testInfo) => ({ width: testInfo.project.use.viewport.width, phone: !!testInfo.project.use.isMobile });
+
+// The scans only read the site, and the site serves requests in parallel:
+// each context scans with this many pages at once (axe takes most of the
+// time, in the browser).
+const LANES = 3;
+
+/** Runs axe on the page as it is now and adds the findings to `found`. */
+async function scan(page, label, found) {
+	const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+	for (const v of results.violations) {
+		for (const n of v.nodes) {
+			found.push({ page: label, id: v.id, impact: v.impact, help: v.help, target: n.target.join(' '), data: ((n.any[0] || {}).data) || {}, html: n.html.slice(0, 200) });
+		}
+	}
+}
+
+/**
+ * Loads and scans [label, url] pairs in a context, LANES pages at once,
+ * and adds the findings to `found`.
+ */
+async function scanPages(ctx, list, found) {
+	const queue = [...list];
+	await Promise.all(
+		Array.from({ length: Math.min(LANES, queue.length) }, async () => {
+			const page = await ctx.newPage();
+			for (let item = queue.shift(); item; item = queue.shift()) {
+				await page.goto(item[1]);
+				await scan(page, item[0], found);
+			}
+			await page.close();
+		})
+	);
+}
+
 const isKnown = (n, style) => KNOWN.some((k) => k.id === n.id && (k.styles === 'all' || k.styles.includes(style)) && k.test(n));
 
 let M;
@@ -64,7 +105,6 @@ test.afterAll(() => {
 	php('groups_delete_group( (int) $args ); return true;', group.id);
 	deleteForum(forum.forum.id);
 	deleteUsers([M.id]);
-	setStyle('default');
 });
 
 const pages = () => ({
@@ -82,52 +122,41 @@ const pages = () => ({
 	topic: forum.topic.url,
 });
 
-for (const style of ['default', 'classic-306']) {
-	for (const [width, phone] of [[1440, false], [390, true]]) {
-		test(`axe: ${style} at ${width}px`, async ({ browser, guard }, testInfo) => {
-			setStyle(style);
-			const found = [];
-			for (const who of ['visitor', 'member']) {
-				const ctx = await browser.newContext({ viewport: { width, height: 900 }, isMobile: phone, hasTouch: phone, baseURL: testInfo.project.use.baseURL });
-				await guard.watch(ctx);
-				if (who === 'member') {
-					await ctx.addCookies(cookiesFor(M.id));
-				}
-				const page = await ctx.newPage();
-				for (const [name, url] of Object.entries(pages())) {
-					if (who === 'member' && name === 'register') {
-						continue;
-					}
-					await page.goto(url);
-					const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
-					for (const v of results.violations) {
-						for (const n of v.nodes) {
-							found.push({ page: `${who} ${name}`, id: v.id, impact: v.impact, help: v.help, target: n.target.join(' '), data: ((n.any[0] || {}).data) || {}, html: n.html.slice(0, 200) });
-						}
-					}
-				}
-				await ctx.close();
+test('axe: key pages', { tag: TAGS }, async ({ browser, guard, bcStyle: style }, testInfo) => {
+	const { width, phone } = scanSize(testInfo);
+	const found = [];
+	// Logged out and as the member, at the same time.
+	await Promise.all(
+		['visitor', 'member'].map(async (who) => {
+			const ctx = await browser.newContext({ viewport: { width, height: 900 }, isMobile: phone, hasTouch: phone, baseURL: testInfo.project.use.baseURL });
+			await guard.watch(ctx);
+			if (who === 'member') {
+				await ctx.addCookies(cookiesFor(M.id));
 			}
-			fs.writeFileSync(testInfo.outputPath('axe.json'), JSON.stringify(found, null, 1));
-			await testInfo.attach('axe', { path: testInfo.outputPath('axe.json'), contentType: 'application/json' });
-			const summary = {};
-			for (const f of found) {
-				const k = `${f.impact} ${f.id}: ${f.help}`;
-				summary[k] = summary[k] || new Set();
-				summary[k].add(f.page);
-			}
-			console.log(`== ${style} ${width}px`);
-			for (const [k, p] of Object.entries(summary)) {
-				console.log(`  ${k} [${[...p].join(', ')}]`);
-			}
-			const blocking = found.filter((f) => ['serious', 'critical'].includes(f.impact) && !isKnown(f, style));
-			expect(blocking.map((f) => `${f.page}: ${f.impact} ${f.id} (${f.help}) ${f.target} ${f.html}`)).toEqual([]);
-		});
+			const list = Object.entries(pages()).filter(([name]) => !(who === 'member' && name === 'register'));
+			await scanPages(ctx, list.map(([name, url]) => [`${who} ${name}`, url]), found);
+			await ctx.close();
+		})
+	);
+	found.sort((a, b) => a.page.localeCompare(b.page));
+	fs.writeFileSync(testInfo.outputPath('axe.json'), JSON.stringify(found, null, 1));
+	await testInfo.attach('axe', { path: testInfo.outputPath('axe.json'), contentType: 'application/json' });
+	const summary = {};
+	for (const f of found) {
+		const k = `${f.impact} ${f.id}: ${f.help}`;
+		summary[k] = summary[k] || new Set();
+		summary[k].add(f.page);
 	}
-}
+	console.log(`== ${style} ${width}px`);
+	for (const [k, p] of Object.entries(summary)) {
+		console.log(`  ${k} [${[...p].join(', ')}]`);
+	}
+	const blocking = found.filter((f) => ['serious', 'critical'].includes(f.impact) && !isKnown(f, style));
+	expect(blocking.map((f) => `${f.page}: ${f.impact} ${f.id} (${f.help}) ${f.target} ${f.html}`)).toEqual([]);
+});
 
-// The photo screens of Buddy Classic Extras 1.1.0 (Photos 2.0), in both
-// styles and widths: the Photos tab with the post form and a queued
+// The photo screens of Buddy Classic Extras 1.1.0 (Photos 2.0), in each
+// style and width: the Photos tab with the post form and a queued
 // upload, the albums directory, an album page and the album form, the
 // group Photos tab and its albums, the global photos page and All Albums,
 // a forum topic with photos, the photo viewer and the tag dialog open; and
@@ -206,20 +235,10 @@ test.describe('photo screens', () => {
 		}
 		php('foreach ( $args as $id ) { if ( $id ) { BC_Extras_Album::delete_by( "user_id", array( (int) $id ) ); } } return true;', [A && A.id]);
 		deleteUsers([A && A.id, B && B.id]);
-		setStyle('default');
 	});
 
-	/** Runs axe on the page as it is now and adds the findings to `found`. */
-	async function scan(page, label, found) {
-		const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
-		for (const v of results.violations) {
-			for (const n of v.nodes) {
-				found.push({ page: label, id: v.id, impact: v.impact, help: v.help, target: n.target.join(' '), data: ((n.any[0] || {}).data) || {}, html: n.html.slice(0, 200) });
-			}
-		}
-	}
-
 	function report(found, style, width, testInfo) {
+		found.sort((a, b) => a.page.localeCompare(b.page));
 		fs.writeFileSync(testInfo.outputPath('axe.json'), JSON.stringify(found, null, 1));
 		const summary = {};
 		for (const f of found) {
@@ -245,101 +264,91 @@ test.describe('photo screens', () => {
 		return { ctx, page };
 	}
 
-	for (const style of ['default', 'classic-306']) {
-		for (const [width, phone] of [[1440, false], [390, true]]) {
-			test(`axe: photo screens, ${style} at ${width}px`, async ({ browser, guard }, testInfo) => {
-				setStyle(style);
-				const found = [];
-				const screens = {
-					photos: seed.photosUrl,
-					albums: seed.albumsUrl,
-					album: seed.albumUrl,
-					'group photos': seed.groupUrl,
-					'group album': seed.galbumUrl,
-					'photos page': seed.pageUrl,
-					'all albums': seed.pageUrl + 'albums/',
-					'forum topic': seed.topicUrl,
-				};
-				// A visitor sees the public screens.
-				let { ctx, page } = await open(browser, guard, testInfo, width, phone, 0);
-				for (const [name, url] of Object.entries(screens)) {
-					if ('group album' === name) {
-						continue;
-					}
-					await page.goto(url);
-					await scan(page, 'visitor ' + name, found);
-				}
-				await ctx.close();
+	test('axe: photo screens', { tag: TAGS }, async ({ browser, guard, bcStyle: style }, testInfo) => {
+		const { width, phone } = scanSize(testInfo);
+		const found = [];
+		const screens = {
+			photos: seed.photosUrl,
+			albums: seed.albumsUrl,
+			album: seed.albumUrl,
+			'group photos': seed.groupUrl,
+			'group album': seed.galbumUrl,
+			'photos page': seed.pageUrl,
+			'all albums': seed.pageUrl + 'albums/',
+			'forum topic': seed.topicUrl,
+		};
+		// A visitor sees the public screens, the owner every screen (at the
+		// same time: they only read).
+		const visitor = await open(browser, guard, testInfo, width, phone, 0);
+		let { ctx, page } = await open(browser, guard, testInfo, width, phone, A.id);
+		await Promise.all([
+			scanPages(visitor.ctx, Object.entries(screens).filter(([name]) => 'group album' !== name).map(([name, url]) => ['visitor ' + name, url]), found),
+			scanPages(ctx, Object.entries(screens).map(([name, url]) => ['owner ' + name, url]), found),
+		]);
+		await visitor.ctx.close();
 
-				// The owner: every screen, the album form, a queued upload,
-				// the viewer and the tag dialog.
-				({ ctx, page } = await open(browser, guard, testInfo, width, phone, A.id));
-				for (const [name, url] of Object.entries(screens)) {
-					await page.goto(url);
-					await scan(page, 'owner ' + name, found);
-				}
-				await page.goto(seed.albumsUrl + '?album=new');
-				await expect(page.locator('form.bc-extras-album-form, #bc-extras-album-form').first()).toBeVisible();
-				await scan(page, 'owner album form', found);
+		// Then the owner's album form, a queued upload, the viewer and the
+		// tag dialog.
+		await page.goto(seed.albumsUrl + '?album=new');
+		await expect(page.locator('form.bc-extras-album-form, #bc-extras-album-form').first()).toBeVisible();
+		await scan(page, 'owner album form', found);
 
-				await page.goto(seed.photosUrl);
-				const uploader = page.locator('#whats-new-form .bc-extras-uploader').first();
-				await uploader.locator('input[type=file]').first().setInputFiles([{ name: 'e2e-a11y-queued.jpg', mimeType: 'image/jpeg', buffer: fs.readFileSync(PHOTO) }]);
-				await expect(uploader.locator('.bc-extras-uploader__item.is-done')).toHaveCount(1);
-				await scan(page, 'owner queued upload', found);
-				await uploader.getByRole('button', { name: /Remove e2e-a11y-queued/ }).click();
-				await expect(uploader.locator('.bc-extras-uploader__item')).toHaveCount(0);
+		await page.goto(seed.photosUrl);
+		const uploader = page.locator('#whats-new-form .bc-extras-uploader').first();
+		await uploader.locator('input[type=file]').first().setInputFiles([{ name: 'e2e-a11y-queued.jpg', mimeType: 'image/jpeg', buffer: fs.readFileSync(PHOTO) }]);
+		await expect(uploader.locator('.bc-extras-uploader__item.is-done')).toHaveCount(1);
+		await scan(page, 'owner queued upload', found);
+		await uploader.getByRole('button', { name: /Remove e2e-a11y-queued/ }).click();
+		await expect(uploader.locator('.bc-extras-uploader__item')).toHaveCount(0);
 
-				await page.goto(seed.postUrl);
-				const item = page.locator('#activity-' + seed.post);
-				await item.locator('a[data-bc-extras-photo]').first().click();
-				const viewer = page.getByRole('dialog', { name: 'Photo viewer' });
-				await expect(viewer).toBeVisible();
-				await expect(page.locator('.pswp')).toHaveClass(/bc-extras-pswp--open/);
-				await scan(page, 'owner viewer', found);
-				await page.keyboard.press('Escape');
-				await expect(viewer).toHaveCount(0);
+		await page.goto(seed.postUrl);
+		const item = page.locator('#activity-' + seed.post);
+		await item.locator('a[data-bc-extras-photo]').first().click();
+		const viewer = page.getByRole('dialog', { name: 'Photo viewer' });
+		await expect(viewer).toBeVisible();
+		await expect(page.locator('.pswp')).toHaveClass(/bc-extras-pswp--open/);
+		await scan(page, 'owner viewer', found);
+		await page.keyboard.press('Escape');
+		await expect(viewer).toHaveCount(0);
 
-				await item.getByRole('button', { name: 'Tag friends' }).click();
-				const dialog = page.getByRole('dialog', { name: 'Tag friends' });
-				await expect(dialog.getByRole('checkbox')).toHaveCount(1);
-				await scan(page, 'owner tag dialog', found);
-				await page.keyboard.press('Escape');
-				await expect(dialog).toHaveCount(0);
-				await ctx.close();
+		await item.getByRole('button', { name: 'Tag friends' }).click();
+		const dialog = page.getByRole('dialog', { name: 'Tag friends' });
+		await expect(dialog.getByRole('checkbox')).toHaveCount(1);
+		await scan(page, 'owner tag dialog', found);
+		await page.keyboard.press('Escape');
+		await expect(dialog).toHaveCount(0);
+		await ctx.close();
 
-				// wp-admin is the same in both styles: once per width.
-				if ('default' === style) {
-					({ ctx, page } = await open(browser, guard, testInfo, width, phone, 1));
-					await page.goto('/wp-admin/options-general.php?page=buddy-classic-extras');
-					await expect(page.locator('#bc-extras-photos_slug, [name="bc_extras_settings[photos_slug]"]').first()).toBeVisible();
-					await scan(page, 'admin settings', found);
+		// wp-admin is the same in both styles: once per width.
+		if ('default' === style) {
+			({ ctx, page } = await open(browser, guard, testInfo, width, phone, 1));
+			await page.goto('/wp-admin/options-general.php?page=buddy-classic-extras');
+			await expect(page.locator('#bc-extras-photos_slug, [name="bc_extras_settings[photos_slug]"]').first()).toBeVisible();
+			await scan(page, 'admin settings', found);
 
-					// The BuddyBoss Media copy card, before and after a copy
-					// (the plugin's fixture dataset, Media inactive).
-					const fixture = php('return WP_PLUGIN_DIR . "/buddy-classic-extras/tests/integration/fixtures/media-seed.php";');
-					const keep = ['bc_extras_settings', 'bc_extras_media_copy_state', 'bc_extras_media_copied', 'bc_extras_media_album_map', 'bc_extras_media_settings_copied'];
-					const saved = php('$o = array(); foreach ( $args as $k ) { $o[ $k ] = get_option( $k, null ); } foreach ( array_slice( $args, 1 ) as $k ) { delete_option( $k ); } return $o;', keep);
-					const media = php('require_once $args; return bcx_media_seed( "e2ea" );', fixture);
-					try {
-						await page.goto('/wp-admin/options-general.php?page=buddy-classic-extras');
-						const card = page.locator('#bc-extras-media');
-						await expect(card.getByRole('button', { name: 'Copy BuddyBoss Media data' })).toBeVisible();
-						await scan(page, 'admin Media copy', found);
-						await card.getByRole('button', { name: 'Copy BuddyBoss Media data' }).click();
-						await expect(card.getByRole('status')).toContainText('The copy is finished; its report is below.', { timeout: 60000 });
-						await card.locator('summary').click();
-						await scan(page, 'admin Media copy report', found);
-					} finally {
-						php(
-							'require_once $args["file"]; bcx_media_seed_clean( $args["seed"] ); foreach ( $args["saved"] as $k => $v ) { if ( null === $v ) { delete_option( $k ); } else { update_option( $k, $v ); } } delete_transient( BC_Extras_Media_Migration::MEDIA_LOCK ); delete_option( "rewrite_rules" ); return true;',
-							{ file: fixture, seed: media, saved }
-						);
-					}
-					await ctx.close();
-				}
-				report(found, style, width, testInfo);
-			});
+			// The BuddyBoss Media copy card, before and after a copy
+			// (the plugin's fixture dataset, Media inactive).
+			const fixture = php('return WP_PLUGIN_DIR . "/buddy-classic-extras/tests/integration/fixtures/media-seed.php";');
+			const keep = ['bc_extras_settings', 'bc_extras_media_copy_state', 'bc_extras_media_copied', 'bc_extras_media_album_map', 'bc_extras_media_settings_copied'];
+			const saved = php('$o = array(); foreach ( $args as $k ) { $o[ $k ] = get_option( $k, null ); } foreach ( array_slice( $args, 1 ) as $k ) { delete_option( $k ); } return $o;', keep);
+			const media = php('require_once $args; return bcx_media_seed( "e2ea" );', fixture);
+			try {
+				await page.goto('/wp-admin/options-general.php?page=buddy-classic-extras');
+				const card = page.locator('#bc-extras-media');
+				await expect(card.getByRole('button', { name: 'Copy BuddyBoss Media data' })).toBeVisible();
+				await scan(page, 'admin Media copy', found);
+				await card.getByRole('button', { name: 'Copy BuddyBoss Media data' }).click();
+				await expect(card.getByRole('status')).toContainText('The copy is finished; its report is below.', { timeout: 60000 });
+				await card.locator('summary').click();
+				await scan(page, 'admin Media copy report', found);
+			} finally {
+				php(
+					'require_once $args["file"]; bcx_media_seed_clean( $args["seed"] ); foreach ( $args["saved"] as $k => $v ) { if ( null === $v ) { delete_option( $k ); } else { update_option( $k, $v ); } } delete_transient( BC_Extras_Media_Migration::MEDIA_LOCK ); delete_option( "rewrite_rules" ); return true;',
+					{ file: fixture, seed: media, saved }
+				);
+			}
+			await ctx.close();
 		}
-	}
+		report(found, style, width, testInfo);
+	});
 });

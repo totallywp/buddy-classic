@@ -21,7 +21,7 @@ test.afterAll(() => {
 	deleteUsers([M && M.id]);
 });
 
-test('create a topic, reply, subscribe, favourite and edit', { tag: '@phone' }, async ({ as, bcStyle }) => {
+test('create a topic, reply, subscribe, favourite and edit', { tag: ['@phone', '@style'] }, async ({ as, bcStyle }) => {
 	const page = await as(M);
 
 	// New topic from the forum page.

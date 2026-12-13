@@ -1,4 +1,5 @@
-// A member's day, in each style and width, with Buddy Classic Extras active:
+// A member's day, with Buddy Classic Extras active (in the default style at
+// desktop width; posting an update also in each style and width):
 // register and activate, log in, edit the profile and avatar, post, comment,
 // like, mention, make a friend, send and read a message, read notifications,
 // create, join and leave a group, post in a group, change account settings.
@@ -106,7 +107,7 @@ test('change the avatar', async ({ as }) => {
 	await expect(page.locator('#item-header-avatar img').first()).toHaveAttribute('src', /\/uploads\/avatars\//);
 });
 
-test('post an update, comment on it and like it', { tag: '@phone' }, async ({ as }) => {
+test('post an update, comment on it and like it', { tag: ['@phone', '@style'] }, async ({ as }) => {
 	const page = await as(A);
 	await page.goto('/activity/');
 	const item = await postUpdate(page, 'Update ' + tag);

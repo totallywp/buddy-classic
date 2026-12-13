@@ -1,7 +1,10 @@
-// Buddy Classic Extras with the theme, in each style and width: the Wall,
-// likes, photos and the homepage slideshow; then the same pages with the
-// plugin deactivated and with each module switched off, where none of it may
-// show or break anything.
+// Buddy Classic Extras with the theme: the Wall, likes, photos and the
+// homepage slideshow; then the same pages with the plugin deactivated and
+// with each module switched off, where none of it may show or break
+// anything. Everything runs in the default style at desktop width; in the
+// release tier the tests whose result depends on the style (@style) also in
+// the other styles, and those tagged @phone also at phone width (see
+// playwright.config.js).
 
 import fs from 'node:fs';
 import { test, expect } from '../lib/fixtures.js';
@@ -75,7 +78,7 @@ test.describe('with Buddy Classic Extras', () => {
 		expect(php('return (int) bp_activity_get_meta( (int) $args, "favorite_count" );', id)).toBe(0);
 	});
 
-	test('photo upload, Photos tab, viewer and delete', async ({ as }) => {
+	test('photo upload, Photos tab, viewer and delete', { tag: '@style' }, async ({ as }) => {
 		const page = await as(A);
 		await page.goto(A.url + '/');
 		await expect(page.locator('body')).toHaveClass(/\bphotos-active\b/);
@@ -158,7 +161,7 @@ test.describe('with Buddy Classic Extras', () => {
 	// (move the post's photos into an album) sits with the post's meta
 	// links and looks like them; it needs JavaScript and stays hidden
 	// without (the 3.0 style's phone CSS makes every button a block).
-	test('the Album button of a photo post looks like the meta links', { tag: '@phone' }, async ({ as }) => {
+	test('the Album button of a photo post looks like the meta links', { tag: ['@phone', '@style'] }, async ({ as }) => {
 		const page = await as(A);
 		await page.goto(A.url + '/');
 		await page.locator('#whats-new-icons .bc-extras-uploader input[type=file]').first().setInputFiles([photoFile('e2e-theme-album.jpg')]);
@@ -194,7 +197,7 @@ test.describe('with Buddy Classic Extras', () => {
 	// button (for the poster) and "Remove tag" button (for a tagged friend)
 	// of a photo post look like the meta links, stay hidden without the
 	// plugin's script, and "with A" is in the post's action.
-	test('the tag buttons of a photo post look like the meta links', { tag: '@phone' }, async ({ as }) => {
+	test('the tag buttons of a photo post look like the meta links', { tag: ['@phone', '@style'] }, async ({ as }) => {
 		test.skip(!php('return function_exists( "bc_extras_photos_set_tags" ) && bp_is_active( "friends" );'), 'needs Buddy Classic Extras 1.1.0 and the Friends component');
 		const id = php(
 			`require_once ABSPATH . 'wp-admin/includes/image.php';
@@ -244,7 +247,7 @@ test.describe('with Buddy Classic Extras', () => {
 	// (Buddy Classic Extras 1.1.0) with its count, its Uploads and Albums
 	// subnav, the post form with the uploader, the grid, and on phones the
 	// Photos icon in the group's nav carousel.
-	test('group Photos tab: count, subnav, posting and the nav icon', { tag: '@phone' }, async ({ as }, testInfo) => {
+	test('group Photos tab: count, subnav, posting and the nav icon', { tag: ['@phone', '@style'] }, async ({ as }, testInfo) => {
 		const group = createGroup(A.id, uniq('xg'));
 		try {
 			const page = await as(A);
@@ -279,7 +282,7 @@ test.describe('with Buddy Classic Extras', () => {
 		}
 	});
 
-	// Each style and width (release tier): the plugin's global photos page
+	// Also at phone width (release tier, @phone): the plugin's global photos page
 	// (Buddy Classic Extras 1.1.0) inside the theme's page template: the
 	// page's own text, the All Photos | All Albums tabs, the post form with
 	// the uploader in the theme's icon row, posting, and All Albums.
@@ -323,7 +326,7 @@ test.describe('with Buddy Classic Extras', () => {
 		}
 	});
 
-	// Each style and width (release tier): the plugin's forum photos
+	// Also at phone width (release tier, @phone): the plugin's forum photos
 	// (Buddy Classic Extras 1.1.0) in bbPress's reply form and in the
 	// theme's own loop-single-reply.php: the uploader, the grid under the
 	// reply's text, and the viewer.
@@ -354,7 +357,7 @@ test.describe('with Buddy Classic Extras', () => {
 		}
 	});
 
-	test('homepage slideshow with a slide', async ({ page }) => {
+	test('homepage slideshow with a slide', { tag: '@style' }, async ({ page }) => {
 		await page.goto('/');
 		const slider = page.locator('.slides-container #fwslider');
 		await expect(slider).toBeVisible();
@@ -364,10 +367,9 @@ test.describe('with Buddy Classic Extras', () => {
 	});
 });
 
-// Photos 2.0 (Buddy Classic Extras 1.1.0) in each style and width: an album
-// made with the form and filled from its page, the viewer and the tag
-// dialog of a photo post, and (release tier) who sees which photos and
-// albums: a visitor, a member, a friend, the owner and a site admin. The
+// Photos 2.0 (Buddy Classic Extras 1.1.0), also at phone width: an album made with the form and filled from its page, the viewer
+// and the tag dialog of a photo post, and (release tier, once) who sees
+// which photos and albums: a visitor, a member, a friend, the owner and a site admin. The
 // plugin's own suite checks the same rules in depth with another theme;
 // here they are checked inside Buddy Classic's templates, with the layout
 // check of layout.spec.js on each screen.
@@ -424,6 +426,7 @@ test.describe('Photos 2.0 with Buddy Classic', () => {
 	test('albums: create one with the form, post photos on its page, open them', { tag: '@phone' }, async ({ as }) => {
 		const page = await as(O);
 		await page.goto(O.url + '/' + photosSlug() + '/');
+		await expectNoSideScroll(page, 'Photos tab');
 		await page.locator('#subnav').getByRole('link', { name: 'Albums' }).click();
 		await expect(page).toHaveURL(albumsUrl());
 		await page.getByRole('link', { name: 'Create album' }).click();
@@ -508,8 +511,9 @@ test.describe('Photos 2.0 with Buddy Classic', () => {
 		await expect(item.locator('.activity-header')).toContainText('posted 3 photos with E2E ' + F.login);
 	});
 
-	// The matrix (release tier only): who sees what, in each style and width.
-	test('privacy: a visitor, a member, a friend, the owner and an admin see what the albums allow', { tag: ['@slow', '@phone'] }, async ({ as }) => {
+	// The matrix (release tier only): who sees what. It doesn't depend on the
+	// style or width (the screens' layout is checked above): once.
+	test('privacy: a visitor, a member, a friend, the owner and an admin see what the albums allow', { tag: '@slow' }, async ({ as }) => {
 		const levels = ['public', 'loggedin', 'friends', 'onlyme'];
 		const albums = php(
 			'$o = array(); foreach ( $args[1] as $p ) { $o[ $p ] = (int) bc_extras_add_album( array( "user_id" => (int) $args[0], "title" => "Theme " . $p . " " . $args[2], "privacy" => $p ) ); } return $o;',
@@ -529,7 +533,8 @@ test.describe('Photos 2.0 with Buddy Classic', () => {
 			admin: levels,
 		};
 		const who = { visitor: null, member: S, friend: F, owner: O, admin: D };
-		for (const [name, user] of Object.entries(who)) {
+		// The five only read the site: all at once, each in its own context.
+		await Promise.all(Object.entries(who).map(async ([name, user]) => {
 			const page = await as(user);
 			// The Photos tab's grid.
 			await page.goto(O.url + '/' + photosSlug() + '/');
@@ -556,7 +561,7 @@ test.describe('Photos 2.0 with Buddy Classic', () => {
 					expect(sees[name].includes(level), name + ' / stream / ' + level + ' missing').toBe(false);
 				}
 			}
-		}
+		}));
 	});
 });
 
@@ -569,9 +574,9 @@ const STATES = [
 ];
 
 // The plugin and module switches don't depend on the style or width: release
-// tier only (@slow), in the first desktop project only (@once).
+// tier only (@slow), in the first desktop project only (not @style or @phone).
 for (const state of STATES) {
-	test.describe(`with ${state.name}`, { tag: ['@slow', '@once'] }, () => {
+	test.describe(`with ${state.name}`, { tag: '@slow' }, () => {
 		test.beforeAll(() => {
 			if (state.plugin === false) {
 				wp('plugin', 'deactivate', 'buddy-classic-extras');

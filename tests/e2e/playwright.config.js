@@ -2,19 +2,32 @@
 // local site. See tests/e2e/README.md and AGENTS.md ("Checks").
 //
 // The site is one shared WordPress install, so everything runs in one worker,
-// one test at a time. Two tiers, picked with E2E_TIER (the npm scripts set
-// it):
+// one test at a time. PHP snippets and WP-CLI commands go through the test
+// bridge that global setup installs (lib/bridge.js), not a WP-CLI start each.
+// Two tiers, picked with E2E_TIER (the npm scripts set it):
 //
 // quick (npm run test:quick, after every change):
-//   default-desktop   the functional flows once (visitor, member, forums,
-//                     extras) except tests tagged @slow, plus the layout pass;
-//   the other three   the layout pass only (layout.spec.js).
+//   default-desktop      the functional flows once (visitor, member, forums,
+//                        extras) except tests tagged @slow, plus the layout
+//                        pass;
+//   the other three      the layout pass only (layout.spec.js).
 // release (npm run test:release, before a release; the default):
-//   <style>-desktop   every flow in each style, except @once tests outside
-//                     default-desktop (they don't depend on the style);
-//   <style>-phone     the layout pass and the tests tagged @phone (visitor
-//                     pages, a logged-in update, the forum flow);
-//   site              a11y, admin/Customizer, migration, updates, resilience.
+//   default-desktop      every flow once, the layout pass and axe (a11y);
+//   classic-306-desktop  the layout pass and the tests tagged @style: those
+//                        whose result depends on the style (the visitor
+//                        pages, the looks of the photo buttons, the forum and
+//                        activity screens, the uploader, the slideshow, axe);
+//   default-phone        the layout pass and the tests tagged @phone (visitor
+//                        pages, a logged-in update, the forum flow, the photo
+//                        screens, axe);
+//   classic-306-phone    the layout pass and the tests tagged both @phone and
+//                        @style;
+//   site                 admin/Customizer, migration, updates, resilience.
+//
+// Tags: @slow is left out of the quick tier; @style also runs in the other
+// styles; @phone also runs at phone width (in the other styles only with
+// @style); @layout runs everywhere. A test with neither runs once, in
+// default-desktop.
 
 import { defineConfig } from '@playwright/test';
 import { SITE_URL } from './lib/wp.js';
@@ -24,7 +37,7 @@ const phone = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch:
 
 const MAX_FAILURES = process.env.E2E_MAX_FAILURES !== undefined ? Number(process.env.E2E_MAX_FAILURES) : 10;
 const TIER = process.env.E2E_TIER === 'quick' ? 'quick' : 'release';
-const PAGE_SPECS = /(visitor|member|extras|forums|layout)\.spec\.js$/;
+const PAGE_SPECS = /(visitor|member|extras|forums|layout|a11y)\.spec\.js$/;
 const LAYOUT_SPEC = /layout\.spec\.js$/;
 const STYLES = (process.env.STYLES || 'default classic-306').split(/\s+/).filter(Boolean);
 const WIDTHS = (process.env.WIDTHS || 'desktop phone').split(/\s+/).filter(Boolean);
@@ -32,17 +45,18 @@ const WIDTHS = (process.env.WIDTHS || 'desktop phone').split(/\s+/).filter(Boole
 function pageProject(style, width) {
 	const name = `${style}-${width}`;
 	const project = { name, testMatch: PAGE_SPECS, use: { ...(width === 'phone' ? phone : desktop), bcStyle: style } };
-	const main = style === STYLES[0] && width === 'desktop';
+	const first = style === STYLES[0];
 	if (TIER === 'quick') {
-		if (main) {
+		if (first && width === 'desktop') {
 			project.grepInvert = /@slow/;
 		} else {
 			project.testMatch = LAYOUT_SPEC;
 		}
 	} else if (width === 'phone') {
-		project.grep = /@layout|@phone/;
-	} else if (!main) {
-		project.grepInvert = /@once/;
+		// The other styles: only the phone tests whose result depends on the style.
+		project.grep = first ? /@layout|@phone/ : /@layout|^(?=.*@phone)(?=.*@style)/;
+	} else if (!first) {
+		project.grep = /@layout|@style/;
 	}
 	return project;
 }
@@ -54,12 +68,10 @@ for (const style of STYLES) {
 	}
 }
 
-// axe (about 25 s per style and width) would take the quick tier over three
-// minutes: release tier only.
 const siteProjects = TIER === 'quick' ? [] : [
 	{
 		name: 'site',
-		testMatch: /(a11y|admin|migration|updates|resilience)\.spec\.js$/,
+		testMatch: /(admin|migration|updates|resilience)\.spec\.js$/,
 		use: { ...desktop, bcStyle: 'default' },
 	},
 ];
