@@ -29,8 +29,9 @@ Updates come from the same GitHub releases and appear under Dashboard > Updates 
 The Wall, Photos and the homepage slideshow of BuddyBoss 3.x moved out of the theme into the companion plugin **Buddy Classic Extras** (`buddy-classic-extras`). The theme keeps their look (`css/extras.css`, the Customizer slideshow colour and font) and the places in its templates where they appear; the plugin holds the features, their settings (Settings > Buddy Classic Extras, replacing the switches that were on Appearance > Buddy Classic) and their data.
 
 - Without the plugin the theme works as a plain BuddyPress theme: no Walls (members' activity, "My Favorites"), no photo uploads, no slideshow. While the plugin is not active, the Dashboard, Themes and Plugins screens show a notice with a link to download or activate it; it can be dismissed.
-- The theme calls the plugin only through `function_exists()`-guarded calls and the `buddy_classic_activity_post_form_icons` action (in `buddypress/activity/post-form.php`, where the plugin prints its "Add Photo" button). `buddy_classic_extras_active( 'wall' | 'photos' | 'slides' )` (in `inc/extras.php`) says whether a module is on.
+- The theme calls the plugin only through `function_exists()`-guarded calls and the `buddy_classic_activity_post_form_icons` action (in `buddypress/activity/post-form.php`, where the plugin prints its "Add Photos" button). A child theme with its own copy of the post form (from bp-legacy or BuddyBoss 4.x) needs no change: since Buddy Classic Extras 1.1.0 the plugin adds its button to a form without that action itself. `buddy_classic_extras_active( 'wall' | 'photos' | 'slides' )` (in `inc/extras.php`) says whether a module is on.
 - The theme declares `add_theme_support( 'buddy-classic-extras' )`, which tells the plugin that the theme places the Like buttons, the uploader and the slideshow itself.
+- Buddy Classic 1.1.0 styles Photos 2.0 of Buddy Classic Extras 1.1.0 (several photos per post, albums, group photos, the photos page, friend tagging, forum photos) in both styles, on desktop and phone. Photos 2.0 replaces the BuddyBoss Media plugin; how to move from it is in the plugin's [README](https://github.com/totallywp/buddy-classic-extras#moving-from-buddyboss-media).
 
 ## Customizer settings
 
@@ -91,7 +92,7 @@ BuddyBoss 4.x stores the same settings as 3.1, plus a few of its own:
 
 Settings are read from the BuddyBoss theme (installed as `buddyboss` for 4.x) and from any BuddyBoss child theme you used, also one you deleted since; the theme that was active before the switch wins. A BuddyBoss child theme that now runs on Buddy Classic (see "Child themes") has its own settings copied when you activate it. The migration only copies: old values are never deleted, and anything already set in Buddy Classic is never overwritten, so it is safe to run more than once and you can switch back.
 
-The Wall and Photos switches, Wall and Photos activity data, the homepage slides and the metadata of uploaded photos are copied by Buddy Classic Extras when you activate it (see its readme); the two never touch each other's data.
+The Wall and Photos switches, Wall and Photos activity data, the homepage slides and the metadata of uploaded photos are copied by Buddy Classic Extras when you activate it (see its readme); the two never touch each other's data. A BuddyBoss 4.x site that used the BuddyBoss Media plugin copies its photos, albums and tags with Buddy Classic Extras 1.1.0 after switching the theme: follow [Moving from BuddyBoss Media](https://github.com/totallywp/buddy-classic-extras#moving-from-buddyboss-media).
 
 With WP-CLI you can preview or rerun it:
 
@@ -124,6 +125,8 @@ All theme code was renamed to the `buddy_classic_` / `Buddy_Classic_` / `BUDDY_C
 - **Photos and Wall template helpers** of 3.x templates copied into a child theme (`buddyboss_has_pics()`, `buddyboss_the_pic()`, `get_buddyboss_pic_*()`, `buddyboss_pics_pagination()`, `wall_add_likes_comments()`) are kept by Buddy Classic Extras.
 
 Other things to check in a child theme:
+
+- Its own PHP may be older than the PHP your site runs now, and its CSS may assume BuddyBoss's colours: check its `functions.php` and includes with `WP_DEBUG` on (a hooked callback that asks for more arguments than the hook passes is a fatal error on PHP 8), and its colour overrides against the Buddy Classic style you chose. A BuddyBoss 4.x child theme's copies of BuddyBoss Media templates are covered by Buddy Classic Extras (see its README).
 
 - The theme code moved from `buddyboss-inc/` to `inc/` (for example `buddyboss-inc/theme-functions.php` is now `inc/theme-functions.php`), and `js/buddyboss.js` is now `js/buddy-classic.js`.
 - Script and style handles were renamed (for example `buddyboss-main` is now `buddy_classic_main`). The old names `buddyboss-wp-frontend`, `buddyboss-bp-frontend`, `buddyboss-bbpress-frontend`, `buddyboss-wp-plugins`, `buddyboss-main` and `buddyboss-buddypress-js` are registered as aliases that load the new ones, so a child theme's stylesheet or script that depends on them still loads after them. Dequeueing an old name does not remove the new one: update any `wp_dequeue_script()` / `wp_dequeue_style()` calls.

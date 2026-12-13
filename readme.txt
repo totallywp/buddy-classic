@@ -44,6 +44,10 @@ With WP-CLI, `wp buddy-classic migrate --dry-run` shows what would be copied and
 
 They moved into the companion plugin Buddy Classic Extras. Install and activate it: it copies the Wall and Photos switches, the Wall and photo data of existing posts and the slides, and the theme places and styles them as before. Without the plugin, Buddy Classic works as a plain BuddyPress theme, and the Dashboard shows a dismissible notice with a link to it.
 
+= I used the BuddyBoss Media plugin. What about my photos? =
+
+Buddy Classic Extras 1.1.0 replaces BuddyBoss Media and copies its photos, albums, tags and settings, keeping their addresses. Switch the theme first, then follow "Moving from BuddyBoss Media" in the plugin's readme (https://github.com/totallywp/buddy-classic-extras#moving-from-buddyboss-media).
+
 = Does my BuddyBoss 3.x or 4.x child theme still work? =
 
 Mostly, after one change: its `style.css` must say `Template: buddy-classic` (BuddyBoss 4.x child themes say `Template: buddyboss`). Then activate the child theme again under Appearance > Themes, so WordPress uses Buddy Classic as its parent and the theme copies the child theme's settings. Old hooks, pluggable functions, helper functions, constants, globals, stylesheet and script names and 4.x's `BuddyBossOptions` JavaScript object still work and show a deprecation notice when `WP_DEBUG` is on. A few CSS classes and JavaScript globals that carried the BuddyBoss name were renamed; the README on GitHub lists them.
@@ -63,19 +67,12 @@ On GitHub: https://github.com/totallywp/buddy-classic/issues
 == Changelog ==
 
 = 1.1.0 =
-* Changed: styles for Buddy Classic Extras' new photo uploader (several photos per post with thumbnails, and photos in replies) in both styles, on desktop and phone.
-* Changed: the theme no longer styles the photo viewer's buttons; Buddy Classic Extras' new viewer looks the same in both styles.
-* New: the post form is shown above the photos on your own Photos tab (needs Buddy Classic Extras 1.1.0), so you can post photos from there.
-* Changed: the "Album" button Buddy Classic Extras 1.1.0 adds to photo posts (move the photos into an album) looks like the post's other links in both styles, on desktop and phone.
-* Changed: the group Photos tab Buddy Classic Extras 1.1.0 adds has the photos icon in the phone menu, like the profile Photos tab.
-* New: the post form is shown on the photos page of Buddy Classic Extras 1.1.0 (its "Photos page" setting) for members, so they can post photos from there.
-* Changed: the "Tag friends" and "Remove tag" buttons Buddy Classic Extras 1.1.0 adds to photo posts look like the post's other links in both styles, on desktop and phone.
 * New: sites coming from the BuddyBoss 4.x theme keep their settings. The same colours, fonts, logo, Toolbar layout, social links, menus and widgets are copied as from 3.x, also from a 4.x child theme, even one that was deleted since. 4.x's Custom CSS is added once at the end of Customize > Additional CSS.
-* Changed: the BuddyBoss 4.x settings Buddy Classic has no equivalent for (the front page slider shortcode, the featured image size of single posts, infinite scrolling of the activity stream and the minify switches) are left where they are; `wp buddy-classic migrate` lists them. To keep a slider, put its shortcode in the front page's content or in a Shortcode block in a Homepage widget area.
 * New: child themes made for BuddyBoss 4.x work on Buddy Classic once their `Template:` line says `buddy-classic` and they are activated again: 4.x's helper functions, its pluggable "dequeue styles" function, the `BuddyBossOptions` JavaScript object and stylesheets or scripts that depend on the old BuddyBoss handles keep working. A BuddyBoss 3.x or 4.x child theme's own settings are now copied when it runs on Buddy Classic.
-* Fix: on the album screens of Buddy Classic Extras, "Create album", "Edit album" and "Delete album" no longer show a link underline, and the cover choices of the album form no longer run off the screen on phones.
-* Fix: on phones, the photos you add to a post line up with the rest of the post form.
-* Changed: the "Move to album" and "Tag friends" dialogs and the upload progress of Buddy Classic Extras use the font and colours of the chosen Buddy Classic style.
+* Changed: the BuddyBoss 4.x settings Buddy Classic has no equivalent for (the front page slider shortcode, the featured image size of single posts, infinite scrolling of the activity stream and the minify switches) are left where they are; `wp buddy-classic migrate` lists them. To keep a slider, put its shortcode in the front page's content or in a Shortcode block in a Homepage widget area.
+* New: support for Photos 2.0 of Buddy Classic Extras 1.1.0, in both styles, on desktop and phone: the uploader for several photos per post and for replies, the "Album", "Tag friends" and "Remove tag" links under photo posts (styled like the post's other links), the album screens, the "Move to album" and "Tag friends" dialogs and the upload progress (in the style's font and colours), and the photos icon for the group Photos tab in the phone menu.
+* New: with Buddy Classic Extras 1.1.0, the post form is shown above the photos on your own Photos tab and, for members, on the photos page, so you can post photos from there.
+* Changed: the theme no longer styles the photo viewer's buttons; the new viewer of Buddy Classic Extras looks the same in both styles.
 * Fix: on phones, screen readers now read the account menu button with the number of unread notifications it shows.
 
 = 1.0.0 =

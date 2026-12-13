@@ -84,7 +84,14 @@ How they work:
   new PHP warning, notice or deprecation in `wp-content/debug.log`
   (`lib/fixtures.js`). Turn on `WP_DEBUG_LOG`.
 - `a11y.spec.js` runs axe (WCAG 2.1 A and AA) and fails on serious or critical
-  findings that are not in its `KNOWN` list; each run writes `axe.json`.
+  findings that are not in its `KNOWN` list; each run writes `axe.json`. Its
+  "photo screens" tests scan every Photos 2.0 screen of Buddy Classic Extras
+  (tabs, albums, the photos page, a forum topic, the album form, a queued
+  upload, the viewer, the tag dialog, the settings page and the Media copy
+  card) in both styles and widths.
+- `extras.spec.js` "Photos 2.0 with Buddy Classic" checks albums, the viewer
+  by keyboard, the tag dialog and (`@slow`) who sees which album's photos, in
+  both styles at both widths.
 - `admin.spec.js` runs `tests/visual/customizer.mjs`, `migration.spec.js`
   runs `composer test` of both repos and `updates.spec.js` runs
   `composer test-update` of both repos (port 8080 must be free).
