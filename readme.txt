@@ -7,11 +7,11 @@ Stable tag: 1.2.1
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
-A community-maintained fork of the BuddyBoss 3.x theme for BuddyPress and bbPress. Not affiliated with or endorsed by BuddyBoss.
+A community-maintained fork of the BuddyBoss 4.x theme for BuddyPress and bbPress. Not affiliated with or endorsed by BuddyBoss.
 
 == Description ==
 
-Buddy Classic is the BuddyBoss 3.x theme for BuddyPress and bbPress, updated to run on current PHP, WordPress and BuddyPress. It needs BuddyPress 12 or newer with the "legacy" template pack; bbPress is optional.
+Buddy Classic is the BuddyBoss 4.x theme for BuddyPress and bbPress, updated to run on current PHP, WordPress and BuddyPress. It needs BuddyPress 12 or newer with the "legacy" template pack; bbPress is optional.
 
 Sites that used BuddyBoss 3.x or 4.x can switch to Buddy Classic and keep their settings and content: on activation the theme copies them to its own names, without deleting or overwriting anything. Child themes keep working once their `Template:` line is `buddy-classic`.
 
@@ -99,7 +99,7 @@ On GitHub: https://github.com/totallywp/buddy-classic/issues
 * Requires: Buddy Classic Extras 1.1.0 or newer for the Photos 2.0 screens and styles above. With an older version or without the plugin the theme works as before.
 
 = 1.0.0 =
-* First public release of the community-maintained fork of BuddyBoss 3.1.3.
+* First public release of the community-maintained fork of BuddyBoss 4.x.
 * New: works with PHP 7.4 and newer, WordPress 6.4 and newer and BuddyPress 12 and newer (legacy template pack), with bbPress 2.6 (tested with WordPress 7.1, BuddyPress 14.5 and PHP 8.2).
 * New: everything is renamed to Buddy Classic. BuddyBoss 3.x settings, widgets and menus are copied on activation and never deleted, and the hooks and functions BuddyBoss 3.x child themes use keep working through a back-compat layer (a child theme needs `Template: buddy-classic`).
 * New: the Wall, Photos and the slideshow moved to the companion plugin Buddy Classic Extras.

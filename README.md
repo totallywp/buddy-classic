@@ -1,12 +1,12 @@
 # Buddy Classic
 
-A community-maintained fork of the BuddyBoss 3.x theme for BuddyPress and bbPress, updated to run on current PHP, WordPress and BuddyPress.
+A community-maintained fork of the BuddyBoss 4.x theme for BuddyPress and bbPress, updated to run on current PHP, WordPress and BuddyPress.
 
 Not affiliated with or endorsed by BuddyBoss.
 
 ## Status
 
-Based on BuddyBoss 3.1.3. The first public release is 1.0.0. Distributed through [GitHub releases](https://github.com/totallywp/buddy-classic/releases) only.
+Based on BuddyBoss 4.x. The first public release is 1.0.0. Distributed through [GitHub releases](https://github.com/totallywp/buddy-classic/releases) only.
 
 ## Installation and updates
 
