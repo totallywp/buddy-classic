@@ -66,6 +66,10 @@ On GitHub: https://github.com/totallywp/buddy-classic/issues
 
 == Changelog ==
 
+= 1.3.0 =
+* Changed: the companion plugin Buddy Classic Extras is now called Buddy Extras. Update both at the same time: Buddy Classic 1.3.0 needs Buddy Extras 1.3.0 for the Wall, photos and slideshow, and shows the "install Buddy Extras" notice while only the old plugin is active.
+* Requires: Buddy Extras 1.3.0 or newer for the Wall, Photos and Slides.
+
 = 1.2.1 =
 * Fix: on WordPress 7.2 the admin bar showed two icons on most items (the theme's and WordPress's new ones) and the site icon in front of the site name, which pushed the name onto a second line. The theme's icons show once again and the site name stays on one line, in both styles. Icons that plugins add to the admin bar the new WordPress 7.2 way are sized to fit.
 * Tested with WordPress 7.2.
