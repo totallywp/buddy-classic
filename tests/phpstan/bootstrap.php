@@ -11,7 +11,7 @@
  */
 
 // Theme constants, defined in Buddy_Classic_Theme::globals() and, for the modules
-// of Buddy Classic Extras, by that plugin or in buddy_classic_define_legacy_aliases()
+// of Buddy Extras, by that plugin or in buddy_classic_define_legacy_aliases()
 // (inc/deprecated.php) from a loop PHPStan cannot evaluate.
 define( 'BUDDY_CLASSIC_DEBUG', false );
 define( 'BUDDY_CLASSIC_WALL_ENABLED', false );

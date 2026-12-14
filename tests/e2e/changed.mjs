@@ -1,6 +1,6 @@
 // npm run test:changed: the quick tier, plus the release-tier specs for the
 // risky areas that changed since origin/main (committed, staged, unstaged
-// and untracked files, in this repo and in Buddy Classic Extras next to it).
+// and untracked files, in this repo and in Buddy Extras next to it).
 //
 // The mapping is the table below: a path pattern and the specs it needs. A
 // page spec (visitor, member, forums, extras, layout) then runs in every
@@ -13,7 +13,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const THEME = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const PLUGIN = path.resolve(THEME, '../../plugins/buddy-classic-extras');
+const PLUGIN = path.resolve(THEME, '../../plugins/buddy-extras');
 const i = process.argv.indexOf('--base');
 const BASE = i > 0 ? process.argv[i + 1] : 'origin/main';
 

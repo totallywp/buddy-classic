@@ -1,4 +1,4 @@
-// A member's day, with Buddy Classic Extras active (in the default style at
+// A member's day, with Buddy Extras active (in the default style at
 // desktop width; posting an update also in each style and width):
 // register and activate, log in, edit the profile and avatar, post, comment,
 // like, mention, make a friend, send and read a message, read notifications,
@@ -119,7 +119,7 @@ test('post an update, comment on it and like it', { tag: ['@phone', '@style'] },
 	await form.locator('[name="ac_form_submit"]').click();
 	await expect(item.locator('.activity-comments')).toContainText('Comment ' + tag);
 
-	// With Buddy Classic Extras the favourite button is the Like button.
+	// With Buddy Extras the favourite button is the Like button.
 	await item.locator('a.fav').first().click();
 	await expect(item.locator('a.unfav')).toHaveCount(1);
 	const id = parseInt((await item.getAttribute('id')).replace('activity-', ''), 10);

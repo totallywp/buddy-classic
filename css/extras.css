@@ -1,5 +1,5 @@
 /*--------------------------------------------------------------
-Buddy Classic: the look of the Buddy Classic Extras plugin
+Buddy Classic: the look of the Buddy Extras plugin
 (Photos and the homepage slideshow).
 
 The plugin's own stylesheets make these work with any theme; this file
@@ -52,7 +52,7 @@ inc/customizer/css.php).
   color: #0f3647;
 }
 /*
- * Since Buddy Classic Extras 1.1.0 "Add Photos" is a button of the photo
+ * Since Buddy Extras 1.1.0 "Add Photos" is a button of the photo
  * uploader, which can queue several photos: no button look, and the
  * queued photos below the greeting.
  */
@@ -69,17 +69,17 @@ button#whats-new-pic:active {
   text-align: left;
 }
 button#whats-new-pic:focus-visible,
-#buddypress .bc-extras-uploader--comment .bc-extras-uploader__button:focus-visible {
+#buddypress .buddy-extras-uploader--comment .buddy-extras-uploader__button:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 2px;
 }
-#whats-new-icons .bc-extras-uploader__queue {
+#whats-new-icons .buddy-extras-uploader__queue {
   margin: 0 0 10px;
 }
 /* "Add photos" in a reply form: a small link-like button with the camera. */
-#buddypress .bc-extras-uploader--comment .bc-extras-uploader__button,
-#buddypress .bc-extras-uploader--comment .bc-extras-uploader__button:hover,
-#buddypress .bc-extras-uploader--comment .bc-extras-uploader__button:focus {
+#buddypress .buddy-extras-uploader--comment .buddy-extras-uploader__button,
+#buddypress .buddy-extras-uploader--comment .buddy-extras-uploader__button:hover,
+#buddypress .buddy-extras-uploader--comment .buddy-extras-uploader__button:focus {
   display: inline-block;
   width: auto;
   margin: 0;
@@ -93,10 +93,10 @@ button#whats-new-pic:focus-visible,
   font-weight: 600;
   line-height: 1.2;
 }
-#buddypress .bc-extras-uploader--comment .bc-extras-uploader__button:hover {
+#buddypress .buddy-extras-uploader--comment .buddy-extras-uploader__button:hover {
   color: #0f3647;
 }
-#buddypress .bc-extras-uploader--comment .bc-extras-uploader__button:before {
+#buddypress .buddy-extras-uploader--comment .buddy-extras-uploader__button:before {
   font-family: 'FontAwesome';
   font-weight: normal;
   font-style: normal;
@@ -108,9 +108,9 @@ button#whats-new-pic:focus-visible,
   margin-right: 6px;
 }
 /* The remove button on a queued photo keeps its round shape. */
-#buddypress .bc-extras-uploader .bc-extras-uploader__remove,
-#buddypress .bc-extras-uploader .bc-extras-uploader__remove:hover,
-#buddypress .bc-extras-uploader .bc-extras-uploader__remove:focus {
+#buddypress .buddy-extras-uploader .buddy-extras-uploader__remove,
+#buddypress .buddy-extras-uploader .buddy-extras-uploader__remove:hover,
+#buddypress .buddy-extras-uploader .buddy-extras-uploader__remove:focus {
   background: rgba(0, 0, 0, 0.72);
   color: #fff;
   box-shadow: none;
@@ -123,8 +123,8 @@ button#whats-new-pic:focus-visible,
   font-size: 18px;
   line-height: 24px;
 }
-#buddypress .bc-extras-uploader .bc-extras-uploader__remove:hover,
-#buddypress .bc-extras-uploader .bc-extras-uploader__remove:focus {
+#buddypress .buddy-extras-uploader .buddy-extras-uploader__remove:hover,
+#buddypress .buddy-extras-uploader .buddy-extras-uploader__remove:focus {
   background: #000;
 }
 .photos-progress,
@@ -262,10 +262,10 @@ button#whats-new-pic:focus-visible,
 
 /* The Edit, Album, Tag friends and Remove tag buttons look like the post's other meta links (buddypress.css); phones: section 3.0. */
 @media screen and (min-width: 721px) {
-  #buddypress div.activity-meta button.bc-extras-edit-button,
-  #buddypress div.activity-meta button.bc-extras-album-button,
-  #buddypress div.activity-meta button.bc-extras-tag-button,
-  #buddypress div.activity-meta button.bc-extras-untag-button {
+  #buddypress div.activity-meta button.buddy-extras-edit-button,
+  #buddypress div.activity-meta button.buddy-extras-album-button,
+  #buddypress div.activity-meta button.buddy-extras-tag-button,
+  #buddypress div.activity-meta button.buddy-extras-untag-button {
     margin: 0 5px 0 0;
     padding: 4px 8px;
     border: none;
@@ -279,10 +279,10 @@ button#whats-new-pic:focus-visible,
     font-weight: 400;
     line-height: 15px; /* The painted height of the inline links beside it. */
   }
-  #buddypress div.activity-meta button.bc-extras-edit-button:hover,
-  #buddypress div.activity-meta button.bc-extras-album-button:hover,
-  #buddypress div.activity-meta button.bc-extras-tag-button:hover,
-  #buddypress div.activity-meta button.bc-extras-untag-button:hover {
+  #buddypress div.activity-meta button.buddy-extras-edit-button:hover,
+  #buddypress div.activity-meta button.buddy-extras-album-button:hover,
+  #buddypress div.activity-meta button.buddy-extras-tag-button:hover,
+  #buddypress div.activity-meta button.buddy-extras-untag-button:hover {
     background-color: #e1e5e6;
   }
 }
@@ -292,48 +292,48 @@ button#whats-new-pic:focus-visible,
 --------------------------------------------------------------*/
 
 /* "Create album", "Edit album" and "Delete album" are buttons: no link underline (wordpress.css underlines links in text). */
-#buddypress p.bc-extras-albums__create a.button,
-#buddypress p.bc-extras-album__actions a.button {
+#buddypress p.buddy-extras-albums__create a.button,
+#buddypress p.buddy-extras-album__actions a.button {
   text-decoration: none;
 }
 /* The cover choices of the album form sit in a grid: not indented like a list in a post (wordpress.css). */
-.entry-content .bc-extras-album-form__cover {
+.entry-content .buddy-extras-album-form__cover {
   margin: 0;
 }
 /* Upload progress and "drop photos here" in the theme's accent colour. */
-.bc-extras-uploader .bc-extras-uploader__progress {
+.buddy-extras-uploader .buddy-extras-uploader__progress {
   color: #137790;
 }
-.bc-extras-uploader .bc-extras-uploader__progress::-webkit-progress-value {
+.buddy-extras-uploader .buddy-extras-uploader__progress::-webkit-progress-value {
   background: #137790;
 }
-.bc-extras-uploader .bc-extras-uploader__progress::-moz-progress-bar {
+.buddy-extras-uploader .buddy-extras-uploader__progress::-moz-progress-bar {
   background: #137790;
 }
-form.bc-extras-uploader-dragover {
+form.buddy-extras-uploader-dragover {
   outline-color: #137790;
 }
 /* The move and tag dialogs: the theme's font and accent colour. */
-.bc-extras-album-dialog {
+.buddy-extras-album-dialog {
   font-family: inherit;
 }
-.bc-extras-album-dialog .bc-extras-album-dialog__buttons .button,
-.bc-extras-tag-dialog .bc-extras-tag-dialog__more {
+.buddy-extras-album-dialog .buddy-extras-album-dialog__buttons .button,
+.buddy-extras-tag-dialog .buddy-extras-tag-dialog__more {
   border-color: #137790;
   color: #137790;
 }
-.bc-extras-album-dialog .bc-extras-album-dialog__buttons .bc-extras-album-dialog__move {
+.buddy-extras-album-dialog .buddy-extras-album-dialog__buttons .buddy-extras-album-dialog__move {
   background: #137790;
   color: #fff;
 }
-.bc-extras-album-dialog .bc-extras-album-dialog__buttons .bc-extras-album-dialog__move:hover,
-.bc-extras-album-dialog .bc-extras-album-dialog__buttons .bc-extras-album-dialog__move:focus-visible {
+.buddy-extras-album-dialog .buddy-extras-album-dialog__buttons .buddy-extras-album-dialog__move:hover,
+.buddy-extras-album-dialog .buddy-extras-album-dialog__buttons .buddy-extras-album-dialog__move:focus-visible {
   background: #0f5f73;
 }
-.bc-extras-album-dialog__empty a {
+.buddy-extras-album-dialog__empty a {
   color: #137790;
 }
-.bc-extras-album-dialog :focus-visible {
+.buddy-extras-album-dialog :focus-visible {
   outline-color: #137790;
 }
 
@@ -344,10 +344,10 @@ form.bc-extras-uploader-dragover {
 @media screen and (max-width: 720px) {
 
   /* A post's "Edit" button, its "Album" button (move its photos) and its "Tag friends" / "Remove tag" buttons look like the meta links next to them. */
-  #buddypress ul#activity-stream li.activity-item div.activity-meta button.bc-extras-edit-button,
-  #buddypress ul#activity-stream li.activity-item div.activity-meta button.bc-extras-album-button,
-  #buddypress ul#activity-stream li.activity-item div.activity-meta button.bc-extras-tag-button,
-  #buddypress ul#activity-stream li.activity-item div.activity-meta button.bc-extras-untag-button {
+  #buddypress ul#activity-stream li.activity-item div.activity-meta button.buddy-extras-edit-button,
+  #buddypress ul#activity-stream li.activity-item div.activity-meta button.buddy-extras-album-button,
+  #buddypress ul#activity-stream li.activity-item div.activity-meta button.buddy-extras-tag-button,
+  #buddypress ul#activity-stream li.activity-item div.activity-meta button.buddy-extras-untag-button {
     float: left;
     width: auto;
     margin: 0;
@@ -362,15 +362,15 @@ form.bc-extras-uploader-dragover {
     font-size: 13px;
     line-height: 20px;
   }
-  #buddypress ul#activity-stream li.activity-item div.activity-meta button.bc-extras-edit-button:active,
-  #buddypress ul#activity-stream li.activity-item div.activity-meta button.bc-extras-album-button:active,
-  #buddypress ul#activity-stream li.activity-item div.activity-meta button.bc-extras-tag-button:active,
-  #buddypress ul#activity-stream li.activity-item div.activity-meta button.bc-extras-untag-button:active {
+  #buddypress ul#activity-stream li.activity-item div.activity-meta button.buddy-extras-edit-button:active,
+  #buddypress ul#activity-stream li.activity-item div.activity-meta button.buddy-extras-album-button:active,
+  #buddypress ul#activity-stream li.activity-item div.activity-meta button.buddy-extras-tag-button:active,
+  #buddypress ul#activity-stream li.activity-item div.activity-meta button.buddy-extras-untag-button:active {
     background: #eee;
   }
 
   /* Queued photos line up with the greeting, "Add Photos" and the text box (buddypress.css indents them by 15px here). */
-  #buddypress form#whats-new-form #whats-new-icons .bc-extras-uploader__queue {
+  #buddypress form#whats-new-form #whats-new-icons .buddy-extras-uploader__queue {
     margin: 0 15px 10px;
   }
 

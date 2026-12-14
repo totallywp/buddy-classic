@@ -11,7 +11,7 @@
  *
  * Exits with an error (and a GitHub Actions "::error::" line) when a check fails.
  *
- * The same file, with its own settings below, is in the Buddy Classic Extras plugin repo. Keep the two in step.
+ * The same file, with its own settings below, is in the Buddy Extras plugin repo. Keep the two in step.
  */
 
 if ( PHP_SAPI !== 'cli' ) {

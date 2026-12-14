@@ -324,7 +324,7 @@ export function setStyle(style) {
 }
 
 /**
- * Sets the Buddy Classic Extras modules (merged into the current settings).
+ * Sets the Buddy Extras modules (merged into the current settings).
  *
  * @param {object} modules For example { wall: true, photos: false }.
  */

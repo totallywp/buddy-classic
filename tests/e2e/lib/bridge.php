@@ -25,7 +25,7 @@
  * ..." in stderr. Commands it does not know (see $command) are answered
  * `unsupported`, and lib/wp.js runs them with WP-CLI instead.
  *
- * The file is the same in Buddy Classic and Buddy Classic Extras (but for
+ * The file is the same in Buddy Classic and Buddy Extras (but for
  * the package tag); keep the two copies in step.
  *
  * Bridge token SHA-256: none (written in when installed)

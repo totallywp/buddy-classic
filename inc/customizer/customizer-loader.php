@@ -929,7 +929,7 @@ function buddy_classic_sanitize_footer_text( $input ) {
 }
 
 /**
- * Whether the Buddy Classic Extras slideshow is on (for the slide options).
+ * Whether the Buddy Extras slideshow is on (for the slide options).
  *
  * @since 1.0.0
  *

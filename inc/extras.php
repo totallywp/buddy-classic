@@ -1,9 +1,9 @@
 <?php
 /**
- * Integration with the Buddy Classic Extras plugin.
+ * Integration with the Buddy Extras plugin.
  *
  * The Wall, Photos and the homepage slideshow moved from the theme to the
- * companion plugin Buddy Classic Extras. The theme keeps their look (CSS) and
+ * companion plugin Buddy Extras. The theme keeps their look (CSS) and
  * the places in its templates where they appear; it calls the plugin only
  * through the guarded helpers below and the buddy_classic_activity_post_form_icons
  * action, so it runs the same with the plugin missing.
@@ -22,10 +22,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Where to download the plugin (it is distributed through GitHub releases).
  */
-const BUDDY_CLASSIC_EXTRAS_URL = 'https://github.com/totallywp/buddy-classic-extras/releases';
+const BUDDY_CLASSIC_EXTRAS_URL = 'https://github.com/totallywp/buddy-extras/releases';
 
 /**
- * Whether a Buddy Classic Extras module is active.
+ * Whether a Buddy Extras module is active.
  *
  * @since 1.0.0
  *
@@ -36,19 +36,19 @@ function buddy_classic_extras_active( $module ) {
 	switch ( $module ) {
 		case 'wall':
 			// The Wall exists once the plugin created it (on bp_include).
-			return function_exists( 'bc_extras_wall' ) && null !== bc_extras_wall();
+			return function_exists( 'buddy_extras_wall' ) && null !== buddy_extras_wall();
 		case 'photos':
-			return function_exists( 'bc_extras_photos' ) && null !== bc_extras_photos();
+			return function_exists( 'buddy_extras_photos' ) && null !== buddy_extras_photos();
 		default:
-			return function_exists( 'bc_extras_is_module_active' ) && bc_extras_is_module_active( $module );
+			return function_exists( 'buddy_extras_is_module_active' ) && buddy_extras_is_module_active( $module );
 	}
 }
 
 /**
  * Whether the current page is a screen of the plugin's Photos tab on a member
  * profile, or the plugin's global photos page, where the post form is shown
- * above the photos (Buddy Classic Extras 1.1.0 or newer; older versions have
- * neither bc_extras_photos_slug() nor bc_extras_photos_is_global_page()).
+ * above the photos (Buddy Extras 1.1.0 or newer; older versions have
+ * neither buddy_extras_photos_slug() nor buddy_extras_photos_is_global_page()).
  *
  * @since 1.1.0
  *
@@ -59,13 +59,13 @@ function buddy_classic_extras_is_photos_screen() {
 		return false;
 	}
 
-	if ( function_exists( 'bc_extras_photos_is_global_page' ) && bc_extras_photos_is_global_page() ) {
+	if ( function_exists( 'buddy_extras_photos_is_global_page' ) && buddy_extras_photos_is_global_page() ) {
 		return true;
 	}
 
-	return function_exists( 'bc_extras_photos_slug' )
+	return function_exists( 'buddy_extras_photos_slug' )
 		&& bp_is_user()
-		&& bp_is_current_component( bc_extras_photos_slug() );
+		&& bp_is_current_component( buddy_extras_photos_slug() );
 }
 
 /**
@@ -75,7 +75,7 @@ function buddy_classic_extras_is_photos_screen() {
  * @since 1.0.0
  */
 function buddy_classic_extras_theme_support() {
-	add_theme_support( 'buddy-classic-extras' );
+	add_theme_support( 'buddy-extras' );
 }
 add_action( 'after_setup_theme', 'buddy_classic_extras_theme_support' );
 
@@ -86,7 +86,7 @@ add_action( 'after_setup_theme', 'buddy_classic_extras_theme_support' );
  * @since 1.0.0
  */
 function buddy_classic_extras_styles() {
-	if ( ! function_exists( 'bc_extras_is_module_active' ) ) {
+	if ( ! function_exists( 'buddy_extras_is_module_active' ) ) {
 		return;
 	}
 
@@ -95,8 +95,8 @@ function buddy_classic_extras_styles() {
 add_action( 'wp_enqueue_scripts', 'buddy_classic_extras_styles' );
 
 /**
- * The installed Buddy Classic Extras plugin file (e.g.
- * buddy-classic-extras/buddy-classic-extras.php), or '' if it is not installed.
+ * The installed Buddy Extras plugin file (e.g.
+ * buddy-extras/buddy-extras.php), or '' if it is not installed.
  *
  * Found by text domain, so a folder renamed by a GitHub download still counts.
  * Admin only.
@@ -111,7 +111,7 @@ function buddy_classic_extras_plugin_file() {
 	}
 
 	foreach ( get_plugins() as $file => $data ) {
-		if ( 'buddy-classic-extras' === $data['TextDomain'] ) {
+		if ( 'buddy-extras' === $data['TextDomain'] ) {
 			return (string) $file;
 		}
 	}
@@ -137,7 +137,7 @@ function buddy_classic_extras_action_link() {
 
 		return array(
 			'url'      => wp_nonce_url( self_admin_url( 'plugins.php?action=activate&plugin=' . rawurlencode( $file ) ), 'activate-plugin_' . $file ),
-			'label'    => __( 'Activate Buddy Classic Extras', 'buddy-classic' ),
+			'label'    => __( 'Activate Buddy Extras', 'buddy-classic' ),
 			'external' => false,
 		);
 	}
@@ -148,7 +148,7 @@ function buddy_classic_extras_action_link() {
 
 	return array(
 		'url'      => BUDDY_CLASSIC_EXTRAS_URL,
-		'label'    => __( 'Download Buddy Classic Extras', 'buddy-classic' ),
+		'label'    => __( 'Download Buddy Extras', 'buddy-classic' ),
 		'external' => true,
 	);
 }
@@ -210,7 +210,7 @@ add_action( 'admin_init', 'buddy_classic_extras_dismiss_notice' );
  */
 function buddy_classic_extras_notice() {
 	// The plugin needs BuddyPress; without it there is nothing to recommend.
-	if ( function_exists( 'bc_extras_is_module_active' ) || ! function_exists( 'buddypress' ) ) {
+	if ( function_exists( 'buddy_extras_is_module_active' ) || ! function_exists( 'buddypress' ) ) {
 		return;
 	}
 
@@ -232,7 +232,7 @@ function buddy_classic_extras_notice() {
 	?>
 	<div class="notice notice-info buddy-classic-extras-notice">
 		<p>
-			<?php esc_html_e( 'Member Walls with likes, photo uploads and the homepage slideshow of Buddy Classic are now in the companion plugin Buddy Classic Extras.', 'buddy-classic' ); ?>
+			<?php esc_html_e( 'Member Walls with likes, photo uploads and the homepage slideshow of Buddy Classic are now in the companion plugin Buddy Extras.', 'buddy-classic' ); ?>
 		</p>
 		<p>
 			<?php buddy_classic_extras_print_action_link(); ?>

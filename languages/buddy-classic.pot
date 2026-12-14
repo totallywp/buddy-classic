@@ -982,7 +982,7 @@ msgid "Wall, Photos and Slideshow"
 msgstr ""
 
 #: inc/admin.php:168
-msgid "Member Walls with likes, photo uploads and the homepage slideshow come from the Buddy Classic Extras plugin, which is active."
+msgid "Member Walls with likes, photo uploads and the homepage slideshow come from the Buddy Extras plugin, which is active."
 msgstr ""
 
 #: inc/admin.php:176
@@ -996,11 +996,11 @@ msgid "Off"
 msgstr ""
 
 #: inc/admin.php:184
-msgid "Open Buddy Classic Extras settings"
+msgid "Open Buddy Extras settings"
 msgstr ""
 
 #: inc/admin.php:190
-msgid "Buddy Classic Extras is installed but not active. Activate it to add member Walls with likes, photo uploads and the homepage slideshow."
+msgid "Buddy Extras is installed but not active. Activate it to add member Walls with likes, photo uploads and the homepage slideshow."
 msgstr ""
 
 #: inc/admin.php:194
@@ -1008,7 +1008,7 @@ msgid "Go to Plugins"
 msgstr ""
 
 #: inc/admin.php:200
-msgid "The companion plugin Buddy Classic Extras adds member Walls with likes, photo uploads and a homepage slideshow. The theme works without it."
+msgid "The companion plugin Buddy Extras adds member Walls with likes, photo uploads and a homepage slideshow. The theme works without it."
 msgstr ""
 
 #: inc/admin.php:223
@@ -1557,15 +1557,15 @@ msgid "Email address"
 msgstr ""
 
 #: inc/extras.php:140
-msgid "Activate Buddy Classic Extras"
+msgid "Activate Buddy Extras"
 msgstr ""
 
 #: inc/extras.php:151
-msgid "Download Buddy Classic Extras"
+msgid "Download Buddy Extras"
 msgstr ""
 
 #: inc/extras.php:235
-msgid "Member Walls with likes, photo uploads and the homepage slideshow of Buddy Classic are now in the companion plugin Buddy Classic Extras."
+msgid "Member Walls with likes, photo uploads and the homepage slideshow of Buddy Classic are now in the companion plugin Buddy Extras."
 msgstr ""
 
 #: inc/extras.php:239

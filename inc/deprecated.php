@@ -17,7 +17,7 @@
  *   (e.g. buddyboss_entry_meta()) still overrides the theme's version;
  * - the old constants and globals stay available as aliases.
  *
- * The Wall, Photos and Slides moved to the Buddy Classic Extras plugin, which
+ * The Wall, Photos and Slides moved to the Buddy Extras plugin, which
  * keeps their old names (hooks, template helpers, BUDDYBOSS_WALL_ENABLED and
  * the other module constants, $buddyboss_wall, $buddyboss_pics). Without the
  * plugin this file defines the module constants as false, so old templates
@@ -313,7 +313,7 @@ function buddy_classic_define_legacy_aliases() {
 		define( 'BUDDYBOSS_DEBUG', BUDDY_CLASSIC_DEBUG );
 	}
 
-	// The Buddy Classic Extras plugin defines these (on plugins_loaded, so
+	// The Buddy Extras plugin defines these (on plugins_loaded, so
 	// before the theme loads) when it is active. Without it the modules are off.
 	foreach ( array( 'BUDDYBOSS_WALL_ENABLED', 'BUDDY_CLASSIC_WALL_ENABLED', 'BUDDYBOSS_PICS_ENABLED', 'BUDDY_CLASSIC_PICS_ENABLED' ) as $constant ) {
 		if ( ! defined( $constant ) ) {

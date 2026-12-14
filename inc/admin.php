@@ -154,7 +154,7 @@ function buddy_classic_admin_tiles() {
 
 /**
  * Prints the Wall, Photos and Slideshow card, which depends on whether
- * Buddy Classic Extras is active, installed or missing.
+ * Buddy Extras is active, installed or missing.
  *
  * @since 1.0.0
  */
@@ -163,14 +163,14 @@ function buddy_classic_admin_extras_card() {
 	<section class="buddy-classic-admin-card" aria-labelledby="buddy-classic-admin-extras-title">
 		<h2 id="buddy-classic-admin-extras-title"><?php esc_html_e( 'Wall, Photos and Slideshow', 'buddy-classic' ); ?></h2>
 
-		<?php if ( function_exists( 'bc_extras_is_module_active' ) ) : ?>
+		<?php if ( function_exists( 'buddy_extras_is_module_active' ) ) : ?>
 
-			<p class="buddy-classic-admin-muted"><?php esc_html_e( 'Member Walls with likes, photo uploads and the homepage slideshow come from the Buddy Classic Extras plugin, which is active.', 'buddy-classic' ); ?></p>
+			<p class="buddy-classic-admin-muted"><?php esc_html_e( 'Member Walls with likes, photo uploads and the homepage slideshow come from the Buddy Extras plugin, which is active.', 'buddy-classic' ); ?></p>
 
-			<?php if ( function_exists( 'bc_extras_modules' ) ) : ?>
+			<?php if ( function_exists( 'buddy_extras_modules' ) ) : ?>
 				<ul class="buddy-classic-admin-features">
-					<?php foreach ( (array) bc_extras_modules() as $module => $label ) : ?>
-						<?php $on = bc_extras_is_module_active( $module ); ?>
+					<?php foreach ( (array) buddy_extras_modules() as $module => $label ) : ?>
+						<?php $on = buddy_extras_is_module_active( $module ); ?>
 						<li>
 							<span><?php echo esc_html( $label ); ?></span>
 							<span class="buddy-classic-admin-state<?php echo $on ? ' is-on' : ''; ?>"><?php echo $on ? esc_html__( 'On', 'buddy-classic' ) : esc_html__( 'Off', 'buddy-classic' ); ?></span>
@@ -181,13 +181,13 @@ function buddy_classic_admin_extras_card() {
 
 			<?php if ( current_user_can( 'manage_options' ) ) : ?>
 				<p class="buddy-classic-admin-actions">
-					<a class="button" href="<?php echo esc_url( admin_url( 'options-general.php?page=buddy-classic-extras' ) ); ?>"><?php esc_html_e( 'Open Buddy Classic Extras settings', 'buddy-classic' ); ?></a>
+					<a class="button" href="<?php echo esc_url( admin_url( 'options-general.php?page=buddy-extras' ) ); ?>"><?php esc_html_e( 'Open Buddy Extras settings', 'buddy-classic' ); ?></a>
 				</p>
 			<?php endif; ?>
 
 		<?php elseif ( '' !== buddy_classic_extras_plugin_file() ) : ?>
 
-			<p><?php esc_html_e( 'Buddy Classic Extras is installed but not active. Activate it to add member Walls with likes, photo uploads and the homepage slideshow.', 'buddy-classic' ); ?></p>
+			<p><?php esc_html_e( 'Buddy Extras is installed but not active. Activate it to add member Walls with likes, photo uploads and the homepage slideshow.', 'buddy-classic' ); ?></p>
 			<p class="buddy-classic-admin-actions">
 				<?php buddy_classic_extras_print_action_link( 'button button-primary' ); ?>
 				<?php if ( current_user_can( 'activate_plugins' ) ) : ?>
@@ -197,7 +197,7 @@ function buddy_classic_admin_extras_card() {
 
 		<?php else : ?>
 
-			<p><?php esc_html_e( 'The companion plugin Buddy Classic Extras adds member Walls with likes, photo uploads and a homepage slideshow. The theme works without it.', 'buddy-classic' ); ?></p>
+			<p><?php esc_html_e( 'The companion plugin Buddy Extras adds member Walls with likes, photo uploads and a homepage slideshow. The theme works without it.', 'buddy-classic' ); ?></p>
 			<p class="buddy-classic-admin-actions">
 				<?php buddy_classic_extras_print_action_link( 'button' ); ?>
 			</p>

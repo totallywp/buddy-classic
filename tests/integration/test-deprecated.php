@@ -104,7 +104,7 @@ d_assert( defined( 'BUDDYBOSS_DEBUG' ) && BUDDYBOSS_DEBUG === BUDDY_CLASSIC_DEBU
 d_assert( defined( 'BUDDYBOSS_WALL_ENABLED' ) && BUDDYBOSS_WALL_ENABLED === BUDDY_CLASSIC_WALL_ENABLED, 'BUDDYBOSS_WALL_ENABLED aliases the new constant' );
 d_assert( $GLOBALS['buddyboss'] === $GLOBALS['buddy_classic'], '$buddyboss global aliases the theme object' );
 
-// The module constants always exist (defined by Buddy Classic Extras, or false
+// The module constants always exist (defined by Buddy Extras, or false
 // without it), and say whether the module is active.
 d_assert( defined( 'BUDDYBOSS_PICS_ENABLED' ) && defined( 'BUDDYBOSS_PICS_SLUG' ), 'Photos constants defined with or without the plugin' );
 d_assert( defined( 'BUDDYBOSS_WALL_ENABLED' ) && buddy_classic_extras_active( 'wall' ) === constant( 'BUDDYBOSS_WALL_ENABLED' ), 'BUDDYBOSS_WALL_ENABLED matches whether the Wall is active' );

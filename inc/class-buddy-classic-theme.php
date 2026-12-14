@@ -148,7 +148,7 @@ class Buddy_Classic_Theme {
 	/**
 	 * Load options
 	 *
-	 * The Wall and Photos are in the Buddy Classic Extras plugin; mod_wall and
+	 * The Wall and Photos are in the Buddy Extras plugin; mod_wall and
 	 * mod_pics say whether they are active, for is_active().
 	 */
 	public function options() {
@@ -205,7 +205,7 @@ class Buddy_Classic_Theme {
 	/**
 	 * Load the theme modules
 	 *
-	 * The Wall, Photos and Slides modules moved to the Buddy Classic Extras
+	 * The Wall, Photos and Slides modules moved to the Buddy Extras
 	 * plugin (see inc/extras.php). Kept for child themes that call it.
 	 */
 	public function modules() {

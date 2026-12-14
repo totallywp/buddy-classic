@@ -65,7 +65,7 @@ for (const combo of COMBOS) {
 			// previews. That is core with a deactivated plugin, not the theme.
 			guard.allow(/console error: \{code: fetch_error, .*\/wp-includes\/js\/dist\/widgets\.min\.js/);
 			await context.addCookies(cookiesFor(1));
-			for (const url of ['/wp-admin/', '/wp-admin/themes.php', '/wp-admin/themes.php?page=buddy_classic_settings_menu', '/wp-admin/widgets.php', '/wp-admin/nav-menus.php', '/wp-admin/plugins.php', '/wp-admin/options-general.php?page=buddy-classic-extras']) {
+			for (const url of ['/wp-admin/', '/wp-admin/themes.php', '/wp-admin/themes.php?page=buddy_classic_settings_menu', '/wp-admin/widgets.php', '/wp-admin/nav-menus.php', '/wp-admin/plugins.php', '/wp-admin/options-general.php?page=buddy-extras']) {
 				const res = await page.goto(url);
 				expect(res.status(), url).toBe(200);
 			}

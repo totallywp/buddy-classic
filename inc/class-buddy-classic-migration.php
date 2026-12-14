@@ -13,8 +13,8 @@
  * equivalent for are reported, not copied.
  *
  * The Wall, Photos and Slides data (module switches, activity meta, the slides
- * post type, image sizes) is copied by the Buddy Classic Extras plugin, which
- * owns those modules (BC_Extras_Migration). The two never touch each other's
+ * post type, image sizes) is copied by the Buddy Extras plugin, which
+ * owns those modules (Buddy_Extras_Migration). The two never touch each other's
  * keys.
  *
  * Rules:

@@ -4,8 +4,8 @@
  *
  * Based on bp-legacy activity/post-form.php (BuddyPress 12.0.0), plus the
  * Wall rules (who may post on a profile) and a place for the photo uploader,
- * both from the Buddy Classic Extras plugin when it is active. Also shown on
- * the plugin's Photos tab (Buddy Classic Extras 1.1.0 or newer).
+ * both from the Buddy Extras plugin when it is active. Also shown on
+ * the plugin's Photos tab (Buddy Extras 1.1.0 or newer).
  *
  * @package BuddyPress
  * @subpackage Buddy_Classic
@@ -31,7 +31,7 @@ $buddy_classic_mention = isset( $_GET['r'] ) ? sanitize_user( wp_unslash( $_GET[
 			</p>
 		</div>
 
-	<?php elseif ( ! bp_is_my_profile() && ( ! is_super_admin() && ! buddy_classic_is_admin() ) && ( bp_is_user() && ( buddy_classic_extras_active( 'wall' ) && function_exists( 'bc_extras_wall_is_friend' ) && ! bc_extras_wall_is_friend( bp_displayed_user_id() ) ) ) ) : ?>
+	<?php elseif ( ! bp_is_my_profile() && ( ! is_super_admin() && ! buddy_classic_is_admin() ) && ( bp_is_user() && ( buddy_classic_extras_active( 'wall' ) && function_exists( 'buddy_extras_wall_is_friend' ) && ! buddy_extras_wall_is_friend( bp_displayed_user_id() ) ) ) ) : ?>
 
 		<div id="message" class="info">
 			<p>
@@ -106,7 +106,7 @@ $buddy_classic_mention = isset( $_GET['r'] ) ? sanitize_user( wp_unslash( $_GET[
 					<?php
 					/**
 					 * Fires in the icon area of the post form. The Photos module of
-					 * Buddy Classic Extras prints its "Add Photo" button here.
+					 * Buddy Extras prints its "Add Photo" button here.
 					 *
 					 * @since 1.0.0
 					 */

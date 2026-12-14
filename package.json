@@ -9,7 +9,7 @@
     "test-customizer": "node tests/visual/customizer.mjs",
     "test:quick": "E2E_TIER=quick playwright test -c tests/e2e/playwright.config.js",
     "test:changed": "node tests/e2e/changed.mjs",
-    "test:release": "E2E_TIER=release playwright test -c tests/e2e/playwright.config.js && npm --prefix ../../plugins/buddy-classic-extras run test:release",
+    "test:release": "E2E_TIER=release playwright test -c tests/e2e/playwright.config.js && npm --prefix ../../plugins/buddy-extras run test:release",
     "test:e2e": "E2E_TIER=release playwright test -c tests/e2e/playwright.config.js",
     "test:e2e:all": "npm run test:release"
   },

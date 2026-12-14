@@ -155,7 +155,7 @@ test('axe: key pages', { tag: TAGS }, async ({ browser, guard, bcStyle: style },
 	expect(blocking.map((f) => `${f.page}: ${f.impact} ${f.id} (${f.help}) ${f.target} ${f.html}`)).toEqual([]);
 });
 
-// The photo screens of Buddy Classic Extras 1.1.0 (Photos 2.0), in each
+// The photo screens of Buddy Extras 1.1.0 (Photos 2.0), in each
 // style and width: the Photos tab with the post form and a queued
 // upload, the albums directory, an album page and the album form, the
 // group Photos tab and its albums, the global photos page and All Albums,
@@ -170,7 +170,7 @@ test.describe('photo screens', () => {
 	const ptag = uniq('ap');
 
 	test.beforeAll(() => {
-		test.skip(!php('return function_exists( "bc_extras_photos_set_tags" ) && function_exists( "bbp_insert_forum" );'), 'needs Buddy Classic Extras 1.1.0 and bbPress');
+		test.skip(!php('return function_exists( "buddy_extras_photos_set_tags" ) && function_exists( "bbp_insert_forum" );'), 'needs Buddy Extras 1.1.0 and bbPress');
 		[A, B] = createMembers(2, 'e2eap');
 		php('friends_add_friend( (int) $args[0], (int) $args[1], true ); return true;', [A.id, B.id]);
 		seed = php(
@@ -190,29 +190,29 @@ test.describe('photo screens', () => {
 				return (int) $att;
 			};
 			$group = groups_create_group( array( 'creator_id' => $a, 'name' => 'E2E a11y group ' . $tag, 'slug' => 'e2e-group-a11y-' . $tag, 'status' => 'public', 'enable_forum' => 0 ) );
-			$album = bc_extras_add_album( array( 'user_id' => $a, 'title' => 'E2E a11y album ' . $tag, 'description' => 'An album for the accessibility test.', 'privacy' => 'public' ) );
-			$galbum = bc_extras_add_album( array( 'user_id' => $a, 'group_id' => $group, 'title' => 'E2E a11y group album ' . $tag, 'privacy' => 'grouponly' ) );
+			$album = buddy_extras_add_album( array( 'user_id' => $a, 'title' => 'E2E a11y album ' . $tag, 'description' => 'An album for the accessibility test.', 'privacy' => 'public' ) );
+			$galbum = buddy_extras_add_album( array( 'user_id' => $a, 'group_id' => $group, 'title' => 'E2E a11y group album ' . $tag, 'privacy' => 'grouponly' ) );
 			$post = bp_activity_post_update( array( 'user_id' => $a, 'content' => 'E2E a11y photo post ' . $tag ) );
 			for ( $i = 0; $i < 3; $i++ ) {
-				bc_extras_add_photo( array( 'attachment_id' => $img( 'post-' . $i ), 'user_id' => $a, 'activity_id' => $post, 'position' => $i, 'album_id' => 0 === $i ? $album : 0 ) );
+				buddy_extras_add_photo( array( 'attachment_id' => $img( 'post-' . $i ), 'user_id' => $a, 'activity_id' => $post, 'position' => $i, 'album_id' => 0 === $i ? $album : 0 ) );
 			}
 			$gpost = bp_activity_add( array( 'user_id' => $a, 'component' => 'groups', 'type' => 'activity_update', 'item_id' => $group, 'content' => 'E2E a11y group photo ' . $tag ) );
-			bc_extras_add_photo( array( 'attachment_id' => $img( 'group' ), 'user_id' => $a, 'activity_id' => $gpost, 'group_id' => $group, 'album_id' => $galbum ) );
+			buddy_extras_add_photo( array( 'attachment_id' => $img( 'group' ), 'user_id' => $a, 'activity_id' => $gpost, 'group_id' => $group, 'album_id' => $galbum ) );
 			$forum = bbp_insert_forum( array( 'post_title' => 'E2E a11y forum ' . $tag, 'post_content' => 'Forum.' ) );
 			$topic = bbp_insert_topic( array( 'post_parent' => $forum, 'post_title' => 'E2E a11y topic ' . $tag, 'post_content' => 'Topic with a photo.', 'post_author' => $a ), array( 'forum_id' => $forum ) );
-			bc_extras_add_photo( array( 'attachment_id' => $img( 'forum' ), 'user_id' => $a, 'post_id' => $topic ) );
+			buddy_extras_add_photo( array( 'attachment_id' => $img( 'forum' ), 'user_id' => $a, 'post_id' => $topic ) );
 			$g = groups_get_group( $group );
 			return array(
 				'saved' => $saved,
 				'page' => (int) $page,
 				'pageUrl' => wp_make_link_relative( get_permalink( $page ) ),
 				'group' => (int) $group,
-				'groupUrl' => wp_make_link_relative( bc_extras_photos_group_url( $g ) ),
+				'groupUrl' => wp_make_link_relative( buddy_extras_photos_group_url( $g ) ),
 				'album' => (int) $album,
-				'albumUrl' => wp_make_link_relative( bc_extras_photos_album_url( bc_extras_get_album( $album ) ) ),
-				'galbumUrl' => wp_make_link_relative( bc_extras_photos_album_url( bc_extras_get_album( $galbum ) ) ),
-				'photosUrl' => wp_make_link_relative( bc_extras_photos_member_url( $a ) ),
-				'albumsUrl' => wp_make_link_relative( bc_extras_photos_member_albums_url( $a ) ),
+				'albumUrl' => wp_make_link_relative( buddy_extras_photos_album_url( buddy_extras_get_album( $album ) ) ),
+				'galbumUrl' => wp_make_link_relative( buddy_extras_photos_album_url( buddy_extras_get_album( $galbum ) ) ),
+				'photosUrl' => wp_make_link_relative( buddy_extras_photos_member_url( $a ) ),
+				'albumsUrl' => wp_make_link_relative( buddy_extras_photos_member_albums_url( $a ) ),
 				'post' => (int) $post,
 				'postUrl' => wp_make_link_relative( bp_activity_get_permalink( $post ) ),
 				'forum' => (int) $forum,
@@ -233,7 +233,7 @@ test.describe('photo screens', () => {
 			);
 			deleteForum(seed.forum);
 		}
-		php('foreach ( $args as $id ) { if ( $id ) { BC_Extras_Album::delete_by( "user_id", array( (int) $id ) ); } } return true;', [A && A.id]);
+		php('foreach ( $args as $id ) { if ( $id ) { Buddy_Extras_Album::delete_by( "user_id", array( (int) $id ) ); } } return true;', [A && A.id]);
 		deleteUsers([A && A.id, B && B.id]);
 	});
 
@@ -290,23 +290,23 @@ test.describe('photo screens', () => {
 		// Then the owner's album form, a queued upload, the viewer and the
 		// tag dialog.
 		await page.goto(seed.albumsUrl + '?album=new');
-		await expect(page.locator('form.bc-extras-album-form, #bc-extras-album-form').first()).toBeVisible();
+		await expect(page.locator('form.buddy-extras-album-form, #buddy-extras-album-form').first()).toBeVisible();
 		await scan(page, 'owner album form', found);
 
 		await page.goto(seed.photosUrl);
-		const uploader = page.locator('#whats-new-form .bc-extras-uploader').first();
+		const uploader = page.locator('#whats-new-form .buddy-extras-uploader').first();
 		await uploader.locator('input[type=file]').first().setInputFiles([{ name: 'e2e-a11y-queued.jpg', mimeType: 'image/jpeg', buffer: fs.readFileSync(PHOTO) }]);
-		await expect(uploader.locator('.bc-extras-uploader__item.is-done')).toHaveCount(1);
+		await expect(uploader.locator('.buddy-extras-uploader__item.is-done')).toHaveCount(1);
 		await scan(page, 'owner queued upload', found);
 		await uploader.getByRole('button', { name: /Remove e2e-a11y-queued/ }).click();
-		await expect(uploader.locator('.bc-extras-uploader__item')).toHaveCount(0);
+		await expect(uploader.locator('.buddy-extras-uploader__item')).toHaveCount(0);
 
 		await page.goto(seed.postUrl);
 		const item = page.locator('#activity-' + seed.post);
-		await item.locator('a[data-bc-extras-photo]').first().click();
+		await item.locator('a[data-buddy-extras-photo]').first().click();
 		const viewer = page.getByRole('dialog', { name: 'Photo viewer' });
 		await expect(viewer).toBeVisible();
-		await expect(page.locator('.pswp')).toHaveClass(/bc-extras-pswp--open/);
+		await expect(page.locator('.pswp')).toHaveClass(/buddy-extras-pswp--open/);
 		await scan(page, 'owner viewer', found);
 		await page.keyboard.press('Escape');
 		await expect(viewer).toHaveCount(0);
@@ -322,31 +322,31 @@ test.describe('photo screens', () => {
 		// wp-admin is the same in both styles: once per width.
 		if ('default' === style) {
 			({ ctx, page } = await open(browser, guard, testInfo, width, phone, 1));
-			await page.goto('/wp-admin/options-general.php?page=buddy-classic-extras');
+			await page.goto('/wp-admin/options-general.php?page=buddy-extras');
 			await scan(page, 'admin settings', found);
-			// The settings page is in tabs since Buddy Classic Extras 1.2.0.
-			const tabbed = php('return method_exists( "BC_Extras_Settings", "tabs" );');
-			const settingsUrl = (tab) => '/wp-admin/options-general.php?page=buddy-classic-extras' + (tabbed ? '&tab=' + tab : '');
+			// The settings page is in tabs since Buddy Extras 1.2.0.
+			const tabbed = php('return method_exists( "Buddy_Extras_Settings", "tabs" );');
+			const settingsUrl = (tab) => '/wp-admin/options-general.php?page=buddy-extras' + (tabbed ? '&tab=' + tab : '');
 			await page.goto(settingsUrl('photos'));
-			await expect(page.locator('#bc-extras-photos_slug, [name="bc_extras_settings[photos_slug]"]').first()).toBeVisible();
+			await expect(page.locator('#buddy-extras-photos_slug, [name="bc_extras_settings[photos_slug]"]').first()).toBeVisible();
 			await scan(page, 'admin settings: Photos', found);
 			if (tabbed) {
 				for (const tab of ['wall', 'slides', 'tabs', 'edit-activity', 'tools']) {
 					await page.goto(settingsUrl(tab));
-					await expect(page.locator('#bc-extras-tab-' + tab)).toHaveAttribute('aria-current', 'page');
+					await expect(page.locator('#buddy-extras-tab-' + tab)).toHaveAttribute('aria-current', 'page');
 					await scan(page, 'admin settings: ' + tab, found);
 				}
 			}
 
 			// The BuddyBoss Media copy card, before and after a copy
 			// (the plugin's fixture dataset, Media inactive).
-			const fixture = php('return WP_PLUGIN_DIR . "/buddy-classic-extras/tests/integration/fixtures/media-seed.php";');
+			const fixture = php('return WP_PLUGIN_DIR . "/buddy-extras/tests/integration/fixtures/media-seed.php";');
 			const keep = ['bc_extras_settings', 'bc_extras_media_copy_state', 'bc_extras_media_copied', 'bc_extras_media_album_map', 'bc_extras_media_settings_copied'];
 			const saved = php('$o = array(); foreach ( $args as $k ) { $o[ $k ] = get_option( $k, null ); } foreach ( array_slice( $args, 1 ) as $k ) { delete_option( $k ); } return $o;', keep);
 			const media = php('require_once $args; return bcx_media_seed( "e2ea" );', fixture);
 			try {
 				await page.goto(settingsUrl('tools'));
-				const card = page.locator('#bc-extras-media');
+				const card = page.locator('#buddy-extras-media');
 				await expect(card.getByRole('button', { name: 'Copy BuddyBoss Media data' })).toBeVisible();
 				await scan(page, 'admin Media copy', found);
 				await card.getByRole('button', { name: 'Copy BuddyBoss Media data' }).click();
@@ -355,7 +355,7 @@ test.describe('photo screens', () => {
 				await scan(page, 'admin Media copy report', found);
 			} finally {
 				php(
-					'require_once $args["file"]; bcx_media_seed_clean( $args["seed"] ); foreach ( $args["saved"] as $k => $v ) { if ( null === $v ) { delete_option( $k ); } else { update_option( $k, $v ); } } delete_transient( BC_Extras_Media_Migration::MEDIA_LOCK ); delete_option( "rewrite_rules" ); return true;',
+					'require_once $args["file"]; bcx_media_seed_clean( $args["seed"] ); foreach ( $args["saved"] as $k => $v ) { if ( null === $v ) { delete_option( $k ); } else { update_option( $k, $v ); } } delete_transient( Buddy_Extras_Media_Migration::MEDIA_LOCK ); delete_option( "rewrite_rules" ); return true;',
 					{ file: fixture, seed: media, saved }
 				);
 			}

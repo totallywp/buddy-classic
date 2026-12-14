@@ -17,7 +17,7 @@ Sites that used BuddyBoss 3.x or 4.x can switch to Buddy Classic and keep their 
 
 Two styles are available under Appearance > Customize > Buddy Classic > Style: "Default", which carries on the 3.1 look, and "Classic (3.0)", the look of BuddyBoss 3.0. The other settings in that panel (logo, header banner and sign-up button, colours, fonts, default avatars, footer text, social links and Toolbar layout) work in both. For small CSS changes use Customize > Additional CSS; no child theme is needed.
 
-Member Walls with likes, photo uploads and the homepage slideshow are in the companion plugin Buddy Classic Extras, which the theme recommends but does not need.
+Member Walls with likes, photo uploads and the homepage slideshow are in the companion plugin Buddy Extras, which the theme recommends but does not need.
 
 Buddy Classic is a community-maintained fork. It is not affiliated with or endorsed by BuddyBoss.
 
@@ -26,7 +26,7 @@ Buddy Classic is a community-maintained fork. It is not affiliated with or endor
 1. Install and activate BuddyPress, and choose the "BuddyPress Legacy" template pack under Settings > BuddyPress > Options.
 2. Download `buddy-classic.zip` from the latest release on GitHub (https://github.com/totallywp/buddy-classic/releases/latest) and upload it under Appearance > Themes > Add New > Upload Theme. Don't use the "Source code" zip GitHub also lists: it has the development files and the wrong folder name.
 3. Activate Buddy Classic under Appearance > Themes. The theme settings are under Appearance > Customize > Buddy Classic; Appearance > Buddy Classic gives an overview.
-4. Optional: install Buddy Classic Extras (https://github.com/totallywp/buddy-classic-extras/releases/latest) for the Wall, Photos and the slideshow.
+4. Optional: install Buddy Extras (https://github.com/totallywp/buddy-extras/releases/latest) for the Wall, Photos and the slideshow.
 
 New versions then show up under Dashboard > Updates like any other theme update.
 
@@ -42,11 +42,11 @@ With WP-CLI, `wp buddy-classic migrate --dry-run` shows what would be copied and
 
 = Where did the Wall, Photos and the slideshow go? =
 
-They moved into the companion plugin Buddy Classic Extras. Install and activate it: it copies the Wall and Photos switches, the Wall and photo data of existing posts and the slides, and the theme places and styles them as before. Without the plugin, Buddy Classic works as a plain BuddyPress theme, and the Dashboard shows a dismissible notice with a link to it.
+They moved into the companion plugin Buddy Extras. Install and activate it: it copies the Wall and Photos switches, the Wall and photo data of existing posts and the slides, and the theme places and styles them as before. Without the plugin, Buddy Classic works as a plain BuddyPress theme, and the Dashboard shows a dismissible notice with a link to it.
 
 = I used the BuddyBoss Media plugin. What about my photos? =
 
-Buddy Classic Extras 1.1.0 replaces BuddyBoss Media and copies its photos, albums, tags and settings, keeping their addresses. Switch the theme first, then follow "Moving from BuddyBoss Media" in the plugin's readme (https://github.com/totallywp/buddy-classic-extras#moving-from-buddyboss-media).
+Buddy Extras 1.1.0 replaces BuddyBoss Media and copies its photos, albums, tags and settings, keeping their addresses. Switch the theme first, then follow "Moving from BuddyBoss Media" in the plugin's readme (https://github.com/totallywp/buddy-extras#moving-from-buddyboss-media).
 
 = Does my BuddyBoss 3.x or 4.x child theme still work? =
 
@@ -56,7 +56,7 @@ Mostly, after one change: its `style.css` must say `Template: buddy-classic` (Bu
 
 Buddy Classic is distributed through GitHub releases. The theme checks the latest release twice a day, as WordPress does for every theme, and new versions appear under Dashboard > Updates. Appearance > Buddy Classic shows the installed and latest version, a "Check for updates now" button and a switch for automatic updates. A release that needs a newer WordPress or PHP than your site has is not installed. Updates are checked while Buddy Classic, or a child theme of it, is the active theme.
 
-= Which versions of Buddy Classic and Buddy Classic Extras go together? =
+= Which versions of Buddy Classic and Buddy Extras go together? =
 
 Any 1.x of each. If a release of one needs a newer version of the other, its changelog says so.
 

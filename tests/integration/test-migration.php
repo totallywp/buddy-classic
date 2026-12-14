@@ -9,7 +9,7 @@
  * the result, idempotency and that values set in Buddy Classic are never
  * overwritten. Everything it seeds or changes is restored afterwards.
  *
- * Wall, Photos and Slides data belongs to the Buddy Classic Extras plugin,
+ * Wall, Photos and Slides data belongs to the Buddy Extras plugin,
  * which has its own migration and tests; this test checks that the theme
  * leaves it alone.
  *

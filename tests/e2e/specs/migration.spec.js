@@ -23,7 +23,7 @@ import { restoreState } from '../lib/state.js';
 import { expectSite } from '../lib/site-watch.js';
 import { PHOTO } from '../lib/wp.js';
 
-const PLUGIN_DIR = path.resolve(THEME_DIR, '../../plugins/buddy-classic-extras');
+const PLUGIN_DIR = path.resolve(THEME_DIR, '../../plugins/buddy-extras');
 
 function composerTest(dir) {
 	const run = spawnSync('composer', ['test'], { cwd: dir, env: { ...process.env, WP_CLI_BIN: WP_CLI }, encoding: 'utf8', timeout: 600000 });
@@ -39,13 +39,13 @@ test('theme migration and back-compat tests (composer test)', async () => {
 });
 
 test('plugin migration and back-compat tests (composer test)', async () => {
-	test.skip(!fs.existsSync(path.join(PLUGIN_DIR, 'composer.json')), 'Buddy Classic Extras repo not found next to the theme');
+	test.skip(!fs.existsSync(path.join(PLUGIN_DIR, 'composer.json')), 'Buddy Extras repo not found next to the theme');
 	const { status, out } = composerTest(PLUGIN_DIR);
 	expect(status, out).toBe(0);
 	expect(out).not.toMatch(/FAIL/);
 });
 
-test('switch from BuddyBoss 3.1.3 to Buddy Classic on the Themes screen, with Buddy Classic Extras already active', async ({ page, context, guard }) => {
+test('switch from BuddyBoss 3.1.3 to Buddy Classic on the Themes screen, with Buddy Extras already active', async ({ page, context, guard }) => {
 	const OLD = 'buddyboss-3.1.3';
 	test.skip(!php('return wp_get_theme( $args )->exists();', OLD), OLD + ' is not installed');
 
@@ -150,7 +150,7 @@ const putCustomCss = (slug, css) =>
 		{ slug, css }
 	);
 
-test('switch from BuddyBoss 4.3.4 to Buddy Classic on the Themes screen, with Buddy Classic Extras already active', async ({ page, context, guard }) => {
+test('switch from BuddyBoss 4.3.4 to Buddy Classic on the Themes screen, with Buddy Extras already active', async ({ page, context, guard }) => {
 	const OLD = 'buddyboss-4.3.4';
 	test.skip(!php('return wp_get_theme( $args )->exists();', OLD), OLD + ' is not installed');
 
@@ -315,11 +315,11 @@ add_filter( 'buddyboss_js_vars', function ( $vars ) {
 			await expect(page.locator('html')).toHaveAttribute('data-e2e-bb4', 'child|' + php('return get_template_directory_uri();'));
 		}
 		await expect(page.locator('#masthead #logo img, #mastlogo img, .site-header img').first()).toHaveAttribute('src', LOGO);
-		// Its own post form still gets the photo uploader of Buddy Classic Extras (1.1.0).
-		if (php('return function_exists( "bc_extras_photos_fallback_post_form_button" ) && bc_extras_is_module_active( "photos" );')) {
+		// Its own post form still gets the photo uploader of Buddy Extras (1.1.0).
+		if (php('return function_exists( "buddy_extras_photos_fallback_post_form_button" ) && buddy_extras_is_module_active( "photos" );')) {
 			await page.goto('/activity/');
 			await expect(page.locator('#whats-new-form #whats-new-icons')).toHaveCount(0);
-			await expect(page.locator('#whats-new-form .bc-extras-photo-tools #whats-new-pic')).toHaveCount(1);
+			await expect(page.locator('#whats-new-form .buddy-extras-photo-tools #whats-new-pic')).toHaveCount(1);
 		}
 		await context.clearCookies();
 		await page.goto('/');

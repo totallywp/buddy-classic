@@ -9,7 +9,7 @@ import path from 'node:path';
 import { test, expect } from '../lib/fixtures.js';
 import { THEME_DIR, WP_CLI, php } from '../lib/wp.js';
 
-const PLUGIN_DIR = path.resolve(THEME_DIR, '../../plugins/buddy-classic-extras');
+const PLUGIN_DIR = path.resolve(THEME_DIR, '../../plugins/buddy-extras');
 
 // The PHP binary for the builds: PHP from the environment, else the one WP-CLI runs on.
 const PHP_BIN = process.env.PHP || php('return PHP_BINARY;');
@@ -43,7 +43,7 @@ test('theme: update from one GitHub release to the next (composer test-update)',
 
 test('plugin: update from one GitHub release to the next (composer test-update)', async ({ guard }) => {
 	guard.allow(WPORG_DOWN);
-	test.skip(!fs.existsSync(path.join(PLUGIN_DIR, 'composer.json')), 'Buddy Classic Extras repo not found next to the theme');
+	test.skip(!fs.existsSync(path.join(PLUGIN_DIR, 'composer.json')), 'Buddy Extras repo not found next to the theme');
 	const { status, out } = testUpdate(PLUGIN_DIR);
 	expect(status, out).toBe(0);
 	expect(out).toMatch(/All update-path checks passed/);

@@ -50,9 +50,9 @@ The style's stylesheets (`wordpress.css`, `buddypress.css`, `bbpress.css`, `plug
 
 The BuddyBoss logos and `favicon.ico` were never copied.
 
-## Moved to Buddy Classic Extras
+## Moved to Buddy Extras
 
-The Wall, Photos and Slides moved to the companion plugin Buddy Classic Extras in phase 05, with their bundled files. The plugin's own `LICENSES.md` lists them now:
+The Wall, Photos and Slides moved to the companion plugin Buddy Extras in phase 05, with their bundled files. The plugin's own `LICENSES.md` lists them now:
 
 | File in the theme before | In the plugin |
 | --- | --- |
@@ -62,7 +62,7 @@ The Wall, Photos and Slides moved to the companion plugin Buddy Classic Extras i
 | `inc/pics/css/pics.css`, the "photoswipe.css" part (MIT) | `assets/css/photos.css` |
 | `inc/pics/images/loader.gif`, `error.gif` (were UNVERIFIED; now verified as PhotoSwipe 3's own MIT images) | `assets/images/` |
 
-Buddy Classic Extras 1.1.0 replaced PhotoSwipe 3.0.5, Klass, the "photoswipe.css" part and the two images with PhotoSwipe 5 (MIT, listed in the plugin's `LICENSES.md`).
+Buddy Extras 1.1.0 replaced PhotoSwipe 3.0.5, Klass, the "photoswipe.css" part and the two images with PhotoSwipe 5 (MIT, listed in the plugin's `LICENSES.md`).
 
 `css/extras.css` (the Buddy Classic look of the plugin's Photos and slideshow) is theme code, GPLv3 or later.
 
@@ -78,10 +78,10 @@ These are not in the theme folder; the theme asks WordPress to load them. The th
 
 | File | Why |
 | --- | --- |
-| `inc/slides/js/fwslider.js`, `fwslider.min.js` ("Full Width Slider 2.0", eightyclouds) | No licence statement, so it could not be shown to be GPL-compatible. Replaced by `inc/slides/js/slider.js` (now `assets/js/slider.js` in Buddy Classic Extras). |
+| `inc/slides/js/fwslider.js`, `fwslider.min.js` ("Full Width Slider 2.0", eightyclouds) | No licence statement, so it could not be shown to be GPL-compatible. Replaced by `inc/slides/js/slider.js` (now `assets/js/slider.js` in Buddy Extras). |
 | `screenshot.png` (BuddyBoss marketing image) | BuddyBoss branding, an iPhone mock-up, a portrait and a flower photo with no known licence or model release. Replaced by a screenshot of Buddy Classic. |
 | `js/jquery.1.10.2.min.js` | MIT, but outdated with known XSS bugs. The theme uses WordPress's jQuery now. |
-| `inc/pics/assets/plupload*` (Plupload 1.5.7 with Flash and Silverlight binaries) | GPLv2, but unused apart from the Flash file, which is the kind WordPress removed for security reasons. Photos (now in Buddy Classic Extras) uses WordPress's Plupload. |
+| `inc/pics/assets/plupload*` (Plupload 1.5.7 with Flash and Silverlight binaries) | GPLv2, but unused apart from the Flash file, which is the kind WordPress removed for security reasons. Photos (now in Buddy Extras) uses WordPress's Plupload. |
 | `js/html5.js` (HTML5 Shiv 3.6), `js/respond.min.js` (Respond.js 1.1.0), `js/modernizr.min.js` (Modernizr 2.6.2) | Only needed by Internet Explorer 8 and older, which WordPress no longer supports. Modernizr was not loaded at all. |
 | Google Fonts (Open Sans) and Font Awesome 4.0.3 from `netdna.bootstrapcdn.com` | Loaded from other sites, which tells them who visits. Replaced by the bundled copies above (Font Awesome 4.7.0 keeps every 4.0 icon name). |
 | `images/favicon.ico` | Hard-coded in the header, which overrode the site's own icon. Sites set their icon under Customizer → Site Identity (Site Icon) now. |

@@ -2,7 +2,7 @@
 /**
  * The homepage slideshow.
  *
- * The slides and the slideshow come from the Buddy Classic Extras plugin;
+ * The slides and the slideshow come from the Buddy Extras plugin;
  * without it, or with its Slides module off, nothing is shown. The theme
  * styles the slideshow (css/wordpress.css and the Customizer).
  *
@@ -11,6 +11,6 @@
  * @since BuddyBoss 3.1
  */
 
-if ( function_exists( 'bc_extras_slides' ) ) {
-	bc_extras_slides();
+if ( function_exists( 'buddy_extras_slides' ) ) {
+	buddy_extras_slides();
 }

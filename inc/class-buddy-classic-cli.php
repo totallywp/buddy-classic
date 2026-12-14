@@ -28,8 +28,8 @@ class Buddy_Classic_CLI {
 	 * overwritten. Safe to run more than once. Runs automatically when the theme
 	 * is activated; Buddy Classic (or a child of it) must be the active theme.
 	 *
-	 * The Wall, Photos and Slides data is migrated by the Buddy Classic Extras
-	 * plugin: `wp buddy-classic-extras migrate`.
+	 * The Wall, Photos and Slides data is migrated by the Buddy Extras
+	 * plugin: `wp buddy-extras migrate`.
 	 *
 	 * ## OPTIONS
 	 *

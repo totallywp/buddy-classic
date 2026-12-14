@@ -1,4 +1,4 @@
-// End-to-end tests of Buddy Classic (with Buddy Classic Extras) against the
+// End-to-end tests of Buddy Classic (with Buddy Extras) against the
 // local site. See tests/e2e/README.md and AGENTS.md ("Checks").
 //
 // The site is one shared WordPress install, so everything runs in one worker,

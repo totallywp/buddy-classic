@@ -12,7 +12,7 @@
 
 if ( buddy_classic_extras_active( 'wall' ) ) :
 
-	// With the Wall of Buddy Classic Extras on: Like buttons and the likes list.
+	// With the Wall of Buddy Extras on: Like buttons and the likes list.
 	locate_template( array( 'buddypress/activity/entry-wall.php' ), true, false );
 
 else :
