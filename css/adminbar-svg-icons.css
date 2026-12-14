@@ -1,0 +1,52 @@
+/*--------------------------------------------------------------
+Admin bar icons from WordPress 7.2
+
+WordPress 7.2 puts an SVG icon (span.ab-icon.svg-icon) at the start of
+admin bar items, and the site icon in front of the site name. Core's
+admin-bar.css hides the matching Dashicon, but the theme replaces that
+stylesheet with its own (css/adminbar-*.css), so both icons showed.
+
+The theme keeps its own icons for the core items:
+- Items whose icon the theme draws on .ab-item::before lose the SVG
+  icon, and the site name loses the site icon.
+- Items whose icon the theme draws on .ab-icon::before (WordPress logo,
+  comments, new, updates) keep the span, which now carries the theme's
+  icon, and lose only the SVG inside it.
+An SVG icon on any other item (one a plugin adds with the new `icon`
+argument) is sized to fit the bar.
+--------------------------------------------------------------*/
+
+#wpadminbar #wp-admin-bar-menu-toggle > .ab-item > .ab-icon.svg-icon,
+#wpadminbar #wp-admin-bar-my-account > .ab-item > .ab-icon.svg-icon,
+#wpadminbar #wp-admin-bar-site-name > .ab-item > .ab-icon.svg-icon,
+#wpadminbar #wp-admin-bar-my-sites > .ab-item > .ab-icon.svg-icon,
+#wpadminbar #wp-admin-bar-site-editor > .ab-item > .ab-icon.svg-icon,
+#wpadminbar #wp-admin-bar-customize > .ab-item > .ab-icon.svg-icon,
+#wpadminbar #wp-admin-bar-edit > .ab-item > .ab-icon.svg-icon,
+#wpadminbar #wp-admin-bar-search .ab-icon.svg-icon,
+#wpadminbar #wp-admin-bar-site-name > .ab-item > img.site-icon {
+	display: none !important;
+}
+
+#wpadminbar #wp-admin-bar-wp-logo > .ab-item .ab-icon.svg-icon svg,
+#wpadminbar #wp-admin-bar-new-content > .ab-item > .ab-icon.svg-icon svg,
+#wpadminbar #wp-admin-bar-comments > .ab-item > .ab-icon.svg-icon svg,
+#wpadminbar #wp-admin-bar-updates > .ab-item > .ab-icon.svg-icon svg {
+	display: none;
+}
+
+#wpadminbar li:not(#wp-admin-bar-wp-logo, #wp-admin-bar-new-content, #wp-admin-bar-comments, #wp-admin-bar-updates) > .ab-item > .ab-icon.svg-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 20px;
+	height: 24px;
+	overflow: hidden;
+}
+
+#wpadminbar .ab-icon.svg-icon svg {
+	flex: none;
+	width: 20px;
+	height: 20px;
+	fill: currentColor;
+}

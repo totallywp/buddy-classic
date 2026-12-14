@@ -1,9 +1,9 @@
 === Buddy Classic ===
 Contributors: aronprins
 Requires at least: 6.4
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -65,6 +65,10 @@ Any 1.x of each. If a release of one needs a newer version of the other, its cha
 On GitHub: https://github.com/totallywp/buddy-classic/issues
 
 == Changelog ==
+
+= 1.2.1 =
+* Fix: on WordPress 7.2 the admin bar showed two icons on most items (the theme's and WordPress's new ones) and the site icon in front of the site name, which pushed the name onto a second line. The theme's icons show once again and the site name stays on one line, in both styles. Icons that plugins add to the admin bar the new WordPress 7.2 way are sized to fit.
+* Tested with WordPress 7.2.
 
 = 1.2.0 =
 * New: a large logo on the login page is shown at most 320 pixels wide (the width of the login form), keeping its proportions, instead of at its full size.

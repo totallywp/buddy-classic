@@ -19,6 +19,8 @@
 //   its links are not underlined.
 // - A 700 x 250 login logo shows at 320 x 114.
 // - axe finds nothing serious in the header with everything on.
+// - WordPress 7.2's admin bar icons: the theme's own icons show once, and the
+//   site icon stays out of the site name, so the bar keeps its height.
 
 import AxeBuilder from '@axe-core/playwright';
 import { test, expect, expectThemePage, isPhone } from '../lib/fixtures.js';
@@ -386,6 +388,48 @@ test.describe('header extras', { tag: ['@phone', '@style'] }, () => {
 			await expectNoSideScroll(page, 'login page with a large logo');
 		} finally {
 			php('wp_delete_attachment( (int) $args, true ); return true;', logo);
+		}
+	});
+});
+
+test.describe('admin bar on WordPress 7.2', { tag: ['@style'] }, () => {
+	test('one icon per item, no site icon in the site name', async ({ as }, testInfo) => {
+		test.skip(isPhone(testInfo), 'the phone header replaces the admin bar');
+		const icon = php(
+			`$up = wp_upload_dir();
+			$file = $up['path'] . '/e2e-' . $args . '.png';
+			$im = imagecreatetruecolor( 512, 512 );
+			imagefill( $im, 0, 0, imagecolorallocate( $im, 230, 30, 40 ) );
+			imagepng( $im, $file );
+			imagedestroy( $im );
+			$id = wp_insert_attachment( array( 'post_title' => 'E2E icon ' . $args, 'post_mime_type' => 'image/png', 'post_status' => 'inherit' ), $file );
+			wp_update_attachment_metadata( $id, array( 'width' => 512, 'height' => 512, 'file' => _wp_relative_upload_path( $file ) ) );
+			update_option( 'site_icon', $id );
+			return $id;`,
+			uniq('icon')
+		);
+		try {
+			const p = await as(1);
+			await p.goto('/sample-page/');
+			const bar = p.locator('#wpadminbar');
+			await expect(bar.locator('#wp-admin-bar-site-name > .ab-item')).toBeVisible();
+			test.skip((await bar.locator('.ab-icon.svg-icon').count()) === 0, 'WordPress before 7.2: no SVG icons');
+			for (const id of ['site-name', 'customize', 'edit', 'my-account']) {
+				await expect(bar.locator(`#wp-admin-bar-${id} > .ab-item > .ab-icon.svg-icon`), `${id}: no second icon`).toBeHidden();
+			}
+			await expect(bar.locator('#wp-admin-bar-site-name img.site-icon')).toBeHidden();
+			for (const id of ['comments', 'new-content']) {
+				const span = bar.locator(`#wp-admin-bar-${id} > .ab-item > .ab-icon`);
+				await expect(span.locator('svg'), `${id}: the SVG is hidden`).toBeHidden();
+				// A Dashicon (default style) or the sprite (Classic (3.0) style).
+				const look = await span.evaluate((n) => ({ glyph: getComputedStyle(n, '::before').content, sprite: getComputedStyle(n).backgroundImage, w: n.getBoundingClientRect().width }));
+				expect(!/^(none|normal|"")$/.test(look.glyph) || look.sprite !== 'none', `${id}: the theme's icon shows`).toBe(true);
+				expect(look.w, `${id}: the icon takes room`).toBeGreaterThan(10);
+			}
+			const item = await bar.locator('#wp-admin-bar-site-name > .ab-item').boundingBox();
+			expect(item.height, 'the site name stays on one line').toBeLessThanOrEqual(32);
+		} finally {
+			php("update_option( 'site_icon', 0 ); wp_delete_attachment( (int) $args, true ); return true;", icon);
 		}
 	});
 });

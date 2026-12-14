@@ -265,6 +265,10 @@ function buddy_classic_scripts_styles() {
 			// style).
 			$adminbar_layout = buddy_classic_adminbar_layout();
 			wp_enqueue_style( 'buddy_classic_wp_adminbar_desktop_' . $adminbar_layout, buddy_classic_style_css_uri( 'adminbar-desktop-' . $adminbar_layout . '.css' ), array(), BUDDY_CLASSIC_VERSION, 'all' );
+			// The SVG icons WordPress 7.2 added to the admin bar.
+			if ( is_admin_bar_showing() ) {
+				wp_enqueue_style( 'buddy_classic_wp_adminbar_svg_icons', get_template_directory_uri() . '/css/adminbar-svg-icons.css', array( 'buddy_classic_wp_adminbar_desktop_' . $adminbar_layout ), BUDDY_CLASSIC_VERSION, 'all' );
+			}
 		}
 }
 add_action( 'wp_enqueue_scripts', 'buddy_classic_scripts_styles' );
