@@ -46,7 +46,9 @@ FAILED=0
 [ ! -e "$TARGET" ] || { echo "$TARGET already exists; remove it first"; exit 2; }
 if lsof -nP -iTCP:$PORT -sTCP:LISTEN > /dev/null 2>&1; then echo "Port $PORT is in use"; exit 2; fi
 
-wpt() { UPDATE_TEST_URL="$URL" UPDATE_TEST_SLUG="$SCRATCH" "$WP" --require="$DIR/hooks.php" "$@"; }
+# Each call gets its own empty WP-CLI cache: with the shared one, an update can
+# install a zip an earlier run cached instead of the one just built.
+wpt() { WP_CLI_CACHE_DIR="$(mktemp -d "$WORK/wp-cli-cache.XXXXXX")" UPDATE_TEST_URL="$URL" UPDATE_TEST_SLUG="$SCRATCH" "$WP" --require="$DIR/hooks.php" "$@"; }
 pass() { echo "  ok   $1"; }
 fail() { echo "  FAIL $1"; FAILED=1; }
 check() { if [ "$2" = "$3" ]; then pass "$1"; else fail "$1 (expected '$3', got '$2')"; fi; }
