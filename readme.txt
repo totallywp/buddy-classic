@@ -66,6 +66,9 @@ On GitHub: https://github.com/totallywp/buddy-classic/issues
 
 == Changelog ==
 
+= 1.3.1 =
+* Fix: when a site switches from BuddyBoss, the settings of a BuddyBoss child theme that has since been deleted (such as "buddyboss-child") win over those of its parent theme, as an installed child theme's already did. Before, the parent's fonts, colours and links were copied instead. Sites that were already switched are not changed.
+
 = 1.3.0 =
 * Changed: the companion plugin Buddy Classic Extras is now called Buddy Extras. Update both at the same time: Buddy Classic 1.3.0 needs Buddy Extras 1.3.0 for the Wall, photos and slideshow, and shows the "install Buddy Extras" notice while only the old plugin is active.
 * Requires: Buddy Extras 1.3.0 or newer for the Wall, Photos and Slides.

@@ -815,10 +815,11 @@ class Buddy_Classic_Migration {
 	 * Legacy theme slugs whose theme mods are copied, most relevant first.
 	 *
 	 * Order: the theme that was active before Buddy Classic, installed child
-	 * themes of a legacy parent, the theme mods of themes that are no longer
-	 * installed but hold BuddyBoss settings (a deleted BuddyBoss child theme
-	 * with its own folder name), the known BuddyBoss folder names, then any
-	 * other theme_mods_buddyboss* option. Only slugs that have theme mods are
+	 * themes of a legacy parent, the theme mods of child themes that are no
+	 * longer installed (one with its own folder name that holds BuddyBoss
+	 * settings, or one named as a child of BuddyBoss, such as BuddyBoss's own
+	 * "buddyboss-child"), the known BuddyBoss folder names, then any other
+	 * theme_mods_buddyboss* option. Only slugs that have theme mods are
 	 * returned; never Buddy Classic's own.
 	 *
 	 * BuddyBoss 4.x is installed in the folder "buddyboss" (its child themes
@@ -861,7 +862,13 @@ class Buddy_Classic_Migration {
 		foreach ( $options as $option ) {
 			$slug = substr( $option, strlen( 'theme_mods_' ) );
 			if ( 0 === strpos( $slug, 'buddyboss' ) ) {
-				$others[] = $slug;
+				// A deleted child theme is as relevant as an installed one:
+				// its settings were the ones the site showed.
+				if ( ! isset( $installed[ $slug ] ) && self::is_child_slug( $slug ) ) {
+					$orphans[] = $slug;
+				} else {
+					$others[] = $slug;
+				}
 			} elseif ( ! isset( $installed[ $slug ] ) && get_template() !== $slug && self::has_legacy_mods( get_option( $option ) ) ) {
 				$orphans[] = $slug;
 			}
@@ -880,6 +887,20 @@ class Buddy_Classic_Migration {
 		}
 
 		return $result;
+	}
+
+	/**
+	 * Whether a theme's folder name says it is a child theme: "child" as a
+	 * word of its own, as in "buddyboss-child" or "buddyboss-3.1.3-child".
+	 * For themes that are no longer installed, whose `Template:` cannot be read.
+	 *
+	 * @since 1.3.1
+	 *
+	 * @param string $slug Theme folder name.
+	 * @return bool
+	 */
+	public static function is_child_slug( $slug ) {
+		return 1 === preg_match( '/(^|[-_. ])child([-_. ]|$)/i', (string) $slug );
 	}
 
 	/**
