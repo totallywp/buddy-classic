@@ -1,6 +1,6 @@
 #!/bin/sh
-# HTTP tests for the login redirect, the theme settings page and the notice
-# that recommends Buddy Extras.
+# HTTP tests for the login redirect (also from the activation page), the theme
+# settings page and the notice that recommends Buddy Extras.
 #
 # Runs against the local site over HTTP (curl) and WP-CLI: Buddy Classic must be
 # active, with BuddyPress. The Wall, likes and Photos moved to the Buddy Classic
@@ -58,6 +58,11 @@ R=$(login "https://evil.example/phish")
 case "$R" in https://evil.example*) no "a foreign Referer is not used as the login redirect ($R)";; "") no "login works (no redirect)";; *) ok "a foreign Referer is not used as the login redirect";; esac
 R=$(login "$URL/groups/")
 [ "$R" = "$URL/groups/" ]; check $? "logging in returns to the page on this site ($R)"
+ACT=$(ev 'echo function_exists( "bp_get_activation_page" ) ? bp_get_activation_page() : "";' | tail -1)
+if [ -n "$ACT" ]; then
+	R=$(login "$ACT")
+	[ "$R" = "$URL/" ]; check $? "logging in from the activation page leads to the home page ($R)"
+fi
 
 echo "== Settings page"
 CK=$(cookie 1)

@@ -1035,14 +1035,46 @@ function buddy_classic_is_login_page() {
 add_filter( 'login_redirect', 'buddy_classic_redirect_previous_page', 10, 3 );
 // add_filter( 'bbp_user_login_redirect_to', 'buddy_classic_redirect_previous_page', 10, 3 );
 
-function buddy_classic_redirect_previous_page( $redirect_to, $request, $user ) {
-	if ( buddy_classic_is_bp_active() ) {
-		$bp_pages      = bp_get_option( 'bp-pages' );
-		$activate_page = ! empty( $bp_pages['activate'] ) ? get_post( (int) $bp_pages['activate'] ) : null;
+/**
+ * Whether a URL (absolute or a path) is BuddyPress's account activation page.
+ *
+ * @since 1.3.1
+ *
+ * @param string $url URL or path.
+ * @return bool
+ */
+function buddy_classic_is_activation_url( $url ) {
+	if ( '' === $url || ! function_exists( 'bp_get_activation_page' ) ) {
+		return false;
+	}
 
-		if ( $activate_page && is_string( $request ) && strpos( $request, '/' . $activate_page->post_name ) !== false ) {
-			$redirect_to = home_url();
-		}
+	$page = bp_get_activation_page();
+	$path = untrailingslashit( (string) wp_parse_url( $url, PHP_URL_PATH ) );
+	$home = untrailingslashit( (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH ) );
+
+	// Without pretty permalinks the activation page is the home page with a query.
+	$query = (string) wp_parse_url( $page, PHP_URL_QUERY );
+	$page  = untrailingslashit( (string) wp_parse_url( $page, PHP_URL_PATH ) );
+	if ( $page === $home ) {
+		return '' !== $query && $path === $home && false !== strpos( $url, $query );
+	}
+
+	return $path === $page || 0 === strpos( $path, $page . '/' );
+}
+
+/**
+ * After logging in, returns the visitor to the page they logged in from,
+ * except from the account activation page, which leads to the home page.
+ *
+ * @param string           $redirect_to Where WordPress would send the user.
+ * @param string           $request     The redirect_to the login form asked for.
+ * @param WP_User|WP_Error $user        The user, or the login error.
+ * @return string
+ */
+function buddy_classic_redirect_previous_page( $redirect_to, $request, $user ) {
+	// Once the account is active, its activation page has nothing more to show.
+	if ( buddy_classic_is_bp_active() && ( buddy_classic_is_activation_url( $request ) || buddy_classic_is_activation_url( (string) wp_get_raw_referer() ) ) ) {
+		return home_url( '/' );
 	}
 
 	// The page the visitor logged in from. The Referer header is sent by the
