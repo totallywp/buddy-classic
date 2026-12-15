@@ -15,7 +15,7 @@ Buddy Classic is the BuddyBoss 4.x theme for BuddyPress and bbPress, updated to 
 
 Sites that used BuddyBoss 3.x or 4.x can switch to Buddy Classic and keep their settings and content: on activation the theme copies them to its own names, without deleting or overwriting anything. Child themes keep working once their `Template:` line is `buddy-classic`.
 
-Two styles are available under Appearance > Customize > Buddy Classic > Style: "Default", which carries on the 3.1 look, and "Classic (3.0)", the look of BuddyBoss 3.0. The other settings in that panel (logo, header banner and sign-up button, colours, fonts, default avatars, footer text, social links and Toolbar layout) work in both. For small CSS changes use Customize > Additional CSS; no child theme is needed.
+Two styles are available under Appearance > Customize > Buddy Classic > Style: "Default", which carries on the 3.1 look, and "Classic (3.0)", the look of BuddyBoss 3.0. The other settings in that panel (logo, header banner and sign-up button, colors, fonts, default avatars, footer text, social links and Toolbar layout) work in both. For small CSS changes use Customize > Additional CSS; no child theme is needed.
 
 Member Walls with likes, photo uploads and the homepage slideshow are in the companion plugin Buddy Extras, which the theme recommends but does not need.
 
@@ -34,7 +34,7 @@ New versions then show up under Dashboard > Updates like any other theme update.
 
 = I use BuddyBoss 3.x or 4.x. How do I switch? =
 
-Install Buddy Classic next to it and activate it. On activation the theme copies the BuddyBoss 3.x options, Customizer colours, fonts, logo, Toolbar layout, social links, menu locations, sidebar widgets and the login widget to its own names, from the BuddyBoss theme and from a BuddyBoss child theme. After an update it copies them again only if that update changed what the copy covers. It never deletes the old values or overwrites one you already set in Buddy Classic, so you can switch back. If you had chosen "BuddyBoss Man" under Settings > Discussion > Default Avatar, it becomes the "Buddy Classic silhouette"; the old value is kept in the option `buddy_classic_migrated_avatar_default`.
+Install Buddy Classic next to it and activate it. On activation the theme copies the BuddyBoss 3.x options, Customizer colors, fonts, logo, Toolbar layout, social links, menu locations, sidebar widgets and the login widget to its own names, from the BuddyBoss theme and from a BuddyBoss child theme. After an update it copies them again only if that update changed what the copy covers. It never deletes the old values or overwrites one you already set in Buddy Classic, so you can switch back. If you had chosen "BuddyBoss Man" under Settings > Discussion > Default Avatar, it becomes the "Buddy Classic silhouette"; the old value is kept in the option `buddy_classic_migrated_avatar_default`.
 
 From BuddyBoss 4.x the same settings are copied, and its Custom CSS (Customize > Custom CSS) is added at the end of Customize > Additional CSS. A few 4.x settings have no equivalent in Buddy Classic and are not copied: the front page "Slider" shortcode (put the shortcode in your front page's content, or in a Shortcode block in a Homepage widget area), the featured image size of single posts (Buddy Classic shows the featured image as a thumbnail in post lists only), infinite scrolling of the activity stream (Buddy Classic has a "Load More" button) and the minify switches.
 
@@ -67,7 +67,7 @@ On GitHub: https://github.com/totallywp/buddy-classic/issues
 == Changelog ==
 
 = 1.3.1 =
-* Fix: when a site switches from BuddyBoss, the settings of a BuddyBoss child theme that has since been deleted (such as "buddyboss-child") win over those of its parent theme, as an installed child theme's already did. Before, the parent's fonts, colours and links were copied instead. Sites that were already switched are not changed.
+* Fix: when a site switches from BuddyBoss, the settings of a BuddyBoss child theme that has since been deleted (such as "buddyboss-child") win over those of its parent theme, as an installed child theme's already did. Before, the parent's fonts, colors and links were copied instead. Sites that were already switched are not changed.
 * Fix: in Customize > Buddy Classic, ticking "Show the logo on phones" did not show the "Phone logo (optional)" field, and unticking "Show a banner in the header" or "Show a sign-up button" left their fields showing, until a link in the preview was clicked. The fields now show and hide at once.
 * Fix: two help texts in Customize > Buddy Classic were wrong. The WordPress Toolbar section said the Toolbar only shows to logged-in members; it now says when visitors see it. "Navigation bar width" said tablets keep the mobile menu; it now says the menu bar is used on screens wider than 720 pixels.
 * Fix: on phones, the forum search field had no × to empty it, unlike the member and group searches. In the Classic (3.0) style its right edge was also cut off.
@@ -78,6 +78,7 @@ On GitHub: https://github.com/totallywp/buddy-classic/issues
 * Fix: on pages with the Left Sidebar or Three Columns template, an empty Page → Left Sidebar widget area told visitors to "log in and add widgets" and showed every member a link to wp-admin. Now only users who can change widgets see the note and its Add Widgets link, and it can be translated.
 * Fix: the Updates card on Appearance > Buddy Classic said "Not checked yet", without the latest release or when it was checked, for about half of each day. It now shows the last release a check found and when, until the next check.
 * Fix: the FAQ said every old BuddyBoss name shows a deprecation notice and that the BuddyBoss settings are copied after each update. It now says which old names show one, and that an update copies the settings again only if it changed what is copied. The installation steps name the template pack "BP Legacy", as BuddyPress does.
+* Fix: four help texts in Customize > Buddy Classic spelled "colour" while its section titles and the Buddy Classic screen say "Colors". They now all say "color".
 
 = 1.3.0 =
 * Changed: the companion plugin Buddy Classic Extras is now called Buddy Extras. Update both at the same time: Buddy Classic 1.3.0 needs Buddy Extras 1.3.0 for the Wall, photos and slideshow, and shows the "install Buddy Extras" notice while only the old plugin is active.
