@@ -12,12 +12,26 @@
 ( function ( api ) {
 	'use strict';
 
+	// A ticked checkbox, as buddy_classic_sanitize_checkbox() reads it.
+	var ticked = function ( value ) {
+		return !! value && 'false' !== value;
+	};
+
 	// Control id => [ setting it depends on, test of that setting's value ].
+	// Keep in step with the active callbacks in customizer-loader.php.
 	var dependencies = {
 		// The corners only apply to a bar as wide as the page.
 		buddy_classic_nav_radius: [ 'buddy_classic_nav_width', function ( value ) {
 			return 'boxed' === value;
 		} ],
+		// Logo section.
+		buddy_classic_logo_phone_image: [ 'buddy_classic_logo_phone', ticked ],
+		// Header section: the banner's and the sign-up button's own fields.
+		buddy_classic_header_banner_image: [ 'buddy_classic_header_banner', ticked ],
+		buddy_classic_header_banner_link: [ 'buddy_classic_header_banner', ticked ],
+		buddy_classic_header_banner_alt: [ 'buddy_classic_header_banner', ticked ],
+		buddy_classic_header_cta_text: [ 'buddy_classic_header_cta', ticked ],
+		buddy_classic_header_cta_link: [ 'buddy_classic_header_cta', ticked ],
 	};
 
 	api.bind( 'ready', function () {

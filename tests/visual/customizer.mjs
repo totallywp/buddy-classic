@@ -11,7 +11,9 @@
 //   - the default avatars and the Toolbar layout must show after the preview
 //     reloads, as must the header banner and sign-up button (they have no
 //     element to refresh while off); a change of the button's text then
-//     updates through selective refresh, and the phone logo too.
+//     updates through selective refresh, and the phone logo too;
+//   - the fields of the banner, the sign-up button and the phone logo show
+//     and hide at once when their box is ticked or unticked.
 // It then publishes, loads the page outside the Customizer (logged in) and
 // checks the same things on the front end. It fails on JavaScript errors and
 // new PHP errors in debug.log. Every setting it touched is removed at the end,
@@ -226,6 +228,10 @@ try {
 		await partial((u) => { const i = document.querySelector('#masthead #logo img'); return i && i.src === u && !document.querySelector('#masthead .site-name'); }, LOGO, `${style} preview: the logo did not update`);
 		check(await frame.evaluate(() => window.buddyClassicNoReload === true), `${style}: selective refresh reloaded the preview`);
 
+		// While the header extras are off, their own fields are hidden.
+		const shownWhileOff = await page.evaluate(() => ['buddy_classic_logo_phone_image', 'buddy_classic_header_banner_image', 'buddy_classic_header_banner_link', 'buddy_classic_header_banner_alt', 'buddy_classic_header_cta_text', 'buddy_classic_header_cta_link'].filter((c) => wp.customize.control(c).active()));
+		check(!shownWhileOff.length, `${style}: these fields show while their box is unticked: ${shownWhileOff.join(', ')}`);
+
 		// Refresh settings: avatars and Toolbar layout.
 		const layout = style === 'classic-306' ? 'fixed' : 'floating';
 		await set('buddy_classic_group_avatar', 'buddypress');
@@ -262,6 +268,28 @@ try {
 		await partial(() => (document.querySelector('.buddy-classic-header-cta-nav a') || {}).textContent === 'Test join' && (document.querySelector('.buddy-classic-header-cta-phone a') || {}).textContent === 'Test join', null, `${style} preview: the sign-up button text did not update`);
 		await partial((u) => { const i = document.querySelector('#mobile-header a.mobile-site-logo img'); return i && i.src === u; }, LOGO, `${style} preview: the phone logo did not update`);
 		check(await frame.evaluate(() => window.buddyClassicNoReload === true), `${style}: the header extras reloaded the preview instead of a selective refresh`);
+
+		// The fields of the header extras follow their box at once, both ways,
+		// without waiting for the preview (customizer-controls.js). Read in the
+		// same tick as the change, so a later reload cannot answer for it.
+		const DEPENDENT = {
+			buddy_classic_logo_phone: ['buddy_classic_logo_phone_image'],
+			buddy_classic_header_banner: ['buddy_classic_header_banner_image', 'buddy_classic_header_banner_link', 'buddy_classic_header_banner_alt'],
+			buddy_classic_header_cta: ['buddy_classic_header_cta_text', 'buddy_classic_header_cta_link'],
+		};
+		const follow = await page.evaluate((deps) => {
+			const out = {};
+			for (const [parent, children] of Object.entries(deps)) {
+				wp.customize(parent).set(false);
+				out[parent + ' off'] = children.filter((c) => wp.customize.control(c).active());
+				wp.customize(parent).set(true);
+				out[parent + ' on'] = children.filter((c) => !wp.customize.control(c).active());
+			}
+			return out;
+		}, DEPENDENT);
+		for (const [when, wrong] of Object.entries(follow)) {
+			check(!wrong.length, `${style}: with ${when}, these fields ${when.endsWith(' on') ? 'stay hidden' : 'still show'}: ${wrong.join(', ')}`);
+		}
 
 		// Publish, then check the front end.
 		await page.evaluate(() => wp.customize.previewer.save());
