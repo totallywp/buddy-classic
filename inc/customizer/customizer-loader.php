@@ -135,7 +135,7 @@ function buddy_classic_customize_register( $wp_customize ) {
 		'buddy_classic_nav_width',
 		array(
 			'label'       => __( 'Navigation bar width', 'buddy-classic' ),
-			'description' => __( 'On large screens. Phones and tablets keep the mobile menu.', 'buddy-classic' ),
+			'description' => __( 'On screens wider than 720 pixels. Narrower screens keep the mobile menu.', 'buddy-classic' ),
 			'section'     => 'buddy_classic_style_section',
 			'type'        => 'radio',
 			'choices'     => array(
@@ -699,7 +699,7 @@ function buddy_classic_customize_register( $wp_customize ) {
 			'title'       => __( 'WordPress Toolbar', 'buddy-classic' ),
 			'panel'       => 'buddy_classic',
 			'priority'    => 90,
-			'description' => __( 'Dock a full-width Toolbar to the top of the page, or float it to the right. The Toolbar only shows to logged-in members.', 'buddy-classic' ),
+			'description' => __( 'Dock a full-width Toolbar to the top of the page, or float it to the right. Visitors who are not logged in see the Toolbar only if Settings > BuddyPress > Options shows it to them, and then on phones and in the Classic (3.0) style; on large screens the Default style shows a Login button in the header instead.', 'buddy-classic' ),
 		)
 	);
 
