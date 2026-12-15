@@ -71,7 +71,7 @@ The tabs are BuddyPress's own, followed by any items you put in the **Profile: E
 
 ![A group home page with the group header and its tabs](images/group-home.png)
 
-A group page shows the group header, then the tabs. With cover images off, the header lists **Group Admins**, and **Group Mods** when the group has moderators. With cover images on, **Group Admins** appears under the banner on large screens. Any items in **Group: Extra Links** are added to the tabs.
+A group page shows the group header, then the tabs. With cover images off, the header lists **Group Admins**, and **Group Mods** when the group has moderators. With cover images on, **Group Admins** appears under the banner on large screens. Any items in **Group: Extra Links** are added to the tabs. Above the group's activity, an **RSS** link with the feed icon leads to the group's feed, and a **Show:** list filters the activity.
 
 The **Send Invites** tab only exists while the **Friend Connections** component is on, because invitations go to friends. A member with no friends yet sees "Group invitations can only be extended to friends." there. In **Manage**, the **Manage Members** screen lists **Administrators**, **Moderators** and **Members**. Administrators and moderators have their buttons, such as **Promote to Admin** and **Demote to Member**, shown directly. For a member, **Show Options** reveals **Kick & Ban**, **Promote to Mod**, **Promote to Admin** and **Remove from group**, or **Remove Ban** and **Remove from group** for a banned member.
 
