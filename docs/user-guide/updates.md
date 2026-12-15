@@ -30,7 +30,7 @@ The status is one of these:
 | --- | --- |
 | **Update available:** and the version, for example **Update available: 1.4.0** | A newer release exists. Select **Go to Updates**. |
 | **Up to date** | You have the latest release. |
-| **Not checked yet** | The theme has no stored answer from GitHub. It keeps an answer for six hours, or one hour after a failed check, so this status can also show some hours after a check. |
+| **Not checked yet** | No check has found a release yet, for example just after installing the theme. Once a check has found one, the card keeps showing it and when it was checked until the next check. |
 | **Could not check for updates** | The check failed. The card shows the reason. See [If the check fails](#if-the-check-fails). |
 | **Version** and the number, then **cannot be installed**, for example **Version 1.4.0 cannot be installed** | The newest release needs a newer WordPress or PHP than your site has. |
 | **Version-control checkout** | Your copy was installed from version control, for example with git. See [A copy installed with git](#a-copy-installed-with-git). |
