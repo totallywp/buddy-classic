@@ -117,49 +117,8 @@ form#whats-new-form #whats-new-pic.ajax-loader {
 	background: url(images/ajax-loader.gif) no-repeat right center;
 	padding-right: 20px;
 }
-.photos-progress,
-.photos-progress-bar,
-.photos-progress-value {
-	float: right;
-}
-.photos-progress.uploading {
-	margin: 0;
-}
-.photos-progress-value {
-	color: #777;
-	font-size: 12px;
-	height: 12px;
-	line-height: 12px;
-	margin: 0 10px;
-	text-align: right;
-}
-.photos-progress progress,
-.photos-progress progress[role] {
-	-moz-appearance: none;
-	-webkit-appearance: none;
-	appearance: none;
-	background-size: auto;
-	border: none;
-	height: 13px;
-	width: 100px;
-}
-.photos-progress progress[role]:after {
-	background-image: none;
-}
-.photos-progress progress,
-.photos-progress progress[role][aria-valuenow] {
-	background: #eee !important;
-}
-.photos-progress progress::-webkit-progress-bar {
-	background: #eee;
-	border-radius: 5px;
-}
 #whats-new-pic-preview img {
 	margin-top: 15px;
-}
-#content.photos-activity-ajax {
-	padding-bottom: 5px;
-	width: 823px;
 }
 
 /*--------------------------------------------------------------
@@ -387,25 +346,6 @@ form.buddy-extras-uploader-dragover {
 	/* Queued photos line up with the greeting, "Add Photos" and the text box (buddypress.css indents them here). */
 	#buddypress form#whats-new-form #whats-new-icons .buddy-extras-uploader__queue {
 		margin: 0 8px 10px;
-	}
-
-	.photos-progress .photos-progress-bar {
-		display: none;
-	}
-	.photos-progress,
-	.photos-progress-bar,
-	.photos-progress-value {
-		float: none;
-		margin: 0;
-		position: absolute;
-		right: 8px;
-		top: 22px;
-	}
-	.photos-progress-value {
-		font-size: 16px;
-		height: 16px;
-		line-height: 16px;
-		margin: 0;
 	}
 
 	#fwslider .slide_content_wrap {

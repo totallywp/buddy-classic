@@ -14,7 +14,7 @@ The [user guide](docs/user-guide/README.md) covers installing the theme, every C
 
 ## Installation and updates
 
-1. Install BuddyPress and choose the "BuddyPress Legacy" template pack (Settings > BuddyPress > Options).
+1. Install BuddyPress and choose the "BP Legacy" template pack (Settings > BuddyPress > Options).
 2. Download **`buddy-classic.zip`** from the [latest release](https://github.com/totallywp/buddy-classic/releases/latest) and upload it under Appearance > Themes > Add New > Upload Theme. Don't use GitHub's "Source code" zip: it contains the development files and unpacks to the wrong folder name.
 3. Activate Buddy Classic. Optionally install [Buddy Extras](https://github.com/totallywp/buddy-extras/releases/latest).
 
@@ -119,7 +119,7 @@ Template: buddy-classic
 
 A child theme with `Template: buddyboss` (every BuddyBoss 4.x child theme) cannot work with Buddy Classic. WordPress looks the parent up by folder name, and Buddy Classic lives in `buddy-classic`. Renaming the Buddy Classic folder to `buddyboss` is not supported either: it would clash with the original theme and break updates. Change the `Template:` line in your child theme's `style.css`, then activate the child theme again under Appearance > Themes: until then WordPress keeps the parent it had. On that activation the theme copies the child theme's own BuddyBoss settings to the Buddy Classic names.
 
-All theme code was renamed to the `buddy_classic_` / `Buddy_Classic_` / `BUDDY_CLASSIC_` prefixes and the `buddy-classic` text domain. To give child themes time to update, the old names keep working for now and emit a deprecation notice when `WP_DEBUG` is on. The back-compat code lives in `inc/deprecated.php`:
+All theme code was renamed to the `buddy_classic_` / `Buddy_Classic_` / `BUDDY_CLASSIC_` prefixes and the `buddy-classic` text domain. To give child themes time to update, the old names keep working for now. The old hooks and functions emit a deprecation notice when `WP_DEBUG` is on (a hook only when something is hooked to it); the old constants, globals, style and script handles and JavaScript objects do not. The back-compat code lives in `inc/deprecated.php`:
 
 - **Hooks:** `buddyboss_before_header`, `buddyboss_after_header`, `buddyboss_inside_wrapper`, and the filters `buddyboss_author_bio_avatar_size` and `buddyboss_attachment_size` still fire. Their new names start with `buddy_classic_` instead of `buddyboss_`. The Photos hooks (`buddyboss_pics_pic_posted`, `buddyboss_add_attachment`, `buddyboss_pics_pictures`) still fire when Buddy Extras is active; their new names are `buddy_extras_photo_posted`, `buddy_extras_photo_uploaded` and `buddy_extras_photos_template`.
 - **Pluggable functions:** if your child theme defines `buddyboss_entry_meta()`, `buddyboss_comment()`, `buddyboss_content_nav()` or `buddyboss_addgravatar()`, it still overrides the theme's version.
@@ -140,12 +140,8 @@ Other things to check in a child theme:
   | Old | New |
   | --- | --- |
   | `#buddyboss-pics-grid` | `#photos-grid` |
-  | `#is-buddyboss-pics-grid` | `#is-photos-grid` |
-  | `.buddyboss-pics-progress`, `-progress-value`, `-progress-bar` | `.photos-progress`, `.photos-progress-value`, `.photos-progress-bar` |
   | `.buddyboss-pics-picture`, `-picture-wrap`, `-picture-link` | `.photos-picture`, `.photos-picture-wrap`, `.photos-picture-link` |
   | `.buddyboss_pics_action` | `.photos-action` |
-  | `.buddyboss-popup`, `-popup-content`, `-popup-height`, `-popup-comments`, `-popup-image` | `.photos-popup`, `.photos-popup-content`, … |
-  | `.buddyboss-activity-ajax` | `.photos-activity-ajax` |
   | `body.buddyboss-active-pics` | `body.photos-active` |
   | `body.buddyboss-active-wall` | `body.wall-active` |
   | `.buddyboss_slides_container` | `.slides-container` |
