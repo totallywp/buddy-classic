@@ -228,6 +228,40 @@ tabs, so it is moved there.
 	right: 0;
 }
 
+/* Group home: the feed link is the only item of the bar, so as a tab
+   in a tab bar it read as an empty tab bar. A plain link with the feed
+   icon, on the page's background (as in css/buddypress.css 19.0). On
+   phones 3.0.6 shows it as a button in its own box, which stays. */
+@media screen and (min-width: 721px) {
+	.buddy-classic-style-classic-306.single-item.groups #buddypress #item-body div#subnav.item-list-tabs:has(li.feed) {
+		background: none;
+		padding-left: 0;
+	}
+	.buddy-classic-style-classic-306.single-item.groups #buddypress #item-body div#subnav.item-list-tabs ul li.feed {
+		background: none;
+		-webkit-box-shadow: none;
+		box-shadow: none;
+	}
+	.buddy-classic-style-classic-306.single-item.groups #buddypress #item-body div#subnav.item-list-tabs ul li.feed a {
+		padding-left: 0;
+		padding-right: 0;
+		background: none;
+		border-color: transparent;
+		color: #555;
+	}
+	.buddy-classic-style-classic-306.single-item.groups #buddypress #item-body div#subnav.item-list-tabs ul li.feed a:hover {
+		color: #2e6b9e;
+		color: var(--buddy-classic-links-color, #2e6b9e);
+	}
+	.buddy-classic-style-classic-306.single-item.groups #buddypress #item-body div#subnav.item-list-tabs ul li.feed a::before {
+		content: "\f09e";
+		margin-right: 6px;
+		font-family: 'FontAwesome';
+		font-weight: normal;
+		speak: none;
+	}
+}
+
 /*--------------------------------------------------------------
 3.2 - Member and group cards in the activity stream
 BuddyPress's cards under "became a registered member", "changed their

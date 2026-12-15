@@ -63,6 +63,7 @@ Only loads if the BuddyPress plugin is activated.
 16.0 - Screen reader text
 17.0 - Message stars
 18.0 - Member and group cards in the activity stream
+19.0 - Group home: the RSS feed link
 --------------------------------------------------------------*/
 
 /*--------------------------------------------------------------
@@ -4150,4 +4151,36 @@ left out (its link repeats the card's and is hidden from screen readers).
 	font-size: 12px;
 	line-height: 1.4;
 	white-space: nowrap;
+}
+
+/*--------------------------------------------------------------
+19.0 - Group home: the RSS feed link
+On a group's home the feed link is the only item of the bar under the
+header (the Show: list sits apart from it), so as a tab it read as an
+empty tab bar. It is a plain link with the feed icon instead.
+--------------------------------------------------------------*/
+
+body.single-item.groups #buddypress div#subnav.item-list-tabs ul li.feed {
+	background: none;
+	-webkit-box-shadow: none;
+	box-shadow: none;
+}
+body.single-item.groups #buddypress div#subnav.item-list-tabs ul li.feed a {
+	/* !important: the phone tabs' padding is (13.1). */
+	padding-left: 0 !important;
+	padding-right: 0 !important;
+	background: none;
+	border-color: transparent;
+	color: #6b6b6b;
+}
+body.single-item.groups #buddypress div#subnav.item-list-tabs ul li.feed a:hover {
+	color: #137790;
+	color: var(--buddy-classic-links-color, #137790);
+}
+body.single-item.groups #buddypress div#subnav.item-list-tabs ul li.feed a::before {
+	content: "\f09e";
+	margin-right: 6px;
+	font-family: 'FontAwesome';
+	font-weight: normal;
+	speak: none;
 }
