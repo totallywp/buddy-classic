@@ -6,6 +6,7 @@
 // - the forum index search field is visible and clear of the breadcrumb;
 // - a block Search button in a sidebar has readable text;
 // - "Create a Group" in the groups directory opens the create screen;
+// - on a profile, the Show: list and the post form are not cut off;
 // - in a BuddyPress list widget (bp-classic's Groups, Members) the details
 //   line up under the name, also with bp-classic's own widget CSS loaded;
 // - nothing scrolls sideways at 1920, 1280, 1024 and 390 px;
@@ -56,6 +57,29 @@ test.describe('layout', { tag: '@layout' }, () => {
 			await expectThemePage(page, bcStyle);
 			await expect(page.locator('body')).toHaveClass(/\blogged-in\b/);
 			await expectNoSideScroll(page, `${url} as a member at ${testInfo.project.use.viewport.width}px`);
+		}
+	});
+
+	test('profiles: the Show: list and the post form fit the page', async ({ as, bcStyle }, testInfo) => {
+		// Another member's profile (user 1 may write on any Wall) and the
+		// member's own. On phones the profile's content was wider than the
+		// page, so #buddypress cut off the right edge of both.
+		const width = testInfo.project.use.viewport.width;
+		for (const [user, label] of [[1, "another member's profile"], [fx.member, 'own profile']]) {
+			const page = await as(user);
+			const res = await page.goto(fx.member.url + '/');
+			expect(res.status(), label).toBe(200);
+			await expectThemePage(page, bcStyle);
+			await expectNoSideScroll(page, `${label} at ${width}px`);
+			await expect(page.locator('#activity-filter-by')).toBeVisible();
+			await expect(page.locator('#whats-new-form')).toBeVisible();
+			const edges = await page.evaluate(() => {
+				const right = (sel) => document.querySelector(sel).getBoundingClientRect().right;
+				return { limit: Math.min(document.documentElement.clientWidth, right('#buddypress')), filter: right('#activity-filter-by'), form: right('#whats-new-form'), text: right('#whats-new') };
+			});
+			for (const part of ['filter', 'form', 'text']) {
+				expect(edges[part], `${label} at ${width}px: right edge of the ${part} (page and #buddypress end at ${edges.limit})`).toBeLessThanOrEqual(edges.limit + 0.5);
+			}
 		}
 	});
 

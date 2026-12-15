@@ -1366,11 +1366,14 @@ div#register-page #signup_form.standard-form div.submit input {
 	13.1.2 - General
 	--------------------------------------------------------------*/
 
-	/* Body Content on Activity pages */
+	/* Body Content on Activity pages. Its padding is inside the 100%, or
+	   it is 40px wider than the page and its right edge (the Show: list,
+	   the post form) is cut off. */
 	body.activity .entry-content > #buddypress > #item-body {
 		float: left;
 		min-height: 300px;
 		width: 100%;
+		box-sizing: border-box;
 	}
 	body:not(.has-activity) .entry-content > #buddypress > #item-body {
    		clear: left;

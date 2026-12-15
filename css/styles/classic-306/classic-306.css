@@ -407,6 +407,13 @@ after each click).
 		float: none;
 	}
 
+	/* A profile's content: 3.0.6's width of 100% plus padding and border
+	   ran 32px past the page, which cut off the right edge of the Show:
+	   list and the post form. */
+	.buddy-classic-style-classic-306.activity .entry-content > #buddypress > #item-body {
+		box-sizing: border-box;
+	}
+
 	/* The forum search field fits its form: 3.0.6's 95% width plus 5%
 	   padding and the 1px borders ran 2px past the form, which cut off
 	   the field's right edge. */
