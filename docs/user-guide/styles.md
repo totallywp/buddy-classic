@@ -32,7 +32,7 @@ A style changes how the site looks. It does not change your content or your othe
 4. Wait for the preview to reload. A style change reloads the whole preview.
 5. Select **Publish**.
 
-![The Style section of the Customizer with the two style choices](images/customizer-style.png)
+![The Style section of the Customizer with the two style choices and the navigation bar width choices](images/customizer-style.png)
 
 ## Settings that apply to both styles
 

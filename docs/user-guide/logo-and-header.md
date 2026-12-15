@@ -17,7 +17,7 @@ The logo links to your home page. In the Classic (3.0) style, the logo is shown 
 
 The site icon (favicon) is not in this panel. It is under **Site Identity**. WordPress's own **Logo** control does not appear with this theme: use the **Logo** section of Buddy Classic.
 
-![The Logo section of the Customizer with the Logo, Show the logo on phones and Phone logo fields](images/customizer-logo.png)
+![The Logo section of the Customizer with the Logo field, the Show the logo on phones box ticked and the Phone logo (optional) field](images/customizer-logo.png)
 
 ## Show a logo on phones
 
@@ -68,7 +68,7 @@ Where it appears:
 
 ## Navigation bar width and corners
 
-These two settings are in the **Style** section, because they belong to the look of the whole theme. They apply to large screens only. Phones and tablets keep the mobile menu.
+These two settings are in the **Style** section, because they belong to the look of the whole theme. They apply to screens wider than 720 pixels. On screens 720 pixels wide and narrower, the phone menu is used.
 
 | Setting | What it does | Default |
 | --- | --- | --- |
