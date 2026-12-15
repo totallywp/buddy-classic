@@ -75,6 +75,7 @@ On GitHub: https://github.com/totallywp/buddy-classic/issues
 * Fix: on phones, a member's profile was wider than the screen, so the right edge of the Show: list and of the post form was cut off, in both styles.
 * Fix: the phone account panel (and the account menu on large screens) still said "Howdy, Name", with the name indented under "Howdy,". It now shows the name, the username and Edit Profile lined up next to the picture; in the Classic (3.0) style Edit Profile no longer runs over Log Out.
 * Fix: on a group's home page the group's RSS link looked like the only tab of an empty tab bar. It is now a plain link with the feed icon, in both styles.
+* Fix: on pages with the Left Sidebar or Three Columns template, an empty Page → Left Sidebar widget area told visitors to "log in and add widgets" and showed every member a link to wp-admin. Now only users who can change widgets see the note and its Add Widgets link, and it can be translated.
 
 = 1.3.0 =
 * Changed: the companion plugin Buddy Classic Extras is now called Buddy Extras. Update both at the same time: Buddy Classic 1.3.0 needs Buddy Extras 1.3.0 for the Wall, photos and slideshow, and shows the "install Buddy Extras" notice while only the old plugin is active.
