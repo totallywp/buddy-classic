@@ -157,7 +157,8 @@ Only loads if the BuddyPress plugin is activated.
 	font-family: inherit;
 	height: 20px;
 	padding: 10px;
-	width: 97%;
+	/* The padding and border on top of the width: 97% stuck out of a profile's narrower column. */
+	width: calc(100% - 22px);
 }
 body.no-js #buddypress form#whats-new-form textarea {
 	height: 20px;

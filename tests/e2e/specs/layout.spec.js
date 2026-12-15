@@ -75,10 +75,16 @@ test.describe('layout', { tag: '@layout' }, () => {
 			await expect(page.locator('#whats-new-form')).toBeVisible();
 			const edges = await page.evaluate(() => {
 				const right = (sel) => document.querySelector(sel).getBoundingClientRect().right;
-				return { limit: Math.min(document.documentElement.clientWidth, right('#buddypress')), filter: right('#activity-filter-by'), form: right('#whats-new-form'), text: right('#whats-new') };
+				return { limit: Math.min(document.documentElement.clientWidth, right('#buddypress')), filter: right('#activity-filter-by'), form: right('#whats-new-form'), text: right('#whats-new'), button: right('#aw-whats-new-submit') };
 			});
 			for (const part of ['filter', 'form', 'text']) {
 				expect(edges[part], `${label} at ${width}px: right edge of the ${part} (page and #buddypress end at ${edges.limit})`).toBeLessThanOrEqual(edges.limit + 0.5);
+			}
+			// The text box ends where Post Update ends (its padding and border
+			// came on top of a percentage width). On phones the Default style
+			// puts the button on the left, under the box.
+			if (width > 720 || 'classic-306' === bcStyle) {
+				expect(edges.text, `${label} at ${width}px: the text box ends where Post Update ends`).toBeLessThanOrEqual(edges.button + 0.5);
 			}
 		}
 	});

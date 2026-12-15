@@ -84,6 +84,7 @@ On GitHub: https://github.com/totallywp/buddy-classic/issues
 * Fix: when the theme's files are incomplete, the "cannot find the starter file" message now gives the real path of the missing file, instead of "*wp root*/wp-content/themes/buddy-classic/inc/init.php".
 * Fix: Appearance > Buddy Classic called the theme a fork of BuddyBoss 3.x; like the theme's description, it now says 4.x.
 * Changed: the Documentation links on Appearance > Buddy Classic open the user guide on totallywp.com instead of the README on GitHub. Report a problem and Releases stay on GitHub.
+* Fix: text typed into or saved in a form field (an album's title on its edit form, a profile field, a group's name) was a light grey that looked like an empty field's hint. It is now dark grey, in both styles. The post box on another member's profile also stuck out a few pixels past the Post Update button; it now ends with it.
 
 = 1.3.0 =
 * Changed: the companion plugin Buddy Classic Extras is now called Buddy Extras. Update both at the same time: Buddy Classic 1.3.0 needs Buddy Extras 1.3.0 for the Wall, photos and slideshow, and shows the "install Buddy Extras" notice while only the old plugin is active.

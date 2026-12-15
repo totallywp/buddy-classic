@@ -93,3 +93,44 @@ export function colours(locator) {
 		return { color, background: 'rgb(255, 255, 255)' };
 	});
 }
+
+/**
+ * The contrast ratio (WCAG) of an element's text against the background it
+ * is painted on: its own and its ancestors' background colours, blended
+ * over white. Background images are not counted.
+ *
+ * @param {import('@playwright/test').Locator} locator Element.
+ * @return {Promise<number>} Ratio, 1 to 21.
+ */
+export async function textContrast(locator) {
+	return locator.evaluate((el) => {
+		const parse = (c) => {
+			const n = c.match(/[\d.]+/g).map(Number);
+			return [n[0], n[1], n[2], n.length > 3 ? n[3] : 1];
+		};
+		const lum = (rgb) => {
+			const f = (v) => {
+				v /= 255;
+				return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+			};
+			return 0.2126 * f(rgb[0]) + 0.7152 * f(rgb[1]) + 0.0722 * f(rgb[2]);
+		};
+		const layers = [];
+		for (let e = el; e; e = e.parentElement) {
+			const c = parse(getComputedStyle(e).backgroundColor);
+			if (c[3] > 0) {
+				layers.push(c);
+			}
+			if (c[3] >= 1) {
+				break;
+			}
+		}
+		let bg = [255, 255, 255];
+		for (const c of layers.reverse()) {
+			bg = bg.map((v, i) => v * (1 - c[3]) + c[i] * c[3]);
+		}
+		const a = lum(parse(getComputedStyle(el).color));
+		const b = lum(bg);
+		return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+	});
+}

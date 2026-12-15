@@ -10,7 +10,7 @@ import fs from 'node:fs';
 import { test, expect } from '../lib/fixtures.js';
 import { PHOTO, createMembers, deleteUsers, php, setExtrasModules, uniq, wp } from '../lib/wp.js';
 import { createForum, createGroup, createSlide, deleteForum, deleteSlide, makeFriends } from '../lib/data.js';
-import { expectNoSideScroll } from '../lib/layout.js';
+import { expectNoSideScroll, textContrast } from '../lib/layout.js';
 
 const ALL_ON = { wall: true, photos: true, slides: true };
 
@@ -503,6 +503,21 @@ test.describe('Photos 2.0 with Buddy Classic', () => {
 
 	const albumsUrl = () => O.url + '/' + photosSlug() + '/albums/';
 	const tiles = (page) => page.locator('#photos-grid a[data-buddy-extras-photo]');
+
+	// Typed text was #A7A7A7 (Default) or #888 (3.0) when the field was not
+	// focused, lighter than a placeholder: an album's title on its edit form
+	// looked empty.
+	test('album form: the text you type is easy to read', { tag: '@style' }, async ({ as }) => {
+		const page = await as(O);
+		await page.goto(albumsUrl() + '?album=new');
+		for (const [label, value] of [['Title (required)', 'Readable ' + ptag], ['Description', 'Readable text.']]) {
+			const field = page.getByLabel(label);
+			await field.fill(value);
+			// Out of focus: the focus style has its own, darker colour.
+			await field.blur();
+			expect(await textContrast(field), `contrast of the text in ${label}`).toBeGreaterThanOrEqual(4.5);
+		}
+	});
 
 	test('albums: create one with the form, post photos on its page, open them', { tag: '@phone' }, async ({ as }) => {
 		const page = await as(O);
