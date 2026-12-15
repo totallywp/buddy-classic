@@ -49,7 +49,7 @@ The page has these cards:
 - **Customize.** A short text and an **Open the Customizer** button, which opens the **Buddy Classic** panel. Below it, tiles open each Customizer section: **Style**, **Logo**, **Header**, **Colors**, **Typography**, **Default avatars**, **Footer**, **Social links**, **Toolbar**, **Site icon** and **Additional CSS**. The **Style** tile shows the style in use, for example "Current: Default".
 - **Wall, Photos and Slideshow.** Shows whether Buddy Extras is active. With the plugin active, it lists the plugin's features, each marked **On** or **Off**, and administrators see an **Open Buddy Extras settings** button. With the plugin installed but not active, it offers **Activate Buddy Extras** and a **Go to Plugins** link. Without the plugin, it offers **Download Buddy Extras**. Each button shows only to users who may take that action.
 - **Updates.** Shows the installed version and whether a newer one exists. Only users who may update themes see it. See [Updating Buddy Classic](updates.md).
-- **Help.** Links to **Documentation**, **Report a problem**, **Releases and release notes** and **Child themes**, all on GitHub.
+- **Help.** Links to **Documentation**, which opens this guide on totallywp.com, and to **Report a problem**, **Releases and release notes** and **Child themes** on GitHub.
 
 ## First steps
 
