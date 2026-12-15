@@ -22,6 +22,8 @@ If you show bbPress's forum statistics, for example with the **(bbPress) Statist
 
 In a list of topics outside their own forum, such as a member's topics, each topic shows "in:" with the name of its forum. On a member's list of replies, each reply shows "in reply to:" with its topic. The topic and reply text boxes have the hidden labels **Topic text** and **Reply text** for screen readers.
 
+Logged-in members see **Subscribe** and **Favorite** as two buttons in a row under a topic's breadcrumb, and **Subscribe** under a forum's breadcrumb. After a click they read **Unsubscribe** and **Unfavorite**.
+
 The links on topics and replies, such as **Edit** and **Close**, are shown on phones too.
 
 On a member's lists of favourite and subscribed topics, a × link removes a topic from the list. It shows only to people who may manage that list, such as the member on their own profile.
