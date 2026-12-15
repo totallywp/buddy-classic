@@ -1,7 +1,7 @@
 // bbPress as a member, in each style and width: create a topic, reply,
-// subscribe, favourite and edit.
+// subscribe, favourite and edit; the forum search's clear link.
 
-import { test, expect, expectThemePage } from '../lib/fixtures.js';
+import { test, expect, expectThemePage, isPhone } from '../lib/fixtures.js';
 import { createMembers, deleteUsers, php, uniq } from '../lib/wp.js';
 import { createForum, deleteForum } from '../lib/data.js';
 
@@ -74,4 +74,29 @@ test('create a topic, reply, subscribe, favourite and edit', { tag: ['@phone', '
 	await page.locator('#bbp_topic_submit').click();
 	await expect(page.locator('h1, .entry-title').filter({ hasText: 'Edited topic ' + tag }).first()).toBeVisible();
 	expect(php('return get_the_title( (int) $args );', topicId)).toBe('Edited topic ' + tag);
+});
+
+// The theme's own search form (bbpress/form-search.php, form#bbp-search-index-form)
+// gets the clear link of js/mobile-main.js. Its styles show it on phones only,
+// as for the BuddyPress directory searches.
+test('forum search: the clear link empties the field', { tag: ['@phone', '@style'] }, async ({ page, bcStyle }, testInfo) => {
+	await page.goto('/forums/');
+	await expectThemePage(page, bcStyle);
+	const form = page.locator('form#bbp-search-index-form');
+	const field = form.locator('#bbp_search');
+	const clear = form.locator('a#clear-input');
+	await expect(clear).toHaveCount(1);
+	await expect(clear).toHaveAttribute('aria-label', 'Clear search');
+	if (!isPhone(testInfo)) {
+		return;
+	}
+	await field.fill('boots');
+	await expect(clear).toBeVisible();
+	// Inside the field, at its right end, and the field inside its form
+	// (in Classic (3.0) it ran 2px past the form, which cut off its edge).
+	const [c, f, fm] = [await clear.boundingBox(), await field.boundingBox(), await form.boundingBox()];
+	expect(c.x >= f.x && c.x + c.width <= f.x + f.width + 0.5 && c.y >= f.y - 0.5 && c.y + c.height <= f.y + f.height + 0.5, `clear link ${JSON.stringify(c)} inside the field ${JSON.stringify(f)}`).toBe(true);
+	expect(f.x + f.width, `field ${JSON.stringify(f)} inside its form ${JSON.stringify(fm)}`).toBeLessThanOrEqual(fm.x + fm.width + 0.5);
+	await clear.click();
+	await expect(field).toHaveValue('');
 });

@@ -362,6 +362,13 @@ compact row as in the default style (css/buddypress.css, 18.0).
 	.buddy-classic-style-classic-306 div.footer-inner ul.footer-menu {
 		float: none;
 	}
+
+	/* The forum search field fits its form: 3.0.6's 95% width plus 5%
+	   padding and the 1px borders ran 2px past the form, which cut off
+	   the field's right edge. */
+	.buddy-classic-style-classic-306 #bbpress-forums #bbp-search-index-form input#bbp_search {
+		width: calc(95% - 2px);
+	}
 }
 
 /*
