@@ -35,6 +35,13 @@ test('create a topic, reply, subscribe, favourite and edit', { tag: ['@phone', '
 	const topicId = php('$q = get_posts( array( "post_type" => bbp_get_topic_post_type(), "title" => $args, "fields" => "ids", "post_status" => "any" ) ); return $q ? (int) $q[0] : 0;', 'Member topic ' + tag);
 	expect(topicId).toBeGreaterThan(0);
 
+	// The topic list sends no hidden "Started by:" line (it was printed
+	// inside an HTML comment).
+	await page.goto(forum.forum.url);
+	await expect(page.locator('.bbp-topic-permalink', { hasText: 'Member topic ' + tag })).toBeVisible();
+	expect(await page.content()).not.toContain('bbp-topic-started-by');
+	await page.goto(topicUrl);
+
 	// Reply. Global setup turns bbPress's flood protection off ("Slow down;
 	// you move too fast"); wait it out only if it is on.
 	const throttle = php('return (int) get_option( "_bbp_throttle_time", 10 );');
