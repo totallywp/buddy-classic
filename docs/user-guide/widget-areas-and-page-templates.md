@@ -21,8 +21,8 @@ The names use an arrow, exactly as shown here.
 
 | Widget area | Where it shows |
 | --- | --- |
-| **Homepage → Left Sidebar** | The left column of the front page. It appears only if you add widgets. |
 | **Homepage → Right Sidebar** | The right column of the front page. It appears only if you add widgets. |
+| **Homepage → Left Sidebar** | The left column of the front page. It appears only if you add widgets. |
 
 ### Community pages
 

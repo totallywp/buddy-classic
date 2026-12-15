@@ -42,7 +42,7 @@ To install the plugin, follow the [Buddy Extras installation guide](https://gith
 
 Go to **Appearance > Buddy Classic** for an overview with links. Users who may change the theme's options (normally administrators) see this page. It stores no settings. At the top you see the theme's version, links to **Documentation**, **Report a problem** and **Releases**, and a one-line description of the theme.
 
-![The Buddy Classic overview page with its heading and cards](images/overview-page.png)
+![The Buddy Classic overview page with its heading, the Customize card with its tiles, and the Wall, Photos and Slideshow card](images/overview-page.png)
 
 The page has these cards:
 
