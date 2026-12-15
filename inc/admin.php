@@ -287,3 +287,47 @@ function buddy_classic_general_settings() {
 	</div><!-- end .wrap -->
 	<?php
 }
+
+/**
+ * Warns on the Dashboard, Themes and Appearance > Buddy Classic screens while
+ * BuddyPress uses a template pack other than BP Legacy, to users who can
+ * change it.
+ *
+ * Buddy Classic's BuddyPress templates and styles are written for BP Legacy;
+ * with BP Nouveau the community pages look broken. The notice cannot be
+ * dismissed: it goes away when the pack is changed. The theme does not force
+ * the pack itself: the buddypress-use-legacy theme support switches the
+ * templates but leaves bp_get_theme_package_id(), which BuddyPress's settings
+ * screen, BuddyPress itself and Buddy Extras read, saying the other pack.
+ *
+ * @since 1.3.1
+ */
+function buddy_classic_template_pack_notice() {
+	if ( ! function_exists( 'bp_get_theme_package_id' ) || 'legacy' === bp_get_theme_package_id() ) {
+		return;
+	}
+
+	$screen = get_current_screen();
+	if ( ! $screen || ! in_array( $screen->id, array( 'dashboard', 'themes', BUDDY_CLASSIC_ADMIN_PAGE_HOOK ), true ) ) {
+		return;
+	}
+
+	// The capability of BuddyPress's own settings screens.
+	$capability = function_exists( 'bp_core_do_network_admin' ) && bp_core_do_network_admin() ? 'manage_network_options' : 'manage_options';
+	if ( ! current_user_can( $capability ) ) {
+		return;
+	}
+
+	$url = bp_get_admin_url( add_query_arg( 'page', 'bp-settings', 'admin.php' ) );
+	?>
+	<div class="notice notice-warning buddy-classic-template-pack-notice">
+		<p>
+			<?php esc_html_e( 'Buddy Classic needs the BP Legacy template pack. While BuddyPress uses another pack, its pages do not look right with this theme.', 'buddy-classic' ); ?>
+		</p>
+		<p>
+			<a class="button button-primary" href="<?php echo esc_url( $url ); ?>"><?php esc_html_e( 'Choose BP Legacy in the BuddyPress options', 'buddy-classic' ); ?></a>
+		</p>
+	</div>
+	<?php
+}
+add_action( 'admin_notices', 'buddy_classic_template_pack_notice' );

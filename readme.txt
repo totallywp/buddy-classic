@@ -79,6 +79,7 @@ On GitHub: https://github.com/totallywp/buddy-classic/issues
 * Fix: the Updates card on Appearance > Buddy Classic said "Not checked yet", without the latest release or when it was checked, for about half of each day. It now shows the last release a check found and when, until the next check.
 * Fix: the FAQ said every old BuddyBoss name shows a deprecation notice and that the BuddyBoss settings are copied after each update. It now says which old names show one, and that an update copies the settings again only if it changed what is copied. The installation steps name the template pack "BP Legacy", as BuddyPress does.
 * Fix: four help texts in Customize > Buddy Classic spelled "colour" while its section titles and the Buddy Classic screen say "Colors". They now all say "color".
+* Fix: with BuddyPress set to the BP Nouveau template pack, the community pages looked broken and nothing said why. The Dashboard, Themes and Appearance > Buddy Classic screens now tell administrators that the theme needs BP Legacy, with a link to the BuddyPress options, until the pack is changed.
 
 = 1.3.0 =
 * Changed: the companion plugin Buddy Classic Extras is now called Buddy Extras. Update both at the same time: Buddy Classic 1.3.0 needs Buddy Extras 1.3.0 for the Wall, photos and slideshow, and shows the "install Buddy Extras" notice while only the old plugin is active.

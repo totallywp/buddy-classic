@@ -1,7 +1,7 @@
 #!/bin/sh
 # Integration tests for the BuddyBoss 3.x and 4.x migration, the back-compat layer,
 # the counts in the directory tabs, the header extras and login logo, and the
-# empty Left Sidebar.
+# empty Left Sidebar and the template pack notice.
 #
 # Runs against a real WordPress site through WP-CLI (no Docker, no test database):
 # Buddy Classic must be the active theme and BuddyPress (activity component) active.
@@ -31,3 +31,6 @@ echo "== Header extras and the login logo"
 
 echo "== Empty Left Sidebar"
 "$WP" eval-file "$DIR/test-sidebars.php"
+
+echo "== BP Legacy template pack notice"
+"$WP" eval-file "$DIR/test-template-pack.php"
