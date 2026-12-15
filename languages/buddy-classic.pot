@@ -8,19 +8,19 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-13T18:55:05+00:00\n"
-"Project-Id-Version: Buddy Classic 1.1.1\n"
+"POT-Creation-Date: 2026-12-15T15:16:31+00:00\n"
+"Project-Id-Version: Buddy Classic 1.3.1\n"
 "Report-Msgid-Bugs-To: https://github.com/totallywp/buddy-classic/issues\n"
 "X-Domain: buddy-classic\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
 #. Theme Name of the theme
 #: style.css:2
-#: inc/admin.php:31
-#: inc/admin.php:32
-#: inc/admin.php:222
+#: inc/admin.php:37
+#: inc/admin.php:38
+#: inc/admin.php:228
 #: inc/customizer/customizer-loader.php:86
-#: inc/theme-functions.php:1648
+#: inc/theme-functions.php:1709
 msgid "Buddy Classic"
 msgstr ""
 
@@ -31,8 +31,8 @@ msgstr ""
 
 #. Description of the theme
 #: style.css:4
-#: inc/admin.php:230
-msgid "A community-maintained fork of the BuddyBoss 3.x theme for BuddyPress and bbPress. Not affiliated with or endorsed by BuddyBoss."
+#: inc/admin.php:236
+msgid "A community-maintained fork of the BuddyBoss 4.x theme for BuddyPress and bbPress. Not affiliated with or endorsed by BuddyBoss."
 msgstr ""
 
 #. Author of the theme
@@ -139,14 +139,8 @@ msgstr ""
 msgid "in reply to: "
 msgstr ""
 
-#. translators: %1$s: topic author link
-#: bbpress/loop-single-topic.php:82
-#, php-format
-msgid "Started by: %1$s"
-msgstr ""
-
 #. translators: 1: forum URL, 2: forum title
-#: bbpress/loop-single-topic.php:91
+#: bbpress/loop-single-topic.php:90
 #, php-format
 msgid "in: <a href=\"%1$s\">%2$s</a>"
 msgstr ""
@@ -354,7 +348,7 @@ msgid "View group"
 msgstr ""
 
 #: buddypress/activity/type-parts/content-new-avatar.php:43
-#: inc/theme-functions.php:1372
+#: inc/theme-functions.php:1433
 msgid "View Profile"
 msgstr ""
 
@@ -782,7 +776,7 @@ msgstr ""
 #: content-page.php:30
 #: content.php:101
 #: image.php:42
-#: inc/theme-functions.php:783
+#: inc/theme-functions.php:787
 #: template-parts/classic-306/entry-meta.php:48
 msgid "Edit"
 msgstr ""
@@ -837,8 +831,10 @@ msgstr ""
 msgid "Front Page Template"
 msgstr ""
 
-#: functions.php:12
-msgid "Buddy Classic cannot find the starter file, should be located at: *wp root*/wp-content/themes/buddy-classic/inc/init.php"
+#. translators: %s: full path of the missing file, e.g. /var/www/wp-content/themes/buddy-classic/inc/init.php.
+#: functions.php:14
+#, php-format
+msgid "Buddy Classic cannot find the starter file, which should be at %s."
 msgstr ""
 
 #: header.php:42
@@ -877,186 +873,194 @@ msgstr ""
 msgid "Next &rarr;"
 msgstr ""
 
-#: inc/admin.php:84
+#: inc/admin.php:90
 msgid "(opens in a new tab)"
 msgstr ""
 
-#: inc/admin.php:98
+#: inc/admin.php:104
 #: inc/customizer/customizer-loader.php:98
 #: inc/customizer/customizer-loader.php:117
 msgid "Style"
 msgstr ""
 
-#: inc/admin.php:99
+#: inc/admin.php:105
 msgid "Default, or the look of BuddyBoss 3.0."
 msgstr ""
 
-#: inc/admin.php:103
+#: inc/admin.php:109
 #: inc/customizer/customizer-loader.php:179
 #: inc/customizer/customizer-loader.php:200
 msgid "Logo"
 msgstr ""
 
-#: inc/admin.php:104
+#: inc/admin.php:110
 msgid "Your logo in the header and on small screens."
 msgstr ""
 
-#: inc/admin.php:108
+#: inc/admin.php:114
 #: inc/customizer/customizer-loader.php:273
 #: inc/customizer/customizer-loader.php:416
 msgid "Header"
 msgstr ""
 
-#: inc/admin.php:109
+#: inc/admin.php:115
 msgid "An optional banner and sign-up button."
 msgstr ""
 
-#: inc/admin.php:113
+#: inc/admin.php:119
 msgid "Colors"
 msgstr ""
 
-#: inc/admin.php:114
+#: inc/admin.php:120
 msgid "Colors of the layout, text and links."
 msgstr ""
 
-#: inc/admin.php:118
+#: inc/admin.php:124
 #: inc/customizer/customizer-loader.php:461
 msgid "Typography"
 msgstr ""
 
-#: inc/admin.php:119
+#: inc/admin.php:125
 msgid "Fonts for text and headings."
 msgstr ""
 
-#: inc/admin.php:123
+#: inc/admin.php:129
 msgid "Default avatars"
 msgstr ""
 
-#: inc/admin.php:124
+#: inc/admin.php:130
 msgid "For members and groups without a picture."
 msgstr ""
 
-#: inc/admin.php:128
+#: inc/admin.php:134
 #: inc/customizer/customizer-loader.php:588
 msgid "Footer"
 msgstr ""
 
-#: inc/admin.php:129
+#: inc/admin.php:135
 msgid "Footer text and the credit line."
 msgstr ""
 
-#: inc/admin.php:133
+#: inc/admin.php:139
 msgid "Social links"
 msgstr ""
 
-#: inc/admin.php:134
+#: inc/admin.php:140
 msgid "Icons that link to your social profiles."
 msgstr ""
 
-#: inc/admin.php:138
+#: inc/admin.php:144
 msgid "Toolbar"
 msgstr ""
 
-#: inc/admin.php:139
+#: inc/admin.php:145
 msgid "The WordPress Toolbar on the front end."
 msgstr ""
 
-#: inc/admin.php:143
+#: inc/admin.php:149
 msgid "Site icon"
 msgstr ""
 
-#: inc/admin.php:144
+#: inc/admin.php:150
 msgid "The favicon, under Site Identity."
 msgstr ""
 
-#: inc/admin.php:148
+#: inc/admin.php:154
 msgid "Additional CSS"
 msgstr ""
 
-#: inc/admin.php:149
+#: inc/admin.php:155
 msgid "Your own CSS on top of the theme."
 msgstr ""
 
-#: inc/admin.php:164
+#: inc/admin.php:170
 msgid "Wall, Photos and Slideshow"
 msgstr ""
 
-#: inc/admin.php:168
+#: inc/admin.php:174
 msgid "Member Walls with likes, photo uploads and the homepage slideshow come from the Buddy Extras plugin, which is active."
 msgstr ""
 
-#: inc/admin.php:176
-#: inc/class-buddy-classic-updater.php:835
+#: inc/admin.php:182
+#: inc/class-buddy-classic-updater.php:882
 msgid "On"
 msgstr ""
 
-#: inc/admin.php:176
-#: inc/class-buddy-classic-updater.php:844
+#: inc/admin.php:182
+#: inc/class-buddy-classic-updater.php:891
 msgid "Off"
 msgstr ""
 
-#: inc/admin.php:184
+#: inc/admin.php:190
 msgid "Open Buddy Extras settings"
 msgstr ""
 
-#: inc/admin.php:190
+#: inc/admin.php:196
 msgid "Buddy Extras is installed but not active. Activate it to add member Walls with likes, photo uploads and the homepage slideshow."
 msgstr ""
 
-#: inc/admin.php:194
+#: inc/admin.php:200
 msgid "Go to Plugins"
 msgstr ""
 
-#: inc/admin.php:200
+#: inc/admin.php:206
 msgid "The companion plugin Buddy Extras adds member Walls with likes, photo uploads and a homepage slideshow. The theme works without it."
 msgstr ""
 
-#: inc/admin.php:223
+#: inc/admin.php:229
 msgid "Version"
 msgstr ""
 
-#: inc/admin.php:226
-#: inc/admin.php:277
+#: inc/admin.php:232
+#: inc/admin.php:283
 msgid "Documentation"
 msgstr ""
 
-#: inc/admin.php:227
-#: inc/admin.php:278
+#: inc/admin.php:233
+#: inc/admin.php:284
 msgid "Report a problem"
 msgstr ""
 
-#: inc/admin.php:228
+#: inc/admin.php:234
 msgid "Releases"
 msgstr ""
 
-#: inc/admin.php:238
+#: inc/admin.php:244
 msgid "Customize"
 msgstr ""
 
-#: inc/admin.php:239
+#: inc/admin.php:245
 msgid "All theme settings are in the Customizer, where you can preview changes before you publish them."
 msgstr ""
 
-#: inc/admin.php:241
+#: inc/admin.php:247
 msgid "Open the Customizer"
 msgstr ""
 
 #. translators: %s: name of the selected style, e.g. Classic (3.0).
-#: inc/admin.php:254
+#: inc/admin.php:260
 #, php-format
 msgid "Current: %s"
 msgstr ""
 
-#: inc/admin.php:275
+#: inc/admin.php:281
 msgid "Help"
 msgstr ""
 
-#: inc/admin.php:279
+#: inc/admin.php:285
 msgid "Releases and release notes"
 msgstr ""
 
-#: inc/admin.php:280
+#: inc/admin.php:286
 msgid "Child themes"
+msgstr ""
+
+#: inc/admin.php:331
+msgid "Buddy Classic needs the BP Legacy template pack. While BuddyPress uses another pack, its pages do not look right with this theme."
+msgstr ""
+
+#: inc/admin.php:334
+msgid "Choose BP Legacy in the BuddyPress options"
 msgstr ""
 
 #: inc/avatars.php:165
@@ -1068,183 +1072,183 @@ msgstr ""
 msgid "Module does not have the proper info array"
 msgstr ""
 
-#: inc/class-buddy-classic-updater.php:254
+#: inc/class-buddy-classic-updater.php:271
 msgid "No published release with update information found on GitHub yet."
 msgstr ""
 
 #. translators: %d: HTTP status code.
-#: inc/class-buddy-classic-updater.php:258
+#: inc/class-buddy-classic-updater.php:275
 #, php-format
 msgid "GitHub answered with HTTP %d."
 msgstr ""
 
-#: inc/class-buddy-classic-updater.php:263
+#: inc/class-buddy-classic-updater.php:280
 msgid "The latest release has no valid update information."
 msgstr ""
 
 #. translators: %s: Git tag name.
-#: inc/class-buddy-classic-updater.php:272
+#: inc/class-buddy-classic-updater.php:289
 #, php-format
 msgid "The latest release \"%s\" is not a stable version."
 msgstr ""
 
-#: inc/class-buddy-classic-updater.php:501
-#: inc/class-buddy-classic-updater.php:651
-#: inc/class-buddy-classic-updater.php:740
+#: inc/class-buddy-classic-updater.php:548
+#: inc/class-buddy-classic-updater.php:698
+#: inc/class-buddy-classic-updater.php:787
 msgid "You are not allowed to do this."
 msgstr ""
 
 #. translators: %s: version number.
-#: inc/class-buddy-classic-updater.php:533
+#: inc/class-buddy-classic-updater.php:580
 #, php-format
 msgid "Buddy Classic %s"
 msgstr ""
 
 #. translators: 1: WordPress version, 2: PHP version, 3: installed version.
-#: inc/class-buddy-classic-updater.php:539
+#: inc/class-buddy-classic-updater.php:586
 #, php-format
 msgid "Requires WordPress %1$s and PHP %2$s or newer. You have Buddy Classic %3$s."
 msgstr ""
 
-#: inc/class-buddy-classic-updater.php:544
+#: inc/class-buddy-classic-updater.php:591
 msgid "Release on GitHub"
 msgstr ""
 
-#: inc/class-buddy-classic-updater.php:546
+#: inc/class-buddy-classic-updater.php:593
 msgid "This release does not work with the WordPress or PHP version of this site, so it will not be installed."
 msgstr ""
 
-#: inc/class-buddy-classic-updater.php:551
+#: inc/class-buddy-classic-updater.php:598
 msgid "Changelog"
 msgstr ""
 
-#: inc/class-buddy-classic-updater.php:552
+#: inc/class-buddy-classic-updater.php:599
 msgid "Description"
 msgstr ""
 
-#: inc/class-buddy-classic-updater.php:553
+#: inc/class-buddy-classic-updater.php:600
 msgid "Frequently Asked Questions"
 msgstr ""
 
-#: inc/class-buddy-classic-updater.php:598
+#: inc/class-buddy-classic-updater.php:645
 msgid "The update package does not contain the Buddy Classic theme."
 msgstr ""
 
-#: inc/class-buddy-classic-updater.php:609
+#: inc/class-buddy-classic-updater.php:656
 msgid "Could not prepare the Buddy Classic update folder."
 msgstr ""
 
-#: inc/class-buddy-classic-updater.php:680
+#: inc/class-buddy-classic-updater.php:727
 msgid "Buddy Classic: this copy is a version-control checkout, so updates are not offered. Update it with git."
 msgstr ""
 
-#: inc/class-buddy-classic-updater.php:685
+#: inc/class-buddy-classic-updater.php:732
 msgid "Buddy Classic could not check for updates."
 msgstr ""
 
 #. translators: 1: new version number, 2: installed version number.
-#: inc/class-buddy-classic-updater.php:694
+#: inc/class-buddy-classic-updater.php:741
 #, php-format
 msgid "Buddy Classic %1$s is available (you have %2$s)."
 msgstr ""
 
-#: inc/class-buddy-classic-updater.php:700
-#: inc/class-buddy-classic-updater.php:824
+#: inc/class-buddy-classic-updater.php:747
+#: inc/class-buddy-classic-updater.php:871
 msgid "Go to Updates"
 msgstr ""
 
 #. translators: %s: version number.
-#: inc/class-buddy-classic-updater.php:708
+#: inc/class-buddy-classic-updater.php:755
 #, php-format
 msgid "Buddy Classic is up to date (version %s)."
 msgstr ""
 
-#: inc/class-buddy-classic-updater.php:769
+#: inc/class-buddy-classic-updater.php:816
 msgid "Version-control checkout"
 msgstr ""
 
-#: inc/class-buddy-classic-updater.php:770
+#: inc/class-buddy-classic-updater.php:817
 msgid "Updates are not offered for a git checkout. Update it with git."
 msgstr ""
 
 #. translators: %s: version number.
-#: inc/class-buddy-classic-updater.php:774
+#: inc/class-buddy-classic-updater.php:821
 #, php-format
 msgid "Version %s cannot be installed"
 msgstr ""
 
 #. translators: 1: WordPress version, 2: PHP version.
-#: inc/class-buddy-classic-updater.php:776
+#: inc/class-buddy-classic-updater.php:823
 #, php-format
 msgid "This release needs WordPress %1$s and PHP %2$s or newer, so it will not be installed here."
 msgstr ""
 
 #. translators: %s: version number.
-#: inc/class-buddy-classic-updater.php:780
+#: inc/class-buddy-classic-updater.php:827
 #, php-format
 msgid "Update available: %s"
 msgstr ""
 
-#: inc/class-buddy-classic-updater.php:783
+#: inc/class-buddy-classic-updater.php:830
 msgid "Up to date"
 msgstr ""
 
-#: inc/class-buddy-classic-updater.php:786
+#: inc/class-buddy-classic-updater.php:833
 msgid "Could not check for updates"
 msgstr ""
 
-#: inc/class-buddy-classic-updater.php:790
+#: inc/class-buddy-classic-updater.php:837
 msgid "Not checked yet"
 msgstr ""
 
-#: inc/class-buddy-classic-updater.php:794
+#: inc/class-buddy-classic-updater.php:841
 msgid "Updates"
 msgstr ""
 
-#: inc/class-buddy-classic-updater.php:805
+#: inc/class-buddy-classic-updater.php:852
 msgid "Installed version"
 msgstr ""
 
-#: inc/class-buddy-classic-updater.php:808
+#: inc/class-buddy-classic-updater.php:855
 msgid "Latest release"
 msgstr ""
 
-#: inc/class-buddy-classic-updater.php:812
+#: inc/class-buddy-classic-updater.php:859
 msgid "Last checked"
 msgstr ""
 
 #. translators: %s: time span, e.g. "5 mins".
-#: inc/class-buddy-classic-updater.php:816
+#: inc/class-buddy-classic-updater.php:863
 #, php-format
 msgid "%s ago"
 msgstr ""
 
-#: inc/class-buddy-classic-updater.php:826
+#: inc/class-buddy-classic-updater.php:873
 msgid "Check for updates now"
 msgstr ""
 
-#: inc/class-buddy-classic-updater.php:831
+#: inc/class-buddy-classic-updater.php:878
 msgid "Automatic updates"
 msgstr ""
 
-#: inc/class-buddy-classic-updater.php:837
+#: inc/class-buddy-classic-updater.php:884
 msgid "New releases install automatically in the background."
 msgstr ""
 
-#: inc/class-buddy-classic-updater.php:839
+#: inc/class-buddy-classic-updater.php:886
 msgid "Turn off"
 msgstr ""
 
-#: inc/class-buddy-classic-updater.php:846
+#: inc/class-buddy-classic-updater.php:893
 msgid "You install new releases yourself from Dashboard > Updates."
 msgstr ""
 
-#: inc/class-buddy-classic-updater.php:848
+#: inc/class-buddy-classic-updater.php:895
 msgid "Turn on"
 msgstr ""
 
 #. translators: %s: link to the GitHub repository.
-#: inc/class-buddy-classic-updater.php:858
+#: inc/class-buddy-classic-updater.php:905
 #, php-format
 msgid "Updates come from %s. WordPress checks twice a day and lists new versions under Dashboard > Updates."
 msgstr ""
@@ -1254,7 +1258,7 @@ msgid "The theme settings. The site icon (favicon) is under Site Identity, and y
 msgstr ""
 
 #: inc/customizer/customizer-loader.php:101
-msgid "The overall look of the theme. The colour, font and Toolbar settings apply to every style."
+msgid "The overall look of the theme. The color, font and Toolbar settings apply to every style."
 msgstr ""
 
 #: inc/customizer/customizer-loader.php:137
@@ -1262,7 +1266,7 @@ msgid "Navigation bar width"
 msgstr ""
 
 #: inc/customizer/customizer-loader.php:138
-msgid "On large screens. Phones and tablets keep the mobile menu."
+msgid "On screens wider than 720 pixels. Narrower screens keep the mobile menu."
 msgstr ""
 
 #: inc/customizer/customizer-loader.php:142
@@ -1291,7 +1295,7 @@ msgid "Show the logo on phones"
 msgstr ""
 
 #: inc/customizer/customizer-loader.php:228
-msgid "In the coloured bar at the top of the page on phones, in place of the site title. To preview it, use the phone button at the bottom of this panel."
+msgid "In the colored bar at the top of the page on phones, in place of the site title. To preview it, use the phone button at the bottom of this panel."
 msgstr ""
 
 #: inc/customizer/customizer-loader.php:248
@@ -1299,7 +1303,7 @@ msgid "Phone logo (optional)"
 msgstr ""
 
 #: inc/customizer/customizer-loader.php:249
-msgid "A version of the logo that reads well on the coloured bar, for example in white. Leave empty to use the logo above."
+msgid "A version of the logo that reads well on the colored bar, for example in white. Leave empty to use the logo above."
 msgstr ""
 
 #: inc/customizer/customizer-loader.php:276
@@ -1359,7 +1363,7 @@ msgid "Leave empty for the registration page."
 msgstr ""
 
 #: inc/customizer/customizer-loader.php:393
-msgid "Leave a colour empty to keep the colour of the selected style. To preview the phone layout, use the device buttons at the bottom of this panel."
+msgid "Leave a color empty to keep the color of the selected style. To preview the phone layout, use the device buttons at the bottom of this panel."
 msgstr ""
 
 #: inc/customizer/customizer-loader.php:398
@@ -1501,7 +1505,7 @@ msgid "WordPress Toolbar"
 msgstr ""
 
 #: inc/customizer/customizer-loader.php:702
-msgid "Dock a full-width Toolbar to the top of the page, or float it to the right. The Toolbar only shows to logged-in members."
+msgid "Dock a full-width Toolbar to the top of the page, or float it to the right. Visitors who are not logged in see the Toolbar only if Settings > BuddyPress > Options shows it to them, and then on phones and in the Classic (3.0) style; on large screens the Default style shows a Login button in the header instead."
 msgstr ""
 
 #: inc/customizer/customizer-loader.php:718
@@ -1670,87 +1674,87 @@ msgstr ""
 msgid "Unstar"
 msgstr ""
 
-#: inc/theme-functions.php:718
+#: inc/theme-functions.php:722
 #: single.php:23
 msgid "Post navigation"
 msgstr ""
 
-#: inc/theme-functions.php:719
+#: inc/theme-functions.php:723
 msgid "<span class=\"meta-nav\">&larr;</span> Older posts"
 msgstr ""
 
-#: inc/theme-functions.php:720
+#: inc/theme-functions.php:724
 msgid "Newer posts <span class=\"meta-nav\">&rarr;</span>"
 msgstr ""
 
-#: inc/theme-functions.php:746
+#: inc/theme-functions.php:750
 msgid "Pingback:"
 msgstr ""
 
-#: inc/theme-functions.php:746
+#: inc/theme-functions.php:750
 msgid "(Edit)"
 msgstr ""
 
-#: inc/theme-functions.php:762
+#: inc/theme-functions.php:766
 msgid "Post author"
 msgstr ""
 
 #. translators: 1: date, 2: time
-#: inc/theme-functions.php:769
+#: inc/theme-functions.php:773
 #, php-format
 msgid "%1$s at %2$s"
 msgstr ""
 
-#: inc/theme-functions.php:775
+#: inc/theme-functions.php:779
 msgid "Your comment is awaiting moderation."
 msgstr ""
 
-#: inc/theme-functions.php:789
+#: inc/theme-functions.php:793
 msgid "Reply <span>&darr;</span>"
 msgstr ""
 
 #. Translators: used between list items, there is a space after the comma.
-#: inc/theme-functions.php:814
-#: inc/theme-functions.php:817
+#: inc/theme-functions.php:818
+#: inc/theme-functions.php:821
 #: template-parts/classic-306/entry-meta.php:13
 #: template-parts/classic-306/entry-meta.php:16
 msgid ", "
 msgstr ""
 
 #. translators: %s: author name.
-#: inc/theme-functions.php:831
+#: inc/theme-functions.php:835
 #: template-parts/classic-306/entry-meta.php:30
 #, php-format
 msgid "View all posts by %s"
 msgstr ""
 
 #. translators: 3: date, 4: author name
-#: inc/theme-functions.php:837
-#: inc/theme-functions.php:840
-#: inc/theme-functions.php:843
+#: inc/theme-functions.php:841
+#: inc/theme-functions.php:844
+#: inc/theme-functions.php:847
 #, php-format
 msgid "%3$s <span class=\"by-author\"> by %4$s</span>"
 msgstr ""
 
-#: inc/theme-functions.php:1245
+#: inc/theme-functions.php:1306
 msgid "Topic text"
 msgstr ""
 
-#: inc/theme-functions.php:1255
+#: inc/theme-functions.php:1316
 msgid "Reply text"
 msgstr ""
 
-#: inc/theme-functions.php:1498
+#: inc/theme-functions.php:1559
 msgid "Create Your Account"
 msgstr ""
 
 #. translators: Footer copyright line. Keep {year} (the current year) and {site} (the site title) untranslated.
-#: inc/theme-functions.php:1601
+#: inc/theme-functions.php:1662
 msgid "Copyright &copy; {year} {site}"
 msgstr ""
 
 #. translators: %s: the theme name, linked to its website.
-#: inc/theme-functions.php:1647
+#: inc/theme-functions.php:1708
 #, php-format
 msgid "Powered by %s"
 msgstr ""
@@ -1814,6 +1818,16 @@ msgstr ""
 
 #: search.php:41
 msgid "Sorry, but nothing matched your search criteria. Please try again with some different keywords."
+msgstr ""
+
+#. translators: %s: name of the widget area, as the Widgets screen shows it.
+#: sidebar-left.php:24
+#, php-format
+msgid "Add widgets to the \"%s\" widget area."
+msgstr ""
+
+#: sidebar-left.php:27
+msgid "Add Widgets &raquo;"
 msgstr ""
 
 #: single.php:24
