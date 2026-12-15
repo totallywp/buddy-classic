@@ -36,13 +36,13 @@ A style changes how the site looks. It does not change your content or your othe
 
 ## Settings that apply to both styles
 
-The colour, font and Toolbar settings apply to every style. Switching style changes none of them. In **Classic (3.0)**, a colour you choose for **Links and buttons** replaces the grey gradient buttons with that colour.
+The color, font and Toolbar settings apply to every style. Switching style changes none of them. In **Classic (3.0)**, a colour you choose for **Links and buttons** replaces the grey gradient buttons with that colour.
 
 The **Style** section also holds two navigation settings:
 
 | Setting | What it does | Default |
 | --- | --- | --- |
-| **Navigation bar width** | On screens wider than 720 pixels, **Full width** or **Same width as the page**. Phones keep the mobile menu. | **Full width** |
+| **Navigation bar width** | On screens wider than 720 pixels, **Full width** or **Same width as the page**. Narrower screens keep the mobile menu. | **Full width** |
 | **Navigation bar corners** | The corner rounding of the bar: **Rounded (theme default)**, **Square**, or **2 pixels** up to **20 pixels**. It also applies to the sign-up button next to the bar. It shows only when the width is **Same width as the page**. A full-width bar keeps square corners. | **Rounded (theme default)** |
 
 ## Related

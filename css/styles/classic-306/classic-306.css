@@ -17,6 +17,8 @@ loads this file by accident does not change the default style.
 3.0 - BuddyPress
 	3.1 - Activity filter (moved into the tab bar in 3.1)
 	3.2 - Member and group cards in the activity stream
+	3.3 - Forums: Subscribe and Favorite
+	3.4 - Text fields
 4.0 - Responsive media queries (mobile styles)
 5.0 - Header extras (banner, sign-up button, logo on phones)
 6.0 - Navigation bar as wide as the page: corners, sign-up button
@@ -227,6 +229,40 @@ tabs, so it is moved there.
 	right: 0;
 }
 
+/* Group home: the feed link is the only item of the bar, so as a tab
+   in a tab bar it read as an empty tab bar. A plain link with the feed
+   icon, on the page's background (as in css/buddypress.css 19.0). On
+   phones 3.0.6 shows it as a button in its own box, which stays. */
+@media screen and (min-width: 721px) {
+	.buddy-classic-style-classic-306.single-item.groups #buddypress #item-body div#subnav.item-list-tabs:has(li.feed) {
+		background: none;
+		padding-left: 0;
+	}
+	.buddy-classic-style-classic-306.single-item.groups #buddypress #item-body div#subnav.item-list-tabs ul li.feed {
+		background: none;
+		-webkit-box-shadow: none;
+		box-shadow: none;
+	}
+	.buddy-classic-style-classic-306.single-item.groups #buddypress #item-body div#subnav.item-list-tabs ul li.feed a {
+		padding-left: 0;
+		padding-right: 0;
+		background: none;
+		border-color: transparent;
+		color: #555;
+	}
+	.buddy-classic-style-classic-306.single-item.groups #buddypress #item-body div#subnav.item-list-tabs ul li.feed a:hover {
+		color: #2e6b9e;
+		color: var(--buddy-classic-links-color, #2e6b9e);
+	}
+	.buddy-classic-style-classic-306.single-item.groups #buddypress #item-body div#subnav.item-list-tabs ul li.feed a::before {
+		content: "\f09e";
+		margin-right: 6px;
+		font-family: 'FontAwesome';
+		font-weight: normal;
+		speak: none;
+	}
+}
+
 /*--------------------------------------------------------------
 3.2 - Member and group cards in the activity stream
 BuddyPress's cards under "became a registered member", "changed their
@@ -331,6 +367,69 @@ compact row as in the default style (css/buddypress.css, 18.0).
 }
 
 /*--------------------------------------------------------------
+3.3 - Forums: Subscribe and Favorite
+bbPress 2.6 prints them after the breadcrumb, where 3.0.6 had no rules
+for them: they sat raised against the breadcrumb, with bbPress's " | "
+in front of a topic's Subscribe. One row of small buttons under the
+breadcrumb; the font size of 0 hides the " | " (bbPress puts it back
+after each click).
+--------------------------------------------------------------*/
+
+.buddy-classic-style-classic-306 #bbpress-forums > #subscription-toggle,
+.buddy-classic-style-classic-306 #bbpress-forums > #favorite-toggle {
+	clear: left;
+	float: left;
+	margin: 0 0 10px;
+	font-size: 0;
+}
+.buddy-classic-style-classic-306 #bbpress-forums > #subscription-toggle + #favorite-toggle {
+	clear: none;
+	margin-left: 8px;
+}
+.buddy-classic-style-classic-306 #bbpress-forums > #subscription-toggle > span,
+.buddy-classic-style-classic-306 #bbpress-forums > #favorite-toggle > span {
+	font-size: 12px;
+}
+.buddy-classic-style-classic-306 #bbpress-forums > #subscription-toggle a.subscription-toggle,
+.buddy-classic-style-classic-306 #bbpress-forums > #favorite-toggle a.favorite-toggle {
+	display: inline-block;
+	padding: 3px 9px;
+	border: 1px solid #ccc;
+	border-radius: 3px;
+	background-color: #f3f3f3;
+	background-image: linear-gradient(to bottom, #fff, #f3f3f3);
+	color: #555;
+	font-weight: bold;
+	text-decoration: none;
+}
+.buddy-classic-style-classic-306 #bbpress-forums > #subscription-toggle a.subscription-toggle:hover,
+.buddy-classic-style-classic-306 #bbpress-forums > #favorite-toggle a.favorite-toggle:hover {
+	border-color: #aaa;
+	background-image: none;
+	background-color: #f1f1f1;
+}
+
+/*--------------------------------------------------------------
+3.4 - Text fields
+3.0.6 gave the text in BuddyPress's forms #888, which made a filled-in
+title or name look like a placeholder; it gets the #555 of 3.0.6's own
+post box. The post box's padding and border on top of its width: 98%
+stuck out of a profile's narrower column.
+--------------------------------------------------------------*/
+
+.buddy-classic-style-classic-306 #buddypress .standard-form textarea,
+.buddy-classic-style-classic-306 #buddypress .standard-form input[type=text],
+.buddy-classic-style-classic-306 #buddypress .standard-form select,
+.buddy-classic-style-classic-306 #buddypress .standard-form input[type=password],
+.buddy-classic-style-classic-306 #buddypress .dir-search input[type=text],
+.buddy-classic-style-classic-306 #buddypress .security-question-section input[type=number] {
+	color: #555;
+}
+.buddy-classic-style-classic-306 #buddypress form#whats-new-form textarea {
+	width: calc(100% - 14px);
+}
+
+/*--------------------------------------------------------------
 4.0 - Responsive media queries (mobile styles)
 --------------------------------------------------------------*/
 
@@ -361,6 +460,60 @@ compact row as in the default style (css/buddypress.css, 18.0).
 	.buddy-classic-style-classic-306 div.footer-inner p.footer-credits,
 	.buddy-classic-style-classic-306 div.footer-inner ul.footer-menu {
 		float: none;
+	}
+
+	/* The top of the phone account panel: 3.0.6's 60px high box had room
+	   for the name and username only; core has since added "Edit Profile",
+	   which ran over "Log Out". The box grows with its lines, and they sit
+	   right of the avatar. */
+	.buddy-classic-style-classic-306 #wp-admin-bar-top-secondary ul#wp-admin-bar-user-actions li#wp-admin-bar-user-info {
+		height: auto;
+		min-height: 60px;
+	}
+	.buddy-classic-style-classic-306 #wp-admin-bar-top-secondary ul#wp-admin-bar-user-actions li#wp-admin-bar-user-info a {
+		position: static;
+		display: flow-root;
+		height: auto;
+		padding-bottom: 10px;
+	}
+	.buddy-classic-style-classic-306 #wp-admin-bar-top-secondary ul#wp-admin-bar-user-actions li#wp-admin-bar-user-info a span {
+		left: auto;
+		width: auto;
+		margin-left: 55px;
+	}
+	.buddy-classic-style-classic-306 #wp-admin-bar-top-secondary ul#wp-admin-bar-user-actions li#wp-admin-bar-user-info a span.display-name {
+		top: auto;
+		margin-top: 10px;
+	}
+	.buddy-classic-style-classic-306 #wp-admin-bar-top-secondary ul#wp-admin-bar-user-actions li#wp-admin-bar-user-info a span.username {
+		bottom: auto;
+		margin-top: 2px;
+	}
+	.buddy-classic-style-classic-306 #wp-admin-bar-top-secondary ul#wp-admin-bar-user-actions li#wp-admin-bar-user-info a span.display-name.edit-profile {
+		margin-top: 2px;
+		font-size: inherit;
+		font-weight: normal;
+	}
+
+	/* A profile's content: 3.0.6's width of 100% plus padding and border
+	   ran 32px past the page, which cut off the right edge of the Show:
+	   list and the post form. */
+	.buddy-classic-style-classic-306.activity .entry-content > #buddypress > #item-body {
+		box-sizing: border-box;
+	}
+
+	/* The forum search field fits its form: 3.0.6's 95% width plus 5%
+	   padding and the 1px borders ran 2px past the form, which cut off
+	   the field's right edge. */
+	.buddy-classic-style-classic-306 #bbpress-forums #bbp-search-index-form input#bbp_search {
+		width: calc(95% - 2px);
+	}
+
+	/* The post box ends where the full-width Post Update button ends:
+	   3.0.6's 96% width plus 2% padding a side and the 1px borders ran
+	   2px past it. */
+	.buddy-classic-style-classic-306 #buddypress form#whats-new-form #whats-new-textarea #whats-new {
+		width: calc(96% - 2px);
 	}
 }
 

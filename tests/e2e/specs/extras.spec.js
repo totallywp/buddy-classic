@@ -10,7 +10,7 @@ import fs from 'node:fs';
 import { test, expect } from '../lib/fixtures.js';
 import { PHOTO, createMembers, deleteUsers, php, setExtrasModules, uniq, wp } from '../lib/wp.js';
 import { createForum, createGroup, createSlide, deleteForum, deleteSlide, makeFriends } from '../lib/data.js';
-import { expectNoSideScroll } from '../lib/layout.js';
+import { expectNoSideScroll, textContrast } from '../lib/layout.js';
 
 const ALL_ON = { wall: true, photos: true, slides: true };
 
@@ -408,6 +408,13 @@ test.describe('Edit Activity and Profile & Group Tabs with Buddy Classic', () =>
 			const box = item.getByRole('textbox', { name: 'Edit your update' });
 			await expect(box).toBeFocused();
 			await expectNoSideScroll(page, 'edit form');
+			// The focus ring is not cut off by the stream's list item (overflow: hidden).
+			const ring = await box.evaluate((el) => {
+				const st = getComputedStyle(el);
+				const out = 'none' === st.outlineStyle ? 0 : Math.max(0, parseFloat(st.outlineWidth) + parseFloat(st.outlineOffset));
+				return { right: el.getBoundingClientRect().right + out, limit: el.closest('li.activity-item').getBoundingClientRect().right };
+			});
+			expect(ring.right, 'right edge of the focus ring').toBeLessThanOrEqual(ring.limit + 0.5);
 			await box.fill('Edited 漢字 😀 ' + tag);
 			await item.getByRole('button', { name: 'Save' }).click();
 			await expect(item.locator('.activity-inner')).toContainText('Edited 漢字 😀 ' + tag);
@@ -415,6 +422,45 @@ test.describe('Edit Activity and Profile & Group Tabs with Buddy Classic', () =>
 			await expect(meta.getByRole('button', { name: 'Edit', exact: true })).toBeFocused();
 		} finally {
 			php('bp_activity_delete( array( "id" => (int) $args ) ); return true;', id);
+		}
+	});
+
+	// The theme's rules for BuddyPress's own reply box (no edge on the
+	// textarea) and nested replies (a white list) also matched the Edit form
+	// of a reply, and in the 3.0 style its label wrapped round the avatar.
+	test('a reply\'s Edit form: a framed text box and the photos on the reply\'s background', { tag: '@style' }, async ({ as }) => {
+		const parent = php('return (int) bp_activity_post_update( array( "user_id" => $args[0], "content" => $args[1] ) );', [A.id, 'Reply to me ' + tag]);
+		const reply = php('return (int) bp_activity_new_comment( array( "activity_id" => (int) $args[0], "parent_id" => (int) $args[0], "user_id" => (int) $args[1], "content" => $args[2] ) );', [parent, A.id, 'My reply ' + tag]);
+		try {
+			const page = await as(A);
+			await page.goto(A.url + '/');
+			const comment = page.locator('#acomment-' + reply);
+			await comment.locator('.buddy-extras-edit-button').first().click();
+			const form = comment.locator('form.buddy-extras-edit-form');
+			const box = form.getByRole('textbox', { name: 'Edit your reply' });
+			await expect(box).toBeVisible();
+			await form.locator('.buddy-extras-uploader input[type=file]').first().setInputFiles([photoFile('e2e-theme-reply.jpg')]);
+			await expect(form.locator('.buddy-extras-uploader__item.is-done')).toHaveCount(1);
+			const look = await form.evaluate((f) => {
+				const text = f.querySelector('textarea');
+				const st = getComputedStyle(text);
+				const range = document.createRange();
+				range.selectNodeContents(f.querySelector('label'));
+				return {
+					border: st.borderTopStyle,
+					padding: parseFloat(st.paddingLeft),
+					labelText: range.getClientRects()[0].left,
+					boxLeft: text.getBoundingClientRect().left,
+					queue: getComputedStyle(f.querySelector('.buddy-extras-uploader__queue')).backgroundColor,
+				};
+			});
+			expect(look.border, 'the text box has an edge').not.toBe('none');
+			expect(look.padding, 'the text box has padding').toBeGreaterThanOrEqual(6);
+			expect(Math.abs(look.labelText - look.boxLeft), 'the label starts above the text box').toBeLessThanOrEqual(1);
+			expect(look.queue, 'no band of its own behind the photos').toBe('rgba(0, 0, 0, 0)');
+			await form.getByRole('button', { name: 'Cancel' }).click();
+		} finally {
+			php('bp_activity_delete( array( "id" => (int) $args[0] ) ); bp_activity_delete( array( "id" => (int) $args[1] ) ); return true;', [reply, parent]);
 		}
 	});
 
@@ -503,6 +549,21 @@ test.describe('Photos 2.0 with Buddy Classic', () => {
 
 	const albumsUrl = () => O.url + '/' + photosSlug() + '/albums/';
 	const tiles = (page) => page.locator('#photos-grid a[data-buddy-extras-photo]');
+
+	// Typed text was #A7A7A7 (Default) or #888 (3.0) when the field was not
+	// focused, lighter than a placeholder: an album's title on its edit form
+	// looked empty.
+	test('album form: the text you type is easy to read', { tag: '@style' }, async ({ as }) => {
+		const page = await as(O);
+		await page.goto(albumsUrl() + '?album=new');
+		for (const [label, value] of [['Title (required)', 'Readable ' + ptag], ['Description', 'Readable text.']]) {
+			const field = page.getByLabel(label);
+			await field.fill(value);
+			// Out of focus: the focus style has its own, darker colour.
+			await field.blur();
+			expect(await textContrast(field), `contrast of the text in ${label}`).toBeGreaterThanOrEqual(4.5);
+		}
+	});
 
 	test('albums: create one with the form, post photos on its page, open them', { tag: '@phone' }, async ({ as }) => {
 		const page = await as(O);

@@ -100,7 +100,8 @@ input[type="password"],
 input[type="number"],
 textarea {
 	background-color: rgba(0, 0, 0, 0.05);
-	color: #A7A7A7;
+	/* #A7A7A7 made filled-in text lighter than a placeholder. */
+	color: #555;
 	font-size: 15px;
 	border: none;
 	font-family: inherit;

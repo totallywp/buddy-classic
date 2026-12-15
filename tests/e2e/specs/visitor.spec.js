@@ -121,7 +121,7 @@ test.describe('visitor', { tag: ['@phone', '@style'] }, () => {
 		}
 	});
 
-	test('a member profile and a group page', async ({ page, bcStyle }) => {
+	test('a member profile and a group page', async ({ page, bcStyle }, testInfo) => {
 		let res = await page.goto('/members/');
 		await page.locator('#members-list li .item-title a:visible, #members-list li .item-avatar a:visible').first().click();
 		await expect(page.locator('#item-header-content').first()).toBeVisible();
@@ -131,6 +131,15 @@ test.describe('visitor', { tag: ['@phone', '@style'] }, () => {
 		expect(res.status()).toBe(200);
 		await page.locator('#groups-list li .item-title a:visible, #groups-list li .item-avatar a:visible').first().click();
 		await expect(page.locator('#item-header-content').first()).toBeVisible();
+
+		// The group's RSS link is the only item of the bar under the header:
+		// a plain link, not a lone tab (in Classic (3.0) on phones, 3.0.6's
+		// button in its own box).
+		const feed = page.locator('#item-body #subnav li.feed a');
+		if ((await feed.count()) && !(bcStyle === 'classic-306' && isPhone(testInfo))) {
+			const look = await feed.evaluate((a) => ({ bg: getComputedStyle(a).backgroundColor, li: getComputedStyle(a.parentElement).backgroundColor, border: getComputedStyle(a).borderTopColor }));
+			expect(look, 'the RSS link has no tab background or border').toEqual({ bg: 'rgba(0, 0, 0, 0)', li: 'rgba(0, 0, 0, 0)', border: 'rgba(0, 0, 0, 0)' });
+		}
 	});
 
 	test('forums index, forum and topic', async ({ page, bcStyle }) => {

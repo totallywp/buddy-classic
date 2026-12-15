@@ -4,7 +4,7 @@ This page lists problems and messages you may meet, with the cause and what to d
 
 ## BuddyPress pages look wrong
 
-**Cause.** BuddyPress is set to the **BP Nouveau** template pack. Buddy Classic needs **BP Legacy**. The theme shows no message about this.
+**Cause.** BuddyPress is set to the **BP Nouveau** template pack. Buddy Classic needs **BP Legacy**. Administrators see a warning that says so on the Dashboard, on **Appearance > Themes** and on **Appearance > Buddy Classic**.
 
 **What to do.**
 
@@ -51,9 +51,9 @@ These messages show on member profiles while the Buddy Extras Wall is on.
 
 **What to do.** Open registration. The header's **Register** link also needs BuddyPress's **Show the Toolbar for logged out users** setting (see the previous section). For the sign-up button, also tick **Show a sign-up button** in the **Header** section of the Customizer. See [Logo and header](logo-and-header.md#add-a-sign-up-button).
 
-## A page says "Please log in and add widgets to the "Left Sidebar" widget area."
+## A page says "Add widgets to the "Page → Left Sidebar" widget area."
 
-**Cause.** The page uses the **Left Sidebar** or **Three Columns (two sidebars)** template, and the **Page → Left Sidebar** widget area is empty. Visitors see this message. Logged-in users see "Please add widgets to the "Left Sidebar" widget area." with an **Add Widgets »** link.
+**Cause.** The page uses the **Left Sidebar** or **Three Columns (two sidebars)** template, and the **Page → Left Sidebar** widget area is empty. Only users who can change widgets, such as administrators, see this message, with an **Add Widgets »** link. Visitors and members see an empty left column.
 
 **What to do.** Add widgets to **Page → Left Sidebar** under **Appearance > Widgets**, or give the page another template. See [Widget areas and page templates](widget-areas-and-page-templates.md#the-left-sidebar-message).
 

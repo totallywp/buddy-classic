@@ -551,9 +551,9 @@ var BuddyClassicMobileJS = function( $, window, undefined ) {
 		/*------------------------------------------------------------------------------------------------------
 		3.2 - Search Input Field
 		--------------------------------------------------------------------------------------------------------*/
-		$('#buddypress div.dir-search form, #buddypress div.message-search form, div.bbp-search-form form, form#bbp-search-form').append( $('<a href="#" id="clear-input"> </a>').attr( 'aria-label', ( window.BP_DTheme && BP_DTheme.clear_search ) || 'Clear search' ) );
+		$('#buddypress div.dir-search form, #buddypress div.message-search form, div.bbp-search-form form, form#bbp-search-form, form#bbp-search-index-form').append( $('<a href="#" id="clear-input"> </a>').attr( 'aria-label', ( window.BP_DTheme && BP_DTheme.clear_search ) || 'Clear search' ) );
 		$('a#clear-input').on( 'click', function(){
-			jQuery("#buddypress div.dir-search form input[type=text], #buddypress div.message-search form input[type=text], div.bbp-search-form form input[type=text], form#bbp-search-form input[type=text]").val("");
+			jQuery("#buddypress div.dir-search form input[type=text], #buddypress div.message-search form input[type=text], div.bbp-search-form form input[type=text], form#bbp-search-form input[type=text], form#bbp-search-index-form input[type=text]").val("");
 		});
 
 

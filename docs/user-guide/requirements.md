@@ -20,7 +20,7 @@ The theme is tested up to WordPress 7.2. WordPress checks the PHP and WordPress 
 
 Buddy Classic is built for BuddyPress's **BP Legacy** template pack. It is not made for **BP Nouveau**.
 
-The theme does not detect which pack your site uses. It shows no warning if the pack is wrong. BuddyPress pages then look wrong.
+With another pack, BuddyPress pages look wrong. Buddy Classic then shows administrators a warning on the Dashboard, on **Appearance > Themes** and on **Appearance > Buddy Classic**: "Buddy Classic needs the BP Legacy template pack. While BuddyPress uses another pack, its pages do not look right with this theme." Its button, **Choose BP Legacy in the BuddyPress options**, opens the screen below. The warning cannot be dismissed; it goes away once the pack is BP Legacy.
 
 To check or change the pack:
 

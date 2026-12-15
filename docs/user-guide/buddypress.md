@@ -4,7 +4,7 @@ This page describes what Buddy Classic gives each BuddyPress screen, for the sit
 
 ## Before you start
 
-Buddy Classic is built for BuddyPress's **BP Legacy** template pack. Choose it under **Settings > BuddyPress > Options**, in the **Template Pack** list. The theme does not check which pack you use and does not warn you. If the list shows **BP Nouveau**, BuddyPress pages look wrong, with no message to say why. See [Requirements for Buddy Classic](requirements.md) for the full list.
+Buddy Classic is built for BuddyPress's **BP Legacy** template pack. Choose it under **Settings > BuddyPress > Options**, in the **Template Pack** list. If the list shows another pack, such as **BP Nouveau**, BuddyPress pages look wrong. Administrators then see a warning on the Dashboard, on **Appearance > Themes** and on **Appearance > Buddy Classic**, with a button that opens the BuddyPress options. See [Requirements for Buddy Classic](requirements.md) for the full list.
 
 The theme does not add Member Walls, likes, photo uploads or the homepage slideshow. Those come from the companion plugin Buddy Extras. The sections below say where a screen changes when it is active and its feature is switched on. Without it, BuddyPress behaves as it normally does.
 
@@ -71,7 +71,7 @@ The tabs are BuddyPress's own, followed by any items you put in the **Profile: E
 
 ![A group home page with the group header and its tabs](images/group-home.png)
 
-A group page shows the group header, then the tabs. With cover images off, the header lists **Group Admins**, and **Group Mods** when the group has moderators. With cover images on, **Group Admins** appears under the banner on large screens. Any items in **Group: Extra Links** are added to the tabs.
+A group page shows the group header, then the tabs. With cover images off, the header lists **Group Admins**, and **Group Mods** when the group has moderators. With cover images on, **Group Admins** appears under the banner on large screens. Any items in **Group: Extra Links** are added to the tabs. Above the group's activity, an **RSS** link with the feed icon leads to the group's feed, and a **Show:** list filters the activity.
 
 The **Send Invites** tab only exists while the **Friend Connections** component is on, because invitations go to friends. A member with no friends yet sees "Group invitations can only be extended to friends." there. In **Manage**, the **Manage Members** screen lists **Administrators**, **Moderators** and **Members**. Administrators and moderators have their buttons, such as **Promote to Admin** and **Demote to Member**, shown directly. For a member, **Show Options** reveals **Kick & Ban**, **Promote to Mod**, **Promote to Admin** and **Remove from group**, or **Remove Ban** and **Remove from group** for a banned member.
 

@@ -16,6 +16,7 @@ inc/customizer/css.php).
 	1.2 - Photo grid
 	1.3 - The "Album" button of photo posts
 	1.4 - Albums, the uploader's progress and the dialogs
+	1.5 - The Edit form of posts and replies
 2.0 - Homepage slideshow
 3.0 - Responsive media queries (mobile styles)
 --------------------------------------------------------------*/
@@ -126,47 +127,6 @@ button#whats-new-pic:focus-visible,
 #buddypress .buddy-extras-uploader .buddy-extras-uploader__remove:hover,
 #buddypress .buddy-extras-uploader .buddy-extras-uploader__remove:focus {
   background: #000;
-}
-.photos-progress,
-.photos-progress-bar,
-.photos-progress-value {
-  float: right;
-}
-.photos-progress.uploading {
-  margin: 0;
-}
-.photos-progress-value {
-  font-size: 12px;
-  line-height: 12px;
-  height: 12px;
-  color: #777;
-  text-align: right;
-  margin: 0 10px;
-}
-.photos-progress progress,
-.photos-progress progress[role] {
-  appearance: none;
-  -moz-appearance: none;
-  -webkit-appearance: none;
-  border: none;
-  background-size: auto;
-  width: 100px;
-  height: 13px;
-}
-.photos-progress progress[role]:after {
-  background-image: none;
-}
-.photos-progress progress,
-.photos-progress progress[role][aria-valuenow] {
-  background-color: #eee !important;
-}
-.photos-progress progress::-webkit-progress-bar {
-  background-color: #eee;
-  border-radius: 5px;
-}
-#content.photos-activity-ajax {
-  width: 823px;
-  padding-bottom: 5px;
 }
 
 /*--------------------------------------------------------------
@@ -338,6 +298,33 @@ form.buddy-extras-uploader-dragover {
 }
 
 /*--------------------------------------------------------------
+1.5 - The Edit form of posts and replies
+--------------------------------------------------------------*/
+
+/* The text box fills its column; the theme's focus ring (outside the box)
+   would be cut off by the stream's #buddypress ul.item-list li
+   { overflow: hidden }, so it is drawn inside. */
+#buddypress .buddy-extras-edit-form__text:focus-visible {
+  outline-offset: -2px;
+}
+/* In a reply, the theme's rules for BuddyPress's own reply box and nested
+   replies would leave the text box without an edge or padding (the reply
+   box draws them around the textarea) and put a white band behind the photos (as
+   behind nested replies), and the label would wrap round the avatar. */
+#buddypress div.activity-comments .buddy-extras-edit-form {
+  clear: both;
+}
+#buddypress div.activity-comments form.buddy-extras-edit-form textarea.buddy-extras-edit-form__text {
+  border: 1px inset #ccc;
+  border-radius: 3px;
+  background: #fff;
+  padding: 8px;
+}
+#buddypress div.activity-comments .buddy-extras-uploader ul.buddy-extras-uploader__queue {
+  background: none;
+}
+
+/*--------------------------------------------------------------
 3.0 - Responsive media queries (mobile styles)
 --------------------------------------------------------------*/
 
@@ -372,25 +359,6 @@ form.buddy-extras-uploader-dragover {
   /* Queued photos line up with the greeting, "Add Photos" and the text box (buddypress.css indents them by 15px here). */
   #buddypress form#whats-new-form #whats-new-icons .buddy-extras-uploader__queue {
     margin: 0 15px 10px;
-  }
-
-  .photos-progress .photos-progress-bar {
-    display: none;
-  }
-  .photos-progress,
-  .photos-progress-bar,
-  .photos-progress-value {
-    position: absolute;
-    right: 8px;
-    top: 22px;
-    float: none;
-    margin: 0;
-  }
-  .photos-progress-value {
-    font-size: 16px;
-    line-height: 16px;
-    height: 16px;
-    margin: 0;
   }
 
   #fwslider .slide_content_wrap {

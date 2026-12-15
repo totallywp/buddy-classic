@@ -4,7 +4,7 @@ This page is for site owners. It covers the WordPress Toolbar setting, who sees 
 
 ## The WordPress Toolbar
 
-The Toolbar is the bar at the top of the page that members see when they are logged in. The theme restyles it. On large screens it shows the member's display name and a small picture in place of "Howdy". The WordPress logo menu and the Toolbar search are removed for everyone. The site name menu is removed for everyone except administrators.
+The Toolbar is the bar at the top of the page that members see when they are logged in. The theme restyles it. It shows the member's display name and a small picture in place of "Howdy", and the top of its account menu (on phones, the account panel) shows the name without "Howdy,". The WordPress logo menu and the Toolbar search are removed for everyone. The site name menu is removed for everyone except administrators.
 
 ![The top of the site for a logged-in member: the Toolbar, the header and the navigation bar](images/toolbar-desktop.png)
 
@@ -33,7 +33,7 @@ Logged-in members always see the Toolbar. What visitors who are not logged in se
 | Option on, phones | The account button, which opens a panel with **Log In**. | The same as the Default style. |
 | Option off | No Toolbar, no account button and no header links. | The same as the Default style. |
 
-The section's description says "The Toolbar only shows to logged-in members." That is exact for large screens in the Default style only. The optional [sign-up button](logo-and-header.md#add-a-sign-up-button) is separate from these links.
+The section's description sums up this table. The optional [sign-up button](logo-and-header.md#add-a-sign-up-button) is separate from these links.
 
 ## Menu locations
 

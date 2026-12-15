@@ -63,6 +63,7 @@ Only loads if the BuddyPress plugin is activated.
 16.0 - Screen reader text
 17.0 - Message stars
 18.0 - Member and group cards in the activity stream
+19.0 - Group home: the RSS feed link
 --------------------------------------------------------------*/
 
 /*--------------------------------------------------------------
@@ -156,7 +157,8 @@ Only loads if the BuddyPress plugin is activated.
 	font-family: inherit;
 	height: 20px;
 	padding: 10px;
-	width: 97%;
+	/* The padding and border on top of the width: 97% stuck out of a profile's narrower column. */
+	width: calc(100% - 22px);
 }
 body.no-js #buddypress form#whats-new-form textarea {
 	height: 20px;
@@ -1366,11 +1368,14 @@ div#register-page #signup_form.standard-form div.submit input {
 	13.1.2 - General
 	--------------------------------------------------------------*/
 
-	/* Body Content on Activity pages */
+	/* Body Content on Activity pages. Its padding is inside the 100%, or
+	   it is 40px wider than the page and its right edge (the Show: list,
+	   the post form) is cut off. */
 	body.activity .entry-content > #buddypress > #item-body {
 		float: left;
 		min-height: 300px;
 		width: 100%;
+		box-sizing: border-box;
 	}
 	body:not(.has-activity) .entry-content > #buddypress > #item-body {
    		clear: left;
@@ -4147,4 +4152,36 @@ left out (its link repeats the card's and is hidden from screen readers).
 	font-size: 12px;
 	line-height: 1.4;
 	white-space: nowrap;
+}
+
+/*--------------------------------------------------------------
+19.0 - Group home: the RSS feed link
+On a group's home the feed link is the only item of the bar under the
+header (the Show: list sits apart from it), so as a tab it read as an
+empty tab bar. It is a plain link with the feed icon instead.
+--------------------------------------------------------------*/
+
+body.single-item.groups #buddypress div#subnav.item-list-tabs ul li.feed {
+	background: none;
+	-webkit-box-shadow: none;
+	box-shadow: none;
+}
+body.single-item.groups #buddypress div#subnav.item-list-tabs ul li.feed a {
+	/* !important: the phone tabs' padding is (13.1). */
+	padding-left: 0 !important;
+	padding-right: 0 !important;
+	background: none;
+	border-color: transparent;
+	color: #6b6b6b;
+}
+body.single-item.groups #buddypress div#subnav.item-list-tabs ul li.feed a:hover {
+	color: #137790;
+	color: var(--buddy-classic-links-color, #137790);
+}
+body.single-item.groups #buddypress div#subnav.item-list-tabs ul li.feed a::before {
+	content: "\f09e";
+	margin-right: 6px;
+	font-family: 'FontAwesome';
+	font-weight: normal;
+	speak: none;
 }

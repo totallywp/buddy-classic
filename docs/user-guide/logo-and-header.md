@@ -25,7 +25,7 @@ On phones (720 pixels wide and narrower) the header is a coloured bar with the s
 
 1. In the **Logo** section, tick **Show the logo on phones**.
 2. Optional: to use a different image on phones, select a link in the preview. The preview reloads and the **Phone logo (optional)** field appears.
-3. Optional: under **Phone logo (optional)**, choose a version of the logo that reads well on the coloured bar, for example a white one. If you leave it empty, the main logo is used.
+3. Optional: under **Phone logo (optional)**, choose a version of the logo that reads well on the colored bar, for example a white one. If you leave it empty, the main logo is used.
 4. Select **Publish**.
 
 The **Phone logo (optional)** field only shows while **Show the logo on phones** is ticked, and only after the preview has reloaded. On phones the logo is shown at most 33 pixels high. If both images are empty, the site title stays. To preview the phone layout, use the phone button at the bottom of the Customizer panel.

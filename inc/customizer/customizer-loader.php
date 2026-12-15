@@ -98,7 +98,7 @@ function buddy_classic_customize_register( $wp_customize ) {
 			'title'       => __( 'Style', 'buddy-classic' ),
 			'panel'       => 'buddy_classic',
 			'priority'    => 10,
-			'description' => __( 'The overall look of the theme. The colour, font and Toolbar settings apply to every style.', 'buddy-classic' ),
+			'description' => __( 'The overall look of the theme. The color, font and Toolbar settings apply to every style.', 'buddy-classic' ),
 		)
 	);
 
@@ -135,7 +135,7 @@ function buddy_classic_customize_register( $wp_customize ) {
 		'buddy_classic_nav_width',
 		array(
 			'label'       => __( 'Navigation bar width', 'buddy-classic' ),
-			'description' => __( 'On large screens. Phones and tablets keep the mobile menu.', 'buddy-classic' ),
+			'description' => __( 'On screens wider than 720 pixels. Narrower screens keep the mobile menu.', 'buddy-classic' ),
 			'section'     => 'buddy_classic_style_section',
 			'type'        => 'radio',
 			'choices'     => array(
@@ -225,7 +225,7 @@ function buddy_classic_customize_register( $wp_customize ) {
 		'buddy_classic_logo_phone',
 		array(
 			'label'       => __( 'Show the logo on phones', 'buddy-classic' ),
-			'description' => __( 'In the coloured bar at the top of the page on phones, in place of the site title. To preview it, use the phone button at the bottom of this panel.', 'buddy-classic' ),
+			'description' => __( 'In the colored bar at the top of the page on phones, in place of the site title. To preview it, use the phone button at the bottom of this panel.', 'buddy-classic' ),
 			'section'     => 'buddy_classic_logo_section',
 			'type'        => 'checkbox',
 		)
@@ -246,7 +246,7 @@ function buddy_classic_customize_register( $wp_customize ) {
 			'buddy_classic_logo_phone_image',
 			array(
 				'label'           => __( 'Phone logo (optional)', 'buddy-classic' ),
-				'description'     => __( 'A version of the logo that reads well on the coloured bar, for example in white. Leave empty to use the logo above.', 'buddy-classic' ),
+				'description'     => __( 'A version of the logo that reads well on the colored bar, for example in white. Leave empty to use the logo above.', 'buddy-classic' ),
 				'section'         => 'buddy_classic_logo_section',
 				'active_callback' => static function ( $control ) {
 					return (bool) $control->manager->get_setting( 'buddy_classic_logo_phone' )->value();
@@ -390,7 +390,7 @@ function buddy_classic_customize_register( $wp_customize ) {
 
 	/****************************** COLORS */
 
-	$color_description = __( 'Leave a colour empty to keep the colour of the selected style. To preview the phone layout, use the device buttons at the bottom of this panel.', 'buddy-classic' );
+	$color_description = __( 'Leave a color empty to keep the color of the selected style. To preview the phone layout, use the device buttons at the bottom of this panel.', 'buddy-classic' );
 
 	$wp_customize->add_section(
 		'buddy_classic_colors_layout_section',
@@ -699,7 +699,7 @@ function buddy_classic_customize_register( $wp_customize ) {
 			'title'       => __( 'WordPress Toolbar', 'buddy-classic' ),
 			'panel'       => 'buddy_classic',
 			'priority'    => 90,
-			'description' => __( 'Dock a full-width Toolbar to the top of the page, or float it to the right. The Toolbar only shows to logged-in members.', 'buddy-classic' ),
+			'description' => __( 'Dock a full-width Toolbar to the top of the page, or float it to the right. Visitors who are not logged in see the Toolbar only if Settings > BuddyPress > Options shows it to them, and then on phones and in the Classic (3.0) style; on large screens the Default style shows a Login button in the header instead.', 'buddy-classic' ),
 		)
 	);
 

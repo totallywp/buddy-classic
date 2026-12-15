@@ -14,6 +14,8 @@
  * - The corners of a navigation bar as wide as the page: the setting's
  *   default (the style's radius), its sanitizing, when the Customizer shows
  *   it, and the custom property it prints.
+ * - The account menu's heading (the phone account panel) shows the name
+ *   without core's "Howdy,".
  *
  * Run through tests/integration/run.sh. Restores every theme mod and option
  * it touches.
@@ -238,6 +240,29 @@ try {
 	$h_classic = (string) file_get_contents( get_template_directory() . '/css/styles/classic-306/classic-306.css' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Reads a local theme file in a test.
 	h_assert( false !== strpos( $h_default, '--buddy-classic-button-radius: 3px;' ), 'the default style sets its button radius (3px)' );
 	h_assert( false !== strpos( $h_classic, '--buddy-classic-button-radius: 3px;' ), 'the Classic (3.0) style sets its button radius (3px)' );
+	// The account menu's heading (the top of the phone account panel) shows
+	// the name, like the Toolbar itself, not core's "Howdy, name".
+	$h_member = get_users(
+		array(
+			'number' => 1,
+			'fields' => 'ID',
+		)
+	);
+	wp_set_current_user( (int) $h_member[0] );
+	if ( ! class_exists( 'WP_Admin_Bar' ) ) {
+		require_once ABSPATH . 'wp-includes/class-wp-admin-bar.php';
+	}
+	$h_bar = new WP_Admin_Bar();
+	wp_admin_bar_my_account_item( $h_bar );
+	wp_admin_bar_my_account_menu( $h_bar );
+	buddy_classic_replace_howdy( $h_bar );
+	$h_info  = $h_bar->get_node( 'user-info' );
+	$h_title = $h_info ? (string) $h_info->title : '';
+	$h_name  = wp_get_current_user()->display_name;
+	h_assert( false === stripos( $h_title, 'howdy' ), 'the account menu heading has no "Howdy,": ' . $h_title );
+	h_assert( false !== strpos( $h_title, '<span class="display-name">' . esc_html( '' !== $h_name ? $h_name : wp_get_current_user()->user_login ) . '</span>' ), 'the account menu heading shows the name' );
+	h_assert( false !== strpos( $h_title, 'username' ) && false !== strpos( $h_title, 'edit-profile' ), 'the heading keeps the username and Edit Profile' );
+	wp_set_current_user( 0 );
 } finally {
 	foreach ( $h_saved as $h_mod => $h_value ) {
 		if ( null === $h_value ) {

@@ -2,7 +2,8 @@
 /**
  * The sidebar containing the secondary widget area for the left column, used in the three column layout.
  *
- * If no active widgets in sidebar, let's hide it completely.
+ * The column is always there. While it has no widgets, only users who can
+ * change widgets see a line with a link to the Widgets screen.
  *
  * @package WordPress
  * @subpackage Buddy_Classic
@@ -14,17 +15,16 @@
 <div id="secondary" class="widget-area left-widget-area" role="complementary">
 	<?php if ( is_active_sidebar( 'sidebar-left' ) ) : ?>
 		<?php dynamic_sidebar( 'sidebar-left' ); ?>
-	<?php else : ?>
+	<?php elseif ( current_user_can( 'edit_theme_options' ) ) : ?>
 		<aside class="widget widget-error">
-			<p>Please 
-			<?php
-			if ( ! is_user_logged_in() ) :
+			<p>
+				<?php
+				global $wp_registered_sidebars;
+				/* translators: %s: name of the widget area, as the Widgets screen shows it. */
+				printf( esc_html__( 'Add widgets to the "%s" widget area.', 'buddy-classic' ), esc_html( $wp_registered_sidebars['sidebar-left']['name'] ?? 'sidebar-left' ) );
 				?>
-				<a href="<?php echo esc_url( wp_login_url() ); ?>">log in</a> and<?php endif; ?> add widgets to the "Left Sidebar" widget area.</p>
-			<?php
-			if ( is_user_logged_in() ) :
-				?>
-				<p><a href="<?php echo esc_url( admin_url( 'widgets.php' ) ); ?>">Add Widgets &raquo;</a></p><?php endif; ?>
+			</p>
+			<p><a href="<?php echo esc_url( admin_url( 'widgets.php' ) ); ?>"><?php esc_html_e( 'Add Widgets &raquo;', 'buddy-classic' ); ?></a></p>
 		</aside>
 	<?php endif; ?>
 </div><!-- #secondary -->

@@ -10,7 +10,7 @@ Forums are optional. Install and activate the bbPress plugin to get them. The th
 
 ![The forum index with the search box, breadcrumb and forum list](images/forums-index.png)
 
-The page shows its title, a breadcrumb such as "Home › Forums" and a search form. The search form has a field that reads "Search for:" and a **Search** button. It sits beside the breadcrumb and appears only while **Allow forum wide search** is ticked under **Settings > Forums**. The same form shows on the list of all topics and on search results.
+The page shows its title, a breadcrumb such as "Home › Forums" and a search form. The search form has a field that reads "Search for:" and a **Search** button. It sits beside the breadcrumb and appears only while **Allow forum wide search** is ticked under **Settings > Forums**. On phones, a × at the right end of the field empties it. The same form shows on the list of all topics and on search results.
 
 Below that are the forums. If you have not created any, bbPress shows its own message, "Oh, bother! No forums were found here."
 
@@ -21,6 +21,8 @@ If you show bbPress's forum statistics, for example with the **(bbPress) Statist
 ![A forum topic with its replies](images/forum-topic.png)
 
 In a list of topics outside their own forum, such as a member's topics, each topic shows "in:" with the name of its forum. On a member's list of replies, each reply shows "in reply to:" with its topic. The topic and reply text boxes have the hidden labels **Topic text** and **Reply text** for screen readers.
+
+Logged-in members see **Subscribe** and **Favorite** as two buttons in a row under a topic's breadcrumb, and **Subscribe** under a forum's breadcrumb. After a click they read **Unsubscribe** and **Unfavorite**.
 
 The links on topics and replies, such as **Edit** and **Close**, are shown on phones too.
 

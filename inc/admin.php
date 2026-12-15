@@ -24,6 +24,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 const BUDDY_CLASSIC_ADMIN_PAGE_HOOK = 'appearance_page_buddy_classic_settings_menu';
 
 /**
+ * The user guide on totallywp.com, where every "Documentation" link in
+ * wp-admin points. Problems and releases stay on GitHub.
+ */
+const BUDDY_CLASSIC_DOCS_URL = 'https://totallywp.com/docs/product/buddy-classic/';
+
+/**
  * Adds the page to the Appearance menu.
  */
 function buddy_classic_admin_menu() {
@@ -223,11 +229,11 @@ function buddy_classic_general_settings() {
 				<span class="buddy-classic-admin-badge"><span class="screen-reader-text"><?php esc_html_e( 'Version', 'buddy-classic' ); ?> </span><?php echo esc_html( BUDDY_CLASSIC_VERSION ); ?></span>
 			</div>
 			<ul class="buddy-classic-admin-header-links">
-				<li><?php buddy_classic_admin_external_link( $repo . '#readme', __( 'Documentation', 'buddy-classic' ) ); ?></li>
+				<li><?php buddy_classic_admin_external_link( BUDDY_CLASSIC_DOCS_URL, __( 'Documentation', 'buddy-classic' ) ); ?></li>
 				<li><?php buddy_classic_admin_external_link( $repo . '/issues', __( 'Report a problem', 'buddy-classic' ) ); ?></li>
 				<li><?php buddy_classic_admin_external_link( $repo . '/releases', __( 'Releases', 'buddy-classic' ) ); ?></li>
 			</ul>
-			<p class="buddy-classic-admin-description"><?php esc_html_e( 'A community-maintained fork of the BuddyBoss 3.x theme for BuddyPress and bbPress. Not affiliated with or endorsed by BuddyBoss.', 'buddy-classic' ); ?></p>
+			<p class="buddy-classic-admin-description"><?php esc_html_e( 'A community-maintained fork of the BuddyBoss 4.x theme for BuddyPress and bbPress. Not affiliated with or endorsed by BuddyBoss.', 'buddy-classic' ); ?></p>
 		</div>
 		<hr class="wp-header-end">
 
@@ -274,7 +280,7 @@ function buddy_classic_general_settings() {
 				<section class="buddy-classic-admin-card" aria-labelledby="buddy-classic-admin-help-title">
 					<h2 id="buddy-classic-admin-help-title"><?php esc_html_e( 'Help', 'buddy-classic' ); ?></h2>
 					<ul class="buddy-classic-admin-links">
-						<li><?php buddy_classic_admin_external_link( $repo . '#readme', __( 'Documentation', 'buddy-classic' ), 'book' ); ?></li>
+						<li><?php buddy_classic_admin_external_link( BUDDY_CLASSIC_DOCS_URL, __( 'Documentation', 'buddy-classic' ), 'book' ); ?></li>
 						<li><?php buddy_classic_admin_external_link( $repo . '/issues', __( 'Report a problem', 'buddy-classic' ), 'flag' ); ?></li>
 						<li><?php buddy_classic_admin_external_link( $repo . '/releases', __( 'Releases and release notes', 'buddy-classic' ), 'megaphone' ); ?></li>
 						<li><?php buddy_classic_admin_external_link( $repo . '#child-themes', __( 'Child themes', 'buddy-classic' ), 'admin-page' ); ?></li>
@@ -287,3 +293,47 @@ function buddy_classic_general_settings() {
 	</div><!-- end .wrap -->
 	<?php
 }
+
+/**
+ * Warns on the Dashboard, Themes and Appearance > Buddy Classic screens while
+ * BuddyPress uses a template pack other than BP Legacy, to users who can
+ * change it.
+ *
+ * Buddy Classic's BuddyPress templates and styles are written for BP Legacy;
+ * with BP Nouveau the community pages look broken. The notice cannot be
+ * dismissed: it goes away when the pack is changed. The theme does not force
+ * the pack itself: the buddypress-use-legacy theme support switches the
+ * templates but leaves bp_get_theme_package_id(), which BuddyPress's settings
+ * screen, BuddyPress itself and Buddy Extras read, saying the other pack.
+ *
+ * @since 1.3.1
+ */
+function buddy_classic_template_pack_notice() {
+	if ( ! function_exists( 'bp_get_theme_package_id' ) || 'legacy' === bp_get_theme_package_id() ) {
+		return;
+	}
+
+	$screen = get_current_screen();
+	if ( ! $screen || ! in_array( $screen->id, array( 'dashboard', 'themes', BUDDY_CLASSIC_ADMIN_PAGE_HOOK ), true ) ) {
+		return;
+	}
+
+	// The capability of BuddyPress's own settings screens.
+	$capability = function_exists( 'bp_core_do_network_admin' ) && bp_core_do_network_admin() ? 'manage_network_options' : 'manage_options';
+	if ( ! current_user_can( $capability ) ) {
+		return;
+	}
+
+	$url = bp_get_admin_url( add_query_arg( 'page', 'bp-settings', 'admin.php' ) );
+	?>
+	<div class="notice notice-warning buddy-classic-template-pack-notice">
+		<p>
+			<?php esc_html_e( 'Buddy Classic needs the BP Legacy template pack. While BuddyPress uses another pack, its pages do not look right with this theme.', 'buddy-classic' ); ?>
+		</p>
+		<p>
+			<a class="button button-primary" href="<?php echo esc_url( $url ); ?>"><?php esc_html_e( 'Choose BP Legacy in the BuddyPress options', 'buddy-classic' ); ?></a>
+		</p>
+	</div>
+	<?php
+}
+add_action( 'admin_notices', 'buddy_classic_template_pack_notice' );

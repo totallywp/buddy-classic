@@ -156,6 +156,43 @@ test('Appearance > Buddy Classic: header, tiles into the Customizer, Extras stat
 	await expect(page.getByRole('link', { name: 'Open Buddy Extras settings' })).toHaveAttribute('href', /page=buddy-extras/);
 	await expect(page.locator('#buddy-classic-updates .buddy-classic-admin-status').first()).toBeVisible();
 	await expect(page.locator('#buddy-classic-updates a.button', { hasText: 'Check for updates now' })).toHaveAttribute('href', /action=buddy_classic_check_updates.*_wpnonce=/);
+	// Documentation opens the user guide on totallywp.com; problems and releases stay on GitHub.
+	const docs = page.getByRole('link', { name: /^Documentation/ });
+	await expect(docs).toHaveCount(2);
+	for (const link of await docs.all()) {
+		await expect(link).toHaveAttribute('href', 'https://totallywp.com/docs/product/buddy-classic/');
+	}
+	for (const link of await page.getByRole('link', { name: /^Report a problem/ }).all()) {
+		await expect(link).toHaveAttribute('href', 'https://github.com/totallywp/buddy-classic/issues');
+	}
+	await expect(page.getByRole('link', { name: /^Releases and release notes/ })).toHaveAttribute('href', 'https://github.com/totallywp/buddy-classic/releases');
+});
+
+test('Updates: once the cached answer is gone, the card shows the last release found and when, without asking GitHub', async ({ page }) => {
+	const saved = php('return array( get_site_transient( Buddy_Classic_Updater::CACHE ), get_option( Buddy_Classic_Updater::LAST_RELEASE_OPTION, null ) );');
+	try {
+		php('delete_site_transient( Buddy_Classic_Updater::CACHE ); update_option( Buddy_Classic_Updater::LAST_RELEASE_OPTION, array( "version" => "7.7.7", "published" => "2026-12-01", "checked" => time() - HOUR_IN_SECONDS * 8, "base" => Buddy_Classic_Updater::base_url() ), false ); return true;');
+		let asked = false;
+		page.on('request', (request) => {
+			if (request.url().includes('github.com')) {
+				asked = true;
+			}
+		});
+		await page.goto('/wp-admin/themes.php?page=buddy_classic_settings_menu');
+		const card = page.locator('#buddy-classic-updates');
+		await expect(card).not.toContainText('Not checked yet');
+		await expect(card.locator('dl')).toContainText('Latest release');
+		await expect(card.locator('dl')).toContainText('7.7.7');
+		await expect(card.locator('dl')).toContainText('Last checked');
+		await expect(card.locator('dl')).toContainText('8 hours ago');
+		expect(asked).toBe(false);
+		// The page read the option; it did not fetch (which would cache again).
+		expect(php('return get_site_transient( Buddy_Classic_Updater::CACHE );')).toBe(false);
+		// Not autoloaded.
+		expect(php('global $wpdb; return $wpdb->get_var( $wpdb->prepare( "SELECT autoload FROM {$wpdb->options} WHERE option_name = %s", Buddy_Classic_Updater::LAST_RELEASE_OPTION ) );')).toMatch(/^(no|off)$/);
+	} finally {
+		php('if ( $args[0] ) { set_site_transient( Buddy_Classic_Updater::CACHE, $args[0], Buddy_Classic_Updater::CACHE_TTL ); } else { delete_site_transient( Buddy_Classic_Updater::CACHE ); } if ( null === $args[1] ) { delete_option( Buddy_Classic_Updater::LAST_RELEASE_OPTION ); } else { update_option( Buddy_Classic_Updater::LAST_RELEASE_OPTION, $args[1], false ); } return true;', saved);
+	}
 });
 
 test('the Buddy Extras notice shows only while the plugin is missing', async ({ page }) => {

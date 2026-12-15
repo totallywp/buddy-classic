@@ -76,13 +76,12 @@ defined( 'ABSPATH' ) || exit;
 	
 			<p class="bbp-topic-meta">
 	
-				<!--
-				<?php do_action( 'bbp_theme_before_topic_started_by' ); ?>
-	
-				<div class="bbp-topic-started-by"><?php printf( /* translators: %1$s: topic author link */ esc_html__( 'Started by: %1$s', 'buddy-classic' ), wp_kses_post( bbp_get_topic_author_link( array( 'size' => '14' ) ) ) ); ?></div>
-	
-				<?php do_action( 'bbp_theme_after_topic_started_by' ); ?>
-				-->
+				<?php
+				// No "Started by:" line here (the Freshness column names the last
+				// poster); the hooks around bbPress's line still fire for plugins.
+				do_action( 'bbp_theme_before_topic_started_by' );
+				do_action( 'bbp_theme_after_topic_started_by' );
+				?>
 	
 				<?php if ( ! bbp_is_single_forum() || ( bbp_get_topic_forum_id() !== bbp_get_forum_id() ) ) : ?>
 	
