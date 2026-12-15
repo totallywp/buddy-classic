@@ -8,6 +8,10 @@ Not affiliated with or endorsed by BuddyBoss.
 
 Based on BuddyBoss 4.x. The first public release is 1.0.0. Distributed through [GitHub releases](https://github.com/totallywp/buddy-classic/releases) only.
 
+## Documentation
+
+The [user guide](docs/user-guide/README.md) covers installing the theme, every Customizer setting, BuddyPress and bbPress, switching from BuddyBoss and child themes. It is also published at [totallywp.com/docs/product/buddy-classic/](https://totallywp.com/docs/product/buddy-classic/).
+
 ## Installation and updates
 
 1. Install BuddyPress and choose the "BuddyPress Legacy" template pack (Settings > BuddyPress > Options).
