@@ -33,7 +33,7 @@ Logged-in members always see the Toolbar. What visitors who are not logged in se
 | Option on, phones | The account button, which opens a panel with **Log In**. | The same as the Default style. |
 | Option off | No Toolbar, no account button and no header links. | The same as the Default style. |
 
-The section's description says "The Toolbar only shows to logged-in members." That is exact for large screens in the Default style only. The optional [sign-up button](logo-and-header.md#add-a-sign-up-button) is separate from these links.
+The section's description sums up this table. The optional [sign-up button](logo-and-header.md#add-a-sign-up-button) is separate from these links.
 
 ## Menu locations
 
