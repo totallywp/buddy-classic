@@ -10,7 +10,7 @@ Forums are optional. Install and activate the bbPress plugin to get them. The th
 
 ![The forum index with the search box, breadcrumb and forum list](images/forums-index.png)
 
-The page shows its title, a breadcrumb such as "Home › Forums" and a search form. The search form has a field that reads "Search for:" and a **Search** button. It sits beside the breadcrumb and appears only while **Allow forum wide search** is ticked under **Settings > Forums**. The same form shows on the list of all topics and on search results.
+The page shows its title, a breadcrumb such as "Home › Forums" and a search form. The search form has a field that reads "Search for:" and a **Search** button. It sits beside the breadcrumb and appears only while **Allow forum wide search** is ticked under **Settings > Forums**. On phones, a × at the right end of the field empties it. The same form shows on the list of all topics and on search results.
 
 Below that are the forums. If you have not created any, bbPress shows its own message, "Oh, bother! No forums were found here."
 
