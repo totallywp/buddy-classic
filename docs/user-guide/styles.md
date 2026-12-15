@@ -36,7 +36,7 @@ A style changes how the site looks. It does not change your content or your othe
 
 ## Settings that apply to both styles
 
-The colour, font and Toolbar settings apply to every style. Switching style changes none of them. In **Classic (3.0)**, a colour you choose for **Links and buttons** replaces the grey gradient buttons with that colour.
+The color, font and Toolbar settings apply to every style. Switching style changes none of them. In **Classic (3.0)**, a colour you choose for **Links and buttons** replaces the grey gradient buttons with that colour.
 
 The **Style** section also holds two navigation settings:
 
