@@ -73,6 +73,7 @@ On GitHub: https://github.com/totallywp/buddy-classic/issues
 * Fix: on phones, the forum search field had no × to empty it, unlike the member and group searches. In the Classic (3.0) style its right edge was also cut off.
 * Fix: on a forum topic, Favorite sat raised at the end of the breadcrumb and Subscribe started the next row after a lone "|". Both are now buttons in one row under the breadcrumb, in both styles; a forum's Subscribe matches them.
 * Fix: on phones, a member's profile was wider than the screen, so the right edge of the Show: list and of the post form was cut off, in both styles.
+* Fix: the phone account panel (and the account menu on large screens) still said "Howdy, Name", with the name indented under "Howdy,". It now shows the name, the username and Edit Profile lined up next to the picture; in the Classic (3.0) style Edit Profile no longer runs over Log Out.
 
 = 1.3.0 =
 * Changed: the companion plugin Buddy Classic Extras is now called Buddy Extras. Update both at the same time: Buddy Classic 1.3.0 needs Buddy Extras 1.3.0 for the Wall, photos and slideshow, and shows the "install Buddy Extras" notice while only the old plugin is active.

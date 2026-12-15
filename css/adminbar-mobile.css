@@ -148,6 +148,13 @@ The default adminbar.css is deregistered via functions.php.
 		font-weight: 400;
     	margin-top: 8px;
 	}
+	/* "Edit Profile", which core added under the username: a plain line
+	   like the username, not a second name. */
+	#wp-admin-bar-top-secondary ul#wp-admin-bar-user-actions li#wp-admin-bar-user-info a span.display-name.edit-profile {
+		font-size: inherit;
+		font-weight: 400;
+		margin-top: 4px;
+	}
 
 	/*--------------------------------------------------------------
 	2.4 - Notifications

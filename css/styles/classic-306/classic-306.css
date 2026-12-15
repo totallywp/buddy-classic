@@ -407,6 +407,39 @@ after each click).
 		float: none;
 	}
 
+	/* The top of the phone account panel: 3.0.6's 60px high box had room
+	   for the name and username only; core has since added "Edit Profile",
+	   which ran over "Log Out". The box grows with its lines, and they sit
+	   right of the avatar. */
+	.buddy-classic-style-classic-306 #wp-admin-bar-top-secondary ul#wp-admin-bar-user-actions li#wp-admin-bar-user-info {
+		height: auto;
+		min-height: 60px;
+	}
+	.buddy-classic-style-classic-306 #wp-admin-bar-top-secondary ul#wp-admin-bar-user-actions li#wp-admin-bar-user-info a {
+		position: static;
+		display: flow-root;
+		height: auto;
+		padding-bottom: 10px;
+	}
+	.buddy-classic-style-classic-306 #wp-admin-bar-top-secondary ul#wp-admin-bar-user-actions li#wp-admin-bar-user-info a span {
+		left: auto;
+		width: auto;
+		margin-left: 55px;
+	}
+	.buddy-classic-style-classic-306 #wp-admin-bar-top-secondary ul#wp-admin-bar-user-actions li#wp-admin-bar-user-info a span.display-name {
+		top: auto;
+		margin-top: 10px;
+	}
+	.buddy-classic-style-classic-306 #wp-admin-bar-top-secondary ul#wp-admin-bar-user-actions li#wp-admin-bar-user-info a span.username {
+		bottom: auto;
+		margin-top: 2px;
+	}
+	.buddy-classic-style-classic-306 #wp-admin-bar-top-secondary ul#wp-admin-bar-user-actions li#wp-admin-bar-user-info a span.display-name.edit-profile {
+		margin-top: 2px;
+		font-size: inherit;
+		font-weight: normal;
+	}
+
 	/* A profile's content: 3.0.6's width of 100% plus padding and border
 	   ran 32px past the page, which cut off the right edge of the Show:
 	   list and the post form. */

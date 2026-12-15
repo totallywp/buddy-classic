@@ -1175,8 +1175,10 @@ add_action( 'wp_before_admin_bar_render', 'buddy_classic_remove_admin_bar_links'
 /**
  * Replace admin bar "Howdy" text
  *
- * Shows only the display name and avatar in the account menu. Core adds
- * that menu at priority 9991, so this runs right after it.
+ * Shows only the display name and avatar in the account menu, and only the
+ * name, without "Howdy,", at the top of its list (the heading of the phone
+ * account panel). Core adds that menu at priority 9991, so this runs right
+ * after it.
  *
  * @since BuddyBoss 2.1.1
  *
@@ -1200,6 +1202,29 @@ function buddy_classic_replace_howdy( $wp_admin_bar ) {
 			'meta'  => $meta,
 		)
 	);
+
+	// The heading of the account menu (the phone account panel): core
+	// prints "Howdy, <span class='user-display-name'>Name</span>" there.
+	$user_info = $wp_admin_bar->get_node( 'user-info' );
+	if ( $user_info && is_string( $user_info->title ) ) {
+		$name  = '<span class="display-name">' . esc_html( '' !== $user->display_name ? $user->display_name : $user->user_login ) . '</span>';
+		$title = preg_replace_callback(
+			'#<span class=([\'"])display-name howdy\1>.*?<span class=([\'"])user-display-name\2>.*?</span>.*?</span>#s',
+			static function () use ( $name ) {
+				return $name;
+			},
+			$user_info->title,
+			1
+		);
+		if ( is_string( $title ) && $title !== $user_info->title ) {
+			$wp_admin_bar->add_node(
+				array(
+					'id'    => 'user-info',
+					'title' => $title,
+				)
+			);
+		}
+	}
 }
 add_action( 'admin_bar_menu', 'buddy_classic_replace_howdy', 9992 );
 
