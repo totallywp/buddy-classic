@@ -4,7 +4,7 @@ This page lists problems and messages you may meet, with the cause and what to d
 
 ## BuddyPress pages look wrong
 
-**Cause.** BuddyPress is set to the **BP Nouveau** template pack. Buddy Classic needs **BP Legacy**. The theme shows no message about this.
+**Cause.** BuddyPress is set to the **BP Nouveau** template pack. Buddy Classic needs **BP Legacy**. Administrators see a warning that says so on the Dashboard, on **Appearance > Themes** and on **Appearance > Buddy Classic**.
 
 **What to do.**
 
