@@ -16,6 +16,7 @@ inc/customizer/css.php).
 	1.2 - Photo grid
 	1.3 - The "Album" button of photo posts
 	1.4 - Albums, the uploader's progress and the dialogs
+	1.5 - The Edit form of posts and replies
 2.0 - Homepage slideshow
 3.0 - Responsive media queries (mobile styles)
 --------------------------------------------------------------*/
@@ -294,6 +295,33 @@ form.buddy-extras-uploader-dragover {
 }
 .buddy-extras-album-dialog :focus-visible {
   outline-color: #137790;
+}
+
+/*--------------------------------------------------------------
+1.5 - The Edit form of posts and replies
+--------------------------------------------------------------*/
+
+/* The text box fills its column; the theme's focus ring (outside the box)
+   would be cut off by the stream's #buddypress ul.item-list li
+   { overflow: hidden }, so it is drawn inside. */
+#buddypress .buddy-extras-edit-form__text:focus-visible {
+  outline-offset: -2px;
+}
+/* In a reply, the theme's rules for BuddyPress's own reply box and nested
+   replies would leave the text box without an edge or padding (the reply
+   box draws them around the textarea) and put a white band behind the photos (as
+   behind nested replies), and the label would wrap round the avatar. */
+#buddypress div.activity-comments .buddy-extras-edit-form {
+  clear: both;
+}
+#buddypress div.activity-comments form.buddy-extras-edit-form textarea.buddy-extras-edit-form__text {
+  border: 1px inset #ccc;
+  border-radius: 3px;
+  background: #fff;
+  padding: 8px;
+}
+#buddypress div.activity-comments .buddy-extras-uploader ul.buddy-extras-uploader__queue {
+  background: none;
 }
 
 /*--------------------------------------------------------------
