@@ -249,7 +249,9 @@ try {
 		)
 	);
 	wp_set_current_user( (int) $h_member[0] );
-	require_once ABSPATH . WPINC . '/class-wp-admin-bar.php';
+	if ( ! class_exists( 'WP_Admin_Bar' ) ) {
+		require_once ABSPATH . 'wp-includes/class-wp-admin-bar.php';
+	}
 	$h_bar = new WP_Admin_Bar();
 	wp_admin_bar_my_account_item( $h_bar );
 	wp_admin_bar_my_account_menu( $h_bar );
