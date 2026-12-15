@@ -400,6 +400,11 @@ try {
 	t_equals( 'http://example.org/logo-313.png', $mods['buddy_classic_logo'] ?? null, 'logo mod copied (3.1 mod wins over the 3.0 option)' );
 	t_equals( 'floating', $mods['buddy_classic_adminbar_layout'] ?? null, 'toolbar layout copied from the 3.1 mod' );
 	t_equals( 'verdana', $mods['buddy_classic_body_font_family'] ?? null, 'child theme value wins over the parent' );
+	// Also when the child theme's folder is gone: its name says what it was.
+	$source_order = ( new Buddy_Classic_Migration( true ) )->legacy_theme_slugs();
+	t_assert( array_search( 'buddyboss-3.1.3-child', $source_order, true ) < array_search( 'buddyboss-3.1.3', $source_order, true ), 'the child theme comes before its parent, installed or not' );
+	t_assert( Buddy_Classic_Migration::is_child_slug( 'buddyboss-child' ) && Buddy_Classic_Migration::is_child_slug( 'BuddyBoss_Child' ), 'a folder named as a child theme is recognised' );
+	t_assert( ! Buddy_Classic_Migration::is_child_slug( 'buddyboss-3.1.3' ) && ! Buddy_Classic_Migration::is_child_slug( 'buddyboss-children' ), 'a parent folder is not taken for a child theme' );
 	t_equals( 'arial', $mods['buddy_classic_heading_font_family'] ?? null, 'existing Buddy Classic mod not overwritten' );
 	t_equals( 'https://facebook.com/example', $mods['buddy_classic_link_facebook'] ?? null, 'parent-only mod copied' );
 	t_equals( 'https://twitter.com/example', $mods['buddy_classic_link_twitter'] ?? null, 'child-only mod copied' );
