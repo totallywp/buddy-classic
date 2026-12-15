@@ -66,6 +66,13 @@ final class Buddy_Classic_Updater {
 	const CACHE = 'buddy_classic_github_release';
 
 	/**
+	 * Option holding the last release a check found (version, date, check
+	 * time and the base URL it came from). It never expires and is not
+	 * autoloaded: the Updates card falls back to it once the transient is gone.
+	 */
+	const LAST_RELEASE_OPTION = 'buddy_classic_last_release';
+
+	/**
 	 * How long a release is cached.
 	 */
 	const CACHE_TTL = 6 * HOUR_IN_SECONDS;
@@ -225,6 +232,16 @@ final class Buddy_Classic_Updater {
 			return null;
 		}
 		self::cache( $release, '', $base );
+		update_option(
+			self::LAST_RELEASE_OPTION,
+			array(
+				'version'   => $release['version'],
+				'published' => $release['published'],
+				'checked'   => time(),
+				'base'      => $base,
+			),
+			false
+		);
 
 		return $release;
 	}
@@ -327,6 +344,36 @@ final class Buddy_Classic_Updater {
 		$cached = get_site_transient( self::CACHE );
 
 		return is_array( $cached ) ? $cached : array();
+	}
+
+	/**
+	 * What the Updates card shows: the cached state while the transient
+	 * lasts, else the last release a check found (see LAST_RELEASE_OPTION),
+	 * read from the same server. Never asks GitHub.
+	 *
+	 * @return array<string, mixed>
+	 */
+	public static function display_state() {
+		$state = self::cached_state();
+		if ( ! empty( $state ) ) {
+			return $state;
+		}
+
+		$last = get_option( self::LAST_RELEASE_OPTION );
+		if ( ! is_array( $last ) || empty( $last['version'] ) || ( $last['base'] ?? '' ) !== self::base_url() ) {
+			return array();
+		}
+
+		return array(
+			'release' => array(
+				'version'      => (string) $last['version'],
+				'published'    => (string) ( $last['published'] ?? '' ),
+				'requires'     => '',
+				'requires_php' => '',
+			),
+			'error'   => '',
+			'checked' => (int) ( $last['checked'] ?? 0 ),
+		);
 	}
 
 	/**
@@ -759,7 +806,7 @@ final class Buddy_Classic_Updater {
 			return;
 		}
 
-		$state   = self::cached_state();
+		$state   = self::display_state();
 		$release = $state['release'] ?? null;
 		$newer   = $release && version_compare( $release['version'], BUDDY_CLASSIC_VERSION, '>' );
 		$detail  = '';
