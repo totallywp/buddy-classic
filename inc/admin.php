@@ -227,7 +227,7 @@ function buddy_classic_general_settings() {
 				<li><?php buddy_classic_admin_external_link( $repo . '/issues', __( 'Report a problem', 'buddy-classic' ) ); ?></li>
 				<li><?php buddy_classic_admin_external_link( $repo . '/releases', __( 'Releases', 'buddy-classic' ) ); ?></li>
 			</ul>
-			<p class="buddy-classic-admin-description"><?php esc_html_e( 'A community-maintained fork of the BuddyBoss 3.x theme for BuddyPress and bbPress. Not affiliated with or endorsed by BuddyBoss.', 'buddy-classic' ); ?></p>
+			<p class="buddy-classic-admin-description"><?php esc_html_e( 'A community-maintained fork of the BuddyBoss 4.x theme for BuddyPress and bbPress. Not affiliated with or endorsed by BuddyBoss.', 'buddy-classic' ); ?></p>
 		</div>
 		<hr class="wp-header-end">
 
