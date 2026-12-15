@@ -46,10 +46,7 @@ These areas add a right column only when you put widgets in them. Without widget
 
 ## The Left Sidebar message
 
-The **Page → Left Sidebar** area is always present on the templates that use it. When it has no widgets, the left column shows a message to everyone who views the page:
-
-- Visitors who are not logged in see "Please log in and add widgets to the "Left Sidebar" widget area.", with "log in" as a link to the login page.
-- Logged-in users, members included, see "Please add widgets to the "Left Sidebar" widget area." and an **Add Widgets »** link to the Widgets screen.
+The **Page → Left Sidebar** area is always present on the templates that use it. When it has no widgets, visitors and members see an empty left column. Users who can change widgets, such as administrators, see "Add widgets to the "Page → Left Sidebar" widget area." and an **Add Widgets »** link to the Widgets screen.
 
 Add a widget to the area to remove the message.
 
