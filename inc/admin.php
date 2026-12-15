@@ -24,6 +24,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 const BUDDY_CLASSIC_ADMIN_PAGE_HOOK = 'appearance_page_buddy_classic_settings_menu';
 
 /**
+ * The user guide on totallywp.com, where every "Documentation" link in
+ * wp-admin points. Problems and releases stay on GitHub.
+ */
+const BUDDY_CLASSIC_DOCS_URL = 'https://totallywp.com/docs/product/buddy-classic/';
+
+/**
  * Adds the page to the Appearance menu.
  */
 function buddy_classic_admin_menu() {
@@ -223,7 +229,7 @@ function buddy_classic_general_settings() {
 				<span class="buddy-classic-admin-badge"><span class="screen-reader-text"><?php esc_html_e( 'Version', 'buddy-classic' ); ?> </span><?php echo esc_html( BUDDY_CLASSIC_VERSION ); ?></span>
 			</div>
 			<ul class="buddy-classic-admin-header-links">
-				<li><?php buddy_classic_admin_external_link( $repo . '#readme', __( 'Documentation', 'buddy-classic' ) ); ?></li>
+				<li><?php buddy_classic_admin_external_link( BUDDY_CLASSIC_DOCS_URL, __( 'Documentation', 'buddy-classic' ) ); ?></li>
 				<li><?php buddy_classic_admin_external_link( $repo . '/issues', __( 'Report a problem', 'buddy-classic' ) ); ?></li>
 				<li><?php buddy_classic_admin_external_link( $repo . '/releases', __( 'Releases', 'buddy-classic' ) ); ?></li>
 			</ul>
@@ -274,7 +280,7 @@ function buddy_classic_general_settings() {
 				<section class="buddy-classic-admin-card" aria-labelledby="buddy-classic-admin-help-title">
 					<h2 id="buddy-classic-admin-help-title"><?php esc_html_e( 'Help', 'buddy-classic' ); ?></h2>
 					<ul class="buddy-classic-admin-links">
-						<li><?php buddy_classic_admin_external_link( $repo . '#readme', __( 'Documentation', 'buddy-classic' ), 'book' ); ?></li>
+						<li><?php buddy_classic_admin_external_link( BUDDY_CLASSIC_DOCS_URL, __( 'Documentation', 'buddy-classic' ), 'book' ); ?></li>
 						<li><?php buddy_classic_admin_external_link( $repo . '/issues', __( 'Report a problem', 'buddy-classic' ), 'flag' ); ?></li>
 						<li><?php buddy_classic_admin_external_link( $repo . '/releases', __( 'Releases and release notes', 'buddy-classic' ), 'megaphone' ); ?></li>
 						<li><?php buddy_classic_admin_external_link( $repo . '#child-themes', __( 'Child themes', 'buddy-classic' ), 'admin-page' ); ?></li>

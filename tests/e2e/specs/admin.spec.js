@@ -156,6 +156,16 @@ test('Appearance > Buddy Classic: header, tiles into the Customizer, Extras stat
 	await expect(page.getByRole('link', { name: 'Open Buddy Extras settings' })).toHaveAttribute('href', /page=buddy-extras/);
 	await expect(page.locator('#buddy-classic-updates .buddy-classic-admin-status').first()).toBeVisible();
 	await expect(page.locator('#buddy-classic-updates a.button', { hasText: 'Check for updates now' })).toHaveAttribute('href', /action=buddy_classic_check_updates.*_wpnonce=/);
+	// Documentation opens the user guide on totallywp.com; problems and releases stay on GitHub.
+	const docs = page.getByRole('link', { name: /^Documentation/ });
+	await expect(docs).toHaveCount(2);
+	for (const link of await docs.all()) {
+		await expect(link).toHaveAttribute('href', 'https://totallywp.com/docs/product/buddy-classic/');
+	}
+	for (const link of await page.getByRole('link', { name: /^Report a problem/ }).all()) {
+		await expect(link).toHaveAttribute('href', 'https://github.com/totallywp/buddy-classic/issues');
+	}
+	await expect(page.getByRole('link', { name: /^Releases and release notes/ })).toHaveAttribute('href', 'https://github.com/totallywp/buddy-classic/releases');
 });
 
 test('Updates: once the cached answer is gone, the card shows the last release found and when, without asking GitHub', async ({ page }) => {

@@ -83,6 +83,7 @@ On GitHub: https://github.com/totallywp/buddy-classic/issues
 * Fix: logging in on the account activation page brought members back to that page instead of to the home page.
 * Fix: when the theme's files are incomplete, the "cannot find the starter file" message now gives the real path of the missing file, instead of "*wp root*/wp-content/themes/buddy-classic/inc/init.php".
 * Fix: Appearance > Buddy Classic called the theme a fork of BuddyBoss 3.x; like the theme's description, it now says 4.x.
+* Changed: the Documentation links on Appearance > Buddy Classic open the user guide on totallywp.com instead of the README on GitHub. Report a problem and Releases stay on GitHub.
 
 = 1.3.0 =
 * Changed: the companion plugin Buddy Classic Extras is now called Buddy Extras. Update both at the same time: Buddy Classic 1.3.0 needs Buddy Extras 1.3.0 for the Wall, photos and slideshow, and shows the "install Buddy Extras" notice while only the old plugin is active.
