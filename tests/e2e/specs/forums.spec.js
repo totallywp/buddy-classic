@@ -67,6 +67,21 @@ test('create a topic, reply, subscribe, favourite and edit', { tag: ['@phone', '
 	await expect(page.locator('#favorite-toggle a').first()).toHaveText(/Unfavorite/i);
 	expect(php('return bbp_is_user_favorite( (int) $args[0], (int) $args[1] );', [M.id, topicId])).toBe(true);
 
+	// Subscribe and Favorite are one row under the breadcrumb, and bbPress's
+	// " | " in front of Subscribe takes no room (it is there again after the
+	// AJAX toggles above).
+	const row = await page.evaluate(() => {
+		const box = (el) => el.getBoundingClientRect();
+		const sub = document.querySelector('#bbpress-forums > #subscription-toggle');
+		const fav = document.querySelector('#bbpress-forums > #favorite-toggle');
+		const crumb = document.querySelector('#bbpress-forums > .bbp-breadcrumb');
+		return { sub: box(sub), subLink: box(sub.querySelector(':scope > span')), fav: box(fav), crumb: box(crumb) };
+	});
+	expect(Math.abs(row.sub.width - row.subLink.width), 'room taken by the separator').toBeLessThanOrEqual(1);
+	expect(Math.abs(row.sub.top - row.fav.top), 'Subscribe and Favorite on one row').toBeLessThanOrEqual(1);
+	expect(row.fav.left, 'Favorite after Subscribe').toBeGreaterThan(row.sub.right);
+	expect(row.sub.top, 'the row under the breadcrumb').toBeGreaterThanOrEqual(row.crumb.bottom - 1);
+
 	// They are listed on the member's forum tabs.
 	await page.goto(M.url + '/forums/favorites/');
 	await expect(page.getByRole('link', { name: 'Member topic ' + tag }).first()).toBeVisible();

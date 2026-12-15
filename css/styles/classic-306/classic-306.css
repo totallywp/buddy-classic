@@ -17,6 +17,7 @@ loads this file by accident does not change the default style.
 3.0 - BuddyPress
 	3.1 - Activity filter (moved into the tab bar in 3.1)
 	3.2 - Member and group cards in the activity stream
+	3.3 - Forums: Subscribe and Favorite
 4.0 - Responsive media queries (mobile styles)
 5.0 - Header extras (banner, sign-up button, logo on phones)
 6.0 - Navigation bar as wide as the page: corners, sign-up button
@@ -328,6 +329,49 @@ compact row as in the default style (css/buddypress.css, 18.0).
 	font-size: 12px;
 	line-height: 1.4;
 	white-space: nowrap;
+}
+
+/*--------------------------------------------------------------
+3.3 - Forums: Subscribe and Favorite
+bbPress 2.6 prints them after the breadcrumb, where 3.0.6 had no rules
+for them: they sat raised against the breadcrumb, with bbPress's " | "
+in front of a topic's Subscribe. One row of small buttons under the
+breadcrumb; the font size of 0 hides the " | " (bbPress puts it back
+after each click).
+--------------------------------------------------------------*/
+
+.buddy-classic-style-classic-306 #bbpress-forums > #subscription-toggle,
+.buddy-classic-style-classic-306 #bbpress-forums > #favorite-toggle {
+	clear: left;
+	float: left;
+	margin: 0 0 10px;
+	font-size: 0;
+}
+.buddy-classic-style-classic-306 #bbpress-forums > #subscription-toggle + #favorite-toggle {
+	clear: none;
+	margin-left: 8px;
+}
+.buddy-classic-style-classic-306 #bbpress-forums > #subscription-toggle > span,
+.buddy-classic-style-classic-306 #bbpress-forums > #favorite-toggle > span {
+	font-size: 12px;
+}
+.buddy-classic-style-classic-306 #bbpress-forums > #subscription-toggle a.subscription-toggle,
+.buddy-classic-style-classic-306 #bbpress-forums > #favorite-toggle a.favorite-toggle {
+	display: inline-block;
+	padding: 3px 9px;
+	border: 1px solid #ccc;
+	border-radius: 3px;
+	background-color: #f3f3f3;
+	background-image: linear-gradient(to bottom, #fff, #f3f3f3);
+	color: #555;
+	font-weight: bold;
+	text-decoration: none;
+}
+.buddy-classic-style-classic-306 #bbpress-forums > #subscription-toggle a.subscription-toggle:hover,
+.buddy-classic-style-classic-306 #bbpress-forums > #favorite-toggle a.favorite-toggle:hover {
+	border-color: #aaa;
+	background-image: none;
+	background-color: #f1f1f1;
 }
 
 /*--------------------------------------------------------------

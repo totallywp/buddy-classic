@@ -71,6 +71,7 @@ On GitHub: https://github.com/totallywp/buddy-classic/issues
 * Fix: in Customize > Buddy Classic, ticking "Show the logo on phones" did not show the "Phone logo (optional)" field, and unticking "Show a banner in the header" or "Show a sign-up button" left their fields showing, until a link in the preview was clicked. The fields now show and hide at once.
 * Fix: two help texts in Customize > Buddy Classic were wrong. The WordPress Toolbar section said the Toolbar only shows to logged-in members; it now says when visitors see it. "Navigation bar width" said tablets keep the mobile menu; it now says the menu bar is used on screens wider than 720 pixels.
 * Fix: on phones, the forum search field had no × to empty it, unlike the member and group searches. In the Classic (3.0) style its right edge was also cut off.
+* Fix: on a forum topic, Favorite sat raised at the end of the breadcrumb and Subscribe started the next row after a lone "|". Both are now buttons in one row under the breadcrumb, in both styles; a forum's Subscribe matches them.
 
 = 1.3.0 =
 * Changed: the companion plugin Buddy Classic Extras is now called Buddy Extras. Update both at the same time: Buddy Classic 1.3.0 needs Buddy Extras 1.3.0 for the Wall, photos and slideshow, and shows the "install Buddy Extras" notice while only the old plugin is active.
