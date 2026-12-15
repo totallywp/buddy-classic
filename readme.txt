@@ -81,6 +81,7 @@ On GitHub: https://github.com/totallywp/buddy-classic/issues
 * Fix: four help texts in Customize > Buddy Classic spelled "colour" while its section titles and the Buddy Classic screen say "Colors". They now all say "color".
 * Fix: with BuddyPress set to the BP Nouveau template pack, the community pages looked broken and nothing said why. The Dashboard, Themes and Appearance > Buddy Classic screens now tell administrators that the theme needs BP Legacy, with a link to the BuddyPress options, until the pack is changed.
 * Fix: logging in on the account activation page brought members back to that page instead of to the home page.
+* Fix: when the theme's files are incomplete, the "cannot find the starter file" message now gives the real path of the missing file, instead of "*wp root*/wp-content/themes/buddy-classic/inc/init.php".
 
 = 1.3.0 =
 * Changed: the companion plugin Buddy Classic Extras is now called Buddy Extras. Update both at the same time: Buddy Classic 1.3.0 needs Buddy Extras 1.3.0 for the Wall, photos and slideshow, and shows the "install Buddy Extras" notice while only the old plugin is active.
