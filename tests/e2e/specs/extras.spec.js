@@ -1,17 +1,21 @@
-// Buddy Extras with the theme: the Wall, likes, photos and the
-// homepage slideshow; then the same pages with the plugin deactivated and
-// with each module switched off, where none of it may show or break
-// anything. Everything runs in the default style at desktop width; in the
+// Buddy Extras with the theme: the Wall, likes and the homepage slideshow
+// while the plugin runs it; photos, whichever plugin runs them
+// (lib/photos.js); then the same pages with Buddy Extras deactivated and
+// with each of its modules switched off, where nothing of it may show or
+// break anything. A test of something the installed Buddy Extras does not
+// have skips itself and says so (Photos and Slides left it in 2.0.0). The
+// slideshow the theme runs itself is in slides.spec.js. Everything runs in the default style at desktop width; in the
 // release tier the tests whose result depends on the style (@style) also in
 // the other styles, and those tagged @phone also at phone width (see
 // playwright.config.js).
 
-import fs from 'node:fs';
 import { test, expect } from '../lib/fixtures.js';
 import { PHOTO, createMembers, deleteUsers, php, setExtrasModules, uniq, wp } from '../lib/wp.js';
 import { createForum, createGroup, createSlide, deleteForum, deleteSlide, makeFriends } from '../lib/data.js';
 import { expectNoSideScroll, textContrast } from '../lib/layout.js';
+import { NO_PHOTOS, activityId, createAlbum, extrasHas, photoFile, photosRun, photosSlug, postPhotos } from '../lib/photos.js';
 
+// Set only for the modules the installed plugin has (setExtrasModules()).
 const ALL_ON = { wall: true, photos: true, slides: true };
 
 let A;
@@ -36,9 +40,6 @@ test.afterAll(() => {
 	deleteUsers([A && A.id, B && B.id]);
 });
 
-/** The Photos tab slug (the plugin's setting; `photos` while it is off). */
-const photosSlug = () => php('return defined( "BUDDY_EXTRAS_PHOTOS_SLUG" ) ? BUDDY_EXTRAS_PHOTOS_SLUG : "photos";');
-
 async function postUpdate(page, text) {
 	const box = page.locator('#whats-new');
 	await box.click();
@@ -48,11 +49,6 @@ async function postUpdate(page, text) {
 	await expect(item).toBeVisible();
 	return item;
 }
-
-/** The fixture photo under another name. */
-const photoFile = (name) => ({ name, mimeType: 'image/jpeg', buffer: fs.readFileSync(PHOTO) });
-
-const activityId = async (item) => parseInt((await item.getAttribute('id')).replace('activity-', ''), 10);
 
 test.describe('with Buddy Extras', () => {
 	test('wall post on a friend\'s profile, liked and unliked', async ({ as }) => {
@@ -79,6 +75,7 @@ test.describe('with Buddy Extras', () => {
 	});
 
 	test('photo upload, Photos tab, viewer and delete', { tag: '@style' }, async ({ as }) => {
+		test.skip(!photosRun(), NO_PHOTOS);
 		const page = await as(A);
 		await page.goto(A.url + '/');
 		await expect(page.locator('body')).toHaveClass(/\bphotos-active\b/);
@@ -94,12 +91,12 @@ test.describe('with Buddy Extras', () => {
 		await expect(uploader.locator('.buddy-extras-uploader__item')).toHaveCount(0);
 		const attachment = php('return (int) bp_activity_get_meta( (int) $args, "buddy_classic_pics_aid" );', id);
 		expect(attachment, 'photo stored with the activity').toBeGreaterThan(0);
-		expect(php('return count( buddy_extras_get_photos( array( "activity_id" => (int) $args, "viewer_id" => false ) )["photos"] );', id), 'one photo row').toBe(1);
 
 		// The stream shows the photo and opens it in the viewer.
 		await page.reload();
 		const streamItem = page.locator('#activity-' + id);
 		await expect(streamItem.locator('.buddy-extras-photo-grid--1 a.photos-picture-wrap img.photos-picture')).toBeVisible();
+		await expect(streamItem.locator('a[data-buddy-extras-photo]'), 'one photo').toHaveCount(1);
 		await expect(streamItem.locator('.activity-header')).toContainText(/posted a photo/);
 		// The raw link to the file in the post text is not shown.
 		await expect(streamItem.locator('.activity-inner a:not(.photos-picture-wrap)')).toHaveCount(0);
@@ -162,6 +159,7 @@ test.describe('with Buddy Extras', () => {
 	// links and looks like them; it needs JavaScript and stays hidden
 	// without (the 3.0 style's phone CSS makes every button a block).
 	test('the Album button of a photo post looks like the meta links', { tag: ['@phone', '@style'] }, async ({ as }) => {
+		test.skip(!photosRun(), NO_PHOTOS);
 		const page = await as(A);
 		await page.goto(A.url + '/');
 		await page.locator('#whats-new-icons .buddy-extras-uploader input[type=file]').first().setInputFiles([photoFile('e2e-theme-album.jpg')]);
@@ -198,21 +196,17 @@ test.describe('with Buddy Extras', () => {
 	// of a photo post look like the meta links, stay hidden without the
 	// plugin's script, and "with A" is in the post's action.
 	test('the tag buttons of a photo post look like the meta links', { tag: ['@phone', '@style'] }, async ({ as }) => {
-		test.skip(!php('return function_exists( "buddy_extras_photos_set_tags" ) && bp_is_active( "friends" );'), 'needs Buddy Extras 1.1.0 and the Friends component');
-		const id = php(
-			`require_once ABSPATH . 'wp-admin/includes/image.php';
-			require_once ABSPATH . 'wp-admin/includes/file.php';
-			require_once ABSPATH . 'wp-admin/includes/media.php';
-			list( $user, $friend, $photo, $text ) = $args;
-			$activity = bp_activity_post_update( array( 'user_id' => $user, 'content' => $text ) );
-			$tmp = wp_tempnam( 'e2e-theme-tags.jpg' );
-			copy( $photo, $tmp );
-			$att = media_handle_sideload( array( 'name' => 'e2e-theme-tags-' . $activity . '.jpg', 'tmp_name' => $tmp ), 0, null, array( 'post_author' => $user ) );
-			buddy_extras_add_photo( array( 'attachment_id' => $att, 'user_id' => $user, 'activity_id' => $activity, 'position' => 0 ) );
-			buddy_extras_photos_set_tags( $activity, array( $friend ), $user );
-			return (int) $activity;`,
-			[A.id, B.id, PHOTO, 'Tag buttons ' + tag]
-		);
+		test.skip(!photosRun() || !php('return bp_is_active( "friends" );'), NO_PHOTOS + ', or the Friends component is off');
+		const poster = await as(A);
+		const id = await postPhotos(poster, A.url + '/', 1, 'Tag buttons ' + tag);
+		await poster.goto(A.url + '/');
+		await poster.locator('#activity-' + id).getByRole('button', { name: 'Tag friends' }).click();
+		const dialog = poster.getByRole('dialog', { name: 'Tag friends' });
+		await dialog.getByRole('searchbox', { name: 'Search friends' }).fill(B.login);
+		await expect(dialog.getByRole('status')).toHaveText('1 friend found');
+		await dialog.getByRole('checkbox').first().check();
+		await dialog.getByRole('button', { name: 'Save tags' }).click();
+		await expect(dialog).toHaveCount(0);
 		const look = (el) => {
 			const s = getComputedStyle(el);
 			return { fontSize: s.fontSize, color: s.color, background: s.backgroundColor, border: s.borderTopStyle, height: Math.round(el.getBoundingClientRect().height) };
@@ -248,6 +242,7 @@ test.describe('with Buddy Extras', () => {
 	// subnav, the post form with the uploader, the grid, and on phones the
 	// Photos icon in the group's nav carousel.
 	test('group Photos tab: count, subnav, posting and the nav icon', { tag: ['@phone', '@style'] }, async ({ as }, testInfo) => {
+		test.skip(!photosRun(), NO_PHOTOS);
 		const group = createGroup(A.id, uniq('xg'));
 		try {
 			const page = await as(A);
@@ -266,7 +261,6 @@ test.describe('with Buddy Extras', () => {
 			// (On phones the nav is there twice: the carousel copies it.)
 			await expect(page.locator('#nav-' + photosSlug() + '-groups-li .count').first()).toHaveText('1');
 			await expect(page.locator('#photos-grid a[data-buddy-extras-photo]')).toHaveCount(1);
-			expect(php('return array_map( function ( $p ) { return (int) $p->group_id; }, buddy_extras_get_photos( array( "group_id" => (int) $args, "viewer_id" => false ) )["photos"] );', group.id)).toEqual([group.id]);
 
 			if (testInfo.project.use.isMobile) {
 				const icon = await page.locator('#mobile-item-nav li[id="nav-' + photosSlug() + '-groups-li"]').evaluate((li) => [getComputedStyle(li, '::before').content, getComputedStyle(li).backgroundImage]);
@@ -287,6 +281,9 @@ test.describe('with Buddy Extras', () => {
 	// page's own text, the All Photos | All Albums tabs, the post form with
 	// the uploader in the theme's icon row, posting, and All Albums.
 	test('global photos page: tabs, post form, posting and All Albums', { tag: '@phone' }, async ({ as }) => {
+		// Which page it is, is a setting of the plugin that runs Photos: only
+		// Buddy Extras' own can be set here.
+		test.skip(!extrasHas('photos'), 'the installed Buddy Extras has no Photos of its own, so this test cannot choose the photos page');
 		const photosPage = php(
 			`$id = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'E2E photos page ' . $args, 'post_name' => 'e2e-photos-' . $args, 'post_content' => '<p>E2E intro of the photos page.</p>' ) );
 			return array( 'id' => (int) $id, 'url' => wp_make_link_relative( get_permalink( $id ) ) );`,
@@ -308,13 +305,11 @@ test.describe('with Buddy Extras', () => {
 			const posted = () =>
 				php(
 					`$a = bp_activity_get( array( 'filter' => array( 'user_id' => (int) $args[0] ), 'search_terms' => $args[1] ) )['activities'];
-					$r = $a ? buddy_extras_get_photos( array( 'activity_id' => (int) $a[0]->id, 'viewer_id' => false ) )['photos'] : array();
-					return $r ? (int) $r[0]->id : 0;`,
+					return $a ? (int) bp_activity_get_meta( (int) $a[0]->id, 'buddy_classic_pics_aid' ) : 0;`,
 					[A.id, 'Global page photo ' + tag]
 				);
 			await expect.poll(posted).toBeGreaterThan(0);
-			const photo = posted();
-			await expect(page.locator('#photos-grid a[data-buddy-extras-photo]').first()).toHaveAttribute('data-buddy-extras-photo-id', String(photo));
+			await expect(page.locator('#photos-grid a[data-buddy-extras-photo]').first()).toBeVisible();
 
 			await tabs.getByRole('link', { name: 'All Albums' }).click();
 			await expect(page).toHaveURL(photosPage.url + 'albums/');
@@ -331,6 +326,7 @@ test.describe('with Buddy Extras', () => {
 	// theme's own loop-single-reply.php: the uploader, the grid under the
 	// reply's text, and the viewer.
 	test('forum photos: the uploader in the reply form, the grid and the viewer', { tag: '@phone' }, async ({ as }) => {
+		test.skip(!photosRun(), NO_PHOTOS);
 		test.skip(!php('return function_exists( "bbp_insert_forum" );'), 'bbPress is not active');
 		const forum = createForum(uniq('xf'));
 		try {
@@ -357,7 +353,9 @@ test.describe('with Buddy Extras', () => {
 		}
 	});
 
-	test('homepage slideshow with a slide', { tag: '@style' }, async ({ page }) => {
+	test('homepage slideshow with a slide, run by the plugin', { tag: '@style' }, async ({ page }) => {
+		test.skip(!extrasHas('slides'), 'the installed Buddy Extras has no Slides; slides.spec.js tests the theme\'s own');
+		expect(php('return buddy_classic_slides_owner();'), 'the plugin that has Slides runs them').toBe('plugin');
 		await page.goto('/');
 		const slider = page.locator('.slides-container #fwslider');
 		await expect(slider).toBeVisible();
@@ -439,8 +437,11 @@ test.describe('Edit Activity and Profile & Group Tabs with Buddy Classic', () =>
 			const form = comment.locator('form.buddy-extras-edit-form');
 			const box = form.getByRole('textbox', { name: 'Edit your reply' });
 			await expect(box).toBeVisible();
-			await form.locator('.buddy-extras-uploader input[type=file]').first().setInputFiles([photoFile('e2e-theme-reply.jpg')]);
-			await expect(form.locator('.buddy-extras-uploader__item.is-done')).toHaveCount(1);
+			const photos = photosRun();
+			if (photos) {
+				await form.locator('.buddy-extras-uploader input[type=file]').first().setInputFiles([photoFile('e2e-theme-reply.jpg')]);
+				await expect(form.locator('.buddy-extras-uploader__item.is-done')).toHaveCount(1);
+			}
 			const look = await form.evaluate((f) => {
 				const text = f.querySelector('textarea');
 				const st = getComputedStyle(text);
@@ -451,13 +452,15 @@ test.describe('Edit Activity and Profile & Group Tabs with Buddy Classic', () =>
 					padding: parseFloat(st.paddingLeft),
 					labelText: range.getClientRects()[0].left,
 					boxLeft: text.getBoundingClientRect().left,
-					queue: getComputedStyle(f.querySelector('.buddy-extras-uploader__queue')).backgroundColor,
+					queue: f.querySelector('.buddy-extras-uploader__queue') ? getComputedStyle(f.querySelector('.buddy-extras-uploader__queue')).backgroundColor : '',
 				};
 			});
 			expect(look.border, 'the text box has an edge').not.toBe('none');
 			expect(look.padding, 'the text box has padding').toBeGreaterThanOrEqual(6);
 			expect(Math.abs(look.labelText - look.boxLeft), 'the label starts above the text box').toBeLessThanOrEqual(1);
-			expect(look.queue, 'no band of its own behind the photos').toBe('rgba(0, 0, 0, 0)');
+			if (photos) {
+				expect(look.queue, 'no band of its own behind the photos').toBe('rgba(0, 0, 0, 0)');
+			}
 			await form.getByRole('button', { name: 'Cancel' }).click();
 		} finally {
 			php('bp_activity_delete( array( "id" => (int) $args[0] ) ); bp_activity_delete( array( "id" => (int) $args[1] ) ); return true;', [reply, parent]);
@@ -509,7 +512,7 @@ test.describe('Photos 2.0 with Buddy Classic', () => {
 	const posts = [];
 
 	test.beforeAll(() => {
-		test.skip(!php('return function_exists( "buddy_extras_photos_set_tags" ) && bp_is_active( "friends" );'), 'needs Buddy Extras 1.1.0 and the Friends component');
+		test.skip(!photosRun() || !php('return bp_is_active( "friends" );'), NO_PHOTOS + ', or the Friends component is off');
 		[O, F, S, D] = createMembers(4, 'e2exp');
 		makeFriends(O.id, F.id);
 		php('( new WP_User( (int) $args ) )->set_role( "administrator" ); return true;', D.id);
@@ -518,31 +521,15 @@ test.describe('Photos 2.0 with Buddy Classic', () => {
 
 	test.afterAll(() => {
 		php('foreach ( $args as $id ) { bp_activity_delete( array( "id" => (int) $id ) ); } return true;', posts);
-		php('if ( $args ) { Buddy_Extras_Album::delete_by( "user_id", array( (int) $args ) ); } return true;', O ? O.id : 0);
 		deleteUsers([O && O.id, F && F.id, S && S.id, D && D.id]);
 	});
 
 	/**
-	 * A photo post of O with `count` real images, its first photo in
-	 * `album` (0: none). Returns the activity id.
+	 * A photo post of O with `count` photos, made on `url` (their profile, or
+	 * an album's page: then in the album). Returns the activity id.
 	 */
-	function seedPost(count, album, text) {
-		const id = php(
-			`require_once ABSPATH . 'wp-admin/includes/image.php';
-			require_once ABSPATH . 'wp-admin/includes/file.php';
-			require_once ABSPATH . 'wp-admin/includes/media.php';
-			list( $user, $count, $album, $text, $photo ) = $args;
-			$activity = bp_activity_post_update( array( 'user_id' => $user, 'content' => $text ) );
-			for ( $i = 0; $i < $count; $i++ ) {
-				$tmp = wp_tempnam( 'e2e-theme-p2.jpg' );
-				copy( $photo, $tmp );
-				$att = media_handle_sideload( array( 'name' => 'e2e-theme-p2-' . $activity . '-' . $i . '.jpg', 'tmp_name' => $tmp ), 0, null, array( 'post_author' => $user ) );
-				if ( is_wp_error( $att ) ) { throw new Exception( $att->get_error_message() ); }
-				buddy_extras_add_photo( array( 'attachment_id' => $att, 'user_id' => $user, 'activity_id' => $activity, 'position' => $i, 'album_id' => 0 === $i ? (int) $album : 0 ) );
-			}
-			return (int) $activity;`,
-			[O.id, count, album, text, PHOTO]
-		);
+	async function seedPost(page, url, count, text) {
+		const id = await postPhotos(page, url, count, text);
 		posts.push(id);
 		return id;
 	}
@@ -580,9 +567,6 @@ test.describe('Photos 2.0 with Buddy Classic', () => {
 		await page.getByRole('button', { name: 'Create album' }).click();
 		await expect(page.getByRole('heading', { name: 'Theme album ' + ptag })).toBeVisible();
 		await expect(page.locator('.buddy-extras-album__privacy')).toContainText('Logged-in members');
-		const album = php('$a = buddy_extras_get_albums( array( "user_id" => (int) $args, "viewer_id" => false ) )["albums"]; return $a ? (int) $a[0]->id : 0;', O.id);
-		expect(album).toBeGreaterThan(0);
-
 		// The album page's post form (the theme's icon row) puts the photos in the album.
 		const form = page.locator('.buddy-extras-album #whats-new-form');
 		await expect(form.locator('#whats-new-icons .buddy-extras-uploader')).toHaveCount(1);
@@ -593,7 +577,6 @@ test.describe('Photos 2.0 with Buddy Classic', () => {
 		await page.locator('#aw-whats-new-submit').click();
 		await expect(tiles(page)).toHaveCount(2);
 		await expect(page.locator('.buddy-extras-album__count')).toHaveText('2 photos');
-		posts.push(...php('return array_values( array_unique( array_map( function ( $p ) { return (int) $p->activity_id; }, buddy_extras_get_photos( array( "album_id" => (int) $args, "viewer_id" => false ) )["photos"] ) ) );', album));
 		await page.reload();
 		await expectNoSideScroll(page, 'album page');
 		await tiles(page).first().click();
@@ -606,15 +589,16 @@ test.describe('Photos 2.0 with Buddy Classic', () => {
 
 		// The directory lists it with its cover and count.
 		await page.goto(albumsUrl());
-		const card = page.locator('#buddy-extras-album-card-' + album);
+		const card = page.locator('li[id^="buddy-extras-album-card-"]', { hasText: 'Theme album ' + ptag });
+		await expect(card).toHaveCount(1);
 		await expect(card.locator('.buddy-extras-album-card__count')).toHaveText('2 photos');
 		await expect(card.locator('img').first()).toBeVisible();
 		await expectNoSideScroll(page, 'albums directory');
 	});
 
 	test('a photo post: the viewer by keyboard and the tag dialog', { tag: '@phone' }, async ({ as }) => {
-		const id = seedPost(3, 0, 'Viewer and tags ' + ptag);
 		const page = await as(O);
+		const id = await seedPost(page, O.url + '/', 3, 'Viewer and tags ' + ptag);
 		await page.goto(O.url + '/');
 		const item = page.locator('#activity-' + id);
 		const first = item.locator('a[data-buddy-extras-photo]').first();
@@ -657,15 +641,15 @@ test.describe('Photos 2.0 with Buddy Classic', () => {
 	// style or width (the screens' layout is checked above): once.
 	test('privacy: a visitor, a member, a friend, the owner and an admin see what the albums allow', { tag: '@slow' }, async ({ as }) => {
 		const levels = ['public', 'loggedin', 'friends', 'onlyme'];
-		const albums = php(
-			'$o = array(); foreach ( $args[1] as $p ) { $o[ $p ] = (int) buddy_extras_add_album( array( "user_id" => (int) $args[0], "title" => "Theme " . $p . " " . $args[2], "privacy" => $p ) ); } return $o;',
-			[O.id, levels, ptag]
-		);
+		const albums = {}; // Level => album id.
 		const photo = {}; // Level => activity id.
 		const row = {}; // Level => photo id.
+		const maker = await as(O);
 		for (const level of levels) {
-			photo[level] = seedPost(1, albums[level], 'Privacy ' + level + ' ' + ptag);
-			row[level] = php('return (int) buddy_extras_get_photos( array( "activity_id" => (int) $args, "viewer_id" => false ) )["photos"][0]->id;', photo[level]);
+			albums[level] = await createAlbum(maker, albumsUrl(), `Theme ${level} ${ptag}`, { privacy: level });
+			photo[level] = await seedPost(maker, albumsUrl() + albums[level] + '/', 1, 'Privacy ' + level + ' ' + ptag);
+			await maker.goto(albumsUrl() + albums[level] + '/');
+			row[level] = parseInt(await tiles(maker).first().getAttribute('data-buddy-extras-photo-id'), 10);
 		}
 		const sees = {
 			visitor: ['public'],
@@ -711,22 +695,29 @@ test.describe('Photos 2.0 with Buddy Classic', () => {
 const STATES = [
 	{ name: 'plugin deactivated', plugin: false },
 	{ name: 'Wall off', modules: { wall: false } },
-	{ name: 'Photos off', modules: { photos: false } },
-	{ name: 'Slides off', modules: { slides: false } },
+	{ name: 'Photos off', modules: { photos: false }, needs: 'photos' },
+	{ name: 'Slides off', modules: { slides: false }, needs: 'slides' },
 ];
 
 // The plugin and module switches don't depend on the style or width: release
 // tier only (@slow), in the first desktop project only (not @style or @phone).
 for (const state of STATES) {
 	test.describe(`with ${state.name}`, { tag: '@slow' }, () => {
+		let photosOn;
 		test.beforeAll(() => {
+			test.skip(!!state.needs && !extrasHas(state.needs), `the installed Buddy Extras has no ${state.needs} module`);
 			if (state.plugin === false) {
 				wp('plugin', 'deactivate', 'buddy-extras');
 			} else {
 				setExtrasModules({ ...ALL_ON, ...state.modules });
 			}
+			// Another plugin may run Photos, whatever Buddy Extras does.
+			photosOn = photosRun();
 		});
 		test.afterAll(() => {
+			if (state.needs && !extrasHas(state.needs)) {
+				return;
+			}
 			if (state.plugin === false) {
 				wp('plugin', 'activate', 'buddy-extras');
 			}
@@ -734,8 +725,8 @@ for (const state of STATES) {
 		});
 
 		const wallOn = state.plugin !== false && (state.modules || {}).wall !== false;
-		const photosOn = state.plugin !== false && (state.modules || {}).photos !== false;
-		const slidesOn = state.plugin !== false && (state.modules || {}).slides !== false;
+		// Without the plugin the theme runs the slideshow itself.
+		const slidesOn = (state.modules || {}).slides !== false;
 
 		test('profile, posting and favourites', async ({ as }) => {
 			const page = await as(A);
@@ -788,8 +779,9 @@ for (const state of STATES) {
 			await page.goto('/');
 			await expect(page.locator('.slides-container, #fwslider')).toHaveCount(slidesOn ? 2 : 0);
 			if (state.plugin === false) {
-				const assets = await page.evaluate(() => [...document.querySelectorAll('link[rel=stylesheet], script[src]')].map((e) => e.href || e.src).filter((u) => /buddy-extras|\/extras\.css/.test(u)));
-				expect(assets).toEqual([]);
+				const assets = await page.evaluate(() => [...document.querySelectorAll('link[rel=stylesheet], script[src]')].map((e) => e.href || e.src));
+				expect(assets.filter((u) => /plugins\/buddy-extras/.test(u)), 'nothing of the plugin').toEqual([]);
+				expect(assets.filter((u) => /themes\/buddy-classic\/(css\/slides\.css|js\/slider\.js)/.test(u)), 'the theme\'s own slideshow files').toHaveLength(2);
 			}
 		});
 	});

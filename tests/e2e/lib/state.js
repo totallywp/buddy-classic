@@ -1,7 +1,8 @@
 // Saves and restores the site state the tests may change: the active theme
 // and plugins, the style and menu locations (theme mods), the Buddy Classic
 // Extras settings, registration, the BuddyPress pages, the front page,
-// widgets, group creation and bbPress's flood time. Global setup saves it (once per run) and checks the
+// widgets, group creation, bbPress's flood time and what the theme noted when
+// it took Slides over. Global setup saves it (once per run) and checks the
 // normal state; global teardown and specs that change it restore it.
 
 import fs from 'node:fs';
@@ -12,7 +13,7 @@ import { expectSite } from './site-watch.js';
 export const STATE_FILE = path.join(THEME_DIR, 'test-results', 'e2e-state.json');
 
 // The theme mods (style, nav menu locations, ...) are saved with them.
-const OPTIONS = ['template', 'stylesheet', 'active_plugins', 'bc_extras_settings', 'users_can_register', 'bp-pages', 'show_on_front', 'page_on_front', 'page_for_posts', 'sidebars_widgets', 'widget_block', 'bp_restrict_group_creation', '_bbp_throttle_time'];
+const OPTIONS = ['template', 'stylesheet', 'active_plugins', 'bc_extras_settings', 'users_can_register', 'bp-pages', 'show_on_front', 'page_on_front', 'page_for_posts', 'sidebars_widgets', 'widget_block', 'bp_restrict_group_creation', '_bbp_throttle_time', 'buddy_classic_slides_owned', 'buddy_classic_db_version'];
 
 /** Reads the state from the database. */
 export function readState() {

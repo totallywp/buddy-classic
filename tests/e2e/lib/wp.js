@@ -4,7 +4,7 @@
 // (lib/bridge.js: BC_E2E_BRIDGE holds this run's token): one HTTP request
 // to the site, about 0.05 s. Otherwise, and for what the bridge does not
 // do (php() with extra WP-CLI arguments, WP-CLI commands other than plugin
-// activate/deactivate, theme activate and option get), they run WP-CLI
+// deactivate, theme activate and option get), they run WP-CLI
 // through WP_CLI_BIN (default: the local dev wrapper ../../../../dev/wp
 // next to the site, then a bare `wp`), about 1 s a call on WordPress
 // Studio. Both ways give the same output and throw the same way on an
@@ -329,7 +329,13 @@ export function setStyle(style) {
  * @param {object} modules For example { wall: true, photos: false }.
  */
 export function setExtrasModules(modules) {
-	php("$s = get_option( 'bc_extras_settings', array() ); $s = is_array( $s ) ? $s : array(); update_option( 'bc_extras_settings', array_merge( $s, $args ) ); return true;", modules);
+	// A switch of a module the installed plugin does not have is left alone.
+	php(`$s = get_option( 'bc_extras_settings', array() );
+		$s = is_array( $s ) ? $s : array();
+		$has = function_exists( 'buddy_extras_modules' ) ? buddy_extras_modules() : $args;
+		foreach ( array( 'wall', 'photos', 'slides' ) as $m ) { if ( ! array_key_exists( $m, $has ) ) { unset( $args[ $m ] ); } }
+		update_option( 'bc_extras_settings', array_merge( $s, $args ) );
+		return true;`, modules);
 }
 
 /** The path of wp-content/debug.log. */
