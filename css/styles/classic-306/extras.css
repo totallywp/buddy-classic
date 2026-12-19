@@ -1,6 +1,7 @@
 /*--------------------------------------------------------------
-Buddy Classic: "Classic (3.0)" style, the look of the Buddy Classic
-Extras plugin (Photos and the homepage slideshow).
+Buddy Classic: "Classic (3.0)" style, the look of Photos, which come
+from a plugin, and of the homepage slideshow, which is the theme's own
+(css/slides.css) or Buddy Extras'.
 
 Takes the place of css/extras.css in this style. The Photos rules come
 from BuddyBoss 3.0.6 (buddyboss-pics.css, sections 2.0 and 3.0), with
@@ -9,8 +10,8 @@ photo viewer (PhotoSwipe 5) is styled by the plugin alone: it looks the
 same in every style. 3.0.6 had no slideshow, so
 section 2.0 gives the Buddy Classic slideshow colours that match.
 
-Loaded only when the plugin is active. Colours and fonts set in the
-Customizer still apply (see inc/customizer/css.php).
+Loaded where css/extras.css is in the default style. Colours and fonts
+set in the Customizer still apply (see inc/customizer/css.php).
 
 ----------------------------------------------------------------
 >>> TABLE OF CONTENTS:

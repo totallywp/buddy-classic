@@ -2,11 +2,16 @@
 /**
  * Integration with the Buddy Extras plugin.
  *
- * The Wall, Photos and the homepage slideshow moved from the theme to the
- * companion plugin Buddy Extras. The theme keeps their look (CSS) and
- * the places in its templates where they appear; it calls the plugin only
- * through the guarded helpers below and the buddy_classic_activity_post_form_icons
- * action, so it runs the same with the plugin missing.
+ * The Wall and Photos moved from the theme to the companion plugin Buddy
+ * Extras (Photos may be run by another plugin, under the same names). The
+ * theme keeps their look (CSS) and the places in its templates where they
+ * appear; it calls the plugin only through the guarded helpers below and the
+ * buddy_classic_activity_post_form_icons action, so it runs the same with the
+ * plugin missing.
+ *
+ * The homepage slideshow went the same way and came back in 1.4.0
+ * (inc/slides/). A Buddy Extras that still has Slides keeps running them:
+ * buddy_classic_slides_owner() says who does.
  *
  * Also shows a dismissible notice recommending the plugin.
  *
@@ -39,9 +44,78 @@ function buddy_classic_extras_active( $module ) {
 			return function_exists( 'buddy_extras_wall' ) && null !== buddy_extras_wall();
 		case 'photos':
 			return function_exists( 'buddy_extras_photos' ) && null !== buddy_extras_photos();
+		case 'slides':
+			return 'plugin' === buddy_classic_slides_owner() && function_exists( 'buddy_extras_is_module_active' ) && buddy_extras_is_module_active( 'slides' );
 		default:
 			return function_exists( 'buddy_extras_is_module_active' ) && buddy_extras_is_module_active( $module );
 	}
+}
+
+/**
+ * Who runs Slides, the homepage slideshow, on this site.
+ *
+ * - 'plugin': a Buddy Extras that has Slides (and the older Buddy Classic
+ *   Extras). It keeps its post type, its switch and its slideshow, and the
+ *   theme does nothing of its own, also while the plugin's switch is off.
+ * - 'theme': nobody else has them, so the theme runs them.
+ * - 'none': it cannot be told in this request, so the theme does nothing.
+ *   Buddy Extras is active on the site but was not loaded (WP-CLI's
+ *   --skip-plugins, or WordPress's recovery mode): whether that copy has
+ *   Slides is only known when it runs.
+ *
+ * This is the only place that asks. It asks what the plugin can do, never for
+ * its version. The functions asked for are the plugin's own set-up functions,
+ * which nothing else declares (buddy_classic_slides_declare_old_names() and
+ * other plugins may declare others of its names).
+ *
+ * Not remembered: the request that activates the plugin loads it after the
+ * theme, and from then on the answer is 'plugin'.
+ *
+ * @since 1.4.0
+ *
+ * @return string 'plugin', 'theme' or 'none'.
+ */
+function buddy_classic_slides_owner() {
+	if ( function_exists( 'buddy_extras_slides_init' ) || function_exists( 'bc_extras_slides_init' ) ) {
+		return 'plugin';
+	}
+
+	// Loaded, and without Slides.
+	if ( defined( 'BUDDY_EXTRAS_VERSION' ) ) {
+		return 'theme';
+	}
+
+	return buddy_classic_extras_switched_on() ? 'none' : 'theme';
+}
+
+/**
+ * Whether the site has Buddy Extras (or Buddy Classic Extras) among its active
+ * plugins, whether or not it was loaded in this request.
+ *
+ * Reads the stored list: what skips plugins for one request does so by
+ * filtering the option. Told by the name of the plugin's main file, so a
+ * renamed folder still counts; an entry whose file is gone does not.
+ *
+ * @since 1.4.0
+ *
+ * @return bool
+ */
+function buddy_classic_extras_switched_on() {
+	$options = wp_load_alloptions();
+	$active  = isset( $options['active_plugins'] ) ? maybe_unserialize( $options['active_plugins'] ) : array();
+	$active  = is_array( $active ) ? array_values( $active ) : array();
+
+	if ( is_multisite() ) {
+		$active = array_merge( $active, array_keys( (array) get_site_option( 'active_sitewide_plugins', array() ) ) );
+	}
+
+	foreach ( $active as $file ) {
+		if ( is_string( $file ) && in_array( basename( $file ), array( 'buddy-extras.php', 'buddy-classic-extras.php' ), true ) && file_exists( WP_PLUGIN_DIR . '/' . $file ) ) {
+			return true;
+		}
+	}
+
+	return false;
 }
 
 /**
@@ -80,16 +154,24 @@ function buddy_classic_extras_theme_support() {
 add_action( 'after_setup_theme', 'buddy_classic_extras_theme_support' );
 
 /**
- * Loads the Buddy Classic look of the plugin's Photos and slideshow, after the
- * plugin's own styles (enqueued at priority 5).
+ * Loads the Buddy Classic look of Photos and the slideshow, after their own
+ * styles (enqueued at priority 5): while the plugin is active, and on a page
+ * with the theme's own slideshow.
  *
  * @since 1.0.0
  */
 function buddy_classic_extras_styles() {
-	if ( ! function_exists( 'buddy_extras_is_module_active' ) ) {
-		return;
+	if ( function_exists( 'buddy_extras_is_module_active' ) || buddy_classic_slides_on_this_page() ) {
+		buddy_classic_extras_enqueue_style();
 	}
+}
 
+/**
+ * Enqueues css/extras.css, or the style's own copy.
+ *
+ * @since 1.4.0
+ */
+function buddy_classic_extras_enqueue_style() {
 	wp_enqueue_style( 'buddy_classic_extras', buddy_classic_style_css_uri( 'extras.css' ), array(), BUDDY_CLASSIC_VERSION, 'all' );
 }
 add_action( 'wp_enqueue_scripts', 'buddy_classic_extras_styles' );
@@ -232,7 +314,7 @@ function buddy_classic_extras_notice() {
 	?>
 	<div class="notice notice-info buddy-classic-extras-notice">
 		<p>
-			<?php esc_html_e( 'Member Walls with likes, photo uploads and the homepage slideshow of Buddy Classic are now in the companion plugin Buddy Extras.', 'buddy-classic' ); ?>
+			<?php esc_html_e( 'Member Walls with likes, and more for your community, are in the companion plugin Buddy Extras.', 'buddy-classic' ); ?>
 		</p>
 		<p>
 			<?php buddy_classic_extras_print_action_link(); ?>

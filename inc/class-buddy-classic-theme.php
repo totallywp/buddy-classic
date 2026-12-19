@@ -205,8 +205,9 @@ class Buddy_Classic_Theme {
 	/**
 	 * Load the theme modules
 	 *
-	 * The Wall, Photos and Slides modules moved to the Buddy Extras
-	 * plugin (see inc/extras.php). Kept for child themes that call it.
+	 * The Wall and Photos modules moved to the Buddy Extras plugin (see
+	 * inc/extras.php); Slides load themselves (inc/slides/). Kept for child
+	 * themes that call it.
 	 */
 	public function modules() {
 	}
