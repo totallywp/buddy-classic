@@ -432,14 +432,19 @@ try {
 	t_equals( array( 'buddy_classic_login_widget-4' ), $sidebars['footer-2'] ?? null, 'empty sidebar filled from the legacy layout' );
 	t_equals( array( 'buddy_classic_login_widget-999' ), $sidebars['footer-3'] ?? null, 'id of a missing instance renamed, nothing added' );
 
-	// Wall, Photos and Slides data is the plugin's: not touched by the theme.
+	// Wall and Photos data belongs to the plugins that run them: not touched by the theme.
 	t_equals( null, t_option( 'buddy_classic_wall_on' ), 'wall switch left to the plugin' );
 	t_equals( null, t_option( 'buddy_classic_pics_on' ), 'photos switch left to the plugin' );
 	t_equals( null, t_option( 'buddy_classic_theme_options' ), 'module options left to the plugin' );
 	t_equals( '', (string) t_ameta( $act, 'buddy_classic_wall_action' ), 'wall activity meta left to the plugin' );
 	t_equals( '', (string) t_ameta( $act, 'buddy_classic_pics_aid' ), 'photo activity meta left to the plugin' );
 	t_equals( $meta_rows_seeded, t_meta_rows(), 'no activity meta added' );
-	t_equals( 'buddyboss_slides', get_post_type( $slide ), 'slide post type left to the plugin' );
+	// Slides are the theme's own, unless Buddy Extras runs them (or is only kept from loading).
+	if ( 'theme' === buddy_classic_slides_owner() ) {
+		t_equals( 'buddy_classic_slides', get_post_type( $slide ), 'slide taken over by the theme' );
+	} else {
+		t_equals( 'buddyboss_slides', get_post_type( $slide ), 'slide post type left to the plugin' );
+	}
 	$rows_after_first = t_meta_rows();
 
 	/*
