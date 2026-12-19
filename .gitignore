@@ -27,5 +27,9 @@ Thumbs.db
 /test-results/
 /playwright-report/
 
+# What a task needs or produces and must not be committed: briefs, notes, reports, logs,
+# scripts, screenshots (AGENTS.md, "One site, one folder").
+/.work/
+
 # Git worktrees for parallel work (AGENTS.md, "One site, one folder").
 /.worktrees/

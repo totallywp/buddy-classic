@@ -6,7 +6,7 @@ This page describes what Buddy Classic gives each BuddyPress screen, for the sit
 
 Buddy Classic is built for BuddyPress's **BP Legacy** template pack. Choose it under **Settings > BuddyPress > Options**, in the **Template Pack** list. If the list shows another pack, such as **BP Nouveau**, BuddyPress pages look wrong. Administrators then see a warning on the Dashboard, on **Appearance > Themes** and on **Appearance > Buddy Classic**, with a button that opens the BuddyPress options. See [Requirements for Buddy Classic](requirements.md) for the full list.
 
-The theme does not add Member Walls, likes, photo uploads or the homepage slideshow. Those come from the companion plugin Buddy Extras. The sections below say where a screen changes when it is active and its feature is switched on. Without it, BuddyPress behaves as it normally does.
+The theme does not add Member Walls, likes or photo uploads. Walls and likes come from the companion plugin Buddy Extras, and photos from a plugin too. The sections below say where a screen changes when the plugin is active and its feature is switched on. Without it, BuddyPress behaves as it normally does.
 
 ## What every BuddyPress page has
 
@@ -93,6 +93,6 @@ The theme checks which BuddyPress components are on and leaves out what is not a
 ## Related
 
 - [Requirements for Buddy Classic](requirements.md)
-- [Walls, likes, photos and the slideshow](wall-likes-photos-slideshow.md)
+- [Walls, likes and photos](wall-likes-photos-slideshow.md)
 - [Toolbar and menus](toolbar-and-menus.md)
 - [Widget areas and page templates](widget-areas-and-page-templates.md)

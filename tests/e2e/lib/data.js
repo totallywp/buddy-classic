@@ -278,8 +278,9 @@ export function sweepTestData() {
 /**
  * Puts the site into the state the tests expect, whatever the owner last
  * switched (global setup calls it after saving the state, so teardown undoes
- * it): members may create groups, no bbPress flood delay, every Buddy Classic
- * Extras module on. Then creates the shared layout fixtures that
+ * it): members may create groups, no bbPress flood delay, and of the modules of
+ * the installed Buddy Extras those on that these tests look at, every other
+ * one off (Reactions, for one, takes the place of the Like button). Then creates the shared layout fixtures that
  * layout.spec.js uses in every project, so the layout pass needs no WP-CLI
  * call of its own:
  *
@@ -303,7 +304,10 @@ export function prepareSite(image) {
 		update_option( 'bp_restrict_group_creation', 0 );
 		update_option( '_bbp_throttle_time', 0 );
 		$s = get_option( 'bc_extras_settings', array() );
-		update_option( 'bc_extras_settings', array_merge( is_array( $s ) ? $s : array(), array( 'wall' => true, 'photos' => true, 'slides' => true ) ) );
+		$on = array( 'wall', 'photos', 'slides', 'edit_activity', 'tabs' );
+		$switches = array();
+		foreach ( array_keys( buddy_extras_modules() ) as $m ) { $switches[ $m ] = in_array( $m, $on, true ); }
+		update_option( 'bc_extras_settings', array_merge( is_array( $s ) ? $s : array(), $switches ) );
 		// Member.
 		$login = 'e2el' . $tag;
 		$id = wp_insert_user( array( 'user_login' => $login, 'user_pass' => wp_generate_password(), 'user_email' => $login . '@example.invalid', 'display_name' => 'E2E ' . $login, 'role' => 'subscriber' ) );

@@ -20,7 +20,8 @@ Buddy Classic is a community-maintained, GPL fork of the abandoned BuddyBoss 4.x
 - Classic (PHP template) WordPress theme. Requires PHP 7.4+, WordPress 6.4+, BuddyPress 12+ with the **legacy** template pack (with any other pack `inc/admin.php` shows administrators a notice that cannot be dismissed; the theme does not force the pack, because the `buddypress-use-legacy` theme support leaves `bp_get_theme_package_id()` saying the other pack); bbPress is optional.
 - Distributed through **GitHub releases only** (repo `totallywp/buddy-classic`; built so a later WordPress.org submission stays possible), and updates itself from them through the normal WordPress update screens. See "Releases" and "The updater contract" below. The version is in three places that must always be equal: `Version:` in `style.css`, `BUDDY_CLASSIC_VERSION` in `inc/init.php` and `Stable tag:` in `readme.txt`. The theme's own assets use the constant as their version. The migration has its own schema number (`Buddy_Classic_Migration::DB_VERSION`): raise it, and add the step, when a new release needs to copy more data.
 - No build step: the release zip is the repo minus everything in `.distignore`.
-- Wall, Photos and Slides live in the companion plugin **Buddy Extras** (`buddy-extras`, its own git repo in `wp-content/plugins/buddy-extras`, with its own `AGENTS.md`). It was called Buddy Classic Extras (`buddy-classic-extras`, code prefix `bc_extras_`) until its 1.3.0, released together with the theme's 1.3.0 on 2026-12-14; the theme calls only the new names. The plugin's stored names (options such as `bc_extras_settings`, meta keys, tables, query arguments) kept their `bc_extras_` values, so tests and the migration still use those. The theme must work, and degrade safely, without it. See "The plugin split" below.
+- **Slides**, the homepage slideshow, are the theme's own since 1.4.0 (`inc/slides/`), unless a Buddy Extras that still has them is active.
+- The Wall lives in the companion plugin **Buddy Extras**, and so did Photos up to its 1.6.0 (later versions leave Photos to another plugin, which answers to the same function names; this repository is public and calls it "the plugin that runs Photos"). Buddy Extras is its own git repo in `wp-content/plugins/buddy-extras`, with its own `AGENTS.md`. It was called Buddy Classic Extras (`buddy-classic-extras`, code prefix `bc_extras_`) until its 1.3.0, released together with the theme's 1.3.0 on 2026-12-14; the theme calls only the new names. The plugin's stored names (options such as `bc_extras_settings`, meta keys, tables, query arguments) kept their `bc_extras_` values, so tests and the migration still use those. The theme must work, and degrade safely, without it. See "The plugin split" below.
 
 ## Fixed decisions
 
@@ -29,6 +30,8 @@ Buddy Classic is a community-maintained, GPL fork of the abandoned BuddyBoss 4.x
 - CSS classes and ids and JavaScript globals that carried the BuddyBoss name were renamed in phase 04: Wall, Photos and Slides use neutral names (`#photos-grid`, `.photos-picture`, `body.wall-active`, `.slides-container`), theme-wide ones the `buddy-classic-` prefix, JS globals `BuddyClassic` (`window.BuddyClassic`, `BuddyClassic_is_mobile`). The README has the full map for child themes; add to it when renaming another class or global. `window.BuddyBoss` and `BuddyBoss_is_mobile` stay as deprecated aliases in the JS. Other CSS classes and ids are unchanged, as are sidebar ids and menu-location ids, so child-theme CSS, widgets and menus survive a theme switch. A class or id is shared by PHP templates, CSS and JS: rename every side in the same commit.
 - Existing BuddyBoss 3.x and 4.x sites must be able to switch to Buddy Classic and keep their settings and content. Migration copies, it never deletes, and never overwrites a value already set in Buddy Classic (`Buddy_Classic_Migration`, see below). The one in-place change is core's Settings > Discussion default avatar (a single option): BuddyBoss 3.x's "BuddyBoss Man" URL becomes the bundled silhouette, and the old value is kept in `buddy_classic_migrated_avatar_default`.
 - Child themes for BuddyBoss 3.x and 4.x keep working once their `Template:` is `buddy-classic`: old hooks, pluggable functions, the main helper functions, constants, globals, style/script handles (as aliases) and 4.x's `BuddyBossOptions` are kept in `inc/deprecated.php`. Add to that file when renaming anything else a child theme could use; never remove from it without a deprecation period.
+- **Slides belong to the theme** (the owner's decision, 19 December 2026), although WordPress.org calls post types and shortcodes plugin territory. Their stored names never change: post type and image size `buddy_classic_slides`, the meta keys `_subtitle`, `_text` and `_url`, the options `buddy_classic_migrated_slide_ids` (ours) and `bc_extras_migrated_slide_ids` (the plugin's: read it, never write it). The markup, ids and classes of the slideshow are those the plugin printed. The theme never deletes a slide.
+- **The theme never declares a `buddy_extras_` or `bc_extras_` function** outside `inc/slides/slides-old-names.php`, which is loaded on `template_redirect` only. An older Buddy Extras declares its functions without asking, and WordPress loads a plugin in the request that activates it, after the theme: a name of ours would stop the site with "Cannot redeclare".
 - GPL: keep the original copyright and licence notices (`_license.txt`) and the "fork of BuddyBoss 4.x, not affiliated" credit. Don't add BuddyBoss branding anywhere new.
 - Every bundled third-party file (JS, CSS, fonts, images) and every remote resource is listed in `LICENSES.md` with origin, version and licence. Update it when adding, upgrading or removing one; only GPL-compatible licences.
 
@@ -40,15 +43,16 @@ Buddy Classic is a community-maintained, GPL fork of the abandoned BuddyBoss 4.x
 | `readme.txt` | WordPress-format readme with the copyright notice (ships in the zip; `README.md` does not) |
 | `inc/` | Theme code: setup (`init.php`), `theme-functions.php`, admin, Customizer, widgets, BP legacy loader (`bp-legacy/`), and the Buddy Extras integration (`extras.php`). One class per file, named `class-buddy-classic-*.php` and required by the loader next to it (`init.php` loads `class-buddy-classic-theme.php`) |
 | `inc/deprecated.php` | Back-compat for BuddyBoss 3.x and 4.x child themes (old hooks, functions, constants, globals, handles). Loaded first |
-| `inc/class-buddy-classic-migration.php`, `inc/class-buddy-classic-cli.php` | Migration of BuddyBoss 3.x and 4.x theme settings (4.x's Custom CSS goes to Additional CSS; its settings without an equivalent are reported as "no equivalent"), and the `wp buddy-classic migrate` command |
-| `css/extras.css` | The theme's look for the plugin's Photos button, progress bar, grid, the photo posts' Album button and slideshow (the photo viewer is styled by the plugin alone). Loaded only while the plugin is active |
+| `inc/class-buddy-classic-migration.php`, `inc/class-buddy-classic-cli.php` | Migration of BuddyBoss 3.x and 4.x theme settings (4.x's Custom CSS goes to Additional CSS; its settings without an equivalent are reported as "no equivalent") and, while the theme runs them, of the slides; and the `wp buddy-classic migrate` command (`--revert-slides` gives the slides their old post type back) |
+| `css/extras.css` | The theme's look for the plugin's Photos button, progress bar, grid, the photo posts' Album button and for the slideshow (the photo viewer is styled by the plugin alone). Loaded while the plugin is active, and on a page with the theme's own slideshow |
+| `inc/slides/`, `template-parts/slides.php`, `content-slides.php`, `css/slides.css`, `js/slider.js` | Slides: the post type with its meta boxes, the switch, the shortcodes and the slideshow; its markup; where the front page asks for it; its own stylesheet and script. Loaded on pages with a slideshow only |
 | `inc/styles.php`, `css/styles/<style>/` | Styles (Customizer > Buddy Classic > Style): `default` uses `css/`; `classic-306` ("Classic (3.0)") loads its own copies of the stylesheets from `css/styles/classic-306/` plus `classic-306.css`, the layer that adapts 3.0.6's CSS to the current markup. See "Styles" below |
 | `template-parts/<style>/` | The few template parts where a style's markup must differ (only `classic-306/entry-meta.php`) |
 | `buddypress/`, `bbpress/` | Template overrides for BuddyPress (legacy pack) and bbPress |
 | `css/`, `js/`, `images/` | Assets. Bundled third-party libraries are excluded from PHPCS |
-| `languages/buddy-classic.pot` | Translation template. Regenerate after changing strings, from the theme folder: `../../../../dev/wp i18n make-pot "$PWD" "$PWD/languages/buddy-classic.pot" --slug=buddy-classic --domain=buddy-classic --exclude=vendor,tests,dev,.phpstan-cache,node_modules,build --headers='{"Report-Msgid-Bugs-To":"https://github.com/totallywp/buddy-classic/issues"}'` |
+| `languages/buddy-classic.pot` | Translation template. Regenerate after changing strings, from the theme folder: `$WP_CLI_BIN i18n make-pot "$PWD" "$PWD/languages/buddy-classic.pot" --slug=buddy-classic --domain=buddy-classic --exclude=vendor,tests,dev,.work,.phpstan-cache,node_modules,build --headers='{"Report-Msgid-Bugs-To":"https://github.com/totallywp/buddy-classic/issues"}'` |
 | `tests/phpstan/bootstrap.php` | Constants defined at runtime, declared for PHPStan only |
-| `tests/integration/` | WP-CLI integration tests for the migration from 3.x and 4.x, back-compat, the counts in the directory tabs, the header extras and login logo size, and the empty Left Sidebar (`composer test`) |
+| `tests/integration/` | WP-CLI integration tests for the migration from 3.x and 4.x, back-compat, the counts in the directory tabs, the header extras and login logo size, the empty Left Sidebar, and Slides (`composer test`). `test-slides-owner.php` runs beside the site's own Buddy Extras, and again with it skipped; `test-slides.php` with `without-buddy-extras.php`, which hides the plugin from that one process and changes nothing on the site |
 | `tests/http/` | HTTP tests for the login redirect, the settings page and the Buddy Extras notice (`composer test-http`) |
 | `inc/customizer/` | The Customizer panel and settings (`customizer-loader.php`), the generated colour and font stylesheet (`css.php`) and its live preview (`js/customizer.js`). See "Customizer" below |
 | `inc/avatars.php` | Default member and group avatars (BuddyPress default-avatar filters) |
@@ -65,6 +69,8 @@ Buddy Classic is a community-maintained, GPL fork of the abandoned BuddyBoss 4.x
 ## Checks
 
 Install the dev tools once with `composer install` (Composer is dev-only; `vendor/` is git-ignored, `composer.lock` is committed and pinned to the PHP 7.4 platform).
+
+`.work/` is the git-ignored folder of "One site, one folder": briefs, notes, reports, logs, scripts and screenshots of a task go there, nowhere else on the machine. The code checks and the release zip leave it out.
 
 | Command | What it does |
 | --- | --- |
@@ -116,14 +122,25 @@ Rules for the checks:
 
 ## The plugin split
 
-Phase 05 moved the Wall, Photos and Slides into Buddy Extras. The theme keeps only presentation:
+Phase 05 moved the Wall, Photos and Slides into Buddy Extras. Slides came back in 1.4.0 (below). Of the Wall and Photos the theme keeps only presentation:
 
-- `inc/extras.php` is the only place that talks to the plugin: `buddy_classic_extras_active( 'wall' | 'photos' | 'slides' )`, `add_theme_support( 'buddy-extras' )` (tells the plugin the theme places the Like buttons, uploader and slideshow), `css/extras.css` (or the style's `extras.css`), and the dismissible admin notice with a download/activate link (Dashboard, Themes and Plugins screens, only while BuddyPress is active and the plugin is not).
+- `inc/extras.php` is the only place that talks to the plugin: `buddy_classic_extras_active( 'wall' | 'photos' | 'slides' )`, `buddy_classic_slides_owner()`, `add_theme_support( 'buddy-extras' )` (tells the plugin the theme places the Like buttons, uploader and slideshow), `css/extras.css` (or the style's `extras.css`), and the dismissible admin notice with a download/activate link (Dashboard, Themes and Plugins screens, only while BuddyPress is active and the plugin is not).
+- Photos may be run by Buddy Extras (up to 1.6.0) or by another plugin. Both answer to `buddy_extras_photos()`, so ask `buddy_classic_extras_active( 'photos' )`, never for a plugin or its settings. On the front end the other plugin may also declare `buddy_extras_is_module_active()`: that function says nothing about Buddy Extras being there.
 - Templates call plugin functions only behind `function_exists()` or `buddy_classic_extras_active()`, and offer the `buddy_classic_activity_post_form_icons` action where the plugin prints "Add Photos". The plugin also prints its uploader on `bp_activity_post_form_options` for a post form that did not fire that action (a child theme's copy of bp-legacy's or 4.x's form; `migration.spec.js` checks it), so keep firing it once per form in the theme's own `post-form.php`. Never call a `buddy_extras_` function unguarded, and never require a plugin file.
-- The plugin keeps the stored data names (`buddy_classic_wall_action`, `buddy_classic_pics_aid`, `buddy_classic_pic_*` image sizes, post type `buddy_classic_slides`) and the shared CSS classes and ids. A rename in either repo needs a matching change in the other.
-- Data: the theme's migration copies only theme settings (logo, colours, layout, ...). The plugin's migration owns the Wall and Photos switches, the activity meta, the slides and the image sizes; the two must never write the same key. Slides that an earlier theme version migrated are recorded in `buddy_classic_migrated_slide_ids`; the plugin's `wp buddy-extras migrate --revert-slides` includes them.
+- The plugin keeps the stored data names (`buddy_classic_wall_action`, `buddy_classic_pics_aid`, `buddy_classic_pic_*` image sizes) and the shared CSS classes and ids. A rename in either repo needs a matching change in the other.
+- Data: the theme's migration copies theme settings (logo, colours, layout, ...) and, while the theme runs them, the slides. The plugin's migration owns the Wall switch and the activity meta, and the slides while the plugin runs them; the two must never write the same key.
 - Back-compat: the plugin defines `BUDDYBOSS_WALL_ENABLED`, `BUDDYBOSS_PICS_ENABLED`, `BUDDYBOSS_PICS_SLUG`, their `BUDDY_CLASSIC_` versions and the `$buddyboss_wall` / `$buddyboss_pics` globals, and fires the old Photos hooks. `inc/deprecated.php` defines the constants as `false` (`'pictures'` for the slug) when the plugin did not, so child themes can always read them.
 - Test both states: `dev/smoke.sh -v` and the theme tests with the plugin active and inactive; the plugin's own tests with it active.
+
+### Who runs Slides
+
+Exactly one of the two does. `buddy_classic_slides_owner()` is the only place that asks, and everything else asks it:
+
+- `plugin`: a Buddy Extras that has Slides (and the old Buddy Classic Extras), told by its own set-up function, never by its version. It keeps its post type, switch, shortcodes and migration, also while its switch is off, and the theme does nothing of its own.
+- `theme`: nobody else has them. The switch is the theme mod `buddy_classic_slides` (Customizer > Slideshow); while it was never set, the plugin's old switch `bc_extras_settings['slides']` counts, else on.
+- `none`: Buddy Extras is active but was not loaded in this request (`--skip-plugins`, recovery mode), so it cannot be told. Nobody does anything.
+
+Taking over (`Buddy_Classic_Migration::migrate_slides()`) happens once, on the first request in which the theme is the owner: it copies the plugin's switch, renames `buddyboss_slides` posts and adds the new image size name. The option `buddy_classic_slides_owned` says it was done. When a plugin with Slides comes back, that option goes, and with it the copied switch if nobody changed it, so a later take-over copies a fresh one. Nothing is renamed while the theme is only previewed: the active theme may be a BuddyBoss 3.x that still needs its slides.
 
 ## Commits
 
@@ -149,6 +166,8 @@ Expected findings on the shipped files, which stay:
 - WARNING `#wpadminbar` in the Toolbar stylesheets (`css/adminbar-*.css` and their Classic (3.0) copies): they restyle the Toolbar, they don't hide it.
 - WARNING hard-coded `role="search"` forms in `buddypress/{members,groups,blogs}/index.php` and `bbpress/form-search.php`: BuddyPress and bbPress directory searches, not the WordPress search form.
 - RECOMMENDED/INFO: block patterns and styles, `wp-block-styles`, `responsive-embeds`, `align-wide`, `custom-logo`, `custom-header`, `custom-background` theme supports, `Author URI`, `Tags`, `site_url()` in the login widget, one text domain.
+
+- REQUIRED plugin territory, new in 1.4.0: `register_post_type()` and `add_shortcode()` in `inc/slides/slides-functions.php`. The owner decided that Slides belong to the theme. They only matter for themes hosted on WordPress.org.
 
 A new REQUIRED or WARNING finding means a change to fix before releasing.
 

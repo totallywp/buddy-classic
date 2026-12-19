@@ -23,6 +23,7 @@ const MAP = [
 	['theme', /^inc\/customizer\/|^js\/customizer\.js$|^tests\/visual\/customizer\.mjs$|^inc\/avatars\.php$|^inc\/admin|^inc\/class-buddy-classic-admin/, ['admin']],
 	['theme', /^inc\/class-buddy-classic-(migration|cli)\.php$|^inc\/deprecated\.php$|^tests\/integration\//, ['migration']],
 	['theme', /^inc\/extras\.php$|^css\/(styles\/[^/]+\/)?extras\.css$/, ['extras', 'admin']],
+	['theme', /^inc\/(extras\.php$|slides\/)|^css\/slides\.css$|^js\/slider\.js$|^template-parts\/slides\.php$|^content-slides\.php$/, ['slides']],
 	['theme', /^bbpress\/|^css\/(styles\/[^/]+\/)?bbpress\.css$/, ['forums', 'visitor']],
 	['theme', /^buddypress\/|^inc\/bp-legacy\/|^css\/(styles\/[^/]+\/)?buddypress\.css$|^js\/buddypress\.js$/, ['member', 'visitor']],
 	['theme', /^inc\/init\.php$|^functions\.php$|^inc\/theme-functions\.php$/, ['resilience']],

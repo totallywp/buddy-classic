@@ -1,0 +1,159 @@
+/*
+ * Buddy Classic: homepage slideshow.
+ *
+ * What the slideshow needs to work with any look: slide stacking, arrows,
+ * timer bars and readable text over the images. The theme restyles it on top of
+ * this (fonts, colours and arrow icons, in extras.css).
+ *
+ * The title, description and button start transparent; js/slider.js
+ * fades them in on the visible slide.
+ */
+
+#fwslider {
+	position: relative;
+	width: 100%;
+	overflow: hidden;
+}
+
+#fwslider .slide {
+	display: none;
+	position: absolute;
+	top: 0;
+	left: 0;
+	z-index: 0;
+	width: 100%;
+}
+
+#fwslider .slide img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+/* Previous / next arrows: off the edge, the script slides them in on hover. */
+#fwslider .slidePrev,
+#fwslider .slideNext {
+	position: absolute;
+	top: 50%;
+	z-index: 10;
+	width: 50px;
+	height: 50px;
+	background: #000;
+	opacity: 0.5;
+}
+
+#fwslider .slidePrev {
+	left: -50px;
+}
+
+#fwslider .slideNext {
+	right: -50px;
+}
+
+#fwslider .slidePrev span,
+#fwslider .slideNext span {
+	float: left;
+	width: 50px;
+	height: 50px;
+	cursor: pointer;
+	text-align: center;
+}
+
+#fwslider .slidePrev span::before,
+#fwslider .slideNext span::before {
+	font-size: 40px;
+	line-height: 46px;
+	color: #fff;
+}
+
+#fwslider .slidePrev span::before {
+	content: "\2039";
+}
+
+#fwslider .slideNext span::before {
+	content: "\203A";
+}
+
+/* One timer bar per slide. */
+#fwslider .timers {
+	position: absolute;
+	right: 0;
+	bottom: 15px;
+	z-index: 3;
+	height: 4px;
+}
+
+#fwslider .timer {
+	float: left;
+	width: 40px;
+	height: 4px;
+	margin-right: 10px;
+	background-color: #000;
+	cursor: pointer;
+}
+
+#fwslider .progress {
+	float: left;
+	width: 0;
+	height: 4px;
+	background-color: #fff;
+}
+
+/* Text over the image. */
+#fwslider .slide_content {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+}
+
+#fwslider .slide_content_wrap {
+	max-width: 1040px;
+	margin: 15% auto;
+	text-align: center;
+}
+
+#fwslider .title,
+#fwslider .description,
+#fwslider .readmore {
+	margin-right: 70px;
+	margin-left: 70px;
+	opacity: 0;
+	color: #fff;
+	text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.3);
+}
+
+#fwslider .description img {
+	display: none;
+}
+
+/*
+ * The button: white on a dark backing, readable on any picture. A lower
+ * weight than the #fwslider rules, so the button style of extras.css
+ * wins; nothing here that such a style leaves unset.
+ */
+.slides-container .readmore a {
+	padding: 0.5em 1.25em;
+	border: 2px solid #fff;
+	border-radius: 3px;
+	background-color: rgba(0, 0, 0, 0.6);
+	color: #fff;
+	text-decoration: none;
+}
+
+/* Darker by a shadow, as the hover of extras.css, so its own colour stays. */
+.slides-container .readmore a:hover,
+.slides-container .readmore a:focus {
+	box-shadow: inset 0 0 1000px rgba(0, 0, 0, 0.25);
+	color: #fff;
+}
+
+@media screen and (max-width: 720px) {
+
+	#fwslider .description,
+	#fwslider .readmore,
+	#fwslider .timers {
+		display: none;
+	}
+}

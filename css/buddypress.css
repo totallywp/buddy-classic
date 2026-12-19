@@ -937,6 +937,10 @@ div#sitewide-notice div#message.error p:before {
 	margin: 15px 0 5px 0;
 	padding-bottom: 10px;
 }
+/* The "View" link after a member's latest update is in a line of text. */
+#buddypress #latest-update a {
+	text-decoration: underline;
+}
 #buddypress div#item-header div#item-meta p {
 	margin:0;
 }

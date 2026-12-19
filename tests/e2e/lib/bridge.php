@@ -103,43 +103,41 @@ defined( 'ABSPATH' ) || exit;
 				return null;
 			}
 		}
-		if ( 'plugin activate' === $verb || 'plugin deactivate' === $verb ) {
+		/*
+		 * Activating goes to WP-CLI: this is a front-end request, where another
+		 * plugin or the theme may have declared old names of the plugin being
+		 * activated, for templates ("Cannot redeclare"). A site activates plugins
+		 * in wp-admin or with WP-CLI, where nobody declares them.
+		 */
+		if ( 'plugin activate' === $verb ) {
+			return null;
+		}
+		if ( 'plugin deactivate' === $verb ) {
 			if ( ! $rest ) {
 				return null;
 			}
 			require_once ABSPATH . 'wp-admin/includes/plugin.php';
-			$activate = 'plugin activate' === $verb;
-			$stderr   = '';
-			$done     = 0;
+			$stderr = '';
+			$done   = 0;
 			foreach ( $rest as $slug ) {
 				$file = $find_plugin( $slug );
 				if ( '' === $file ) {
 					$stderr .= "Warning: The '{$slug}' plugin could not be found.\n";
 					continue;
 				}
-				if ( is_plugin_active( $file ) === $activate ) {
-					$stderr .= $activate ? "Warning: Plugin '{$slug}' is already active.\n" : "Warning: Plugin '{$slug}' isn't active.\n";
-					++$done;
+				++$done;
+				if ( ! is_plugin_active( $file ) ) {
+					$stderr .= "Warning: Plugin '{$slug}' isn't active.\n";
 					continue;
 				}
-				if ( $activate ) {
-					$result = activate_plugin( $file );
-					if ( is_wp_error( $result ) ) {
-						$stderr .= "Warning: Failed to activate plugin. {$result->get_error_message()}\n";
-						continue;
-					}
-				} else {
-					deactivate_plugins( $file );
-				}
-				echo "Plugin '{$slug}' " . ( $activate ? 'activated' : 'deactivated' ) . ".\n";
-				++$done;
+				deactivate_plugins( $file );
+				echo "Plugin '{$slug}' deactivated.\n";
 			}
-			$word = $activate ? 'Activated' : 'Deactivated';
 			if ( count( $rest ) === $done ) {
-				echo "Success: {$word} {$done} of " . count( $rest ) . " plugins.\n";
+				echo "Success: Deactivated {$done} of " . count( $rest ) . " plugins.\n";
 				return array( 0, $stderr );
 			}
-			return array( 1, $stderr . 'Error: Only ' . strtolower( $word ) . " {$done} of " . count( $rest ) . " plugins.\n" );
+			return array( 1, $stderr . "Error: Only deactivated {$done} of " . count( $rest ) . " plugins.\n" );
 		}
 		if ( 'theme activate' === $verb && 1 === count( $rest ) ) {
 			$theme = wp_get_theme( $rest[0] );

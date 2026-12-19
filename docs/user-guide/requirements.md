@@ -12,7 +12,7 @@ Buddy Classic is a WordPress theme for community sites that run BuddyPress and b
 | WordPress | 6.4 or newer |
 | BuddyPress | 12 or newer, with the **BP Legacy** template pack |
 | bbPress | Optional. The theme is written for bbPress 2.6 |
-| Buddy Extras | Optional but recommended. Version 1.3.0 or newer for Walls, photos and the slideshow |
+| Buddy Extras | Optional but recommended. Version 1.3.0 or newer for Walls and likes |
 
 The theme is tested up to WordPress 7.2. WordPress checks the PHP and WordPress versions when you install the theme, and the theme's updater checks them before it offers an update. BuddyPress's version is not checked.
 
@@ -42,7 +42,7 @@ The theme also has a sidebar for the blogs directory. It only shows on a multisi
 - **bbPress** is optional. With it active, forums get the theme's own templates and styles. See [Forums (bbPress)](forums.md).
 - **WooCommerce**: the theme declares support for it and shows shop pages full width.
 - The theme carries styling for a number of older plugins, such as Gravity Forms, Invite Anyone and BuddyDrive. These styles are carried over from the BuddyBoss theme.
-- **Buddy Extras** adds Member Walls with likes, photo uploads and the homepage slideshow. These are not part of the theme. The theme works without the plugin. The older plugin called "Buddy Classic Extras" does not count: install Buddy Extras instead. See [Walls, likes, photos and the slideshow](wall-likes-photos-slideshow.md).
+- **Buddy Extras** adds Member Walls with likes, and more for your community. These are not part of the theme. The theme works without the plugin. The older plugin called "Buddy Classic Extras" does not count: install Buddy Extras instead. See [Walls, likes and photos](wall-likes-photos-slideshow.md).
 
 ## Phones and other devices
 

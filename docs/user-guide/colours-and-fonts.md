@@ -40,7 +40,7 @@ These colours paint the frame of the site.
 | **Headings** | All headings, from the largest to the smallest. |
 | **Body text** | The normal text of the site. |
 
-**Slide titles** only shows when the slideshow is turned on in the Buddy Extras plugin. The slideshow itself is not part of the theme: see [Walls, likes, photos and the slideshow](wall-likes-photos-slideshow.md).
+**Slide titles** only shows while the slideshow is on: see [Slides and the homepage slideshow](slides.md#switch-the-slideshow-off).
 
 ![The Colors: Text section of the Customizer with its colour settings](images/customizer-colors-text.png)
 
@@ -51,7 +51,7 @@ Each font setting is a drop-down list. The default for every one is **Style defa
 | Setting | What it changes |
 | --- | --- |
 | **Site title** | The site title in the header. The tagline is not changed. |
-| **Slide titles** | The titles on the homepage slideshow. It only shows when the slideshow is turned on in Buddy Extras. |
+| **Slide titles** | The titles on the homepage slideshow. It only shows while the slideshow is on. |
 | **Headings** | All headings. |
 | **Body text** | The normal text of the site. |
 

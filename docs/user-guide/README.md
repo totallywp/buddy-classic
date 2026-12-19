@@ -2,7 +2,7 @@
 
 Install the theme, make it yours in the Customizer and run your BuddyPress community on it.
 
-This guide is for site owners who install and set up Buddy Classic, and for the members of their community. It describes the `main` branch (Buddy Classic 1.3). The same pages are published at [totallywp.com/docs/product/buddy-classic/](https://totallywp.com/docs/product/buddy-classic/).
+This guide is for site owners who install and set up Buddy Classic, and for the members of their community. It describes the `main` branch (Buddy Classic 1.4). The same pages are published at [totallywp.com/docs/product/buddy-classic/](https://totallywp.com/docs/product/buddy-classic/).
 
 ## Getting started
 
@@ -22,7 +22,8 @@ This guide is for site owners who install and set up Buddy Classic, and for the 
 ## Your community
 
 - [BuddyPress pages with Buddy Classic](buddypress.md)
-- [Walls, likes, photos and the slideshow](wall-likes-photos-slideshow.md)
+- [Slides and the homepage slideshow](slides.md)
+- [Walls, likes and photos](wall-likes-photos-slideshow.md)
 - [Forums (bbPress)](forums.md)
 
 ## Maintaining

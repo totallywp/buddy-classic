@@ -2,15 +2,12 @@
 /**
  * The homepage slideshow.
  *
- * The slides and the slideshow come from the Buddy Extras plugin;
- * without it, or with its Slides module off, nothing is shown. The theme
- * styles the slideshow (css/wordpress.css and the Customizer).
+ * Shown while the slideshow is on and there are slides. They are the theme's
+ * own (inc/slides/), or Buddy Extras' where that plugin still has Slides.
  *
  * @package WordPress
  * @subpackage Buddy_Classic
  * @since BuddyBoss 3.1
  */
 
-if ( function_exists( 'buddy_extras_slides' ) ) {
-	buddy_extras_slides();
-}
+buddy_classic_slides();

@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-15T15:16:31+00:00\n"
+"POT-Creation-Date: 2026-12-19T22:45:12+00:00\n"
 "Project-Id-Version: Buddy Classic 1.3.1\n"
 "Report-Msgid-Bugs-To: https://github.com/totallywp/buddy-classic/issues\n"
 "X-Domain: buddy-classic\n"
@@ -18,7 +18,7 @@ msgstr ""
 #: style.css:2
 #: inc/admin.php:37
 #: inc/admin.php:38
-#: inc/admin.php:228
+#: inc/admin.php:257
 #: inc/customizer/customizer-loader.php:86
 #: inc/theme-functions.php:1709
 msgid "Buddy Classic"
@@ -31,7 +31,7 @@ msgstr ""
 
 #. Description of the theme
 #: style.css:4
-#: inc/admin.php:236
+#: inc/admin.php:265
 msgid "A community-maintained fork of the BuddyBoss 4.x theme for BuddyPress and bbPress. Not affiliated with or endorsed by BuddyBoss."
 msgstr ""
 
@@ -262,7 +262,7 @@ msgstr ""
 
 #: buddypress/activity/index.php:197
 #: buddypress/members/single/activity.php:23
-#: inc/deprecated.php:527
+#: inc/deprecated.php:531
 #: inc/theme-functions.php:195
 msgid "Show:"
 msgstr ""
@@ -334,7 +334,7 @@ msgid "Post Update"
 msgstr ""
 
 #: buddypress/activity/post-form.php:145
-#: inc/deprecated.php:528
+#: inc/deprecated.php:532
 #: inc/theme-functions.php:196
 msgid "Post in:"
 msgstr ""
@@ -543,7 +543,7 @@ msgid "Promote to Admin"
 msgstr ""
 
 #: buddypress/groups/single/admin/manage-members.php:136
-#: inc/customizer/customizer-loader.php:514
+#: inc/customizer/customizer-loader.php:547
 msgid "Members"
 msgstr ""
 
@@ -933,7 +933,7 @@ msgid "For members and groups without a picture."
 msgstr ""
 
 #: inc/admin.php:134
-#: inc/customizer/customizer-loader.php:588
+#: inc/customizer/customizer-loader.php:621
 msgid "Footer"
 msgstr ""
 
@@ -973,102 +973,126 @@ msgstr ""
 msgid "Your own CSS on top of the theme."
 msgstr ""
 
-#: inc/admin.php:170
+#: inc/admin.php:171
 msgid "Wall, Photos and Slideshow"
 msgstr ""
 
-#: inc/admin.php:174
+#: inc/admin.php:178
 msgid "Member Walls with likes, photo uploads and the homepage slideshow come from the Buddy Extras plugin, which is active."
 msgstr ""
 
+#: inc/admin.php:180
+msgid "Member Walls with likes and the homepage slideshow come from the Buddy Extras plugin, which is active."
+msgstr ""
+
 #: inc/admin.php:182
+msgid "Member Walls with likes come from the Buddy Extras plugin, which is active."
+msgstr ""
+
+#: inc/admin.php:192
 #: inc/class-buddy-classic-updater.php:882
 msgid "On"
 msgstr ""
 
-#: inc/admin.php:182
+#: inc/admin.php:192
 #: inc/class-buddy-classic-updater.php:891
 msgid "Off"
 msgstr ""
 
-#: inc/admin.php:190
+#: inc/admin.php:200
 msgid "Open Buddy Extras settings"
 msgstr ""
 
-#: inc/admin.php:196
-msgid "Buddy Extras is installed but not active. Activate it to add member Walls with likes, photo uploads and the homepage slideshow."
+#: inc/admin.php:206
+msgid "Buddy Extras is installed but not active. Activate it to add member Walls with likes and more for your community."
 msgstr ""
 
-#: inc/admin.php:200
+#: inc/admin.php:210
 msgid "Go to Plugins"
 msgstr ""
 
-#: inc/admin.php:206
-msgid "The companion plugin Buddy Extras adds member Walls with likes, photo uploads and a homepage slideshow. The theme works without it."
+#: inc/admin.php:216
+msgid "The companion plugin Buddy Extras adds member Walls with likes and more for your community. The theme works without it."
 msgstr ""
 
-#: inc/admin.php:229
+#: inc/admin.php:228
+msgid "The homepage slideshow is part of the theme. It shows the published slides at the top of the front page."
+msgstr ""
+
+#: inc/admin.php:230
+msgid "The homepage slideshow is part of the theme. It is switched off; your slides are kept."
+msgstr ""
+
+#: inc/admin.php:236
+msgid "Manage the slides"
+msgstr ""
+
+#: inc/admin.php:238
+msgid "Slideshow settings"
+msgstr ""
+
+#: inc/admin.php:258
 msgid "Version"
 msgstr ""
 
-#: inc/admin.php:232
-#: inc/admin.php:283
+#: inc/admin.php:261
+#: inc/admin.php:312
 msgid "Documentation"
 msgstr ""
 
-#: inc/admin.php:233
-#: inc/admin.php:284
+#: inc/admin.php:262
+#: inc/admin.php:313
 msgid "Report a problem"
 msgstr ""
 
-#: inc/admin.php:234
+#: inc/admin.php:263
 msgid "Releases"
 msgstr ""
 
-#: inc/admin.php:244
+#: inc/admin.php:273
 msgid "Customize"
 msgstr ""
 
-#: inc/admin.php:245
+#: inc/admin.php:274
 msgid "All theme settings are in the Customizer, where you can preview changes before you publish them."
 msgstr ""
 
-#: inc/admin.php:247
+#: inc/admin.php:276
 msgid "Open the Customizer"
 msgstr ""
 
 #. translators: %s: name of the selected style, e.g. Classic (3.0).
-#: inc/admin.php:260
+#: inc/admin.php:289
 #, php-format
 msgid "Current: %s"
 msgstr ""
 
-#: inc/admin.php:281
+#: inc/admin.php:310
 msgid "Help"
 msgstr ""
 
-#: inc/admin.php:285
+#: inc/admin.php:314
 msgid "Releases and release notes"
 msgstr ""
 
-#: inc/admin.php:286
+#: inc/admin.php:315
 msgid "Child themes"
 msgstr ""
 
-#: inc/admin.php:331
+#: inc/admin.php:360
 msgid "Buddy Classic needs the BP Legacy template pack. While BuddyPress uses another pack, its pages do not look right with this theme."
 msgstr ""
 
-#: inc/admin.php:334
+#: inc/admin.php:363
 msgid "Choose BP Legacy in the BuddyPress options"
 msgstr ""
 
 #: inc/avatars.php:165
-#: inc/customizer/customizer-loader.php:519
+#: inc/customizer/customizer-loader.php:552
 msgid "Buddy Classic silhouette"
 msgstr ""
 
-#: inc/class-buddy-classic-theme.php:252
+#: inc/class-buddy-classic-theme.php:253
 msgid "Module does not have the proper info array"
 msgstr ""
 
@@ -1270,7 +1294,7 @@ msgid "On screens wider than 720 pixels. Narrower screens keep the mobile menu."
 msgstr ""
 
 #: inc/customizer/customizer-loader.php:142
-#: inc/customizer/customizer-loader.php:875
+#: inc/customizer/customizer-loader.php:908
 msgid "Full width"
 msgstr ""
 
@@ -1433,147 +1457,269 @@ msgstr ""
 msgid "Style default"
 msgstr ""
 
-#: inc/customizer/customizer-loader.php:504
-msgid "Default Avatars"
+#: inc/customizer/customizer-loader.php:506
+msgid "Slideshow"
 msgstr ""
 
-#: inc/customizer/customizer-loader.php:507
-msgid "The picture shown for members and groups that have not uploaded one. Uploaded pictures are never replaced."
-msgstr ""
-
-#: inc/customizer/customizer-loader.php:515
-msgid "Custom member avatar"
-msgstr ""
-
-#: inc/customizer/customizer-loader.php:516
-msgid "With the bundled or a custom picture, BuddyPress stops looking up Gravatar for members, so members who have only a Gravatar show this picture too."
-msgstr ""
-
-#: inc/customizer/customizer-loader.php:518
-msgid "BuddyPress default (Gravatar, or its \"mystery person\")"
-msgstr ""
-
-#: inc/customizer/customizer-loader.php:520
-#: inc/customizer/customizer-loader.php:530
-msgid "Custom picture"
+#: inc/customizer/customizer-loader.php:509
+msgid "The slideshow at the top of the front page shows the published slides, newest first. You add and change them under Slides in the admin menu."
 msgstr ""
 
 #: inc/customizer/customizer-loader.php:524
-msgid "Groups"
+msgid "Use slides"
 msgstr ""
 
 #: inc/customizer/customizer-loader.php:525
+msgid "When this is off, there is no slideshow and no Slides menu. Your slides are kept and show again when you switch it on."
+msgstr ""
+
+#: inc/customizer/customizer-loader.php:537
+msgid "Default Avatars"
+msgstr ""
+
+#: inc/customizer/customizer-loader.php:540
+msgid "The picture shown for members and groups that have not uploaded one. Uploaded pictures are never replaced."
+msgstr ""
+
+#: inc/customizer/customizer-loader.php:548
+msgid "Custom member avatar"
+msgstr ""
+
+#: inc/customizer/customizer-loader.php:549
+msgid "With the bundled or a custom picture, BuddyPress stops looking up Gravatar for members, so members who have only a Gravatar show this picture too."
+msgstr ""
+
+#: inc/customizer/customizer-loader.php:551
+msgid "BuddyPress default (Gravatar, or its \"mystery person\")"
+msgstr ""
+
+#: inc/customizer/customizer-loader.php:553
+#: inc/customizer/customizer-loader.php:563
+msgid "Custom picture"
+msgstr ""
+
+#: inc/customizer/customizer-loader.php:557
+msgid "Groups"
+msgstr ""
+
+#: inc/customizer/customizer-loader.php:558
 msgid "Custom group avatar"
 msgstr ""
 
-#: inc/customizer/customizer-loader.php:528
+#: inc/customizer/customizer-loader.php:561
 msgid "Buddy Classic globe"
 msgstr ""
 
-#: inc/customizer/customizer-loader.php:529
+#: inc/customizer/customizer-loader.php:562
 msgid "BuddyPress default"
 msgstr ""
 
-#: inc/customizer/customizer-loader.php:573
+#: inc/customizer/customizer-loader.php:606
 msgid "A square picture, at least 150 by 150 pixels."
 msgstr ""
 
-#: inc/customizer/customizer-loader.php:606
+#: inc/customizer/customizer-loader.php:639
 msgid "Footer text"
 msgstr ""
 
 #. translators: 1: {year}, 2: {site}. Keep the placeholders untranslated.
-#: inc/customizer/customizer-loader.php:608
+#: inc/customizer/customizer-loader.php:641
 #, php-format
 msgid "Leave empty for the copyright line. %1$s is replaced by the current year and %2$s by the site title. Links and bold or italic text are allowed."
 msgstr ""
 
-#: inc/customizer/customizer-loader.php:629
+#: inc/customizer/customizer-loader.php:662
 msgid "Show \"Powered by Buddy Classic\""
 msgstr ""
 
-#: inc/customizer/customizer-loader.php:649
+#: inc/customizer/customizer-loader.php:682
 msgid "Social Links"
 msgstr ""
 
-#: inc/customizer/customizer-loader.php:652
+#: inc/customizer/customizer-loader.php:685
 msgid "Icons for these links show in the footer. Leave a field empty to hide its icon."
 msgstr ""
 
-#: inc/customizer/customizer-loader.php:699
+#: inc/customizer/customizer-loader.php:732
 msgid "WordPress Toolbar"
 msgstr ""
 
-#: inc/customizer/customizer-loader.php:702
+#: inc/customizer/customizer-loader.php:735
 msgid "Dock a full-width Toolbar to the top of the page, or float it to the right. Visitors who are not logged in see the Toolbar only if Settings > BuddyPress > Options shows it to them, and then on phones and in the Classic (3.0) style; on large screens the Default style shows a Login button in the header instead."
 msgstr ""
 
-#: inc/customizer/customizer-loader.php:718
+#: inc/customizer/customizer-loader.php:751
 msgid "Toolbar layout"
 msgstr ""
 
-#: inc/customizer/customizer-loader.php:790
+#: inc/customizer/customizer-loader.php:823
 msgid "Rounded (theme default)"
 msgstr ""
 
-#: inc/customizer/customizer-loader.php:791
+#: inc/customizer/customizer-loader.php:824
 msgid "Square"
 msgstr ""
 
 #. translators: %d: corner radius in pixels.
-#: inc/customizer/customizer-loader.php:796
+#: inc/customizer/customizer-loader.php:829
 #, php-format
 msgid "%d pixel"
 msgid_plural "%d pixels"
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/customizer/customizer-loader.php:876
+#: inc/customizer/customizer-loader.php:909
 msgid "Float right"
 msgstr ""
 
-#: inc/customizer/customizer-loader.php:954
+#: inc/customizer/customizer-loader.php:987
 msgid "Facebook"
 msgstr ""
 
-#: inc/customizer/customizer-loader.php:955
+#: inc/customizer/customizer-loader.php:988
 msgid "X (Twitter)"
 msgstr ""
 
-#: inc/customizer/customizer-loader.php:956
+#: inc/customizer/customizer-loader.php:989
 msgid "LinkedIn"
 msgstr ""
 
-#: inc/customizer/customizer-loader.php:957
+#: inc/customizer/customizer-loader.php:990
 msgid "YouTube"
 msgstr ""
 
-#: inc/customizer/customizer-loader.php:958
+#: inc/customizer/customizer-loader.php:991
 msgid "Instagram"
 msgstr ""
 
-#: inc/customizer/customizer-loader.php:959
+#: inc/customizer/customizer-loader.php:992
 msgid "Pinterest"
 msgstr ""
 
-#: inc/customizer/customizer-loader.php:960
+#: inc/customizer/customizer-loader.php:993
 msgid "Email address"
 msgstr ""
 
-#: inc/extras.php:140
+#: inc/extras.php:222
 msgid "Activate Buddy Extras"
 msgstr ""
 
-#: inc/extras.php:151
+#: inc/extras.php:233
 msgid "Download Buddy Extras"
 msgstr ""
 
-#: inc/extras.php:235
-msgid "Member Walls with likes, photo uploads and the homepage slideshow of Buddy Classic are now in the companion plugin Buddy Extras."
+#: inc/extras.php:317
+msgid "Member Walls with likes, and more for your community, are in the companion plugin Buddy Extras."
 msgstr ""
 
-#: inc/extras.php:239
+#: inc/extras.php:321
 msgid "Dismiss"
+msgstr ""
+
+#: inc/slides/slides-functions.php:100
+msgid "Slides"
+msgstr ""
+
+#: inc/slides/slides-functions.php:101
+msgid "Slide"
+msgstr ""
+
+#: inc/slides/slides-functions.php:102
+msgid "Add New"
+msgstr ""
+
+#: inc/slides/slides-functions.php:103
+#: inc/slides/slides-functions.php:105
+msgid "Add New Slide"
+msgstr ""
+
+#: inc/slides/slides-functions.php:104
+msgid "Edit Slide"
+msgstr ""
+
+#: inc/slides/slides-functions.php:106
+msgid "View Slide"
+msgstr ""
+
+#: inc/slides/slides-functions.php:107
+msgid "Search Slides"
+msgstr ""
+
+#: inc/slides/slides-functions.php:108
+msgid "No Slides found"
+msgstr ""
+
+#: inc/slides/slides-functions.php:109
+msgid "No Slides found in trash"
+msgstr ""
+
+#: inc/slides/slides-functions.php:154
+msgid "Secondary Text"
+msgstr ""
+
+#: inc/slides/slides-functions.php:155
+msgid "\"Learn More\" button"
+msgstr ""
+
+#: inc/slides/slides-functions.php:156
+msgid "Slide Dimensions"
+msgstr ""
+
+#: inc/slides/slides-functions.php:169
+msgid "What should the text below the title say?"
+msgstr ""
+
+#: inc/slides/slides-functions.php:183
+msgid "What should the button say?"
+msgstr ""
+
+#: inc/slides/slides-functions.php:185
+msgid "Enter the URL for the button."
+msgstr ""
+
+#: inc/slides/slides-functions.php:197
+msgid "Upload the image as the Featured Image, at least this size:"
+msgstr ""
+
+#. translators: %d: width in pixels.
+#: inc/slides/slides-functions.php:202
+#, php-format
+msgid "Width: %d px"
+msgstr ""
+
+#. translators: %d: height in pixels.
+#: inc/slides/slides-functions.php:208
+#, php-format
+msgid "Height: %d px"
+msgstr ""
+
+#: inc/slides/slides-functions.php:212
+msgid "Larger images are cropped to fit; smaller ones are stretched."
+msgstr ""
+
+#: inc/slides/slides-functions.php:263
+#: inc/slides/slides-functions.php:264
+msgid "Slide updated."
+msgstr ""
+
+#: inc/slides/slides-functions.php:265
+msgid "Slide published."
+msgstr ""
+
+#: inc/slides/slides-functions.php:266
+msgid "Slide saved."
+msgstr ""
+
+#: inc/slides/slides-functions.php:267
+msgid "Slide submitted."
+msgstr ""
+
+#: inc/slides/slides-functions.php:268
+msgid "Slide draft updated."
+msgstr ""
+
+#: inc/slides/slides-functions.php:403
+msgid "Buddy Classic: the slideshow is already on this page, and a page can show it only once."
 msgstr ""
 
 #: inc/styles.php:36

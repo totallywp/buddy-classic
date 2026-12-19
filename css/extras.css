@@ -1,11 +1,12 @@
 /*--------------------------------------------------------------
-Buddy Classic: the look of the Buddy Extras plugin
-(Photos and the homepage slideshow).
+Buddy Classic: the look of Photos, which come from a plugin, and of
+the homepage slideshow, which is the theme's own (css/slides.css) or
+Buddy Extras'.
 
-The plugin's own stylesheets make these work with any theme; this file
-gives them the Buddy Classic look on top. The photo viewer (PhotoSwipe 5)
-is styled by the plugin alone. Loaded only when the plugin is
-active. Colours and fonts set in the Customizer still apply (see
+Their own stylesheets make these work; this file gives them the Buddy
+Classic look on top. The photo viewer (PhotoSwipe 5) is styled by the
+plugin alone. Loaded while the plugin is active, and on pages with the
+theme's own slideshow (inc/extras.php). Colours and fonts set in the Customizer still apply (see
 inc/customizer/css.php).
 
 ----------------------------------------------------------------

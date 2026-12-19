@@ -22,6 +22,7 @@ import { THEME_DIR, WP_CLI, cookiesFor, php, uniq, wp } from '../lib/wp.js';
 import { restoreState } from '../lib/state.js';
 import { expectSite } from '../lib/site-watch.js';
 import { PHOTO } from '../lib/wp.js';
+import { photosRun } from '../lib/photos.js';
 
 const PLUGIN_DIR = path.resolve(THEME_DIR, '../../plugins/buddy-extras');
 
@@ -59,7 +60,7 @@ test('switch from BuddyBoss 3.1.3 to Buddy Classic on the Themes screen, with Bu
 	guard.allow(/Scripts and styles should not be registered or enqueued until|<code>admin-bar<\/code>|"bp-admin-bar" was enqueued with dependencies|deregister the <code>jquery<\/code>|<code>buddypress<\/code> domain was triggered too early/);
 
 	const LOGO = php('return get_template_directory_uri() . "/images/avatar-group.png";');
-	const KEYS = ['boss_header_bg_color', 'buddy_classic_header_bg_color', 'boss_links_color', 'buddy_classic_links_color', `theme_mods_${OLD}`, 'buddy_classic_migration_log', 'bc_extras_migration_log', 'buddy_classic_db_version', 'bc_extras_db_version', 'buddy_classic_migrated_avatar_default'];
+	const KEYS = ['boss_header_bg_color', 'buddy_classic_header_bg_color', 'boss_links_color', 'buddy_classic_links_color', `theme_mods_${OLD}`, 'buddy_classic_migration_log', 'bc_extras_migration_log', 'buddy_classic_db_version', 'bc_extras_db_version', 'buddy_classic_migrated_avatar_default', 'buddy_classic_migrated_slide_ids', 'buddy_classic_slides_owned'];
 	const backup = php('$o = array(); foreach ( $args as $k ) { $m = new stdClass(); $v = get_option( $k, $m ); $o[ $k ] = $v === $m ? null : $v; } return $o;', KEYS);
 	let seeded = {};
 
@@ -102,7 +103,7 @@ test('switch from BuddyBoss 3.1.3 to Buddy Classic on the Themes screen, with Bu
 		expect(php('return get_theme_mod( "buddy_classic_logo" );')).toBe(LOGO);
 		expect(php('return get_option( "boss_header_bg_color" );'), 'the old option is kept (copy, not move)').toBe('#123456');
 
-		// Content carried over: the slide (plugin migration on the switch) and the Wall post's meta.
+		// Content carried over: the slide (by whoever runs Slides) and the Wall post's meta.
 		expect(php('return get_post_type( (int) $args );', seeded.slide)).toBe('buddy_classic_slides');
 		expect(php('return bp_activity_get_meta( (int) $args, "buddy_classic_wall_action" );', seeded.activity)).toBe('aronprins wrote on the Wall (old)');
 
@@ -160,7 +161,7 @@ test('switch from BuddyBoss 4.3.4 to Buddy Classic on the Themes screen, with Bu
 	guard.allow(/Scripts and styles should not be registered or enqueued until|<code>admin-bar<\/code>|"bp-admin-bar" was enqueued with dependencies|deregister the <code>jquery<\/code>|<code>(buddypress|buddyboss)<\/code> domain was triggered too early/);
 
 	const LOGO = php('return get_template_directory_uri() . "/images/avatar-group.png";');
-	const KEYS = ['boss_header_bg_color', 'buddy_classic_header_bg_color', `theme_mods_${OLD}`, 'buddy_classic_migration_log', 'bc_extras_migration_log', 'buddy_classic_db_version', 'bc_extras_db_version', 'buddy_classic_migrated_avatar_default'];
+	const KEYS = ['boss_header_bg_color', 'buddy_classic_header_bg_color', `theme_mods_${OLD}`, 'buddy_classic_migration_log', 'bc_extras_migration_log', 'buddy_classic_db_version', 'bc_extras_db_version', 'buddy_classic_migrated_avatar_default', 'buddy_classic_migrated_slide_ids', 'buddy_classic_slides_owned'];
 	const backup = php('$o = array(); foreach ( $args as $k ) { $m = new stdClass(); $v = get_option( $k, $m ); $o[ $k ] = $v === $m ? null : $v; } return $o;', KEYS);
 	const cssBefore = customCss('buddy-classic');
 
@@ -315,8 +316,8 @@ add_filter( 'buddyboss_js_vars', function ( $vars ) {
 			await expect(page.locator('html')).toHaveAttribute('data-e2e-bb4', 'child|' + php('return get_template_directory_uri();'));
 		}
 		await expect(page.locator('#masthead #logo img, #mastlogo img, .site-header img').first()).toHaveAttribute('src', LOGO);
-		// Its own post form still gets the photo uploader of Buddy Extras (1.1.0).
-		if (php('return function_exists( "buddy_extras_photos_fallback_post_form_button" ) && buddy_extras_is_module_active( "photos" );')) {
+		// Its own post form still gets the photo uploader, whichever plugin runs Photos.
+		if (photosRun()) {
 			await page.goto('/activity/');
 			await expect(page.locator('#whats-new-form #whats-new-icons')).toHaveCount(0);
 			await expect(page.locator('#whats-new-form .buddy-extras-photo-tools #whats-new-pic')).toHaveCount(1);

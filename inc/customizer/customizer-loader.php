@@ -3,8 +3,8 @@
  * Customizer: the theme's settings.
  *
  * Everything is in one panel, "Buddy Classic" (Appearance > Customize):
- * Style, Logo, Colors (layout and text), Typography, Default avatars, Footer,
- * Social links and WordPress Toolbar. The site icon (favicon) is core's Site
+ * Style, Logo, Colors (layout and text), Typography, Slideshow (while the theme
+ * runs Slides), Default avatars, Footer, Social links and WordPress Toolbar. The site icon (favicon) is core's Site
  * Icon under Site Identity, and one-off CSS goes in core's Additional CSS.
  *
  * The colours and fonts are printed by the stylesheet in css.php. The
@@ -496,6 +496,39 @@ function buddy_classic_customize_register( $wp_customize ) {
 		);
 	}
 
+	/****************************** SLIDESHOW */
+
+	// Only while the theme runs Slides: otherwise Buddy Extras has the switch.
+	if ( 'theme' === buddy_classic_slides_owner() ) {
+		$wp_customize->add_section(
+			'buddy_classic_slides_section',
+			array(
+				'title'       => __( 'Slideshow', 'buddy-classic' ),
+				'panel'       => 'buddy_classic',
+				'priority'    => 55,
+				'description' => __( 'The slideshow at the top of the front page shows the published slides, newest first. You add and change them under Slides in the admin menu.', 'buddy-classic' ),
+			)
+		);
+		$wp_customize->add_setting(
+			'buddy_classic_slides',
+			array(
+				'default'           => buddy_classic_slides_default() ? '1' : '',
+				'transport'         => 'refresh',
+				'sanitize_callback' => 'buddy_classic_sanitize_checkbox',
+				'capability'        => 'edit_theme_options',
+			)
+		);
+		$wp_customize->add_control(
+			'buddy_classic_slides',
+			array(
+				'label'       => __( 'Use slides', 'buddy-classic' ),
+				'description' => __( 'When this is off, there is no slideshow and no Slides menu. Your slides are kept and show again when you switch it on.', 'buddy-classic' ),
+				'section'     => 'buddy_classic_slides_section',
+				'type'        => 'checkbox',
+			)
+		);
+	}
+
 	/****************************** DEFAULT AVATARS */
 
 	$wp_customize->add_section(
@@ -929,14 +962,14 @@ function buddy_classic_sanitize_footer_text( $input ) {
 }
 
 /**
- * Whether the Buddy Extras slideshow is on (for the slide options).
+ * Whether the homepage slideshow is on, whoever runs it (for the slide options).
  *
  * @since 1.0.0
  *
  * @return bool
  */
 function buddy_classic_customizer_slides_active() {
-	return buddy_classic_extras_active( 'slides' );
+	return buddy_classic_slides_active();
 }
 
 /**

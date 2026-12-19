@@ -9,6 +9,8 @@
 	<exclude-pattern>/node_modules/*</exclude-pattern>
 	<exclude-pattern>/build/*</exclude-pattern>
 	<exclude-pattern>/.phpstan-cache/*</exclude-pattern>
+	<!-- The git-ignored work folder (AGENTS.md, "One site, one folder"). -->
+	<exclude-pattern>/.work/*</exclude-pattern>
 
 	<!--
 	Release tooling (.github/scripts): a command-line script run by the Release

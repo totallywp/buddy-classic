@@ -14,6 +14,8 @@
 //     updates through selective refresh, and the phone logo too;
 //   - the fields of the banner, the sign-up button and the phone logo show
 //     and hide at once when their box is ticked or unticked.
+// (The Slideshow section's switch is there only while the theme runs Slides:
+// tests/e2e/specs/slides.spec.js tests it.)
 // It then publishes, loads the page outside the Customizer (logged in) and
 // checks the same things on the front end. It fails on JavaScript errors and
 // new PHP errors in debug.log. Every setting it touched is removed at the end,

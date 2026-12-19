@@ -65,7 +65,7 @@ When you edit a page, choose a template in the page settings. These are the choi
 | Template | What it does |
 | --- | --- |
 | **Default template** | Content with the right column (**Page → Right Sidebar (default)**), and comments. |
-| **Front Page Template** | The slideshow from Buddy Extras, then the content between the two Homepage areas. |
+| **Front Page Template** | The slideshow, then the content between the two Homepage areas. |
 | **Full Width Content** | No sidebars. |
 | **Left Sidebar** | Content with the left column. |
 | **Right Sidebar** | The same as the default template: content with the right column. |
@@ -77,7 +77,7 @@ The theme contains two files that are both named **Right Sidebar**. WordPress sh
 
 WordPress uses the Front Page Template for your site's front page, whether the front page shows your latest posts or a static page. You can also choose it for any other page.
 
-At the top, the front page shows the Buddy Extras slideshow. Without the plugin, or with its slideshow turned off, nothing shows there. See [Walls, likes, photos and the slideshow](wall-likes-photos-slideshow.md).
+At the top, the front page shows the slideshow. While no slide is published, or with the slideshow switched off, nothing shows there. See [Slides and the homepage slideshow](slides.md).
 
 The columns depend on the Homepage widget areas:
 
@@ -103,4 +103,4 @@ The content is the static page, or the latest posts as excerpts when the front p
 
 - [Footer and social links](footer-and-social-links.md)
 - [BuddyPress pages with Buddy Classic](buddypress.md)
-- [Walls, likes, photos and the slideshow](wall-likes-photos-slideshow.md)
+- [Slides and the homepage slideshow](slides.md)

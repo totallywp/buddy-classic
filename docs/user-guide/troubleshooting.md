@@ -20,7 +20,13 @@ See [Requirements for Buddy Classic](requirements.md#choose-the-bp-legacy-templa
 
 **What to do.** Delete the theme and install `buddy-classic.zip` from the latest release on the [releases page](https://github.com/totallywp/buddy-classic/releases) again. Do not use GitHub's "Source code" zip. See [Installing Buddy Classic](installation.md).
 
-## Walls, likes, photos or the slideshow are missing
+## The slideshow is missing
+
+**Cause.** No slide is published, or the slideshow is switched off.
+
+**What to do.** Open **Slides** in the admin menu and publish a slide. If there is no **Slides** menu, go to **Appearance > Customize > Buddy Classic > Slideshow**, tick **Use slides** and select **Publish**. If the Customizer has no **Slideshow** section, your Buddy Extras runs the slides: switch **Slides** on under **Settings > Buddy Extras**. See [Slides and the homepage slideshow](slides.md).
+
+## Walls or likes are missing
 
 **Cause.** These features are in the Buddy Extras plugin, not in the theme. The plugin is missing, inactive, older than 1.3.0, or the older "Buddy Classic Extras" is installed instead. Or the plugin is active but the feature is switched off in its settings. You may also see no notice about the plugin, because the notice is hidden for users who cannot install or activate plugins, or who selected **Dismiss**.
 
@@ -28,9 +34,9 @@ See [Requirements for Buddy Classic](requirements.md#choose-the-bp-legacy-templa
 
 ## The slide title colour or font is missing in the Customizer
 
-**Cause.** Both **Slide titles** settings only show while the Slides feature of Buddy Extras is on. The feature is off, or the plugin is not active.
+**Cause.** Both **Slide titles** settings only show while the slideshow is on.
 
-**What to do.** Go to **Settings > Buddy Extras**, switch **Slides** on in the **Features** card and select **Save changes**. See [The settings page and switching features on](https://github.com/totallywp/buddy-extras/blob/main/docs/user-guide/settings-overview.md#switch-features-on-and-off) and [Colours and fonts](colours-and-fonts.md).
+**What to do.** Switch the slideshow on, as under [The slideshow is missing](#the-slideshow-is-missing). See also [Colours and fonts](colours-and-fonts.md).
 
 ## Messages about posting on a Wall
 
