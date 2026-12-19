@@ -28,13 +28,20 @@ class Buddy_Classic_CLI {
 	 * overwritten. Safe to run more than once. Runs automatically when the theme
 	 * is activated; Buddy Classic (or a child of it) must be the active theme.
 	 *
-	 * The Wall, Photos and Slides data is migrated by the Buddy Extras
-	 * plugin: `wp buddy-extras migrate`.
+	 * The slides of BuddyBoss 3.x get their current post type and image size
+	 * name, unless Buddy Extras runs Slides on this site. The Wall's data is
+	 * migrated by that plugin, and so are the slides where it runs them:
+	 * `wp buddy-extras migrate`.
 	 *
 	 * ## OPTIONS
 	 *
 	 * [--dry-run]
 	 * : Report what would be migrated without changing anything.
+	 *
+	 * [--revert-slides]
+	 * : Give the slides that were migrated their old post type (buddyboss_slides)
+	 * back, e.g. before switching back to BuddyBoss 3.x. Nothing else is undone;
+	 * nothing else needs undoing because old values are kept.
 	 *
 	 * [--all]
 	 * : Also list keys that were missing or already set.
@@ -58,6 +65,9 @@ class Buddy_Classic_CLI {
 	 *     # Run the migration.
 	 *     $ wp buddy-classic migrate
 	 *
+	 *     # Before switching back to BuddyBoss 3.x.
+	 *     $ wp buddy-classic migrate --revert-slides
+	 *
 	 * @when after_wp_load
 	 *
 	 * @param array $args       Positional arguments (unused).
@@ -67,8 +77,21 @@ class Buddy_Classic_CLI {
 		$dry_run   = (bool) \WP_CLI\Utils\get_flag_value( $assoc_args, 'dry-run', false );
 		$show_all  = (bool) \WP_CLI\Utils\get_flag_value( $assoc_args, 'all', false );
 		$format    = \WP_CLI\Utils\get_flag_value( $assoc_args, 'format', 'table' );
+		$revert    = (bool) \WP_CLI\Utils\get_flag_value( $assoc_args, 'revert-slides', false );
 		$migration = new Buddy_Classic_Migration( $dry_run );
-		$rows      = $migration->run();
+
+		if ( $revert ) {
+			$owner = buddy_classic_slides_owner();
+			if ( 'plugin' === $owner ) {
+				WP_CLI::error( 'Nothing was changed: Buddy Extras runs Slides on this site. Use wp buddy-extras migrate --revert-slides.' );
+			}
+			if ( 'theme' !== $owner ) {
+				WP_CLI::error( 'Nothing was changed: Buddy Extras is active on this site but was not loaded, so it is not known who runs Slides. Run this again without --skip-plugins.' );
+			}
+			$rows = $migration->revert_slides();
+		} else {
+			$rows = $migration->run();
+		}
 
 		$changes = array_values( array_filter( $rows, array( $migration, 'is_change' ) ) );
 		$shown   = $show_all ? $rows : array_values(
@@ -92,7 +115,9 @@ class Buddy_Classic_CLI {
 		if ( $dry_run ) {
 			WP_CLI::success( sprintf( 'Dry run: %d change(s) would be made (%d item(s)). Nothing was changed.', count( $changes ), $items ) );
 		} elseif ( empty( $changes ) ) {
-			WP_CLI::success( 'Nothing to migrate.' );
+			WP_CLI::success( $revert ? 'Nothing to revert.' : 'Nothing to migrate.' );
+		} elseif ( $revert ) {
+			WP_CLI::success( sprintf( 'Reverted: %d slide(s).', $items ) );
 		} else {
 			WP_CLI::success( sprintf( 'Migrated: %d change(s) (%d item(s)).', count( $changes ), $items ) );
 		}
