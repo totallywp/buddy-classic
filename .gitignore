@@ -26,3 +26,7 @@ Thumbs.db
 # End-to-end test output
 /test-results/
 /playwright-report/
+
+# What a task needs or produces and must not be committed: briefs, notes, reports, logs,
+# scripts, screenshots (AGENTS.md, "One site, one folder").
+/.work/

@@ -57,6 +57,7 @@ Thumbs.db
 /tests
 /build
 *.log
+/.work
 
 # Documentation (the starter child theme, image sources)
 /docs

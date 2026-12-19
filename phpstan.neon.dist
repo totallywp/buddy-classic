@@ -26,6 +26,8 @@ parameters:
 			- vendor (?)
 			- node_modules (?)
 			- build (?)
+			# The git-ignored work folder.
+			- .work (?)
 	scanDirectories:
 		- ../../plugins/buddypress
 		- ../../plugins/bbpress
