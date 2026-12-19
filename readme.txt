@@ -17,7 +17,7 @@ Sites that used BuddyBoss 3.x or 4.x can switch to Buddy Classic and keep their 
 
 Two styles are available under Appearance > Customize > Buddy Classic > Style: "Default", which carries on the 3.1 look, and "Classic (3.0)", the look of BuddyBoss 3.0. The other settings in that panel (logo, header banner and sign-up button, colors, fonts, default avatars, footer text, social links and Toolbar layout) work in both. For small CSS changes use Customize > Additional CSS; no child theme is needed.
 
-Member Walls with likes, photo uploads and the homepage slideshow are in the companion plugin Buddy Extras, which the theme recommends but does not need.
+The homepage slideshow is part of the theme: add slides under Slides in the admin menu. Member Walls with likes are in the companion plugin Buddy Extras, which the theme recommends but does not need.
 
 Buddy Classic is a community-maintained fork. It is not affiliated with or endorsed by BuddyBoss.
 
@@ -26,7 +26,7 @@ Buddy Classic is a community-maintained fork. It is not affiliated with or endor
 1. Install and activate BuddyPress, and choose the "BP Legacy" template pack under Settings > BuddyPress > Options.
 2. Download `buddy-classic.zip` from the latest release on GitHub (https://github.com/totallywp/buddy-classic/releases/latest) and upload it under Appearance > Themes > Add New > Upload Theme. Don't use the "Source code" zip GitHub also lists: it has the development files and the wrong folder name.
 3. Activate Buddy Classic under Appearance > Themes. The theme settings are under Appearance > Customize > Buddy Classic; Appearance > Buddy Classic gives an overview.
-4. Optional: install Buddy Extras (https://github.com/totallywp/buddy-extras/releases/latest) for the Wall, Photos and the slideshow.
+4. Optional: install Buddy Extras (https://github.com/totallywp/buddy-extras/releases/latest) for the Wall and likes.
 
 New versions then show up under Dashboard > Updates like any other theme update.
 
@@ -42,11 +42,13 @@ With WP-CLI, `wp buddy-classic migrate --dry-run` shows what would be copied and
 
 = Where did the Wall, Photos and the slideshow go? =
 
-They moved into the companion plugin Buddy Extras. Install and activate it: it copies the Wall and Photos switches, the Wall and photo data of existing posts and the slides, and the theme places and styles them as before. Without the plugin, Buddy Classic works as a plain BuddyPress theme, and the Dashboard shows a dismissible notice with a link to it.
+The slideshow is in the theme. Until 1.4.0 it came from the companion plugin Buddy Extras; a version of the plugin that still has Slides keeps running them, and the theme takes over by itself once it does not. The slides are the same ones.
+
+The Wall is in Buddy Extras. Install and activate it: it copies the Wall switch and the Wall data of existing posts, and the theme places and styles them as before. Photos are in Buddy Extras up to 1.6.0; newer versions leave them to a plugin of their own, and the theme styles them the same. Without the plugin, Buddy Classic works as a plain BuddyPress theme, and the Dashboard shows a dismissible notice with a link to it.
 
 = I used the BuddyBoss Media plugin. What about my photos? =
 
-Buddy Extras 1.1.0 replaces BuddyBoss Media and copies its photos, albums, tags and settings, keeping their addresses. Switch the theme first, then follow "Moving from BuddyBoss Media" in the plugin's readme (https://github.com/totallywp/buddy-extras#moving-from-buddyboss-media).
+Buddy Extras 1.1.0 to 1.6.0 replaces BuddyBoss Media and copies its photos, albums, tags and settings, keeping their addresses. Switch the theme first, then follow "Moving from BuddyBoss Media" in the plugin's readme (https://github.com/totallywp/buddy-extras#moving-from-buddyboss-media).
 
 = Does my BuddyBoss 3.x or 4.x child theme still work? =
 
@@ -58,13 +60,22 @@ Buddy Classic is distributed through GitHub releases. The theme checks the lates
 
 = Which versions of Buddy Classic and Buddy Extras go together? =
 
-Any 1.x of each. If a release of one needs a newer version of the other, its changelog says so.
+Any of each: the theme asks the plugin what it has. If a release of one needs a newer version of the other, its changelog says so.
 
 = Where do I report a problem? =
 
 On GitHub: https://github.com/totallywp/buddy-classic/issues
 
 == Changelog ==
+
+= 1.4.0 =
+* New: the homepage slideshow is part of the theme. You no longer need Buddy Extras for it. Your slides, their pictures and the place of the slideshow stay the same, and there is nothing to do.
+* New: a switch for the slideshow under Customize > Buddy Classic > Slideshow. If you had switched Slides off in Buddy Extras, it stays off.
+* New: the shortcode `[buddy_classic_slides]` shows the slideshow on any page. Pages with `[buddy_extras_slides]` or `[bc_extras_slides]` keep working.
+* New: slides of BuddyBoss 3.x come along when you activate the theme. `wp buddy-classic migrate --revert-slides` gives them back before you return to BuddyBoss 3.x.
+* Changed: while a Buddy Extras that still has Slides is active, the plugin keeps running them, with its own switch. Once you update it to a version without Slides, or switch it off, the theme takes over by itself.
+* Changed: a page without a slideshow no longer loads the slideshow's styles and script when the theme runs it.
+* Fixed: the View link after a member's latest update, at the top of their profile, is underlined, so it stands out from the text without relying on colour.
 
 = 1.3.1 =
 * Fix: when a site switches from BuddyBoss, the settings of a BuddyBoss child theme that has since been deleted (such as "buddyboss-child") win over those of its parent theme, as an installed child theme's already did. Before, the parent's fonts, colors and links were copied instead. Sites that were already switched are not changed.

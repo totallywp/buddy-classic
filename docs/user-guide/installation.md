@@ -25,7 +25,7 @@ If your site was running a BuddyBoss 3.x or 4.x theme, activation copies its set
 
 ## The Buddy Extras notice
 
-If BuddyPress is active and Buddy Extras is not, users who may install or activate plugins (normally administrators) see a notice on the **Dashboard**, **Appearance > Themes** and **Plugins** screens. An active copy of the older plugin "Buddy Classic Extras" does not count, so the notice still shows. The notice says "Member Walls with likes, photo uploads and the homepage slideshow of Buddy Classic are now in the companion plugin Buddy Extras."
+If BuddyPress is active and Buddy Extras is not, users who may install or activate plugins (normally administrators) see a notice on the **Dashboard**, **Appearance > Themes** and **Plugins** screens. An active copy of the older plugin "Buddy Classic Extras" does not count, so the notice still shows. The notice says "Member Walls with likes, and more for your community, are in the companion plugin Buddy Extras."
 
 The notice has one of two buttons:
 
@@ -47,7 +47,7 @@ Go to **Appearance > Buddy Classic** for an overview with links. Users who may c
 The page has these cards:
 
 - **Customize.** A short text and an **Open the Customizer** button, which opens the **Buddy Classic** panel. Below it, tiles open each Customizer section: **Style**, **Logo**, **Header**, **Colors**, **Typography**, **Default avatars**, **Footer**, **Social links**, **Toolbar**, **Site icon** and **Additional CSS**. The **Style** tile shows the style in use, for example "Current: Default".
-- **Wall, Photos and Slideshow.** Shows whether Buddy Extras is active. With the plugin active, it lists the plugin's features, each marked **On** or **Off**, and administrators see an **Open Buddy Extras settings** button. With the plugin installed but not active, it offers **Activate Buddy Extras** and a **Go to Plugins** link. Without the plugin, it offers **Download Buddy Extras**. Each button shows only to users who may take that action.
+- **Wall, Photos and Slideshow.** Shows whether Buddy Extras is active. With the plugin active, it lists the plugin's features, each marked **On** or **Off**, and administrators see an **Open Buddy Extras settings** button. With the plugin installed but not active, it offers **Activate Buddy Extras** and a **Go to Plugins** link. Without the plugin, it offers **Download Buddy Extras**. Each button shows only to users who may take that action. While the theme runs the slideshow, the card also says whether it is on, with a **Manage the slides** button and a **Slideshow settings** link.
 - **Updates.** Shows the installed version and whether a newer one exists. Only users who may update themes see it. See [Updating Buddy Classic](updates.md).
 - **Help.** Links to **Documentation**, which opens this guide on totallywp.com, and to **Report a problem**, **Releases and release notes** and **Child themes** on GitHub.
 
@@ -57,7 +57,8 @@ The page has these cards:
 2. Create a menu and assign it to the **Primary Menu** location. Without one, the theme lists your pages. See [Toolbar and menus](toolbar-and-menus.md).
 3. Choose a look under **Style**. See [Choosing a style](styles.md).
 4. Add your logo. See [Logo and header](logo-and-header.md).
-5. Install Buddy Extras if you want Walls, likes, photo uploads or the slideshow.
+5. Add your first slides for the front page. See [Slides and the homepage slideshow](slides.md).
+6. Install Buddy Extras if you want Walls and likes.
 
 ## Related
 

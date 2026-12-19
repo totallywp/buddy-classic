@@ -11,6 +11,7 @@ This file lists every third-party file in the theme and every remote resource it
 | All PHP, CSS and JavaScript not listed below | BuddyBoss 3.x theme (Copyright BuddyBoss.com), modified by Buddy Classic contributors | GPLv3 or later | Yes |
 | `buddypress/**`, `css/buddypress.css`, most of `js/buddypress.js` | Based on the BuddyPress legacy template pack and the old bp-default theme (Copyright BuddyPress contributors) | GPLv2 or later | Yes |
 | `bbpress/**`, `css/bbpress.css` | Based on the bbPress default templates (Copyright bbPress contributors) | GPLv2 or later | Yes |
+| `js/slider.js`, `css/slides.css` | The homepage slideshow, written for Buddy Classic (the script replaced an earlier third-party slider whose licence could not be established; see "Removed during the licence audit"). In Buddy Extras from 1.0.0 until Buddy Classic 1.4.0 | Script GPLv2 or later, stylesheet GPLv3 or later | Yes |
 | `screenshot.png` | A screenshot of Buddy Classic itself (a member profile on a test site, taken with Playwright at 1200×900; the avatars are BuddyPress's bundled `bp-core/images/mystery-man.jpg`, GPLv2 or later, served in place of Gravatar while taking it; no photos) | GPLv3 or later, with the theme | Yes |
 
 ## Bundled JavaScript libraries
@@ -52,11 +53,10 @@ The BuddyBoss logos and `favicon.ico` were never copied.
 
 ## Moved to Buddy Extras
 
-The Wall, Photos and Slides moved to the companion plugin Buddy Extras in phase 05, with their bundled files. The plugin's own `LICENSES.md` lists them now:
+The Wall and Photos moved to the companion plugin Buddy Extras in phase 05, with their bundled files. The plugin's own `LICENSES.md` lists them now. Slides moved with them and came back in 1.4.0 (see "Theme code").
 
 | File in the theme before | In the plugin |
 | --- | --- |
-| `inc/slides/js/slider.js` | `assets/js/slider.js` |
 | `inc/pics/js/code.photoswipe.jquery-3.0.5.js`, `.min.js` (PhotoSwipe 3.0.5, MIT) | `assets/js/vendor/` |
 | `inc/pics/js/klass.min.js` (Klass 1.0, MIT) | `assets/js/vendor/` |
 | `inc/pics/css/pics.css`, the "photoswipe.css" part (MIT) | `assets/css/photos.css` |
@@ -64,7 +64,7 @@ The Wall, Photos and Slides moved to the companion plugin Buddy Extras in phase 
 
 Buddy Extras 1.1.0 replaced PhotoSwipe 3.0.5, Klass, the "photoswipe.css" part and the two images with PhotoSwipe 5 (MIT, listed in the plugin's `LICENSES.md`).
 
-`css/extras.css` (the Buddy Classic look of the plugin's Photos and slideshow) is theme code, GPLv3 or later.
+`css/extras.css` (the Buddy Classic look of Photos and the slideshow) is theme code, GPLv3 or later.
 
 ## Loaded from outside the theme
 
@@ -78,7 +78,7 @@ These are not in the theme folder; the theme asks WordPress to load them. The th
 
 | File | Why |
 | --- | --- |
-| `inc/slides/js/fwslider.js`, `fwslider.min.js` ("Full Width Slider 2.0", eightyclouds) | No licence statement, so it could not be shown to be GPL-compatible. Replaced by `inc/slides/js/slider.js` (now `assets/js/slider.js` in Buddy Extras). |
+| `inc/slides/js/fwslider.js`, `fwslider.min.js` ("Full Width Slider 2.0", eightyclouds) | No licence statement, so it could not be shown to be GPL-compatible. Replaced by a script of our own, now `js/slider.js`. |
 | `screenshot.png` (BuddyBoss marketing image) | BuddyBoss branding, an iPhone mock-up, a portrait and a flower photo with no known licence or model release. Replaced by a screenshot of Buddy Classic. |
 | `js/jquery.1.10.2.min.js` | MIT, but outdated with known XSS bugs. The theme uses WordPress's jQuery now. |
 | `inc/pics/assets/plupload*` (Plupload 1.5.7 with Flash and Silverlight binaries) | GPLv2, but unused apart from the Flash file, which is the kind WordPress removed for security reasons. Photos (now in Buddy Extras) uses WordPress's Plupload. |

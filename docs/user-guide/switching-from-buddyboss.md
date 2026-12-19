@@ -6,7 +6,7 @@ This page is for site owners moving a community from the BuddyBoss 3.x or 4.x th
 
 1. Make a full backup of your site, files and database.
 2. Install Buddy Classic. See [Installing Buddy Classic](installation.md).
-3. Install and activate Buddy Extras if your site uses the Wall, Photos or Slides. The theme does not move that data. See [Wall, Photos and Slides](#wall-photos-and-slides).
+3. Install and activate Buddy Extras if your site uses the Wall. The theme does not move that data. See [Wall, Photos and Slides](#wall-photos-and-slides).
 4. In **Settings > BuddyPress > Options**, set the **Template Pack** to **BP Legacy**. See [Requirements for Buddy Classic](requirements.md).
 5. Activate Buddy Classic under **Appearance > Themes**.
 
@@ -61,7 +61,9 @@ Some things are not part of the copy at all:
 
 ### Wall, Photos and Slides
 
-Wall, Photos and Slides data and switches are copied by Buddy Extras, not by the theme. See [Moving from BuddyBoss 3.x and its add-on plugins](https://github.com/totallywp/buddy-extras/blob/main/docs/user-guide/moving-from-buddyboss.md).
+Your slides come along with the theme: they keep their title, text, button and picture. See [Slides and the homepage slideshow](slides.md). If you go back to BuddyBoss 3.x later, run `wp buddy-classic migrate --revert-slides` first, so that theme finds them again. While an older Buddy Extras runs the slides, use `wp buddy-extras migrate --revert-slides`.
+
+The data and switches of the Wall are copied by Buddy Extras, not by the theme. Photos are copied by the plugin that runs them. See [Moving from BuddyBoss 3.x and its add-on plugins](https://github.com/totallywp/buddy-extras/blob/main/docs/user-guide/moving-from-buddyboss.md).
 
 ## When the copy runs
 

@@ -26,13 +26,23 @@ Updates come from the same GitHub releases and appear under Dashboard > Updates 
 - WordPress 6.4 or newer
 - BuddyPress 12 or newer, with the "legacy" template pack
 - bbPress (optional)
-- [Buddy Extras](https://github.com/totallywp/buddy-extras) (optional, recommended): member Walls with likes, photo uploads and the homepage slideshow
+- [Buddy Extras](https://github.com/totallywp/buddy-extras) (optional, recommended): member Walls with likes, and more for your community
 
-## Wall, Photos and the slideshow: Buddy Extras
+## Slides: the homepage slideshow
 
-The Wall, Photos and the homepage slideshow of BuddyBoss 3.x moved out of the theme into the companion plugin **Buddy Extras** (`buddy-extras`). The theme keeps their look (`css/extras.css`, the Customizer slideshow colour and font) and the places in its templates where they appear; the plugin holds the features, their settings (Settings > Buddy Extras, replacing the switches that were on Appearance > Buddy Classic) and their data.
+The slideshow of BuddyBoss 3.x is part of the theme (`inc/slides/`). It was in the companion plugin Buddy Extras from 1.0.0 until 1.4.0.
 
-- Without the plugin the theme works as a plain BuddyPress theme: no Walls (members' activity, "My Favorites"), no photo uploads, no slideshow. While the plugin is not active, the Dashboard, Themes and Plugins screens show a notice with a link to download or activate it; it can be dismissed.
+- Slides are posts of the type `buddy_classic_slides`, under **Slides** in the admin menu. The front page and the Front Page Template show the published ones; `[buddy_classic_slides]` shows them on any other page. The shortcodes of the plugin, `[buddy_extras_slides]` and `[bc_extras_slides]`, keep working.
+- The switch is Customize > Buddy Classic > Slideshow. Without a choice there, the one made in the plugin counts.
+- A Buddy Extras that still has Slides keeps running them, and the theme then only shows them. `buddy_classic_slides_owner()` (in `inc/extras.php`) says who does: `plugin`, `theme` or `none` (the plugin is active but was not loaded in this request).
+- Child themes: the markup, ids and classes are those the plugin printed. Override it with `template-parts/slides.php`; a copy of the plugin's template in `buddy-extras/slides.php` still works, and so does a `content-slides.php` that calls `buddy_extras_slides()` (with a deprecation notice; use `buddy_classic_slides()`). The timing has the filter `buddy_classic_slides_options`; `buddy_extras_slides_options` still works. The handles are `buddy_classic_slides` (style) and `buddy_classic_slider` (script).
+- The theme never deletes slides.
+
+## Wall and Photos: Buddy Extras
+
+The Wall and Photos of BuddyBoss 3.x moved out of the theme into the companion plugin **Buddy Extras** (`buddy-extras`). Versions after 1.6.0 leave Photos to a plugin of their own, which answers to the same names. The theme keeps their look (`css/extras.css`) and the places in its templates where they appear; the plugin holds the features, their settings (Settings > Buddy Extras, replacing the switches that were on Appearance > Buddy Classic) and their data.
+
+- Without the plugin the theme works as a plain BuddyPress theme: no Walls (members' activity, "My Favorites"), no photo uploads. While the plugin is not active, the Dashboard, Themes and Plugins screens show a notice with a link to download or activate it; it can be dismissed.
 - The theme calls the plugin only through `function_exists()`-guarded calls and the `buddy_classic_activity_post_form_icons` action (in `buddypress/activity/post-form.php`, where the plugin prints its "Add Photos" button). A child theme with its own copy of the post form (from bp-legacy or BuddyBoss 4.x) needs no change: since Buddy Extras 1.1.0 the plugin adds its button to a form without that action itself. `buddy_classic_extras_active( 'wall' | 'photos' | 'slides' )` (in `inc/extras.php`) says whether a module is on.
 - The theme declares `add_theme_support( 'buddy-extras' )`, which tells the plugin that the theme places the Like buttons, the uploader and the slideshow itself.
 - Buddy Classic 1.1.0 styles Photos 2.0 of Buddy Extras 1.1.0 (several photos per post, albums, group photos, the photos page, friend tagging, forum photos) in both styles, on desktop and phone. Photos 2.0 replaces the BuddyBoss Media plugin; how to move from it is in the plugin's [README](https://github.com/totallywp/buddy-extras#moving-from-buddyboss-media).
@@ -48,6 +58,7 @@ Everything the theme lets you set is under Appearance > Customize > **Buddy Clas
 | Header | Off by default, each on its own: a banner image (with a link and a text for screen readers) next to the logo on large screens, and a sign-up button for logged-out visitors while registration is open (your text and link; the registration page by default), at the end of a full-width navigation bar, next to a bar as wide as the page (the bar makes room for it, and the button is as tall), or as a bar under the phone header |
 | Layout colours, Text colours | Toolbar, header, navigation, links and buttons, icons, page background, footer top and bottom, site title, slideshow text, headings, body text |
 | Fonts | Site title, slideshow, headings and body text, from a fixed list of system and bundled fonts |
+| Slideshow | Whether to use slides (only while the theme runs them, see above) |
 | Default avatars | The picture for members and groups without one of their own: BuddyPress's default (Gravatar, or its "mystery person"), the bundled silhouette and globe, or your own image |
 | Footer | The footer text (`{year}` and `{site}` are filled in; links and simple formatting are allowed) and whether to show the "Powered by Buddy Classic" credit |
 | Social links | Footer icons for Facebook, X (Twitter), LinkedIn, YouTube, Instagram, Pinterest and an e-mail address |
@@ -97,14 +108,17 @@ BuddyBoss 4.x stores the same settings as 3.1, plus a few of its own:
 
 Settings are read from the BuddyBoss theme (installed as `buddyboss` for 4.x) and from any BuddyBoss child theme you used, also one you deleted since; the theme that was active before the switch wins. A BuddyBoss child theme that now runs on Buddy Classic (see "Child themes") has its own settings copied when you activate it. The migration only copies: old values are never deleted, and anything already set in Buddy Classic is never overwritten, so it is safe to run more than once and you can switch back.
 
-The Wall and Photos switches, Wall and Photos activity data, the homepage slides and the metadata of uploaded photos are copied by Buddy Extras when you activate it (see its readme); the two never touch each other's data. A BuddyBoss 4.x site that used the BuddyBoss Media plugin copies its photos, albums and tags with Buddy Extras 1.1.0 after switching the theme: follow [Moving from BuddyBoss Media](https://github.com/totallywp/buddy-extras#moving-from-buddyboss-media).
+The homepage slides of BuddyBoss 3.x get their current post type (`buddyboss_slides` becomes `buddy_classic_slides`, in place, because a copy would double them) and the picture size its current name. The ids are recorded, and `--revert-slides` undoes it before you return to BuddyBoss 3.x. While Buddy Extras runs Slides, the plugin does this instead.
+
+The Wall switch and the Wall's activity data are copied by Buddy Extras when you activate it (see its readme), and photos by the plugin that runs them; the two never touch each other's data. A BuddyBoss 4.x site that used the BuddyBoss Media plugin copies its photos, albums and tags with Buddy Extras 1.1.0 after switching the theme: follow [Moving from BuddyBoss Media](https://github.com/totallywp/buddy-extras#moving-from-buddyboss-media).
 
 With WP-CLI you can preview or rerun it:
 
 ```sh
 wp buddy-classic migrate --dry-run         # show what would be copied
 wp buddy-classic migrate                   # copy
-wp buddy-extras migrate --dry-run  # the same for the Wall, Photos and slides (plugin active)
+wp buddy-classic migrate --revert-slides   # give migrated slides their old post type back
+wp buddy-extras migrate --dry-run  # the same for the Wall (plugin active)
 ```
 
 ## Child themes

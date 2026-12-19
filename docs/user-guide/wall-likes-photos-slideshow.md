@@ -1,10 +1,10 @@
-# Walls, likes, photos and the slideshow
+# Walls, likes and photos
 
-Member Walls, likes, photo uploads and the homepage slideshow are not part of Buddy Classic. They come from the companion plugin Buddy Extras, and Buddy Classic presents them. This page shows what you see with the theme and what you see without the plugin.
+Member Walls and likes are not part of Buddy Classic. They come from the companion plugin Buddy Extras, and Buddy Classic presents them. Photo uploads come from a plugin too: Buddy Extras has them up to version 1.6.0. The homepage slideshow is part of the theme: see [Slides and the homepage slideshow](slides.md). This page shows what you see with the theme and what you see without the plugin.
 
 ## What the theme does and what the plugin does
 
-Buddy Classic places the buttons and styles them. Buddy Extras provides the features and holds every setting for them, under **Settings > Buddy Extras**. The theme works without the plugin.
+Buddy Classic places the buttons and styles them. The plugin provides the features and holds every setting for them. For Buddy Extras that is **Settings > Buddy Extras**. The theme works without the plugin.
 
 If BuddyPress is active and Buddy Extras is not, the **Dashboard**, **Appearance > Themes** and **Plugins** screens show a notice with a button to activate or download the plugin. Only users who may activate or install plugins see it, and each of them can dismiss it. See [The Buddy Extras notice](installation.md#the-buddy-extras-notice).
 
@@ -12,12 +12,11 @@ The theme has a version of these styles for each of its two styles, **Default** 
 
 ## Without the plugin
 
-| Feature | With Buddy Extras | Without it, or with the feature switched off |
+| Feature | With the plugin | Without it, or with the feature switched off |
 | --- | --- | --- |
 | Wall | Member activity becomes a Wall, with the post form on friends' profiles and a **Show:** filter | Plain BuddyPress: the post form shows only on your own profile |
 | Likes | **Like** and **Unlike** | **Favorite** and **Remove Favorite** |
 | Photos | **Add Photos** button, photo grids, albums | Not shown |
-| Slideshow | At the top of the front page | Nothing is shown |
 
 ## The Wall and likes
 
@@ -39,21 +38,9 @@ The theme styles the photo grid and the album screens. The **Album**, **Edit** a
 
 Member pages in the Buddy Extras guide: [Adding photos to posts and replies](https://github.com/totallywp/buddy-extras/blob/main/docs/user-guide/adding-photos.md), [Your Photos tab](https://github.com/totallywp/buddy-extras/blob/main/docs/user-guide/your-photos.md), [Albums](https://github.com/totallywp/buddy-extras/blob/main/docs/user-guide/albums.md) and [The photo viewer](https://github.com/totallywp/buddy-extras/blob/main/docs/user-guide/photo-viewer.md). For the owner's settings, see [Photos settings](https://github.com/totallywp/buddy-extras/blob/main/docs/user-guide/photos-settings.md) and [Edit Activity settings](https://github.com/totallywp/buddy-extras/blob/main/docs/user-guide/edit-activity-settings.md).
 
-## The homepage slideshow
-
-![The homepage slideshow with a slide title over a picture](images/extras-slideshow.png)
-
-The slideshow appears at the top of the front page, above the content and the Homepage sidebars. It also appears on any page that uses the **Front Page Template** page template. It shows only while the Slides feature of Buddy Extras is on and at least one slide exists. You add the slides in Buddy Extras and the theme styles them. Two Buddy Classic options affect it:
-
-- **Slide titles** under **Colors: Text** sets the colour of the slide title and the text under it.
-- **Slide titles** under **Typography** sets the font of the slide title.
-
-Both options appear in the Customizer only while the Slides feature is on. **Icons and indicators** under **Colors: Layout** also colours the slideshow's progress bar and the slide's button. See [Colours and fonts](colours-and-fonts.md).
-
-To add slides, see [Slides and the homepage slideshow](https://github.com/totallywp/buddy-extras/blob/main/docs/user-guide/slides.md).
-
 ## Related
 
+- [Slides and the homepage slideshow](slides.md)
 - [BuddyPress pages with Buddy Classic](buddypress.md)
 - [Colours and fonts](colours-and-fonts.md)
 - [Widget areas and page templates](widget-areas-and-page-templates.md)
