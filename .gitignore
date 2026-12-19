@@ -26,3 +26,6 @@ Thumbs.db
 # End-to-end test output
 /test-results/
 /playwright-report/
+
+# Git worktrees for parallel work (AGENTS.md, "One site, one folder").
+/.worktrees/
