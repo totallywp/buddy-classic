@@ -160,7 +160,8 @@ function buddy_classic_admin_tiles() {
 
 /**
  * Prints the Wall, Photos and Slideshow card, which depends on whether
- * Buddy Extras is active, installed or missing.
+ * Buddy Extras is active, installed or missing, which of the three it has,
+ * and who runs Slides.
  *
  * @since 1.0.0
  */
@@ -171,11 +172,20 @@ function buddy_classic_admin_extras_card() {
 
 		<?php if ( function_exists( 'buddy_extras_is_module_active' ) ) : ?>
 
-			<p class="buddy-classic-admin-muted"><?php esc_html_e( 'Member Walls with likes, photo uploads and the homepage slideshow come from the Buddy Extras plugin, which is active.', 'buddy-classic' ); ?></p>
+			<?php $has = function_exists( 'buddy_extras_modules' ) ? (array) buddy_extras_modules() : array(); ?>
+			<p class="buddy-classic-admin-muted">
+				<?php if ( isset( $has['photos'], $has['slides'] ) ) : ?>
+					<?php esc_html_e( 'Member Walls with likes, photo uploads and the homepage slideshow come from the Buddy Extras plugin, which is active.', 'buddy-classic' ); ?>
+				<?php elseif ( isset( $has['slides'] ) ) : ?>
+					<?php esc_html_e( 'Member Walls with likes and the homepage slideshow come from the Buddy Extras plugin, which is active.', 'buddy-classic' ); ?>
+				<?php else : ?>
+					<?php esc_html_e( 'Member Walls with likes come from the Buddy Extras plugin, which is active.', 'buddy-classic' ); ?>
+				<?php endif; ?>
+			</p>
 
-			<?php if ( function_exists( 'buddy_extras_modules' ) ) : ?>
+			<?php if ( $has ) : ?>
 				<ul class="buddy-classic-admin-features">
-					<?php foreach ( (array) buddy_extras_modules() as $module => $label ) : ?>
+					<?php foreach ( $has as $module => $label ) : ?>
 						<?php $on = buddy_extras_is_module_active( $module ); ?>
 						<li>
 							<span><?php echo esc_html( $label ); ?></span>
@@ -193,7 +203,7 @@ function buddy_classic_admin_extras_card() {
 
 		<?php elseif ( '' !== buddy_classic_extras_plugin_file() ) : ?>
 
-			<p><?php esc_html_e( 'Buddy Extras is installed but not active. Activate it to add member Walls with likes, photo uploads and the homepage slideshow.', 'buddy-classic' ); ?></p>
+			<p><?php esc_html_e( 'Buddy Extras is installed but not active. Activate it to add member Walls with likes and more for your community.', 'buddy-classic' ); ?></p>
 			<p class="buddy-classic-admin-actions">
 				<?php buddy_classic_extras_print_action_link( 'button button-primary' ); ?>
 				<?php if ( current_user_can( 'activate_plugins' ) ) : ?>
@@ -203,11 +213,30 @@ function buddy_classic_admin_extras_card() {
 
 		<?php else : ?>
 
-			<p><?php esc_html_e( 'The companion plugin Buddy Extras adds member Walls with likes, photo uploads and a homepage slideshow. The theme works without it.', 'buddy-classic' ); ?></p>
+			<p><?php esc_html_e( 'The companion plugin Buddy Extras adds member Walls with likes and more for your community. The theme works without it.', 'buddy-classic' ); ?></p>
 			<p class="buddy-classic-admin-actions">
 				<?php buddy_classic_extras_print_action_link( 'button' ); ?>
 			</p>
 
+		<?php endif; ?>
+
+		<?php if ( 'theme' === buddy_classic_slides_owner() ) : ?>
+			<?php $on = buddy_classic_slides_active(); ?>
+			<p class="buddy-classic-admin-slides">
+				<?php
+				if ( $on ) {
+					esc_html_e( 'The homepage slideshow is part of the theme. It shows the published slides at the top of the front page.', 'buddy-classic' );
+				} else {
+					esc_html_e( 'The homepage slideshow is part of the theme. It is switched off; your slides are kept.', 'buddy-classic' );
+				}
+				?>
+			</p>
+			<p class="buddy-classic-admin-actions">
+				<?php if ( $on && current_user_can( 'edit_posts' ) ) : ?>
+					<a class="button" href="<?php echo esc_url( admin_url( 'edit.php?post_type=' . BUDDY_CLASSIC_SLIDES_POST_TYPE ) ); ?>"><?php esc_html_e( 'Manage the slides', 'buddy-classic' ); ?></a>
+				<?php endif; ?>
+				<a href="<?php echo esc_url( buddy_classic_customizer_link( 'section', 'buddy_classic_slides_section' ) ); ?>"><?php esc_html_e( 'Slideshow settings', 'buddy-classic' ); ?></a>
+			</p>
 		<?php endif; ?>
 	</section>
 	<?php
