@@ -1,7 +1,7 @@
 #!/bin/sh
 # Integration tests for the BuddyBoss 3.x and 4.x migration, the back-compat layer,
 # the counts in the directory tabs, the header extras and login logo, and the
-# empty Left Sidebar, the template pack notice and the starter file message.
+# empty Left Sidebar, the template pack notice, the starter file message and Slides.
 #
 # Runs against a real WordPress site through WP-CLI (no Docker, no test database):
 # Buddy Classic must be the active theme and BuddyPress (activity component) active.
@@ -37,3 +37,12 @@ echo "== BP Legacy template pack notice"
 
 echo "== The starter file message"
 "$WP" eval-file "$DIR/test-starter-file.php"
+
+echo "== Who runs Slides, beside the Buddy Extras of this site"
+"$WP" eval-file "$DIR/test-slides-owner.php"
+
+echo "== Who runs Slides, with Buddy Extras active but not loaded"
+"$WP" --skip-plugins=buddy-extras eval-file "$DIR/test-slides-owner.php"
+
+echo "== Slides, run by the theme"
+"$WP" --require="$DIR/without-buddy-extras.php" eval-file "$DIR/test-slides.php"
