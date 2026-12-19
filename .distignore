@@ -61,3 +61,4 @@ Thumbs.db
 
 # Documentation (the starter child theme, image sources)
 /docs
+/.worktrees
