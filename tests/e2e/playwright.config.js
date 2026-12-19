@@ -37,7 +37,7 @@ const phone = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch:
 
 const MAX_FAILURES = process.env.E2E_MAX_FAILURES !== undefined ? Number(process.env.E2E_MAX_FAILURES) : 10;
 const TIER = process.env.E2E_TIER === 'quick' ? 'quick' : 'release';
-const PAGE_SPECS = /(visitor|member|extras|forums|header|layout|a11y)\.spec\.js$/;
+const PAGE_SPECS = /(visitor|member|extras|slides|forums|header|layout|a11y)\.spec\.js$/;
 const LAYOUT_SPEC = /layout\.spec\.js$/;
 const STYLES = (process.env.STYLES || 'default classic-306').split(/\s+/).filter(Boolean);
 const WIDTHS = (process.env.WIDTHS || 'desktop phone').split(/\s+/).filter(Boolean);
