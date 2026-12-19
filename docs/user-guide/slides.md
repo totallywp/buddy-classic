@@ -81,6 +81,8 @@ Buddy Extras had the slides before Buddy Classic 1.4.0. While a version that has
 
 When you update Buddy Extras to a version without Slides, or switch the plugin off, Buddy Classic takes over by itself. You see the same slides in the same place, and the slideshow stays off if you had switched it off in the plugin.
 
+> **Warning:** Before you delete a Buddy Extras that has Slides, open **Settings > Buddy Extras** and make sure **Delete the slides and these settings when the plugin is deleted** is not ticked. With it ticked, deleting the plugin also deletes your slides. The setting is off unless you ticked it, and switching the plugin off deletes nothing.
+
 ## Related
 
 - [Widget areas and page templates](widget-areas-and-page-templates.md)

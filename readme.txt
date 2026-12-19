@@ -74,6 +74,7 @@ On GitHub: https://github.com/totallywp/buddy-classic/issues
 * New: the shortcode `[buddy_classic_slides]` shows the slideshow on any page. Pages with `[buddy_extras_slides]` or `[bc_extras_slides]` keep working.
 * New: slides of BuddyBoss 3.x come along when you activate the theme. `wp buddy-classic migrate --revert-slides` gives them back before you return to BuddyBoss 3.x.
 * Changed: while a Buddy Extras that still has Slides is active, the plugin keeps running them, with its own switch. Once you update it to a version without Slides, or switch it off, the theme takes over by itself.
+* Note: if you ticked "Delete the slides and these settings when the plugin is deleted" in Buddy Extras, untick it before you delete that plugin. Otherwise your slides are deleted with it. It is off unless you ticked it.
 * Changed: a page without a slideshow no longer loads the slideshow's styles and script when the theme runs it.
 * Fixed: the View link after a member's latest update, at the top of their profile, is underlined, so it stands out from the text without relying on colour.
 
