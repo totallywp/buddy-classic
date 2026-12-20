@@ -179,7 +179,7 @@ function buddy_classic_admin_extras_card() {
 				<?php elseif ( isset( $has['slides'] ) ) : ?>
 					<?php esc_html_e( 'Member Walls with likes and the homepage slideshow come from the Buddy Extras plugin, which is active.', 'buddy-classic' ); ?>
 				<?php else : ?>
-					<?php esc_html_e( 'Member Walls with likes come from the Buddy Extras plugin, which is active.', 'buddy-classic' ); ?>
+					<?php esc_html_e( 'The Buddy Extras plugin is active. It adds these social features to your community:', 'buddy-classic' ); ?>
 				<?php endif; ?>
 			</p>
 
@@ -203,7 +203,7 @@ function buddy_classic_admin_extras_card() {
 
 		<?php elseif ( '' !== buddy_classic_extras_plugin_file() ) : ?>
 
-			<p><?php esc_html_e( 'Buddy Extras is installed but not active. Activate it to add member Walls with likes and more for your community.', 'buddy-classic' ); ?></p>
+			<p><?php esc_html_e( 'Buddy Extras is installed but not active. Activate it to add social features to your community, such as member Walls with likes.', 'buddy-classic' ); ?></p>
 			<p class="buddy-classic-admin-actions">
 				<?php buddy_classic_extras_print_action_link( 'button button-primary' ); ?>
 				<?php if ( current_user_can( 'activate_plugins' ) ) : ?>

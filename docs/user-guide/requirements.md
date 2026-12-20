@@ -42,7 +42,7 @@ The theme also has a sidebar for the blogs directory. It only shows on a multisi
 - **bbPress** is optional. With it active, forums get the theme's own templates and styles. See [Forums (bbPress)](forums.md).
 - **WooCommerce**: the theme declares support for it and shows shop pages full width.
 - The theme carries styling for a number of older plugins, such as Gravity Forms, Invite Anyone and BuddyDrive. These styles are carried over from the BuddyBoss theme.
-- **Buddy Extras** adds Member Walls with likes, and more for your community. These are not part of the theme. The theme works without the plugin. The older plugin called "Buddy Classic Extras" does not count: install Buddy Extras instead. See [Walls, likes and photos](wall-likes-photos-slideshow.md).
+- **Buddy Extras** adds social features to your community, such as Member Walls with likes. These are not part of the theme. The theme works without the plugin. The older plugin called "Buddy Classic Extras" does not count: install Buddy Extras instead. See [Walls, likes and photos](wall-likes-photos-slideshow.md).
 
 ## Phones and other devices
 

@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-20T06:09:01+00:00\n"
+"POT-Creation-Date: 2026-12-20T06:10:43+00:00\n"
 "Project-Id-Version: Buddy Classic 1.4.0\n"
 "Report-Msgid-Bugs-To: https://github.com/totallywp/buddy-classic/issues\n"
 "X-Domain: buddy-classic\n"
@@ -986,7 +986,7 @@ msgid "Member Walls with likes and the homepage slideshow come from the Buddy Ex
 msgstr ""
 
 #: inc/admin.php:182
-msgid "Member Walls with likes come from the Buddy Extras plugin, which is active."
+msgid "The Buddy Extras plugin is active. It adds these social features to your community:"
 msgstr ""
 
 #: inc/admin.php:192
@@ -1004,7 +1004,7 @@ msgid "Open Buddy Extras settings"
 msgstr ""
 
 #: inc/admin.php:206
-msgid "Buddy Extras is installed but not active. Activate it to add member Walls with likes and more for your community."
+msgid "Buddy Extras is installed but not active. Activate it to add social features to your community, such as member Walls with likes."
 msgstr ""
 
 #: inc/admin.php:210
