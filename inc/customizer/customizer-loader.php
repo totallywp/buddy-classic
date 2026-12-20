@@ -512,9 +512,11 @@ function buddy_classic_customize_register( $wp_customize ) {
 		$wp_customize->add_setting(
 			'buddy_classic_slides',
 			array(
+				// For the whole site, whichever child theme is active.
+				'type'              => 'option',
 				'default'           => buddy_classic_slides_default() ? '1' : '',
 				'transport'         => 'refresh',
-				'sanitize_callback' => 'buddy_classic_sanitize_checkbox',
+				'sanitize_callback' => 'buddy_classic_slides_sanitize_switch',
 				'capability'        => 'edit_theme_options',
 			)
 		);

@@ -70,7 +70,7 @@ Both **Slide titles** settings appear in the Customizer only while the slideshow
 2. Untick **Use slides**.
 3. Select **Publish**.
 
-There is then no slideshow and no **Slides** menu. Your slides are kept and show again when you switch it on. To remove a slide for good, delete it under **Slides**. The theme never deletes slides, also not when you switch to another theme or delete Buddy Classic.
+There is then no slideshow and no **Slides** menu. Your slides are kept and show again when you switch it on. The switch is for the whole site: it stays as you set it when you change to a child theme or back. To remove a slide for good, delete it under **Slides**. The theme never deletes slides, also not when you switch to another theme or delete Buddy Classic.
 
 ## With an older Buddy Extras
 

@@ -19,9 +19,10 @@
  * Slides belong to whoever runs them (buddy_classic_slides_owner()). While a
  * Buddy Extras does, its migration copies them and this one leaves them alone.
  * While the theme does, migrate_slides() copies the plugin's switch to the
- * theme's setting, renames BuddyBoss 3.x's slides and gives their pictures the
- * current size name: once each time the theme takes Slides over
- * (SLIDES_OWNED_OPTION), and on every full run.
+ * theme's setting (one option for the site, not a theme mod), renames
+ * BuddyBoss 3.x's slides and gives their pictures the current size name: once
+ * each time the theme takes Slides over (SLIDES_OWNED_OPTION), and on every
+ * full run.
  *
  * Rules:
  * - Copy, never delete. Old keys stay, so switching back to BuddyBoss still works.
@@ -84,10 +85,15 @@ class Buddy_Classic_Migration {
 
 	/**
 	 * Option that exists while the theme runs Slides and has taken them over:
-	 * the setting it copied then ('switch', null when it copied none) and the
-	 * theme it copied it for ('stylesheet').
+	 * the setting it copied then ('switch', null when it copied none).
 	 */
 	const SLIDES_OWNED_OPTION = 'buddy_classic_slides_owned';
+
+	/**
+	 * Option with the theme's own switch of the slideshow, '1' or ''. One for
+	 * the site, not a theme mod: see buddy_classic_slides_enabled().
+	 */
+	const SLIDES_SWITCH_OPTION = 'buddy_classic_slides';
 
 	/**
 	 * Old and new slides post type; their image sizes have the same names.
@@ -171,17 +177,17 @@ class Buddy_Classic_Migration {
 	protected static function hand_slides_back() {
 		$owned = get_option( self::SLIDES_OWNED_OPTION );
 
-		if ( is_array( $owned ) && isset( $owned['switch'], $owned['stylesheet'] ) && get_stylesheet() === $owned['stylesheet'] && get_theme_mod( 'buddy_classic_slides' ) === $owned['switch'] ) {
-			remove_theme_mod( 'buddy_classic_slides' );
+		if ( is_array( $owned ) && isset( $owned['switch'] ) && (bool) get_option( self::SLIDES_SWITCH_OPTION ) === $owned['switch'] ) {
+			delete_option( self::SLIDES_SWITCH_OPTION );
 		}
 
 		delete_option( self::SLIDES_OWNED_OPTION );
 	}
 
 	/**
-	 * Whether this theme is the site's active theme, not one that is only
-	 * previewed: a preview filters the options that name the active theme, so
-	 * this reads them as stored.
+	 * Whether this theme (or this child theme of it) is the site's active
+	 * theme, not one that is only previewed: a preview filters the options
+	 * that name the active theme, so this reads them as stored.
 	 *
 	 * @since 1.4.0
 	 *
@@ -190,7 +196,7 @@ class Buddy_Classic_Migration {
 	protected static function is_really_active() {
 		$options = wp_load_alloptions();
 
-		return isset( $options['template'] ) && get_template() === $options['template'];
+		return isset( $options['template'], $options['stylesheet'] ) && get_template() === $options['template'] && get_stylesheet() === $options['stylesheet'];
 	}
 
 	/**
@@ -878,13 +884,7 @@ class Buddy_Classic_Migration {
 		$this->migrate_slides_image_size();
 
 		if ( ! $this->dry_run ) {
-			add_option(
-				self::SLIDES_OWNED_OPTION,
-				array(
-					'switch'     => $switch,
-					'stylesheet' => get_stylesheet(),
-				)
-			);
+			add_option( self::SLIDES_OWNED_OPTION, array( 'switch' => $switch ) );
 		}
 	}
 
@@ -897,22 +897,21 @@ class Buddy_Classic_Migration {
 	protected function migrate_slides_switch() {
 		$from   = 'bc_extras_settings[slides]';
 		$plugin = get_option( 'bc_extras_settings' );
-		$mods   = (array) get_theme_mods();
 
 		if ( ! is_array( $plugin ) || ! isset( $plugin['slides'] ) ) {
-			$this->add_log( 'theme_mod', $from, 'buddy_classic_slides', 'missing' );
+			$this->add_log( 'option', $from, self::SLIDES_SWITCH_OPTION, 'missing' );
 			return null;
 		}
-		if ( array_key_exists( 'buddy_classic_slides', $mods ) ) {
-			$this->add_log( 'theme_mod', $from, 'buddy_classic_slides', 'exists' );
+		if ( null !== $this->get_existing_option( self::SLIDES_SWITCH_OPTION ) ) {
+			$this->add_log( 'option', $from, self::SLIDES_SWITCH_OPTION, 'exists' );
 			return null;
 		}
 
 		$value = (bool) $plugin['slides'];
 		if ( ! $this->dry_run ) {
-			set_theme_mod( 'buddy_classic_slides', $value );
+			update_option( self::SLIDES_SWITCH_OPTION, buddy_classic_slides_sanitize_switch( $value ) );
 		}
-		$this->add_log( 'theme_mod', $from, 'buddy_classic_slides', $this->dry_run ? 'would copy' : 'copied' );
+		$this->add_log( 'option', $from, self::SLIDES_SWITCH_OPTION, $this->dry_run ? 'would copy' : 'copied' );
 
 		return $value;
 	}

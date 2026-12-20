@@ -135,6 +135,9 @@ $touched = array_merge(
 		'buddyboss_adminbar',
 		'avatar_default',
 		Buddy_Classic_Migration::AVATAR_BACKUP_OPTION,
+		Buddy_Classic_Migration::SLIDES_SWITCH_OPTION,
+		Buddy_Classic_Migration::SLIDES_OWNED_OPTION,
+		Buddy_Classic_Migration::SLIDES_OPTION,
 		Buddy_Classic_Migration::VERSION_OPTION,
 		Buddy_Classic_Migration::LOG_OPTION,
 	)
