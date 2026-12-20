@@ -1,6 +1,8 @@
 // npm run test:changed: the quick tier, plus the release-tier specs for the
 // risky areas that changed since origin/main (committed, staged, unstaged
-// and untracked files, in this repo and in Buddy Extras next to it).
+// and untracked files, in this repo and in Buddy Extras next to it). A change
+// in Buddy Extras adds the theme's specs that test the plugin inside the
+// theme; the plugin's own tests are run in its repo (its npm run test:changed).
 //
 // The mapping is the table below: a path pattern and the specs it needs. A
 // page spec (visitor, member, forums, extras, layout) then runs in every
@@ -63,9 +65,9 @@ for (const [repo, re, add] of MAP) {
 	}
 }
 
-const run = (cmd, args, env = {}, cwd = THEME) => {
+const run = (cmd, args, env = {}) => {
 	console.log(`\n$ ${cmd} ${args.join(' ')}`);
-	const r = spawnSync(cmd, args, { cwd, stdio: 'inherit', env: { ...process.env, ...env } });
+	const r = spawnSync(cmd, args, { cwd: THEME, stdio: 'inherit', env: { ...process.env, ...env } });
 	return r.status === 0;
 };
 
@@ -74,8 +76,5 @@ if (specs.size) {
 	ok = run('npx', ['playwright', 'test', '-c', 'tests/e2e/playwright.config.js', ...[...specs].map((s) => `specs/${s}.spec.js`)], { E2E_TIER: 'release' }) && ok;
 } else {
 	console.log('\nNo risky area changed: the quick tier is enough.');
-}
-if (files.plugin.length && fs.existsSync(path.join(PLUGIN, 'package.json'))) {
-	ok = run('npm', ['run', 'test:quick'], {}, PLUGIN) && ok;
 }
 process.exit(ok ? 0 : 1);
