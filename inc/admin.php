@@ -159,16 +159,16 @@ function buddy_classic_admin_tiles() {
 }
 
 /**
- * Prints the Wall, Photos and Slideshow card, which depends on whether
- * Buddy Extras is active, installed or missing, which of the three it has,
- * and who runs Slides.
+ * Prints the Buddy Extras and Slideshow card, which depends on whether
+ * Buddy Extras is active, installed or missing, which features it has, and
+ * who runs Slides.
  *
  * @since 1.0.0
  */
 function buddy_classic_admin_extras_card() {
 	?>
 	<section class="buddy-classic-admin-card" aria-labelledby="buddy-classic-admin-extras-title">
-		<h2 id="buddy-classic-admin-extras-title"><?php esc_html_e( 'Wall, Photos and Slideshow', 'buddy-classic' ); ?></h2>
+		<h2 id="buddy-classic-admin-extras-title"><?php esc_html_e( 'Buddy Extras and Slideshow', 'buddy-classic' ); ?></h2>
 
 		<?php if ( function_exists( 'buddy_extras_is_module_active' ) ) : ?>
 
@@ -213,7 +213,7 @@ function buddy_classic_admin_extras_card() {
 
 		<?php else : ?>
 
-			<p><?php esc_html_e( 'The companion plugin Buddy Extras adds member Walls with likes and more for your community. The theme works without it.', 'buddy-classic' ); ?></p>
+			<p><?php esc_html_e( 'The plugin Buddy Extras adds social features to your community, such as member Walls with likes. Buddy Classic works without it.', 'buddy-classic' ); ?></p>
 			<p class="buddy-classic-admin-actions">
 				<?php buddy_classic_extras_print_action_link( 'button' ); ?>
 			</p>

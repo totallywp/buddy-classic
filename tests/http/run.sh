@@ -67,9 +67,9 @@ fi
 echo "== Settings page"
 CK=$(cookie 1)
 S=$(get "$CK" "$URL/wp-admin/themes.php?page=buddy_classic_settings_menu")
-has "$S" | grep -q 'Wall, Photos and Slideshow'; check $? "the settings page points to Buddy Extras"
+has "$S" | grep -q 'Buddy Extras and Slideshow'; check $? "the settings page points to Buddy Extras"
 CS=$(cookie "$A")
-get "$CS" "$URL/wp-admin/themes.php?page=buddy_classic_settings_menu" | grep -q 'Wall, Photos and Slideshow'; [ $? = 1 ]; check $? "a subscriber cannot open the settings page"
+get "$CS" "$URL/wp-admin/themes.php?page=buddy_classic_settings_menu" | grep -q 'Buddy Extras and Slideshow'; [ $? = 1 ]; check $? "a subscriber cannot open the settings page"
 
 echo "== Buddy Extras notice"
 META=buddy_classic_extras_notice_dismissed
