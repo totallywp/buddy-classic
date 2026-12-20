@@ -3,7 +3,7 @@ Contributors: aronprins
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.3.1
+Stable tag: 1.4.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -74,7 +74,7 @@ On GitHub: https://github.com/totallywp/buddy-classic/issues
 * New: the shortcode `[buddy_classic_slides]` shows the slideshow on any page. Pages with `[buddy_extras_slides]` or `[bc_extras_slides]` keep working.
 * New: slides of BuddyBoss 3.x come along when you activate the theme. `wp buddy-classic migrate --revert-slides` gives them back before you return to BuddyBoss 3.x.
 * Changed: while a Buddy Extras that still has Slides is active, the plugin keeps running them, with its own switch. Once you update it to a version without Slides, or switch it off, the theme takes over by itself.
-* Note: if you ticked "Delete the slides and these settings when the plugin is deleted" in Buddy Extras, untick it before you delete that plugin. Otherwise your slides are deleted with it. It is off unless you ticked it.
+* Note: a Buddy Extras older than 2.0.0 deletes your slides when you delete the plugin with "Delete the slides and these settings when the plugin is deleted" ticked. Update Buddy Extras to 2.0.0 first, or untick it. It is off unless you ticked it.
 * Changed: a page without a slideshow no longer loads the slideshow's styles and script when the theme runs it.
 * Fixed: the previews of classic widgets on the Widgets screen run the theme's script without errors when BuddyPress is switched off.
 * Fixed: the View link after a member's latest update, at the top of their profile, is underlined, so it stands out from the text without relying on colour.
