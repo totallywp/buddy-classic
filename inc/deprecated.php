@@ -17,12 +17,13 @@
  *   (e.g. buddyboss_entry_meta()) still overrides the theme's version;
  * - the old constants and globals stay available as aliases.
  *
- * The Wall and Photos moved to the Buddy Extras plugin, which keeps their old
- * names (hooks, template helpers, BUDDYBOSS_WALL_ENABLED and the other module
- * constants, $buddyboss_wall, $buddyboss_pics). Without the plugin this file
- * defines the module constants as false, so old templates that test them
- * still run. Slides came back from the plugin in 1.4.0: while the theme runs
- * them, buddy_classic_slides_declare_old_names() offers the plugin's names.
+ * The Wall is in the Buddy Extras plugin, and Photos are in a plugin of their
+ * own (in Buddy Extras up to 1.6.0). The plugins keep the old names (hooks,
+ * template helpers, BUDDYBOSS_WALL_ENABLED and the other module constants,
+ * $buddyboss_wall, $buddyboss_pics). Without them this file defines the
+ * module constants as false, so old templates that test them still run. Slides
+ * came back from Buddy Extras in 1.4.0: while the theme runs them,
+ * buddy_classic_slides_declare_old_names() offers the plugin's names.
  *
  * This file is loaded before the rest of the theme code, so the pluggable
  * overrides below are in place before the theme defines its defaults.
@@ -314,8 +315,9 @@ function buddy_classic_define_legacy_aliases() {
 		define( 'BUDDYBOSS_DEBUG', BUDDY_CLASSIC_DEBUG );
 	}
 
-	// The Buddy Extras plugin defines these (on plugins_loaded, so
-	// before the theme loads) when it is active. Without it the modules are off.
+	// Buddy Extras and the plugin that runs Photos define these (on
+	// plugins_loaded, so before the theme loads) when they are active. Without
+	// them the modules are off.
 	foreach ( array( 'BUDDYBOSS_WALL_ENABLED', 'BUDDY_CLASSIC_WALL_ENABLED', 'BUDDYBOSS_PICS_ENABLED', 'BUDDY_CLASSIC_PICS_ENABLED' ) as $constant ) {
 		if ( ! defined( $constant ) ) {
 			define( $constant, false );

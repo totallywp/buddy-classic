@@ -15,7 +15,7 @@ require_once __DIR__ . '/deprecated.php';
  */
 define( 'BUDDY_CLASSIC_VERSION', '1.4.0' );
 
-// Buddy Extras (Wall, Photos) and who runs Slides: read by the theme options.
+// Buddy Extras, Photos and who runs Slides: read by the theme options.
 require_once __DIR__ . '/extras.php';
 
 // Slides, the homepage slideshow, unless Buddy Extras runs them.

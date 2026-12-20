@@ -3,9 +3,9 @@
  * BuddyPress - Activity Post Form
  *
  * Based on bp-legacy activity/post-form.php (BuddyPress 12.0.0), plus the
- * Wall rules (who may post on a profile) and a place for the photo uploader,
- * both from the Buddy Extras plugin when it is active. Also shown on
- * the plugin's Photos tab (Buddy Extras 1.1.0 or newer).
+ * Wall rules (who may post on a profile, from the Buddy Extras plugin) and a
+ * place for the photo uploader (from the plugin that runs Photos), each when
+ * the plugin is active. Also shown on the Photos tab of that plugin.
  *
  * @package BuddyPress
  * @subpackage Buddy_Classic
@@ -105,8 +105,9 @@ $buddy_classic_mention = isset( $_GET['r'] ) ? sanitize_user( wp_unslash( $_GET[
 				<div id="whats-new-icons">
 					<?php
 					/**
-					 * Fires in the icon area of the post form. The Photos module of
-					 * Buddy Extras prints its "Add Photo" button here.
+					 * Fires in the icon area of the post form. The plugin that runs
+					 * Photos prints its "Add Photos" button here, and Buddy Extras
+					 * the other tools.
 					 *
 					 * @since 1.0.0
 					 */

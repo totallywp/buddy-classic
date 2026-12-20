@@ -3,9 +3,8 @@
 # settings page and the notice that recommends Buddy Extras.
 #
 # Runs against the local site over HTTP (curl) and WP-CLI: Buddy Classic must be
-# active, with BuddyPress. The Wall, likes and Photos moved to the Buddy Classic
-# Extras plugin, which has its own HTTP tests. This creates one member
-# (bc-sec-a) and deletes it at the end.
+# active, with BuddyPress. The Wall and likes are tested in Buddy Extras. This
+# creates one member (bc-sec-a) and deletes it at the end.
 #
 # Usage: WP_CLI_BIN=/path/to/wp tests/http/run.sh
 #        SITE_URL overrides the site address (default: the "home" option).

@@ -6,7 +6,7 @@ This page describes what Buddy Classic gives each BuddyPress screen, for the sit
 
 Buddy Classic is built for BuddyPress's **BP Legacy** template pack. Choose it under **Settings > BuddyPress > Options**, in the **Template Pack** list. If the list shows another pack, such as **BP Nouveau**, BuddyPress pages look wrong. Administrators then see a warning on the Dashboard, on **Appearance > Themes** and on **Appearance > Buddy Classic**, with a button that opens the BuddyPress options. See [Requirements for Buddy Classic](requirements.md) for the full list.
 
-The theme does not add Member Walls, likes or photo uploads. Walls and likes come from the companion plugin Buddy Extras, and photos from a plugin too. The sections below say where a screen changes when the plugin is active and its feature is switched on. Without it, BuddyPress behaves as it normally does.
+The theme does not add Member Walls, likes or photo uploads. Walls and likes come from the plugin Buddy Extras, and photos from a plugin of their own. The sections below say where a screen changes when the plugin is active and its feature is switched on. Without the plugins, BuddyPress behaves as it normally does.
 
 ## What every BuddyPress page has
 
@@ -38,9 +38,9 @@ The greeting depends on where you are:
 - On the activity page or your own profile: "What's new, *first name*?"
 - In a group: "What's new in *group name*, *first name*?"
 - On another member's Wall: "Write something to *name*?"
-- On the Buddy Extras photo screens: "Add a photo, *first name*"
+- On the photo screens, with the plugin that runs Photos: "Add a photo, *first name*"
 
-The buttons are **Post Update** and, with Buddy Extras Photos, **Add Photos**. On the activity page, **Post in:** lets you choose **My Profile** or one of your groups.
+The buttons are **Post Update** and, with the plugin that runs Photos, **Add Photos**. On the activity page, **Post in:** lets you choose **My Profile** or one of your groups.
 
 With the Wall on, you cannot post on another member's profile unless you are friends. You see "You and *name* are not friends. Request friendship to post to their Wall." Administrators can always post. Visitors who are logged out see "You need to log in to post to this user's Wall.", or "You need to log in or create an account to post to this user's Wall." while registration is open. Without the Wall, the form appears on your own profile and not on other members' profiles.
 
@@ -65,7 +65,7 @@ The header depends on BuddyPress's cover image setting.
 - **Cover images on:** on large screens, a cover image the member uploaded appears as a banner above the header, and the title and tabs move down under it. Without an uploaded cover image, no banner shows. On phones there is no cover, only a compact header.
 - **Cover images off:** the header shows the avatar, the @name, when the member was last active and the action buttons.
 
-The tabs are BuddyPress's own, followed by any items you put in the **Profile: Extra Links** menu. See [Toolbar and menus](toolbar-and-menus.md). With the Buddy Extras Wall on, the Activity tab is called **Wall**. With Buddy Extras Photos on, a **Photos** tab is added. On the activity sub-tabs, the **Show:** filter appears only with the Wall on.
+The tabs are BuddyPress's own, followed by any items you put in the **Profile: Extra Links** menu. See [Toolbar and menus](toolbar-and-menus.md). With the Buddy Extras Wall on, the Activity tab is called **Wall**. With the plugin that runs Photos, a **Photos** tab is added. On the activity sub-tabs, the **Show:** filter appears only with the Wall on.
 
 ## Groups
 

@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-20T06:08:00+00:00\n"
+"POT-Creation-Date: 2026-12-20T06:09:01+00:00\n"
 "Project-Id-Version: Buddy Classic 1.4.0\n"
 "Report-Msgid-Bugs-To: https://github.com/totallywp/buddy-classic/issues\n"
 "X-Domain: buddy-classic\n"
@@ -262,7 +262,7 @@ msgstr ""
 
 #: buddypress/activity/index.php:197
 #: buddypress/members/single/activity.php:23
-#: inc/deprecated.php:531
+#: inc/deprecated.php:533
 #: inc/theme-functions.php:195
 msgid "Show:"
 msgstr ""
@@ -325,21 +325,21 @@ msgid "Add a photo, %s"
 msgstr ""
 
 #. translators: accessibility text
-#: buddypress/activity/post-form.php:123
+#: buddypress/activity/post-form.php:124
 msgid "Post what's new"
 msgstr ""
 
-#: buddypress/activity/post-form.php:135
+#: buddypress/activity/post-form.php:136
 msgid "Post Update"
 msgstr ""
 
-#: buddypress/activity/post-form.php:145
-#: inc/deprecated.php:532
+#: buddypress/activity/post-form.php:146
+#: inc/deprecated.php:534
 #: inc/theme-functions.php:196
 msgid "Post in:"
 msgstr ""
 
-#: buddypress/activity/post-form.php:147
+#: buddypress/activity/post-form.php:148
 msgid "My Profile"
 msgstr ""
 

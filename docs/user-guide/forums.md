@@ -40,7 +40,7 @@ With BuddyPress and bbPress both active, a member's profile has a **Forums** tab
 
 ## Photos in forums
 
-With Buddy Extras, members can add photos to topics and replies. The plugin provides the feature and its settings. See [Photos in the forums](https://github.com/totallywp/buddy-extras/blob/main/docs/user-guide/forum-photos.md).
+With the plugin that runs Photos, members can add photos to topics and replies. The plugin provides the feature and its settings. See [Walls, likes and photos](wall-likes-photos-slideshow.md#photos).
 
 ## Related
 
