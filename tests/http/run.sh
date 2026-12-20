@@ -3,9 +3,8 @@
 # settings page and the notice that recommends Buddy Extras.
 #
 # Runs against the local site over HTTP (curl) and WP-CLI: Buddy Classic must be
-# active, with BuddyPress. The Wall, likes and Photos moved to the Buddy Classic
-# Extras plugin, which has its own HTTP tests. This creates one member
-# (bc-sec-a) and deletes it at the end.
+# active, with BuddyPress. The Wall and likes are tested in Buddy Extras. This
+# creates one member (bc-sec-a) and deletes it at the end.
 #
 # Usage: WP_CLI_BIN=/path/to/wp tests/http/run.sh
 #        SITE_URL overrides the site address (default: the "home" option).
@@ -67,9 +66,9 @@ fi
 echo "== Settings page"
 CK=$(cookie 1)
 S=$(get "$CK" "$URL/wp-admin/themes.php?page=buddy_classic_settings_menu")
-has "$S" | grep -q 'Wall, Photos and Slideshow'; check $? "the settings page points to Buddy Extras"
+has "$S" | grep -q 'Buddy Extras and Slideshow'; check $? "the settings page points to Buddy Extras"
 CS=$(cookie "$A")
-get "$CS" "$URL/wp-admin/themes.php?page=buddy_classic_settings_menu" | grep -q 'Wall, Photos and Slideshow'; [ $? = 1 ]; check $? "a subscriber cannot open the settings page"
+get "$CS" "$URL/wp-admin/themes.php?page=buddy_classic_settings_menu" | grep -q 'Buddy Extras and Slideshow'; [ $? = 1 ]; check $? "a subscriber cannot open the settings page"
 
 echo "== Buddy Extras notice"
 META=buddy_classic_extras_notice_dismissed

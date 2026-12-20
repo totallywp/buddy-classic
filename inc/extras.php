@@ -2,10 +2,10 @@
 /**
  * Integration with the Buddy Extras plugin.
  *
- * The Wall and Photos moved from the theme to the companion plugin Buddy
- * Extras (Photos may be run by another plugin, under the same names). The
- * theme keeps their look (CSS) and the places in its templates where they
- * appear; it calls the plugin only through the guarded helpers below and the
+ * Buddy Extras runs the Wall and likes. Photos are run by a plugin of their
+ * own, or by Buddy Extras up to 1.6.0, under the same names. The theme has
+ * their look (CSS) and the places in its templates where they appear; it
+ * calls the plugin only through the guarded helpers below and the
  * buddy_classic_activity_post_form_icons action, so it runs the same with the
  * plugin missing.
  *
@@ -314,7 +314,7 @@ function buddy_classic_extras_notice() {
 	?>
 	<div class="notice notice-info buddy-classic-extras-notice">
 		<p>
-			<?php esc_html_e( 'Member Walls with likes, and more for your community, are in the companion plugin Buddy Extras.', 'buddy-classic' ); ?>
+			<?php esc_html_e( 'The plugin Buddy Extras adds social features to your community, such as member Walls with likes. Buddy Classic works without it.', 'buddy-classic' ); ?>
 		</p>
 		<p>
 			<?php buddy_classic_extras_print_action_link(); ?>

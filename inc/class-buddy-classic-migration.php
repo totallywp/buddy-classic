@@ -12,9 +12,9 @@
  * relative logo URL is made absolute, and the settings Buddy Classic has no
  * equivalent for are reported, not copied.
  *
- * The Wall and Photos data (module switches, activity meta) is copied by the
- * Buddy Extras plugin, which owns those modules (Buddy_Extras_Migration). The
- * two never touch each other's keys.
+ * The Wall's data (module switch, activity meta) is copied by the Buddy Extras
+ * plugin (Buddy_Extras_Migration), and that of Photos by the plugin that runs
+ * them. Theme and plugins never touch each other's keys.
  *
  * Slides belong to whoever runs them (buddy_classic_slides_owner()). While a
  * Buddy Extras does, its migration copies them and this one leaves them alone.

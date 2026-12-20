@@ -228,7 +228,7 @@ test('the Buddy Extras notice shows only while the plugin is missing', async ({ 
 
 		// The overview page says the plugin is installed but not active.
 		await page.goto('/wp-admin/themes.php?page=buddy_classic_settings_menu');
-		const card = page.locator('.buddy-classic-admin-card', { hasText: 'Wall, Photos and Slideshow' });
+		const card = page.locator('.buddy-classic-admin-card', { hasText: 'Buddy Extras and Slideshow' });
 		await expect(card).toContainText('installed but not active');
 		await expect(card.locator('a.button-primary[href*="action=activate"]')).toBeVisible();
 		await expect(card.getByRole('link', { name: 'Go to Plugins' })).toBeVisible();
