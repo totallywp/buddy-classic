@@ -104,7 +104,7 @@ test('widgets screen shows the theme\'s widget areas', async ({ page }) => {
 
 test('menus: create a primary menu and see it on the site', async ({ page }) => {
 	const name = 'E2E menu ' + Date.now();
-	const locations = php('return get_theme_mod( "nav_menu_locations", array() );');
+	const { locations, last } = php('global $wpdb; return array( "locations" => get_theme_mod( "nav_menu_locations", array() ), "last" => (int) $wpdb->get_var( "SELECT MAX(ID) FROM $wpdb->posts" ) );');
 	try {
 		await page.goto('/wp-admin/nav-menus.php?action=edit&menu=0');
 		await page.locator('#menu-name').fill(name);
@@ -140,8 +140,15 @@ test('menus: create a primary menu and see it on the site', async ({ page }) => 
 		await front.goto('/');
 		await expect(front.locator('#site-navigation, .main-navigation').first().locator('a', { hasText: 'Sample Page' }).first()).toBeAttached();
 	} finally {
-		// Also after a failure half-way: the menu and its place.
-		php('$m = wp_get_nav_menu_object( $args["name"] ); if ( $m ) { wp_delete_nav_menu( $m->term_id ); } set_theme_mod( "nav_menu_locations", $args["locations"] ); return true;', { name, locations });
+		// Also after a failure half-way: the menu, its place, and the item that
+		// was added but not saved (a draft, which belongs to no menu yet).
+		php(
+			`$m = wp_get_nav_menu_object( $args['name'] ); if ( $m ) { wp_delete_nav_menu( $m->term_id ); }
+			set_theme_mod( 'nav_menu_locations', $args['locations'] );
+			foreach ( get_posts( array( 'post_type' => 'nav_menu_item', 'post_status' => 'draft', 'numberposts' => 20, 'fields' => 'ids' ) ) as $id ) { if ( $args['last'] > 0 && $id > $args['last'] ) { wp_delete_post( $id, true ); } }
+			return true;`,
+			{ name, locations, last }
+		);
 	}
 });
 
