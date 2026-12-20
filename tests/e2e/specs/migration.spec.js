@@ -1,6 +1,7 @@
 // Moving from BuddyBoss 3.x and 4.x to Buddy Classic.
 //
-// 1. The WP-CLI migration and back-compat tests of both repos (composer test).
+// 1. The theme's WP-CLI migration and back-compat tests (composer test).
+//    Buddy Extras runs its own before its own releases.
 // 2. Real switches: with BuddyBoss 3.1.3 or 4.3.4 active and its settings and
 //    content seeded the way it stored them, the administrator activates
 //    Buddy Classic on the Themes screen, and the site shows the old settings
@@ -15,16 +16,12 @@
 // core files, listed by their text; anything from Buddy Classic still fails.
 
 import { spawnSync } from 'node:child_process';
-import fs from 'node:fs';
-import path from 'node:path';
 import { test, expect } from '../lib/fixtures.js';
 import { THEME_DIR, WP_CLI, cookiesFor, php, uniq, wp } from '../lib/wp.js';
 import { restoreState } from '../lib/state.js';
 import { expectSite } from '../lib/site-watch.js';
 import { PHOTO } from '../lib/wp.js';
 import { photosRun } from '../lib/photos.js';
-
-const PLUGIN_DIR = path.resolve(THEME_DIR, '../../plugins/buddy-extras');
 
 function composerTest(dir) {
 	const run = spawnSync('composer', ['test'], { cwd: dir, env: { ...process.env, WP_CLI_BIN: WP_CLI }, encoding: 'utf8', timeout: 600000 });
@@ -35,13 +32,6 @@ function composerTest(dir) {
 
 test('theme migration and back-compat tests (composer test)', async () => {
 	const { status, out } = composerTest(THEME_DIR);
-	expect(status, out).toBe(0);
-	expect(out).not.toMatch(/FAIL/);
-});
-
-test('plugin migration and back-compat tests (composer test)', async () => {
-	test.skip(!fs.existsSync(path.join(PLUGIN_DIR, 'composer.json')), 'Buddy Extras repo not found next to the theme');
-	const { status, out } = composerTest(PLUGIN_DIR);
 	expect(status, out).toBe(0);
 	expect(out).not.toMatch(/FAIL/);
 });

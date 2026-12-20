@@ -6,6 +6,10 @@
 // page spec (visitor, member, forums, extras, layout) then runs in every
 // style and width of the release tier; a site spec in the `site` project.
 // Usage: npm run test:changed [-- --base <ref>]
+//
+// npm run test:patch is the same with --base last-release: each repo is
+// compared with its own newest release tag. It is the check before a patch
+// release (AGENTS.md, "Releases").
 
 import { execFileSync, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -36,10 +40,15 @@ function changed(dir) {
 		return [];
 	}
 	const git = (...a) => execFileSync('git', ['-C', dir, ...a], { encoding: 'utf8' }).split('\n').filter(Boolean);
+	let base = BASE;
 	try {
-		return [...new Set([...git('diff', '--name-only', BASE), ...git('ls-files', '--others', '--exclude-standard')])];
+		if ('last-release' === BASE) {
+			base = git('describe', '--tags', '--abbrev=0', '--match', 'v*')[0];
+			console.log(`${path.basename(dir)}: compared with its last release, ${base}.`);
+		}
+		return [...new Set([...git('diff', '--name-only', base), ...git('ls-files', '--others', '--exclude-standard')])];
 	} catch (e) {
-		console.log(`${dir}: cannot compare with ${BASE}; only uncommitted changes count.`);
+		console.log(`${dir}: cannot compare with ${base}; only uncommitted changes count.`);
 		return [...new Set([...git('diff', '--name-only', 'HEAD'), ...git('ls-files', '--others', '--exclude-standard')])];
 	}
 }
