@@ -104,37 +104,51 @@ test('widgets screen shows the theme\'s widget areas', async ({ page }) => {
 
 test('menus: create a primary menu and see it on the site', async ({ page }) => {
 	const name = 'E2E menu ' + Date.now();
-	await page.goto('/wp-admin/nav-menus.php?action=edit&menu=0');
-	await page.locator('#menu-name').fill(name);
-	await page.locator('#locations-primary-menu').check();
-	await page.locator('input.menu-save:visible').first().click();
-	await expect(page).toHaveURL(/[?&]menu=\d+/);
-
-	// Add the Sample Page.
-	// nav-menus.js opens the first section after load; check its class only
-	// then, or a click meant to open it closes it again.
-	const box = page.locator('#posttype-page');
-	const section = page.locator('#add-post-type-page');
-	await page.waitForLoadState('load');
-	if (!(await section.evaluate((el) => el.classList.contains('open')))) {
-		await section.locator('.accordion-section-title').click();
-	}
-	await expect(box).toBeVisible();
-	await box.locator('label', { hasText: 'Sample Page' }).first().locator('input').check();
-	await box.locator('.submit-add-to-menu').click();
-	await expect(page.locator('#menu-to-edit li', { hasText: 'Sample Page' })).toBeVisible();
-	await Promise.all([page.waitForNavigation(), page.locator('input.menu-save:visible').first().click()]);
-
-	const menuId = php('$m = wp_get_nav_menu_object( $args ); return $m ? $m->term_id : 0;', name);
-	expect(menuId).toBeGreaterThan(0);
-	expect(php('return wp_list_pluck( wp_get_nav_menu_items( (int) $args ), "title" );', menuId)).toContain('Sample Page');
-	expect(php('return (int) ( get_nav_menu_locations()["primary-menu"] ?? 0 );')).toBe(menuId);
+	const { locations, last } = php('global $wpdb; return array( "locations" => get_theme_mod( "nav_menu_locations", array() ), "last" => (int) $wpdb->get_var( "SELECT MAX(ID) FROM $wpdb->posts" ) );');
 	try {
+		await page.goto('/wp-admin/nav-menus.php?action=edit&menu=0');
+		await page.locator('#menu-name').fill(name);
+		await page.locator('#locations-primary-menu').check();
+		await page.locator('input.menu-save:visible').first().click();
+		await expect(page).toHaveURL(/[?&]menu=\d+/);
+
+		// Add the Sample Page.
+		// nav-menus.js opens the first section after load; check its class only
+		// then, or a click meant to open it closes it again.
+		const box = page.locator('#posttype-page');
+		const section = page.locator('#add-post-type-page');
+		await page.waitForLoadState('load');
+		if (!(await section.evaluate((el) => el.classList.contains('open')))) {
+			await section.locator('.accordion-section-title').click();
+		}
+		await expect(box).toBeVisible();
+		await box.locator('label', { hasText: 'Sample Page' }).first().locator('input').check();
+		await box.locator('.submit-add-to-menu').click();
+		await expect(page.locator('#menu-to-edit li', { hasText: 'Sample Page' })).toBeVisible();
+		// Core scrolls the page when a field or button near the bottom of the
+		// window gets the focus (the end of nav-menu.js). On a page of a certain
+		// height that moves Save Menu away between mouse down and mouse up, and
+		// nothing is clicked. At the end of the page there is nothing to scroll.
+		await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+		await Promise.all([page.waitForNavigation(), page.locator('input.menu-save:visible').first().click()]);
+
+		const menuId = php('$m = wp_get_nav_menu_object( $args ); return $m ? $m->term_id : 0;', name);
+		expect(menuId).toBeGreaterThan(0);
+		expect(php('return wp_list_pluck( wp_get_nav_menu_items( (int) $args ), "title" );', menuId)).toContain('Sample Page');
+		expect(php('return (int) ( get_nav_menu_locations()["primary-menu"] ?? 0 );')).toBe(menuId);
 		const front = await page.context().newPage();
 		await front.goto('/');
 		await expect(front.locator('#site-navigation, .main-navigation').first().locator('a', { hasText: 'Sample Page' }).first()).toBeAttached();
 	} finally {
-		php('wp_delete_nav_menu( (int) $args ); $l = get_theme_mod( "nav_menu_locations", array() ); unset( $l["primary-menu"] ); set_theme_mod( "nav_menu_locations", $l ); return true;', menuId);
+		// Also after a failure half-way: the menu, its place, and the item that
+		// was added but not saved (a draft, which belongs to no menu yet).
+		php(
+			`$m = wp_get_nav_menu_object( $args['name'] ); if ( $m ) { wp_delete_nav_menu( $m->term_id ); }
+			set_theme_mod( 'nav_menu_locations', $args['locations'] );
+			foreach ( get_posts( array( 'post_type' => 'nav_menu_item', 'post_status' => 'draft', 'numberposts' => 20, 'fields' => 'ids' ) ) as $id ) { if ( $args['last'] > 0 && $id > $args['last'] ) { wp_delete_post( $id, true ); } }
+			return true;`,
+			{ name, locations, last }
+		);
 	}
 });
 

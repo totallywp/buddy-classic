@@ -72,7 +72,7 @@ function s_post( $args ) {
 	return $id;
 }
 
-$s_names = array( 'bc_extras_settings', 'bc_extras_migrated_slide_ids', 'buddy_classic_migrated_slide_ids', 'buddy_classic_slides_owned', 'buddy_classic_db_version', 'buddy_classic_migration_log', 'theme_mods_' . get_stylesheet() );
+$s_names = array( 'bc_extras_settings', 'bc_extras_migrated_slide_ids', 'buddy_classic_migrated_slide_ids', 'buddy_classic_slides', 'buddy_classic_slides_owned', 'theme_switched', 'theme_mods_bc-test-child', 'buddy_classic_db_version', 'buddy_classic_migration_log', 'theme_mods_' . get_stylesheet() );
 $s_saved = array();
 foreach ( $s_names as $s_name ) {
 	$s_saved[ $s_name ] = get_option( $s_name, null );
@@ -120,20 +120,20 @@ foreach ( $s_declared as $s_function ) {
 s_equals( false, defined( 'BUDDY_EXTRAS_SLIDES_IMAGE_SIZE' ), 'the constants neither, also after template_redirect in WP-CLI' );
 
 WP_CLI::log( '2. The switch' );
-remove_theme_mod( 'buddy_classic_slides' );
+delete_option( 'buddy_classic_slides' );
 delete_option( 'bc_extras_settings' );
 s_equals( true, buddy_classic_slides_active(), 'on by default' );
 update_option( 'bc_extras_settings', array( 'slides' => false ) );
 s_equals( false, buddy_classic_slides_active(), 'until it is set, what the plugin\'s switch said' );
-set_theme_mod( 'buddy_classic_slides', true );
+update_option( 'buddy_classic_slides', '1' );
 s_equals( true, buddy_classic_slides_active(), 'the theme\'s own setting wins' );
 s_equals( true, buddy_classic_customizer_slides_active(), 'the slide colour and font follow it' );
 s_equals( false, buddy_classic_extras_active( 'slides' ), 'and the plugin has no slides' );
-set_theme_mod( 'buddy_classic_slides', false );
+update_option( 'buddy_classic_slides', '' );
 unregister_post_type( 'buddy_classic_slides' );
 buddy_classic_slides_init();
 s_equals( false, post_type_exists( 'buddy_classic_slides' ), 'off: no post type, so no menu' );
-set_theme_mod( 'buddy_classic_slides', true );
+update_option( 'buddy_classic_slides', '1' );
 buddy_classic_slides_init();
 
 WP_CLI::log( '3. The post type and its boxes' );
@@ -212,7 +212,7 @@ $s_meta = array(
 update_post_meta( $s_pic, '_wp_attachment_metadata', wp_slash( $s_meta ) );
 delete_option( 'buddy_classic_migrated_slide_ids' );
 delete_option( 'buddy_classic_slides_owned' );
-remove_theme_mod( 'buddy_classic_slides' );
+delete_option( 'buddy_classic_slides' );
 $s_plugin = array(
 	'slides' => false,
 	'wall'   => true,
@@ -222,10 +222,10 @@ update_option( 'bc_extras_migrated_slide_ids', array( $s_slide ), false );
 
 $s_rows = ( new Buddy_Classic_Migration( true ) )->run();
 s_equals( 'would rename', s_result( $s_rows, 'post_type' ), 'a dry run says what it would do' );
-s_equals( array( 'buddyboss_slides', false, true ), array( get_post_type( $s_old ), get_option( 'buddy_classic_slides_owned' ), ! array_key_exists( 'buddy_classic_slides', get_theme_mods() ) ), 'and changes nothing' );
+s_equals( array( 'buddyboss_slides', false, true ), array( get_post_type( $s_old ), get_option( 'buddy_classic_slides_owned' ), null === get_option( 'buddy_classic_slides', null ) ), 'and changes nothing' );
 
 Buddy_Classic_Migration::maybe_run();
-s_equals( false, get_theme_mod( 'buddy_classic_slides', 'unset' ), 'taking over copies the plugin\'s switch' );
+s_equals( '', get_option( 'buddy_classic_slides', 'unset' ), 'taking over copies the plugin\'s switch' );
 s_equals( $s_plugin, get_option( 'bc_extras_settings' ), 'the plugin\'s settings stay as they are' );
 s_equals( 'buddy_classic_slides', get_post_type( $s_old ), 'the old slide has the current post type' );
 s_equals( array( $s_old ), get_option( 'buddy_classic_migrated_slide_ids' ), 'its id is recorded' );
@@ -233,10 +233,10 @@ $s_new = get_post_meta( $s_pic, '_wp_attachment_metadata', true );
 s_equals( array( $s_meta['file'], $s_meta['sizes']['buddyboss_slides'], $s_meta['sizes']['buddyboss_slides'] ), array( $s_new['file'], $s_new['sizes']['buddy_classic_slides'] ?? null, $s_new['sizes']['buddyboss_slides'] ?? null ), 'its picture has the size under both names' );
 s_equals( Buddy_Classic_Migration::DB_VERSION, (int) get_option( 'buddy_classic_db_version' ), 'data version stored' );
 
-set_theme_mod( 'buddy_classic_slides', true );
+update_option( 'buddy_classic_slides', '1' );
 $s_rows = ( new Buddy_Classic_Migration() )->run();
-s_equals( array( 'exists', 'nothing to rename', 'nothing to copy' ), array( s_result( $s_rows, 'theme_mod', 'bc_extras_settings[slides]' ), s_result( $s_rows, 'post_type' ), s_result( $s_rows, 'image_sizes' ) ), 'a second run has nothing to do' );
-s_equals( true, get_theme_mod( 'buddy_classic_slides' ), 'and leaves the setting the owner changed' );
+s_equals( array( 'exists', 'nothing to rename', 'nothing to copy' ), array( s_result( $s_rows, 'option', 'bc_extras_settings[slides]' ), s_result( $s_rows, 'post_type' ), s_result( $s_rows, 'image_sizes' ) ), 'a second run has nothing to do' );
+s_equals( '1', get_option( 'buddy_classic_slides' ), 'and leaves the setting the owner changed' );
 
 WP_CLI::log( '5. Reverting' );
 $s_rows = ( new Buddy_Classic_Migration( true ) )->revert_slides();
@@ -280,7 +280,81 @@ $s_rows               = ( new Buddy_Classic_Migration() )->run();
 $GLOBALS['s_preview'] = false;
 s_equals( array( 'skipped (this theme is not the active theme)', 'buddyboss_slides' ), array( s_result( $s_rows, 'slides' ), get_post_type( $s_old ) ), 'skipped while another theme is the active one' );
 
-WP_CLI::log( '7. The slideshow' );
+WP_CLI::log( '7. A change of child theme leaves the switch alone' );
+$s_theme             = get_stylesheet();
+$GLOBALS['s_active'] = $s_theme;
+$GLOBALS['s_shown']  = $s_theme;
+// The stored theme ($s_active) and the one WordPress is told ($s_shown): the
+// same for a theme that is active, another one while it is only previewed.
+add_filter(
+	'alloptions',
+	static function ( $options ) {
+		// Always, not only for the child theme: update_option() keeps what
+		// this returns in the cache.
+		$options['stylesheet'] = $GLOBALS['s_active'];
+		return $options;
+	}
+);
+add_filter(
+	'pre_option_stylesheet',
+	static function () {
+		return $GLOBALS['s_shown'];
+	}
+);
+$s_parent_mods = get_option( 'theme_mods_' . $s_theme );
+$s_plain       = array( 'buddy_classic_logo' => 'https://example.org/x.png' );
+foreach ( array(
+	'on'     => true,
+	'off'    => false,
+	'absent' => null,
+) as $s_about => $s_stored ) {
+	foreach ( array(
+		'never set' => null,
+		'on'        => '1',
+		'off'       => '',
+	) as $s_set => $s_value ) {
+		$s_case = 'plugin\'s switch ' . $s_about . ', theme\'s ' . $s_set . ': ';
+		$s_on   = null === $s_value ? false !== $s_stored : '1' === $s_value;
+		delete_option( 'buddy_classic_slides' );
+		delete_option( 'buddy_classic_slides_owned' );
+		delete_option( 'theme_switched' );
+		update_option( 'theme_mods_bc-test-child', $s_plain );
+		update_option( 'bc_extras_settings', null === $s_stored ? array( 'wall' => true ) : array( 'slides' => $s_stored ) );
+
+		// Only previewed, and the theme has not taken Slides over yet.
+		$GLOBALS['s_shown'] = 'bc-test-child';
+		Buddy_Classic_Migration::maybe_run();
+		s_equals( array( null, null, $s_plain ), array( get_option( 'buddy_classic_slides', null ), get_option( 'buddy_classic_slides_owned', null ), get_option( 'theme_mods_bc-test-child' ) ), $s_case . 'a preview of a child theme writes nothing' );
+		$GLOBALS['s_shown'] = $s_theme;
+
+		Buddy_Classic_Migration::maybe_run();
+		s_equals( array( 'switch' => $s_stored ), get_option( 'buddy_classic_slides_owned' ), $s_case . 'taken over by the active theme' );
+		if ( null !== $s_value ) {
+			update_option( 'buddy_classic_slides', $s_value );
+		}
+		s_equals( $s_on, buddy_classic_slides_active(), $s_case . 'before the change' );
+
+		$GLOBALS['s_active'] = 'bc-test-child';
+		$GLOBALS['s_shown']  = 'bc-test-child';
+		Buddy_Classic_Migration::run_on_switch();
+		Buddy_Classic_Migration::maybe_run();
+		s_equals( array( 'bc-test-child', $s_on ), array( get_stylesheet(), buddy_classic_slides_active() ), $s_case . 'the same with a child theme' );
+		s_equals( $s_plain, get_option( 'theme_mods_bc-test-child' ), $s_case . 'nothing is written to the child theme\'s own settings' );
+
+		// Changed while the child theme is active.
+		update_option( 'buddy_classic_slides', $s_on ? '' : '1' );
+		$GLOBALS['s_active'] = $s_theme;
+		$GLOBALS['s_shown']  = $s_theme;
+		Buddy_Classic_Migration::run_on_switch();
+		s_equals( ! $s_on, buddy_classic_slides_active(), $s_case . 'what was chosen there holds with the parent theme' );
+	}
+}
+s_equals( $s_parent_mods, get_option( 'theme_mods_' . $s_theme ), 'nor to the parent theme\'s' );
+s_equals( array( '', '', '1', '1' ), array_map( 'buddy_classic_slides_sanitize_switch', array( false, 'false', true, '1' ) ), 'the switch is stored as text, so that off is stored too' );
+update_option( 'bc_extras_settings', $s_plugin );
+update_option( 'buddy_classic_slides', '1' );
+
+WP_CLI::log( '8. The slideshow' );
 ( new Buddy_Classic_Migration() )->run();
 $GLOBALS['wp_query']->is_home = true;
 buddy_classic_slides_register_assets();

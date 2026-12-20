@@ -24,8 +24,8 @@ let shortcodePage;
 
 test.beforeAll(() => {
 	wp('plugin', 'deactivate', 'buddy-extras');
-	// Whatever the owner chose; global teardown puts the theme mods back.
-	php('set_theme_mod( "buddy_classic_slides", "1" ); return true;');
+	// Whatever the owner chose; global teardown puts it back.
+	php('update_option( "buddy_classic_slides", "1" ); return true;');
 	older = createSlide(tag + 'older', PHOTO);
 	newer = createSlide(tag + 'newer', PHOTO);
 	// Not in the same second.

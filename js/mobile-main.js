@@ -641,7 +641,10 @@ var BuddyClassicMobileJS = function( $, window, undefined ) {
 4.3 - Check if Element Exists - doesExist()
 --------------------------------------------------------------------------------------------------------*/
 
-$.fn.doesExist = function(){
+// Outside the function above there is no $: WordPress's jQuery leaves that name
+// free, and only the theme's header sets it. A page without that header has
+// none (the widget previews on the Widgets screen).
+jQuery.fn.doesExist = function(){
     return jQuery(this).length > 0;
 };
 

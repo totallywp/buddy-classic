@@ -39,12 +39,16 @@ const BUDDY_CLASSIC_SLIDES_IMAGE_SIZE = 'buddy_classic_slides';
  * What the theme's own switch says: the setting, or, while it was never set,
  * what Buddy Extras' switch said on this site, or on.
  *
+ * An option, not a theme mod: the slides are the site's, and theme mods belong
+ * to one stylesheet. A site that switched the slideshow off would get it back
+ * with a child theme, or with the parent theme after one.
+ *
  * @since 1.4.0
  *
  * @return bool
  */
 function buddy_classic_slides_enabled() {
-	return buddy_classic_sanitize_checkbox( get_theme_mod( 'buddy_classic_slides', buddy_classic_slides_default() ) );
+	return buddy_classic_sanitize_checkbox( get_option( 'buddy_classic_slides', buddy_classic_slides_default() ) );
 }
 
 /**
@@ -59,6 +63,19 @@ function buddy_classic_slides_default() {
 	$plugin = get_option( 'bc_extras_settings' );
 
 	return is_array( $plugin ) && isset( $plugin['slides'] ) ? (bool) $plugin['slides'] : true;
+}
+
+/**
+ * The switch as it is stored: '1' or ''. Not a boolean: WordPress does not
+ * store false in an option that does not exist yet.
+ *
+ * @since 1.4.0
+ *
+ * @param mixed $input Value.
+ * @return string
+ */
+function buddy_classic_slides_sanitize_switch( $input ) {
+	return buddy_classic_sanitize_checkbox( $input ) ? '1' : '';
 }
 
 /**

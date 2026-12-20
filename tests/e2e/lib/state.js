@@ -13,7 +13,7 @@ import { expectSite } from './site-watch.js';
 export const STATE_FILE = path.join(THEME_DIR, 'test-results', 'e2e-state.json');
 
 // The theme mods (style, nav menu locations, ...) are saved with them.
-const OPTIONS = ['template', 'stylesheet', 'active_plugins', 'bc_extras_settings', 'users_can_register', 'bp-pages', 'show_on_front', 'page_on_front', 'page_for_posts', 'sidebars_widgets', 'widget_block', 'bp_restrict_group_creation', '_bbp_throttle_time', 'buddy_classic_slides_owned', 'buddy_classic_db_version'];
+const OPTIONS = ['template', 'stylesheet', 'active_plugins', 'bc_extras_settings', 'users_can_register', 'bp-pages', 'show_on_front', 'page_on_front', 'page_for_posts', 'sidebars_widgets', 'widget_block', 'bp_restrict_group_creation', '_bbp_throttle_time', 'buddy_classic_slides', 'buddy_classic_slides_owned', 'buddy_classic_db_version'];
 
 /** Reads the state from the database. */
 export function readState() {

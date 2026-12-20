@@ -76,6 +76,7 @@ On GitHub: https://github.com/totallywp/buddy-classic/issues
 * Changed: while a Buddy Extras that still has Slides is active, the plugin keeps running them, with its own switch. Once you update it to a version without Slides, or switch it off, the theme takes over by itself.
 * Note: if you ticked "Delete the slides and these settings when the plugin is deleted" in Buddy Extras, untick it before you delete that plugin. Otherwise your slides are deleted with it. It is off unless you ticked it.
 * Changed: a page without a slideshow no longer loads the slideshow's styles and script when the theme runs it.
+* Fixed: the previews of classic widgets on the Widgets screen run the theme's script without errors when BuddyPress is switched off.
 * Fixed: the View link after a member's latest update, at the top of their profile, is underlined, so it stands out from the text without relying on colour.
 
 = 1.3.1 =

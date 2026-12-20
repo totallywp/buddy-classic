@@ -289,6 +289,13 @@ add_filter( 'buddyboss_js_vars', function ( $vars ) {
 		);
 		expect(php('$t = wp_get_theme( $args ); return array( $t->exists(), $t->get_template(), $t->errors() ? $t->errors()->get_error_message() : "" );', CHILD)).toEqual([true, 'buddy-classic', '']);
 
+		// An owner who switched the slideshow off, while the plugin's old switch
+		// says on: it must not come back with the child theme.
+		const themeRunsSlides = php('return "theme" === buddy_classic_slides_owner();');
+		if (themeRunsSlides) {
+			php('$s = (array) get_option( "bc_extras_settings", array() ); $s["slides"] = true; update_option( "bc_extras_settings", $s ); update_option( "buddy_classic_slides", "" ); return true;');
+		}
+
 		await context.addCookies(cookiesFor(1));
 		await page.goto('/wp-admin/themes.php');
 		const card = page.locator(`.theme[data-slug="${CHILD}"]`);
@@ -301,6 +308,11 @@ add_filter( 'buddyboss_js_vars', function ( $vars ) {
 		// Its settings, renamed in place.
 		expect(php('return array( get_theme_mod( "buddy_classic_logo" ), get_theme_mod( "buddy_classic_body_font_family" ) );')).toEqual([LOGO, 'georgia']);
 		expect(customCss(CHILD)).toContain(CSS);
+		if (themeRunsSlides) {
+			expect(php('return array( buddy_classic_slides_active(), array_key_exists( "buddy_classic_slides", (array) get_theme_mods() ) );'), 'the slideshow stays off, and the child theme has no switch of its own').toEqual([false, false]);
+			await page.goto('/');
+			await expect(page.locator('#fwslider')).toHaveCount(0);
+		}
 
 		// Its functions.php, styles and scripts, on the pages members use.
 		for (const url of ['/', '/activity/', '/members/', '/groups/', '/forums/']) {

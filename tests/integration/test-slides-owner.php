@@ -59,27 +59,24 @@ if ( 'theme' !== $o_owner ) {
 
 if ( 'plugin' === $o_owner ) {
 	// The theme ran Slides for a while and copied the switch; the plugin is back.
-	$o_mods  = get_option( 'theme_mods_' . get_stylesheet(), null );
+	$o_saved = get_option( 'buddy_classic_slides', null );
 	$o_owned = get_option( 'buddy_classic_slides_owned', null );
-	$o_note  = array(
-		'switch'     => false,
-		'stylesheet' => get_stylesheet(),
-	);
+	$o_note  = array( 'switch' => false );
 
-	set_theme_mod( 'buddy_classic_slides', false );
+	update_option( 'buddy_classic_slides', '' );
 	update_option( 'buddy_classic_slides_owned', $o_note );
 	Buddy_Classic_Migration::maybe_run();
-	$o_check( false === get_option( 'buddy_classic_slides_owned' ) && ! array_key_exists( 'buddy_classic_slides', (array) get_theme_mods() ), 'the plugin is back: the copied switch is let go' );
+	$o_check( false === get_option( 'buddy_classic_slides_owned' ) && null === get_option( 'buddy_classic_slides', null ), 'the plugin is back: the copied switch is let go' );
 
-	set_theme_mod( 'buddy_classic_slides', true );
+	update_option( 'buddy_classic_slides', '1' );
 	update_option( 'buddy_classic_slides_owned', $o_note );
 	Buddy_Classic_Migration::maybe_run();
-	$o_check( true === get_theme_mod( 'buddy_classic_slides' ), 'one the owner changed stays' );
+	$o_check( '1' === get_option( 'buddy_classic_slides' ), 'one the owner changed stays' );
 
-	if ( null === $o_mods ) {
-		delete_option( 'theme_mods_' . get_stylesheet() );
+	if ( null === $o_saved ) {
+		delete_option( 'buddy_classic_slides' );
 	} else {
-		update_option( 'theme_mods_' . get_stylesheet(), $o_mods );
+		update_option( 'buddy_classic_slides', $o_saved );
 	}
 	if ( null !== $o_owned ) {
 		update_option( 'buddy_classic_slides_owned', $o_owned );

@@ -59,6 +59,22 @@ for (const combo of COMBOS) {
 			);
 		});
 
+		// The frames in which the Widgets screen shows classic widgets: a page
+		// made by the REST API with the theme's scripts, but without its header
+		// and templates, so without anything those bring. Opened on its own here:
+		// on the Widgets screen its errors only show if the frame is done
+		// before the test leaves.
+		test('the preview of a widget on the Widgets screen', async ({ page, context }) => {
+			await context.addCookies(cookiesFor(1));
+			const nonce = await (await context.request.get('/wp-admin/admin-ajax.php?action=rest-nonce')).text();
+			const res = await context.request.post('/wp-json/wp/v2/widget-types/text/render', { headers: { 'X-WP-Nonce': nonce }, data: { instance: {} } });
+			expect(res.status()).toBe(200);
+			const { preview } = await res.json();
+			await page.route('**/e2e-widget-preview/', (route) => route.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body: preview }));
+			await page.goto('/e2e-widget-preview/');
+			expect(await page.evaluate(() => [...document.scripts].some((s) => /\/js\/mobile-main\.js/.test(s.src))), 'the theme\'s scripts are in the frame').toBe(true);
+		});
+
 		test('wp-admin and the Customizer', async ({ page, context, guard }) => {
 			// Sidebars may hold blocks of the deactivated plugin (bp/*, bbPress
 			// widgets); core's block widgets editor then fails to fetch their
