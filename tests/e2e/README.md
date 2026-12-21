@@ -48,8 +48,8 @@ Environment:
 
 | Variable | Default | |
 | --- | --- | --- |
-| `SITE_URL` | the home URL of the site `WP_CLI_BIN` points at, else `http://buddyboss-27.local` | The site |
-| `WP_CLI_BIN` | `../../../../dev/wp`, else `wp` | WP-CLI for the site |
+| `SITE_URL` | the home URL of the site `WP_CLI_BIN` points at, else `http://localhost:8886` | The site |
+| `WP_CLI_BIN` | `.work/wp` (the site's wrapper, see AGENTS.md "Local development"), else `wp` | WP-CLI for the site |
 | `E2E_TIER` | `release` | `quick` or `release` |
 | `STYLES` | `default classic-306` | Styles for the page projects |
 | `WIDTHS` | `desktop phone` | Widths for the page projects |

@@ -21,7 +21,7 @@
 # replaces the "running" scratch theme, WordPress turns maintenance mode on for
 # a moment, as it does for any update of the active theme.
 #
-# Usage: WP_CLI_BIN=../../../../dev/wp PHP=/path/to/php tests/update/run.sh
+# Usage: WP_CLI_BIN=.work/wp PHP=/path/to/php tests/update/run.sh
 #        (PHP builds the zips; `php` from PATH by default)
 
 set -euo pipefail
