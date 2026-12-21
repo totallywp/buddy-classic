@@ -18,8 +18,25 @@ export const NO_PHOTOS = 'no active plugin runs Photos';
 /** Whether the installed Buddy Extras has a module of its own with this id. */
 export const extrasHas = (module) => php('return function_exists( "buddy_extras_modules" ) && array_key_exists( $args, buddy_extras_modules() );', module);
 
-/** The Photos tab slug (the plugin's setting; `photos` while nothing defines it). */
-export const photosSlug = () => php('return defined( "BUDDY_EXTRAS_PHOTOS_SLUG" ) ? BUDDY_EXTRAS_PHOTOS_SLUG : "photos";');
+/** The Photos tab slug (the plugin's setting, as the theme reads it; `photos` while nothing runs Photos). */
+export const photosSlug = () => php('$slug = buddy_classic_extras_photos_slug(); return "" !== $slug ? $slug : "photos";');
+
+/** The message of a privacy test that skips itself. */
+export const NO_ALBUM_PRIVACY = 'the plugin that runs Photos offers no privacy choice for albums on this site';
+
+/**
+ * Whether the album form offers a privacy choice. Buddy Extras up to 1.6.0
+ * always did; the plugin that runs Photos now offers it only when an add-on
+ * adds levels, and else says that everyone can see the album.
+ *
+ * @param {import('@playwright/test').Page} page      The owner's page.
+ * @param {string}                          albumsUrl The albums page, ending in a slash.
+ */
+export async function albumPrivacyOffered(page, albumsUrl) {
+	await page.goto(albumsUrl + '?album=new');
+	await expect(page.getByLabel('Title (required)')).toBeVisible();
+	return (await page.getByLabel('Who can see this album').count()) > 0;
+}
 
 /** The fixture photo under another name. */
 export const photoFile = (name) => ({ name, mimeType: 'image/jpeg', buffer: fs.readFileSync(PHOTO) });

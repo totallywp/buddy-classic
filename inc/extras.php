@@ -3,7 +3,9 @@
  * Integration with the Buddy Extras plugin.
  *
  * Buddy Extras runs the Wall and likes. Photos are run by a plugin of their
- * own, or by Buddy Extras up to 1.6.0, under the same names. The theme has
+ * own, which answers to its own names (buddy_media_photos() and the others)
+ * and, up to its 0.3.0, also to Buddy Extras' names; or by Buddy Extras up to
+ * 1.6.0, under its names. The theme has
  * their look (CSS) and the places in its templates where they appear; it
  * calls the plugin only through the guarded helpers below and the
  * buddy_classic_activity_post_form_icons action, so it runs the same with the
@@ -43,7 +45,7 @@ function buddy_classic_extras_active( $module ) {
 			// The Wall exists once the plugin created it (on bp_include).
 			return function_exists( 'buddy_extras_wall' ) && null !== buddy_extras_wall();
 		case 'photos':
-			return function_exists( 'buddy_extras_photos' ) && null !== buddy_extras_photos();
+			return '' !== buddy_classic_extras_photos_names();
 		case 'slides':
 			return 'plugin' === buddy_classic_slides_owner() && function_exists( 'buddy_extras_is_module_active' ) && buddy_extras_is_module_active( 'slides' );
 		default:
@@ -119,12 +121,94 @@ function buddy_classic_extras_switched_on() {
 }
 
 /**
+ * Whose names answer for Photos while they are on: the photos plugin's own
+ * (buddy_media_photos() and the others, which its 0.3.0 has), or else Buddy
+ * Extras' (buddy_extras_photos() and the others: Buddy Extras up to 1.6.0,
+ * which ran Photos itself, and the aliases that the photos plugin up to 0.3.0
+ * and Buddy Extras 1.6.0 to 3.0.0 declare for it). The photos plugin's 0.4.0
+ * has only its own names.
+ *
+ * @since 1.4.2
+ *
+ * @return string 'buddy_media', 'buddy_extras', or '' while photos are off.
+ */
+function buddy_classic_extras_photos_names() {
+	if ( function_exists( 'buddy_media_photos' ) && null !== buddy_media_photos() ) {
+		return 'buddy_media';
+	}
+
+	if ( function_exists( 'buddy_extras_photos' ) && null !== buddy_extras_photos() ) {
+		return 'buddy_extras';
+	}
+
+	return '';
+}
+
+/**
+ * The Photos component of the plugin that runs Photos, or null while photos
+ * are off.
+ *
+ * @since 1.4.2
+ *
+ * @return object|null
+ */
+function buddy_classic_extras_photos_component() {
+	switch ( buddy_classic_extras_photos_names() ) {
+		case 'buddy_media':
+			return function_exists( 'buddy_media_photos' ) ? buddy_media_photos() : null;
+		case 'buddy_extras':
+			return function_exists( 'buddy_extras_photos' ) ? buddy_extras_photos() : null;
+		default:
+			return null;
+	}
+}
+
+/**
+ * The slug of the Photos tab on member profiles, or '' while photos are off
+ * (or the plugin is older than Buddy Extras 1.1.0, which had no such
+ * function).
+ *
+ * @since 1.4.2
+ *
+ * @return string
+ */
+function buddy_classic_extras_photos_slug() {
+	switch ( buddy_classic_extras_photos_names() ) {
+		case 'buddy_media':
+			return function_exists( 'buddy_media_photos_slug' ) ? (string) buddy_media_photos_slug() : '';
+		case 'buddy_extras':
+			return function_exists( 'buddy_extras_photos_slug' ) ? (string) buddy_extras_photos_slug() : '';
+		default:
+			return '';
+	}
+}
+
+/**
+ * Whether the current page is the plugin's global photos page.
+ *
+ * @since 1.4.2
+ *
+ * @return bool
+ */
+function buddy_classic_extras_photos_is_global_page() {
+	switch ( buddy_classic_extras_photos_names() ) {
+		case 'buddy_media':
+			return function_exists( 'buddy_media_photos_is_global_page' ) && buddy_media_photos_is_global_page();
+		case 'buddy_extras':
+			return function_exists( 'buddy_extras_photos_is_global_page' ) && buddy_extras_photos_is_global_page();
+		default:
+			return false;
+	}
+}
+
+/**
  * Whether the current page is a screen of the plugin's Photos tab on a member
  * profile, or the plugin's global photos page, where the post form is shown
- * above the photos (Buddy Extras 1.1.0 or newer; older versions have
- * neither buddy_extras_photos_slug() nor buddy_extras_photos_is_global_page()).
+ * above the photos (Buddy Extras 1.1.0 or newer, or the plugin of their own; older
+ * versions of Buddy Extras have neither page).
  *
  * @since 1.1.0
+ * @since 1.4.2 Also through the photos plugin's own names.
  *
  * @return bool
  */
@@ -133,13 +217,13 @@ function buddy_classic_extras_is_photos_screen() {
 		return false;
 	}
 
-	if ( function_exists( 'buddy_extras_photos_is_global_page' ) && buddy_extras_photos_is_global_page() ) {
+	if ( buddy_classic_extras_photos_is_global_page() ) {
 		return true;
 	}
 
-	return function_exists( 'buddy_extras_photos_slug' )
-		&& bp_is_user()
-		&& bp_is_current_component( buddy_extras_photos_slug() );
+	$slug = buddy_classic_extras_photos_slug();
+
+	return '' !== $slug && bp_is_user() && bp_is_current_component( $slug );
 }
 
 /**

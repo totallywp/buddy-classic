@@ -13,7 +13,7 @@ import { test, expect } from '../lib/fixtures.js';
 import { PHOTO, createMembers, deleteUsers, php, setExtrasModules, uniq, wp } from '../lib/wp.js';
 import { createForum, createGroup, createSlide, deleteForum, deleteSlide, makeFriends } from '../lib/data.js';
 import { expectNoSideScroll, textContrast } from '../lib/layout.js';
-import { NO_PHOTOS, activityId, createAlbum, extrasHas, photoFile, photosRun, photosSlug, postPhotos } from '../lib/photos.js';
+import { NO_ALBUM_PRIVACY, NO_PHOTOS, activityId, albumPrivacyOffered, createAlbum, extrasHas, photoFile, photosRun, photosSlug, postPhotos } from '../lib/photos.js';
 
 // Set only for the modules the installed plugin has (setExtrasModules()).
 const ALL_ON = { wall: true, photos: true, slides: true };
@@ -563,10 +563,17 @@ test.describe('Photos 2.0 with Buddy Classic', () => {
 		await expectNoSideScroll(page, 'album form');
 		await page.getByLabel('Title (required)').fill('Theme album ' + ptag);
 		await page.getByLabel('Description').fill('Made in the theme test.');
-		await page.getByLabel('Who can see this album').selectOption({ label: 'Logged-in members' });
+		// The privacy choice, where the plugin offers one (else the album is for everyone).
+		const choice = page.getByLabel('Who can see this album');
+		const offered = (await choice.count()) > 0;
+		if (offered) {
+			await choice.selectOption({ label: 'Logged-in members' });
+		}
 		await page.getByRole('button', { name: 'Create album' }).click();
 		await expect(page.getByRole('heading', { name: 'Theme album ' + ptag })).toBeVisible();
-		await expect(page.locator('.buddy-extras-album__privacy')).toContainText('Logged-in members');
+		if (offered) {
+			await expect(page.locator('.buddy-extras-album__privacy')).toContainText('Logged-in members');
+		}
 		// The album page's post form (the theme's icon row) puts the photos in the album.
 		const form = page.locator('.buddy-extras-album #whats-new-form');
 		await expect(form.locator('#whats-new-icons .buddy-extras-uploader')).toHaveCount(1);
@@ -645,6 +652,7 @@ test.describe('Photos 2.0 with Buddy Classic', () => {
 		const photo = {}; // Level => activity id.
 		const row = {}; // Level => photo id.
 		const maker = await as(O);
+		test.skip(!(await albumPrivacyOffered(maker, albumsUrl())), NO_ALBUM_PRIVACY);
 		for (const level of levels) {
 			albums[level] = await createAlbum(maker, albumsUrl(), `Theme ${level} ${ptag}`, { privacy: level });
 			photo[level] = await seedPost(maker, albumsUrl() + albums[level] + '/', 1, 'Privacy ' + level + ' ' + ptag);

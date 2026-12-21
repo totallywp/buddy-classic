@@ -68,6 +68,10 @@ On GitHub: https://github.com/totallywp/buddy-classic/issues
 
 == Changelog ==
 
+= 1.4.2 =
+* Fix: with newer versions of the plugin that runs Photos, the post form shows above the photos again, on a member's Photos tab and on the site-wide photos page. The theme now finds Photos under the plugin's own names, and still under the older ones.
+* Fix: child themes made for BuddyBoss 3.x keep the old Wall and Photos switches and the Like line of their copied Wall template working when newer versions of Buddy Extras and of the photos plugin no longer provide them.
+
 = 1.4.1 =
 * Changed: the texts about Buddy Extras are up to date, in the admin notice, under Appearance > Buddy Classic and in the readme.
 

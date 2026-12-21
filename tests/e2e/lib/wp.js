@@ -5,8 +5,8 @@
 // to the site, about 0.05 s. Otherwise, and for what the bridge does not
 // do (php() with extra WP-CLI arguments, WP-CLI commands other than plugin
 // deactivate, theme activate and option get), they run WP-CLI
-// through WP_CLI_BIN (default: the local dev wrapper ../../../../dev/wp
-// next to the site, then a bare `wp`), about 1 s a call on WordPress
+// through WP_CLI_BIN (default: the site's wrapper .work/wp in the theme
+// folder, AGENTS.md "Local development", then a bare `wp`), about 1 s a call on WordPress
 // Studio. Both ways give the same output and throw the same way on an
 // error. PHP snippets run as `wp eval-file -` would run them, so several
 // steps in one snippet still cost one call. E2E_CALL_LOG=<file> logs every
@@ -27,7 +27,7 @@ export const WP_CLI = (() => {
 	if (process.env.WP_CLI_BIN) {
 		return process.env.WP_CLI_BIN;
 	}
-	const local = path.resolve(THEME_DIR, '../../../../dev/wp');
+	const local = path.join(THEME_DIR, '.work', 'wp');
 	return fs.existsSync(local) ? local : 'wp';
 })();
 
@@ -68,7 +68,7 @@ export const SITE_URL = (() => {
 		} catch (e) {
 			// Falls back below.
 		}
-		process.env.SITE_URL = home || 'http://buddyboss-27.local';
+		process.env.SITE_URL = home || 'http://localhost:8886';
 	}
 	return process.env.SITE_URL.replace(/\/$/, '');
 })();
