@@ -18,10 +18,13 @@
  * - the old constants and globals stay available as aliases.
  *
  * The Wall is in the Buddy Extras plugin, and Photos are in a plugin of their
- * own (in Buddy Extras up to 1.6.0). The plugins keep the old names (hooks,
- * template helpers, BUDDYBOSS_WALL_ENABLED and the other module constants,
- * $buddyboss_wall, $buddyboss_pics). Without them this file defines the
- * module constants as false, so old templates that test them still run. Slides
+ * own (in Buddy Extras up to 1.6.0). The plugins kept the old names (hooks, template
+ * helpers, BUDDYBOSS_WALL_ENABLED and the other module constants,
+ * $buddyboss_wall, $buddyboss_pics); newer versions drop them. Whatever the
+ * plugins no longer define, this file does, from what the plugins say under
+ * their own names: the module constants (false while a module is off, so old
+ * templates that test them still run), the globals and
+ * wall_add_likes_comments(). Slides
  * came back from Buddy Extras in 1.4.0: while the theme runs them,
  * buddy_classic_slides_declare_old_names() offers the plugin's names.
  *
@@ -315,22 +318,79 @@ function buddy_classic_define_legacy_aliases() {
 		define( 'BUDDYBOSS_DEBUG', BUDDY_CLASSIC_DEBUG );
 	}
 
-	// Buddy Extras and the plugin that runs Photos define these (on
-	// plugins_loaded, so before the theme loads) when they are active. Without
-	// them the modules are off.
-	foreach ( array( 'BUDDYBOSS_WALL_ENABLED', 'BUDDY_CLASSIC_WALL_ENABLED', 'BUDDYBOSS_PICS_ENABLED', 'BUDDY_CLASSIC_PICS_ENABLED' ) as $constant ) {
+	// Buddy Extras and the plugin that runs Photos defined these (on
+	// plugins_loaded, so before the theme loads) up to Buddy Extras 3.0.0
+	// and the photos plugin's 0.3.0. What they did not define is defined here, from
+	// what they say under their own names.
+	foreach ( buddy_classic_legacy_module_constants() as $constant => $value ) {
 		if ( ! defined( $constant ) ) {
-			define( $constant, false );
+			define( $constant, $value );
 		}
 	}
-	foreach ( array( 'BUDDYBOSS_PICS_SLUG', 'BUDDY_CLASSIC_PICS_SLUG' ) as $constant ) {
-		if ( ! defined( $constant ) ) {
-			define( $constant, 'pictures' );
+	foreach ( buddy_classic_legacy_module_globals() as $name => $component ) {
+		if ( ! isset( $GLOBALS[ $name ] ) ) {
+			$GLOBALS[ $name ] = $component;
 		}
 	}
 
 	// Child theme templates reference this global directly.
 	$GLOBALS['buddyboss'] = $GLOBALS['buddy_classic'];
+}
+
+/**
+ * The module constants of BuddyBoss 3.x (and the BUDDY_CLASSIC_ names Buddy
+ * Classic gave them), with the values they have on this site: whether the
+ * Wall and Photos are on, and the slug of the Photos tab ('pictures' while
+ * photos are off, as in BuddyBoss 3.x).
+ *
+ * The Wall and Photos are set up on bp_include, before the theme loads, so
+ * this is known when buddy_classic_define_legacy_aliases() runs.
+ *
+ * @since 1.4.2
+ *
+ * @return array<string, bool|string> Constant => value.
+ */
+function buddy_classic_legacy_module_constants() {
+	$wall   = buddy_classic_extras_active( 'wall' );
+	$photos = buddy_classic_extras_active( 'photos' );
+	$slug   = buddy_classic_extras_photos_slug();
+	$slug   = '' !== $slug ? $slug : 'pictures';
+
+	return array(
+		'BUDDYBOSS_WALL_ENABLED'     => $wall,
+		'BUDDY_CLASSIC_WALL_ENABLED' => $wall,
+		'BUDDYBOSS_PICS_ENABLED'     => $photos,
+		'BUDDY_CLASSIC_PICS_ENABLED' => $photos,
+		'BUDDYBOSS_PICS_SLUG'        => $slug,
+		'BUDDY_CLASSIC_PICS_SLUG'    => $slug,
+	);
+}
+
+/**
+ * The globals of BuddyBoss 3.x's Wall and Photos (and the buddy_classic_
+ * names Buddy Classic gave them) that child theme templates use: the
+ * plugins' components, for the modules that are on.
+ *
+ * @since 1.4.2
+ *
+ * @return array<string, object> Global => component.
+ */
+function buddy_classic_legacy_module_globals() {
+	$globals = array();
+
+	$wall = function_exists( 'buddy_extras_wall' ) ? buddy_extras_wall() : null;
+	if ( is_object( $wall ) ) {
+		$globals['buddyboss_wall']     = $wall;
+		$globals['buddy_classic_wall'] = $wall;
+	}
+
+	$photos = buddy_classic_extras_photos_component();
+	if ( is_object( $photos ) ) {
+		$globals['buddyboss_pics']     = $photos;
+		$globals['buddy_classic_pics'] = $photos;
+	}
+
+	return $globals;
 }
 
 /**
@@ -570,6 +630,67 @@ function buddy_classic_slides_declare_old_names() {
 	require_once __DIR__ . '/slides/slides-old-names.php';
 }
 add_action( 'template_redirect', 'buddy_classic_slides_declare_old_names', 0 );
+
+/*
+ * The Wall: the template helper of BuddyBoss 3.x, which Buddy Extras kept up
+ * to 3.0.0.
+ */
+
+/**
+ * Offers wall_add_likes_comments(), which a child theme's copy of BuddyBoss
+ * 3.x's activity/entry-wall.php calls, when no plugin declared it.
+ *
+ * Only where a template is printed: on template_redirect, and in AJAX
+ * requests that are not WordPress's own (the activity stream's "Load More"
+ * prints entries). Not in wp-admin, WP-CLI, REST or cron, and not in an AJAX
+ * request that can activate a plugin: a plugin that declares the name without
+ * asking, activated after the theme has loaded, would stop that request with
+ * "Cannot redeclare".
+ *
+ * @since 1.4.2
+ */
+function buddy_classic_wall_declare_old_names() {
+	if ( function_exists( 'wall_add_likes_comments' ) || ( defined( 'WP_CLI' ) && WP_CLI ) ) {
+		return;
+	}
+
+	if ( wp_doing_ajax() ) {
+		if ( ! buddy_classic_ajax_may_print_templates() ) {
+			return;
+		}
+	} elseif ( is_admin() ) {
+		return;
+	}
+
+	require_once __DIR__ . '/wall-old-names.php';
+}
+add_action( 'template_redirect', 'buddy_classic_wall_declare_old_names', 0 );
+add_action( 'admin_init', 'buddy_classic_wall_declare_old_names', 0 );
+
+/**
+ * Whether this AJAX request may print a template: its action is not one of
+ * WordPress's own (admin-ajax.php declares a wp_ajax_{action} handler for
+ * each of those before admin_init) and has nothing to do with plugins or
+ * themes. Known from admin_init on; earlier, no.
+ *
+ * @since 1.4.2
+ *
+ * @return bool
+ */
+function buddy_classic_ajax_may_print_templates() {
+	if ( ! did_action( 'admin_init' ) && 'admin_init' !== current_action() ) {
+		return false;
+	}
+
+	// Read-only: which action this is. The action checks its own nonce.
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.NonceVerification.Missing
+	$action = isset( $_REQUEST['action'] ) && is_string( $_REQUEST['action'] ) ? sanitize_key( wp_unslash( $_REQUEST['action'] ) ) : '';
+	if ( '' === $action || false !== strpos( $action, 'plugin' ) || false !== strpos( $action, 'theme' ) ) {
+		return false;
+	}
+
+	return ! function_exists( 'wp_ajax_' . str_replace( '-', '_', $action ) );
+}
 
 /**
  * Says that an old name of the slideshow was used, when the active theme

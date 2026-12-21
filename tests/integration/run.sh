@@ -1,7 +1,8 @@
 #!/bin/sh
 # Integration tests for the BuddyBoss 3.x and 4.x migration, the back-compat layer,
 # the counts in the directory tabs, the header extras and login logo, and the
-# empty Left Sidebar, the template pack notice, the starter file message and Slides.
+# empty Left Sidebar, the template pack notice, the starter file message, Slides
+# and the names Photos are found under.
 #
 # Runs against a real WordPress site through WP-CLI (no Docker, no test database):
 # Buddy Classic must be the active theme and BuddyPress (activity component) active.
@@ -46,3 +47,12 @@ echo "== Who runs Slides, with Buddy Extras active but not loaded"
 
 echo "== Slides, run by the theme"
 "$WP" --require="$DIR/without-buddy-extras.php" eval-file "$DIR/test-slides.php"
+
+echo "== Photos, beside the Buddy Extras of this site"
+"$WP" eval-file "$DIR/test-photos-names.php"
+
+echo "== Photos under the photos plugin's own names alone"
+"$WP" --skip-plugins=buddy-extras eval-file "$DIR/test-photos-names.php"
+
+echo "== Photos under Buddy Extras' old names alone"
+"$WP" --skip-plugins=buddy-extras,buddy-media --require="$DIR/old-photos-names-stub.php" eval-file "$DIR/test-photos-names.php"
