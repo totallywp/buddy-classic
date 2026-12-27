@@ -294,11 +294,9 @@ add_filter( 'buddyboss_js_vars', function ( $vars ) {
 		// Its settings, renamed in place.
 		expect(php('return array( get_theme_mod( "buddy_classic_logo" ), get_theme_mod( "buddy_classic_body_font_family" ) );')).toEqual([LOGO, 'georgia']);
 		expect(customCss(CHILD)).toContain(CSS);
-		if (themeRunsSlides) {
-			expect(php('return array( buddy_classic_slides_enabled(), array_key_exists( "buddy_classic_slides", (array) get_theme_mods() ) );'), 'the slideshow stays off, and the child theme has no switch of its own').toEqual([false, false]);
-			await page.goto('/');
-			await expect(page.locator('#fwslider')).toHaveCount(0);
-		}
+		expect(php('return array( buddy_classic_slides_enabled(), array_key_exists( "buddy_classic_slides", (array) get_theme_mods() ) );'), 'the slideshow stays off, and the child theme has no switch of its own').toEqual([false, false]);
+		await page.goto('/');
+		await expect(page.locator('#fwslider')).toHaveCount(0);
 
 		// Its functions.php, styles and scripts, on the pages members use.
 		for (const url of ['/', '/activity/', '/members/', '/groups/', '/forums/']) {
