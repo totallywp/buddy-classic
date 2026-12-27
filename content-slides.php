@@ -2,8 +2,7 @@
 /**
  * The homepage slideshow.
  *
- * Shown while the slideshow is on and there are slides. They are the theme's
- * own (inc/slides/), or Buddy Extras' where that plugin still has Slides.
+ * Shown while the slideshow is on and there are slides (inc/slides/).
  *
  * @package WordPress
  * @subpackage Buddy_Classic

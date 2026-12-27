@@ -498,38 +498,35 @@ function buddy_classic_customize_register( $wp_customize ) {
 
 	/****************************** SLIDESHOW */
 
-	// Only while the theme runs Slides: otherwise Buddy Extras has the switch.
-	if ( 'theme' === buddy_classic_slides_owner() ) {
-		$wp_customize->add_section(
-			'buddy_classic_slides_section',
-			array(
-				'title'       => __( 'Slideshow', 'buddy-classic' ),
-				'panel'       => 'buddy_classic',
-				'priority'    => 55,
-				'description' => __( 'The slideshow at the top of the front page shows the published slides, newest first. You add and change them under Slides in the admin menu.', 'buddy-classic' ),
-			)
-		);
-		$wp_customize->add_setting(
-			'buddy_classic_slides',
-			array(
-				// For the whole site, whichever child theme is active.
-				'type'              => 'option',
-				'default'           => buddy_classic_slides_default() ? '1' : '',
-				'transport'         => 'refresh',
-				'sanitize_callback' => 'buddy_classic_slides_sanitize_switch',
-				'capability'        => 'edit_theme_options',
-			)
-		);
-		$wp_customize->add_control(
-			'buddy_classic_slides',
-			array(
-				'label'       => __( 'Use slides', 'buddy-classic' ),
-				'description' => __( 'When this is off, there is no slideshow and no Slides menu. Your slides are kept and show again when you switch it on.', 'buddy-classic' ),
-				'section'     => 'buddy_classic_slides_section',
-				'type'        => 'checkbox',
-			)
-		);
-	}
+	$wp_customize->add_section(
+		'buddy_classic_slides_section',
+		array(
+			'title'       => __( 'Slideshow', 'buddy-classic' ),
+			'panel'       => 'buddy_classic',
+			'priority'    => 55,
+			'description' => __( 'The slideshow at the top of the front page shows the published slides, newest first. You add and change them under Slides in the admin menu.', 'buddy-classic' ),
+		)
+	);
+	$wp_customize->add_setting(
+		'buddy_classic_slides',
+		array(
+			// For the whole site, whichever child theme is active.
+			'type'              => 'option',
+			'default'           => '1',
+			'transport'         => 'refresh',
+			'sanitize_callback' => 'buddy_classic_slides_sanitize_switch',
+			'capability'        => 'edit_theme_options',
+		)
+	);
+	$wp_customize->add_control(
+		'buddy_classic_slides',
+		array(
+			'label'       => __( 'Use slides', 'buddy-classic' ),
+			'description' => __( 'When this is off, there is no slideshow and no Slides menu. Your slides are kept and show again when you switch it on.', 'buddy-classic' ),
+			'section'     => 'buddy_classic_slides_section',
+			'type'        => 'checkbox',
+		)
+	);
 
 	/****************************** DEFAULT AVATARS */
 
@@ -964,14 +961,14 @@ function buddy_classic_sanitize_footer_text( $input ) {
 }
 
 /**
- * Whether the homepage slideshow is on, whoever runs it (for the slide options).
+ * Whether the homepage slideshow is on (for the slide options).
  *
  * @since 1.0.0
  *
  * @return bool
  */
 function buddy_classic_customizer_slides_active() {
-	return buddy_classic_slides_active();
+	return buddy_classic_slides_enabled();
 }
 
 /**

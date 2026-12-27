@@ -2,7 +2,7 @@
 # Integration tests for the BuddyBoss 3.x and 4.x migration, the back-compat layer,
 # the counts in the directory tabs, the header extras and login logo, and the
 # empty Left Sidebar, the template pack notice, the starter file message, Slides
-# and the names Photos are found under.
+# and how the theme finds Photos.
 #
 # Runs against a real WordPress site through WP-CLI (no Docker, no test database):
 # Buddy Classic must be the active theme and BuddyPress (activity component) active.
@@ -39,20 +39,11 @@ echo "== BP Legacy template pack notice"
 echo "== The starter file message"
 "$WP" eval-file "$DIR/test-starter-file.php"
 
-echo "== Who runs Slides, beside the Buddy Extras of this site"
-"$WP" eval-file "$DIR/test-slides-owner.php"
+echo "== Slides"
+"$WP" eval-file "$DIR/test-slides.php"
 
-echo "== Who runs Slides, with Buddy Extras active but not loaded"
-"$WP" --skip-plugins=buddy-extras eval-file "$DIR/test-slides-owner.php"
+echo "== Photos, beside CommunityKit"
+"$WP" eval-file "$DIR/test-photos.php"
 
-echo "== Slides, run by the theme"
-"$WP" --require="$DIR/without-buddy-extras.php" eval-file "$DIR/test-slides.php"
-
-echo "== Photos, beside the Buddy Extras of this site"
-"$WP" eval-file "$DIR/test-photos-names.php"
-
-echo "== Photos under the photos plugin's own names alone"
-"$WP" --skip-plugins=buddy-extras eval-file "$DIR/test-photos-names.php"
-
-echo "== Photos under Buddy Extras' old names alone"
-"$WP" --skip-plugins=buddy-extras,buddy-media --require="$DIR/old-photos-names-stub.php" eval-file "$DIR/test-photos-names.php"
+echo "== Photos without CommunityKit"
+"$WP" --skip-plugins=communitykit-for-buddypress eval-file "$DIR/test-photos.php"

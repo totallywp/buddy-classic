@@ -105,7 +105,7 @@ Your settings are saved in your site's database, not in the theme folder, so an 
 
 Buddy Classic copies BuddyBoss settings again after an update only when the new version needs it. If settings from a BuddyBoss theme did not come across, see [Switching from BuddyBoss 3.x or 4.x](switching-from-buddyboss.md).
 
-Buddy Extras has its own updates, with the same screens. See the [Buddy Extras update guide](https://github.com/totallywp/buddy-extras/blob/main/docs/user-guide/updates.md).
+CommunityKit has its own updates, with the same screens. See the [CommunityKit update guide](https://github.com/totallywp/communitykit-for-buddypress/blob/main/docs/user-guide/updates.md).
 
 ## Related
 

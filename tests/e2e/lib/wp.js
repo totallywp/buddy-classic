@@ -324,17 +324,17 @@ export function setStyle(style) {
 }
 
 /**
- * Sets the Buddy Extras modules (merged into the current settings).
+ * Sets the CommunityKit modules (merged into the current settings).
  *
- * @param {object} modules For example { wall: true, photos: false }.
+ * @param {object} modules For example { wall: false }.
  */
 export function setExtrasModules(modules) {
 	// A switch of a module the installed plugin does not have is left alone.
-	php(`$s = get_option( 'bc_extras_settings', array() );
+	php(`$s = get_option( 'communitykit_settings', array() );
 		$s = is_array( $s ) ? $s : array();
-		$has = function_exists( 'buddy_extras_modules' ) ? buddy_extras_modules() : $args;
-		foreach ( array( 'wall', 'photos', 'slides' ) as $m ) { if ( ! array_key_exists( $m, $has ) ) { unset( $args[ $m ] ); } }
-		update_option( 'bc_extras_settings', array_merge( $s, $args ) );
+		$has = function_exists( 'communitykit_modules' ) ? communitykit_modules() : $args;
+		foreach ( array( 'wall' ) as $m ) { if ( ! array_key_exists( $m, $has ) ) { unset( $args[ $m ] ); } }
+		update_option( 'communitykit_settings', array_merge( $s, $args ) );
 		return true;`, modules);
 }
 

@@ -2,10 +2,9 @@
 /**
  * The homepage slideshow.
  *
- * Printed by buddy_classic_slides() while the theme runs Slides. Override it
+ * Printed by buddy_classic_slides(). Override it
  * by copying it to template-parts/slides.php in your child theme. The markup
- * (ids and classes) is what js/slider.js and the stylesheets expect, the same
- * as Buddy Extras printed.
+ * (ids and classes) is what js/slider.js and the stylesheets expect.
  *
  * Available: $buddy_classic_slides_query (WP_Query of the slides).
  *

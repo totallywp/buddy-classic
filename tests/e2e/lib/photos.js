@@ -1,9 +1,8 @@
 // The photo tests of this suite check how Photos looks and works inside Buddy
-// Classic, whichever plugin runs it: Buddy Extras up to 1.6.0, or another
-// plugin with the same pages and markup. So they ask the theme whether any
-// plugin runs Photos, make their photos and albums through the pages a
-// member uses, and read the answers from the page; they call no function and
-// set no option of the plugin that runs it.
+// Classic. They ask the theme whether a plugin runs Photos, make their photos
+// and albums through the pages a
+// member uses, and read the answers from the page; of the plugin's own
+// settings they set only which page shows everyone's photos.
 
 import fs from 'node:fs';
 import { expect } from '@playwright/test';
@@ -15,8 +14,8 @@ export const photosRun = () => php('return buddy_classic_extras_active( "photos"
 /** The message of a photo test that skips itself. */
 export const NO_PHOTOS = 'no active plugin runs Photos';
 
-/** Whether the installed Buddy Extras has a module of its own with this id. */
-export const extrasHas = (module) => php('return function_exists( "buddy_extras_modules" ) && array_key_exists( $args, buddy_extras_modules() );', module);
+/** Sets the page that shows everyone's photos (0: none); the other settings stay. */
+export const setPhotosPage = (id) => php('$s = get_option( "mediakit_bp_settings", array() ); update_option( "mediakit_bp_settings", array_merge( is_array( $s ) ? $s : array(), array( "photos_page" => (int) $args ) ) ); return true;', id);
 
 /** The Photos tab slug (the plugin's setting, as the theme reads it; `photos` while nothing runs Photos). */
 export const photosSlug = () => php('$slug = buddy_classic_extras_photos_slug(); return "" !== $slug ? $slug : "photos";');
@@ -25,9 +24,9 @@ export const photosSlug = () => php('$slug = buddy_classic_extras_photos_slug();
 export const NO_ALBUM_PRIVACY = 'the plugin that runs Photos offers no privacy choice for albums on this site';
 
 /**
- * Whether the album form offers a privacy choice. Buddy Extras up to 1.6.0
- * always did; the plugin that runs Photos now offers it only when an add-on
- * adds levels, and else says that everyone can see the album.
+ * Whether the album form offers a privacy choice. The plugin that runs
+ * Photos offers it only when an add-on adds levels, and else says that
+ * everyone can see the album.
  *
  * @param {import('@playwright/test').Page} page      The owner's page.
  * @param {string}                          albumsUrl The albums page, ending in a slash.
@@ -57,8 +56,8 @@ export async function postPhotos(page, url, count, text) {
 	await page.goto(url);
 	const form = page.locator('#whats-new-form');
 	await form.locator('#whats-new').click();
-	await form.locator('.buddy-extras-uploader input[type=file]').first().setInputFiles(Array.from({ length: count }, (_, i) => photoFile(`e2e-theme-seed-${i}.jpg`)));
-	await expect(form.locator('.buddy-extras-uploader__item.is-done')).toHaveCount(count);
+	await form.locator('.mediakit-bp-uploader input[type=file]').first().setInputFiles(Array.from({ length: count }, (_, i) => photoFile(`e2e-theme-seed-${i}.jpg`)));
+	await expect(form.locator('.mediakit-bp-uploader__item.is-done')).toHaveCount(count);
 	await form.locator('#whats-new').fill(text);
 	const done = page.waitForResponse((r) => r.url().includes('admin-ajax.php') && (r.request().postData() || '').includes('action=post_update'));
 	await form.locator('#aw-whats-new-submit').click();
@@ -94,7 +93,7 @@ export async function createAlbum(page, albumsUrl, title, { privacy, description
 /** The id of the album with this title, from its card on the albums page. */
 export async function albumId(page, albumsUrl, title) {
 	await page.goto(albumsUrl);
-	const card = page.locator('li[id^="buddy-extras-album-card-"]', { hasText: title });
+	const card = page.locator('li[id^="mediakit-bp-album-card-"]', { hasText: title });
 	await expect(card).toHaveCount(1);
-	return parseInt((await card.getAttribute('id')).replace('buddy-extras-album-card-', ''), 10);
+	return parseInt((await card.getAttribute('id')).replace('mediakit-bp-album-card-', ''), 10);
 }

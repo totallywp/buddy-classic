@@ -159,34 +159,27 @@ function buddy_classic_admin_tiles() {
 }
 
 /**
- * Prints the Buddy Extras and Slideshow card, which depends on whether
- * Buddy Extras is active, installed or missing, which features it has, and
- * who runs Slides.
+ * Prints the CommunityKit and Slideshow card, which depends on whether
+ * CommunityKit is active, installed or missing, and which features it has.
  *
  * @since 1.0.0
  */
 function buddy_classic_admin_extras_card() {
 	?>
 	<section class="buddy-classic-admin-card" aria-labelledby="buddy-classic-admin-extras-title">
-		<h2 id="buddy-classic-admin-extras-title"><?php esc_html_e( 'Buddy Extras and Slideshow', 'buddy-classic' ); ?></h2>
+		<h2 id="buddy-classic-admin-extras-title"><?php esc_html_e( 'CommunityKit and Slideshow', 'buddy-classic' ); ?></h2>
 
-		<?php if ( function_exists( 'buddy_extras_is_module_active' ) ) : ?>
+		<?php if ( function_exists( 'communitykit_is_module_active' ) ) : ?>
 
-			<?php $has = function_exists( 'buddy_extras_modules' ) ? (array) buddy_extras_modules() : array(); ?>
+			<?php $has = function_exists( 'communitykit_modules' ) ? (array) communitykit_modules() : array(); ?>
 			<p class="buddy-classic-admin-muted">
-				<?php if ( isset( $has['photos'], $has['slides'] ) ) : ?>
-					<?php esc_html_e( 'Member Walls with likes, photo uploads and the homepage slideshow come from the Buddy Extras plugin, which is active.', 'buddy-classic' ); ?>
-				<?php elseif ( isset( $has['slides'] ) ) : ?>
-					<?php esc_html_e( 'Member Walls with likes and the homepage slideshow come from the Buddy Extras plugin, which is active.', 'buddy-classic' ); ?>
-				<?php else : ?>
-					<?php esc_html_e( 'The Buddy Extras plugin is active. It adds these social features to your community:', 'buddy-classic' ); ?>
-				<?php endif; ?>
+				<?php esc_html_e( 'The CommunityKit plugin is active. It adds these social features to your community:', 'buddy-classic' ); ?>
 			</p>
 
 			<?php if ( $has ) : ?>
 				<ul class="buddy-classic-admin-features">
 					<?php foreach ( $has as $module => $label ) : ?>
-						<?php $on = buddy_extras_is_module_active( $module ); ?>
+						<?php $on = communitykit_is_module_active( $module ); ?>
 						<li>
 							<span><?php echo esc_html( $label ); ?></span>
 							<span class="buddy-classic-admin-state<?php echo $on ? ' is-on' : ''; ?>"><?php echo $on ? esc_html__( 'On', 'buddy-classic' ) : esc_html__( 'Off', 'buddy-classic' ); ?></span>
@@ -197,13 +190,13 @@ function buddy_classic_admin_extras_card() {
 
 			<?php if ( current_user_can( 'manage_options' ) ) : ?>
 				<p class="buddy-classic-admin-actions">
-					<a class="button" href="<?php echo esc_url( admin_url( 'options-general.php?page=buddy-extras' ) ); ?>"><?php esc_html_e( 'Open Buddy Extras settings', 'buddy-classic' ); ?></a>
+					<a class="button" href="<?php echo esc_url( admin_url( 'options-general.php?page=communitykit' ) ); ?>"><?php esc_html_e( 'Open CommunityKit settings', 'buddy-classic' ); ?></a>
 				</p>
 			<?php endif; ?>
 
 		<?php elseif ( '' !== buddy_classic_extras_plugin_file() ) : ?>
 
-			<p><?php esc_html_e( 'Buddy Extras is installed but not active. Activate it to add social features to your community, such as member Walls with likes.', 'buddy-classic' ); ?></p>
+			<p><?php esc_html_e( 'CommunityKit is installed but not active. Activate it to add social features to your community, such as member Walls with likes.', 'buddy-classic' ); ?></p>
 			<p class="buddy-classic-admin-actions">
 				<?php buddy_classic_extras_print_action_link( 'button button-primary' ); ?>
 				<?php if ( current_user_can( 'activate_plugins' ) ) : ?>
@@ -213,31 +206,29 @@ function buddy_classic_admin_extras_card() {
 
 		<?php else : ?>
 
-			<p><?php esc_html_e( 'The plugin Buddy Extras adds social features to your community, such as member Walls with likes. Buddy Classic works without it.', 'buddy-classic' ); ?></p>
+			<p><?php esc_html_e( 'The plugin CommunityKit adds social features to your community, such as member Walls with likes. Buddy Classic works without it.', 'buddy-classic' ); ?></p>
 			<p class="buddy-classic-admin-actions">
 				<?php buddy_classic_extras_print_action_link( 'button' ); ?>
 			</p>
 
 		<?php endif; ?>
 
-		<?php if ( 'theme' === buddy_classic_slides_owner() ) : ?>
-			<?php $on = buddy_classic_slides_active(); ?>
-			<p class="buddy-classic-admin-slides">
-				<?php
-				if ( $on ) {
-					esc_html_e( 'The homepage slideshow is part of the theme. It shows the published slides at the top of the front page.', 'buddy-classic' );
-				} else {
-					esc_html_e( 'The homepage slideshow is part of the theme. It is switched off; your slides are kept.', 'buddy-classic' );
-				}
-				?>
-			</p>
-			<p class="buddy-classic-admin-actions">
-				<?php if ( $on && current_user_can( 'edit_posts' ) ) : ?>
-					<a class="button" href="<?php echo esc_url( admin_url( 'edit.php?post_type=' . BUDDY_CLASSIC_SLIDES_POST_TYPE ) ); ?>"><?php esc_html_e( 'Manage the slides', 'buddy-classic' ); ?></a>
-				<?php endif; ?>
-				<a href="<?php echo esc_url( buddy_classic_customizer_link( 'section', 'buddy_classic_slides_section' ) ); ?>"><?php esc_html_e( 'Slideshow settings', 'buddy-classic' ); ?></a>
-			</p>
-		<?php endif; ?>
+		<?php $on = buddy_classic_slides_enabled(); ?>
+		<p class="buddy-classic-admin-slides">
+			<?php
+			if ( $on ) {
+				esc_html_e( 'The homepage slideshow is part of the theme. It shows the published slides at the top of the front page.', 'buddy-classic' );
+			} else {
+				esc_html_e( 'The homepage slideshow is part of the theme. It is switched off; your slides are kept.', 'buddy-classic' );
+			}
+			?>
+		</p>
+		<p class="buddy-classic-admin-actions">
+			<?php if ( $on && current_user_can( 'edit_posts' ) ) : ?>
+				<a class="button" href="<?php echo esc_url( admin_url( 'edit.php?post_type=' . BUDDY_CLASSIC_SLIDES_POST_TYPE ) ); ?>"><?php esc_html_e( 'Manage the slides', 'buddy-classic' ); ?></a>
+			<?php endif; ?>
+			<a href="<?php echo esc_url( buddy_classic_customizer_link( 'section', 'buddy_classic_slides_section' ) ); ?>"><?php esc_html_e( 'Slideshow settings', 'buddy-classic' ); ?></a>
+		</p>
 	</section>
 	<?php
 }
@@ -333,7 +324,7 @@ function buddy_classic_general_settings() {
  * dismissed: it goes away when the pack is changed. The theme does not force
  * the pack itself: the buddypress-use-legacy theme support switches the
  * templates but leaves bp_get_theme_package_id(), which BuddyPress's settings
- * screen, BuddyPress itself and Buddy Extras read, saying the other pack.
+ * screen, BuddyPress itself and CommunityKit read, saying the other pack.
  *
  * @since 1.3.1
  */

@@ -1,12 +1,11 @@
 /*--------------------------------------------------------------
 Buddy Classic: the look of Photos, which come from a plugin, and of
-the homepage slideshow, which is the theme's own (css/slides.css) or
-Buddy Extras'.
+the homepage slideshow, which is the theme's own (css/slides.css).
 
 Their own stylesheets make these work; this file gives them the Buddy
 Classic look on top. The photo viewer (PhotoSwipe 5) is styled by the
-plugin alone. Loaded while the plugin is active, and on pages with the
-theme's own slideshow (inc/extras.php). Colours and fonts set in the Customizer still apply (see
+plugin alone. Loaded while CommunityKit or Photos are active, and on
+pages with the slideshow (inc/extras.php). Colours and fonts set in the Customizer still apply (see
 inc/customizer/css.php).
 
 ----------------------------------------------------------------
@@ -54,7 +53,7 @@ inc/customizer/css.php).
   color: #0f3647;
 }
 /*
- * Since Buddy Extras 1.1.0 "Add Photos" is a button of the photo
+ * "Add Photos" is a button of the photo
  * uploader, which can queue several photos: no button look, and the
  * queued photos below the greeting.
  */
@@ -71,17 +70,17 @@ button#whats-new-pic:active {
   text-align: left;
 }
 button#whats-new-pic:focus-visible,
-#buddypress .buddy-extras-uploader--comment .buddy-extras-uploader__button:focus-visible {
+#buddypress .mediakit-bp-uploader--comment .mediakit-bp-uploader__button:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 2px;
 }
-#whats-new-icons .buddy-extras-uploader__queue {
+#whats-new-icons .mediakit-bp-uploader__queue {
   margin: 0 0 10px;
 }
 /* "Add photos" in a reply form: a small link-like button with the camera. */
-#buddypress .buddy-extras-uploader--comment .buddy-extras-uploader__button,
-#buddypress .buddy-extras-uploader--comment .buddy-extras-uploader__button:hover,
-#buddypress .buddy-extras-uploader--comment .buddy-extras-uploader__button:focus {
+#buddypress .mediakit-bp-uploader--comment .mediakit-bp-uploader__button,
+#buddypress .mediakit-bp-uploader--comment .mediakit-bp-uploader__button:hover,
+#buddypress .mediakit-bp-uploader--comment .mediakit-bp-uploader__button:focus {
   display: inline-block;
   width: auto;
   margin: 0;
@@ -95,10 +94,10 @@ button#whats-new-pic:focus-visible,
   font-weight: 600;
   line-height: 1.2;
 }
-#buddypress .buddy-extras-uploader--comment .buddy-extras-uploader__button:hover {
+#buddypress .mediakit-bp-uploader--comment .mediakit-bp-uploader__button:hover {
   color: #0f3647;
 }
-#buddypress .buddy-extras-uploader--comment .buddy-extras-uploader__button:before {
+#buddypress .mediakit-bp-uploader--comment .mediakit-bp-uploader__button:before {
   font-family: 'FontAwesome';
   font-weight: normal;
   font-style: normal;
@@ -110,9 +109,9 @@ button#whats-new-pic:focus-visible,
   margin-right: 6px;
 }
 /* The remove button on a queued photo keeps its round shape. */
-#buddypress .buddy-extras-uploader .buddy-extras-uploader__remove,
-#buddypress .buddy-extras-uploader .buddy-extras-uploader__remove:hover,
-#buddypress .buddy-extras-uploader .buddy-extras-uploader__remove:focus {
+#buddypress .mediakit-bp-uploader .mediakit-bp-uploader__remove,
+#buddypress .mediakit-bp-uploader .mediakit-bp-uploader__remove:hover,
+#buddypress .mediakit-bp-uploader .mediakit-bp-uploader__remove:focus {
   background: rgba(0, 0, 0, 0.72);
   color: #fff;
   box-shadow: none;
@@ -125,8 +124,8 @@ button#whats-new-pic:focus-visible,
   font-size: 18px;
   line-height: 24px;
 }
-#buddypress .buddy-extras-uploader .buddy-extras-uploader__remove:hover,
-#buddypress .buddy-extras-uploader .buddy-extras-uploader__remove:focus {
+#buddypress .mediakit-bp-uploader .mediakit-bp-uploader__remove:hover,
+#buddypress .mediakit-bp-uploader .mediakit-bp-uploader__remove:focus {
   background: #000;
 }
 
@@ -223,10 +222,10 @@ button#whats-new-pic:focus-visible,
 
 /* The Edit, Album, Tag friends and Remove tag buttons look like the post's other meta links (buddypress.css); phones: section 3.0. */
 @media screen and (min-width: 721px) {
-  #buddypress div.activity-meta button.buddy-extras-edit-button,
-  #buddypress div.activity-meta button.buddy-extras-album-button,
-  #buddypress div.activity-meta button.buddy-extras-tag-button,
-  #buddypress div.activity-meta button.buddy-extras-untag-button {
+  #buddypress div.activity-meta button.communitykit-edit-button,
+  #buddypress div.activity-meta button.mediakit-bp-album-button,
+  #buddypress div.activity-meta button.mediakit-bp-tag-button,
+  #buddypress div.activity-meta button.mediakit-bp-untag-button {
     margin: 0 5px 0 0;
     padding: 4px 8px;
     border: none;
@@ -240,10 +239,10 @@ button#whats-new-pic:focus-visible,
     font-weight: 400;
     line-height: 15px; /* The painted height of the inline links beside it. */
   }
-  #buddypress div.activity-meta button.buddy-extras-edit-button:hover,
-  #buddypress div.activity-meta button.buddy-extras-album-button:hover,
-  #buddypress div.activity-meta button.buddy-extras-tag-button:hover,
-  #buddypress div.activity-meta button.buddy-extras-untag-button:hover {
+  #buddypress div.activity-meta button.communitykit-edit-button:hover,
+  #buddypress div.activity-meta button.mediakit-bp-album-button:hover,
+  #buddypress div.activity-meta button.mediakit-bp-tag-button:hover,
+  #buddypress div.activity-meta button.mediakit-bp-untag-button:hover {
     background-color: #e1e5e6;
   }
 }
@@ -253,48 +252,48 @@ button#whats-new-pic:focus-visible,
 --------------------------------------------------------------*/
 
 /* "Create album", "Edit album" and "Delete album" are buttons: no link underline (wordpress.css underlines links in text). */
-#buddypress p.buddy-extras-albums__create a.button,
-#buddypress p.buddy-extras-album__actions a.button {
+#buddypress p.mediakit-bp-albums__create a.button,
+#buddypress p.mediakit-bp-album__actions a.button {
   text-decoration: none;
 }
 /* The cover choices of the album form sit in a grid: not indented like a list in a post (wordpress.css). */
-.entry-content .buddy-extras-album-form__cover {
+.entry-content .mediakit-bp-album-form__cover {
   margin: 0;
 }
 /* Upload progress and "drop photos here" in the theme's accent colour. */
-.buddy-extras-uploader .buddy-extras-uploader__progress {
+.mediakit-bp-uploader .mediakit-bp-uploader__progress {
   color: #137790;
 }
-.buddy-extras-uploader .buddy-extras-uploader__progress::-webkit-progress-value {
+.mediakit-bp-uploader .mediakit-bp-uploader__progress::-webkit-progress-value {
   background: #137790;
 }
-.buddy-extras-uploader .buddy-extras-uploader__progress::-moz-progress-bar {
+.mediakit-bp-uploader .mediakit-bp-uploader__progress::-moz-progress-bar {
   background: #137790;
 }
-form.buddy-extras-uploader-dragover {
+form.mediakit-bp-uploader-dragover {
   outline-color: #137790;
 }
 /* The move and tag dialogs: the theme's font and accent colour. */
-.buddy-extras-album-dialog {
+.mediakit-bp-album-dialog {
   font-family: inherit;
 }
-.buddy-extras-album-dialog .buddy-extras-album-dialog__buttons .button,
-.buddy-extras-tag-dialog .buddy-extras-tag-dialog__more {
+.mediakit-bp-album-dialog .mediakit-bp-album-dialog__buttons .button,
+.mediakit-bp-tag-dialog .mediakit-bp-tag-dialog__more {
   border-color: #137790;
   color: #137790;
 }
-.buddy-extras-album-dialog .buddy-extras-album-dialog__buttons .buddy-extras-album-dialog__move {
+.mediakit-bp-album-dialog .mediakit-bp-album-dialog__buttons .mediakit-bp-album-dialog__move {
   background: #137790;
   color: #fff;
 }
-.buddy-extras-album-dialog .buddy-extras-album-dialog__buttons .buddy-extras-album-dialog__move:hover,
-.buddy-extras-album-dialog .buddy-extras-album-dialog__buttons .buddy-extras-album-dialog__move:focus-visible {
+.mediakit-bp-album-dialog .mediakit-bp-album-dialog__buttons .mediakit-bp-album-dialog__move:hover,
+.mediakit-bp-album-dialog .mediakit-bp-album-dialog__buttons .mediakit-bp-album-dialog__move:focus-visible {
   background: #0f5f73;
 }
-.buddy-extras-album-dialog__empty a {
+.mediakit-bp-album-dialog__empty a {
   color: #137790;
 }
-.buddy-extras-album-dialog :focus-visible {
+.mediakit-bp-album-dialog :focus-visible {
   outline-color: #137790;
 }
 
@@ -305,23 +304,23 @@ form.buddy-extras-uploader-dragover {
 /* The text box fills its column; the theme's focus ring (outside the box)
    would be cut off by the stream's #buddypress ul.item-list li
    { overflow: hidden }, so it is drawn inside. */
-#buddypress .buddy-extras-edit-form__text:focus-visible {
+#buddypress .communitykit-edit-form__text:focus-visible {
   outline-offset: -2px;
 }
 /* In a reply, the theme's rules for BuddyPress's own reply box and nested
    replies would leave the text box without an edge or padding (the reply
    box draws them around the textarea) and put a white band behind the photos (as
    behind nested replies), and the label would wrap round the avatar. */
-#buddypress div.activity-comments .buddy-extras-edit-form {
+#buddypress div.activity-comments .communitykit-edit-form {
   clear: both;
 }
-#buddypress div.activity-comments form.buddy-extras-edit-form textarea.buddy-extras-edit-form__text {
+#buddypress div.activity-comments form.communitykit-edit-form textarea.communitykit-edit-form__text {
   border: 1px inset #ccc;
   border-radius: 3px;
   background: #fff;
   padding: 8px;
 }
-#buddypress div.activity-comments .buddy-extras-uploader ul.buddy-extras-uploader__queue {
+#buddypress div.activity-comments .mediakit-bp-uploader ul.mediakit-bp-uploader__queue {
   background: none;
 }
 
@@ -332,10 +331,10 @@ form.buddy-extras-uploader-dragover {
 @media screen and (max-width: 720px) {
 
   /* A post's "Edit" button, its "Album" button (move its photos) and its "Tag friends" / "Remove tag" buttons look like the meta links next to them. */
-  #buddypress ul#activity-stream li.activity-item div.activity-meta button.buddy-extras-edit-button,
-  #buddypress ul#activity-stream li.activity-item div.activity-meta button.buddy-extras-album-button,
-  #buddypress ul#activity-stream li.activity-item div.activity-meta button.buddy-extras-tag-button,
-  #buddypress ul#activity-stream li.activity-item div.activity-meta button.buddy-extras-untag-button {
+  #buddypress ul#activity-stream li.activity-item div.activity-meta button.communitykit-edit-button,
+  #buddypress ul#activity-stream li.activity-item div.activity-meta button.mediakit-bp-album-button,
+  #buddypress ul#activity-stream li.activity-item div.activity-meta button.mediakit-bp-tag-button,
+  #buddypress ul#activity-stream li.activity-item div.activity-meta button.mediakit-bp-untag-button {
     float: left;
     width: auto;
     margin: 0;
@@ -350,15 +349,15 @@ form.buddy-extras-uploader-dragover {
     font-size: 13px;
     line-height: 20px;
   }
-  #buddypress ul#activity-stream li.activity-item div.activity-meta button.buddy-extras-edit-button:active,
-  #buddypress ul#activity-stream li.activity-item div.activity-meta button.buddy-extras-album-button:active,
-  #buddypress ul#activity-stream li.activity-item div.activity-meta button.buddy-extras-tag-button:active,
-  #buddypress ul#activity-stream li.activity-item div.activity-meta button.buddy-extras-untag-button:active {
+  #buddypress ul#activity-stream li.activity-item div.activity-meta button.communitykit-edit-button:active,
+  #buddypress ul#activity-stream li.activity-item div.activity-meta button.mediakit-bp-album-button:active,
+  #buddypress ul#activity-stream li.activity-item div.activity-meta button.mediakit-bp-tag-button:active,
+  #buddypress ul#activity-stream li.activity-item div.activity-meta button.mediakit-bp-untag-button:active {
     background: #eee;
   }
 
   /* Queued photos line up with the greeting, "Add Photos" and the text box (buddypress.css indents them by 15px here). */
-  #buddypress form#whats-new-form #whats-new-icons .buddy-extras-uploader__queue {
+  #buddypress form#whats-new-form #whats-new-icons .mediakit-bp-uploader__queue {
     margin: 0 15px 10px;
   }
 

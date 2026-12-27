@@ -13,7 +13,7 @@ import fs from 'node:fs';
 import { test, expect } from '../lib/fixtures.js';
 import { cookiesFor, createMembers, deleteUsers, getOption, php, setExtrasModules, setOptions, uniq } from '../lib/wp.js';
 import { createForum, createGroup, deleteForum, deletePosts, makeFriends } from '../lib/data.js';
-import { NO_PHOTOS, createAlbum, extrasHas, photoFile, photosRun, photosSlug, postPhotos } from '../lib/photos.js';
+import { NO_PHOTOS, createAlbum, photoFile, photosRun, photosSlug, postPhotos, setPhotosPage } from '../lib/photos.js';
 
 // Known serious/critical findings that are not cheap to fix, node by node.
 // Each: the axe rule, the styles it applies to, a test on the node, and why
@@ -160,9 +160,8 @@ test('axe: key pages', { tag: TAGS }, async ({ browser, guard, bcStyle: style },
 // style and width: the Photos tab with the post form and a queued
 // upload, the albums directory, an album page and the album form, the
 // group Photos tab and its albums, a forum topic with photos, the photo
-// viewer and the tag dialog open; beside a Buddy Extras with its own Photos
-// also the global photos page and All Albums. And once per width (wp-admin
-// does not change with the style) the settings pages of Buddy Extras.
+// viewer and the tag dialog open, the global photos page and All Albums. And once per width (wp-admin
+// does not change with the style) the settings pages of CommunityKit.
 // Same rules as above: serious and critical findings fail unless listed in
 // KNOWN.
 test.describe('photo screens', () => {
@@ -228,10 +227,10 @@ test.describe('photo screens', () => {
 			await maker.goto(aForum.topic.url);
 			const reply = maker.locator('#new-post');
 			await reply.locator('#bbp_reply_content').fill('E2E a11y forum photo ' + ptag);
-			await reply.locator('.buddy-extras-uploader input[type=file]').first().setInputFiles([photoFile('e2e-a11y-forum.jpg')]);
-			await expect(reply.locator('.buddy-extras-uploader__item.is-done')).toHaveCount(1);
+			await reply.locator('.mediakit-bp-uploader input[type=file]').first().setInputFiles([photoFile('e2e-a11y-forum.jpg')]);
+			await expect(reply.locator('.mediakit-bp-uploader__item.is-done')).toHaveCount(1);
 			await reply.locator('#bbp_reply_submit').click();
-			await expect(maker.locator('.buddy-extras-forum-photos-grid a[data-buddy-extras-photo]')).toHaveCount(1);
+			await expect(maker.locator('.mediakit-bp-forum-photos-grid a[data-mediakit-bp-photo]')).toHaveCount(1);
 
 			const screens = {
 				photos: photosUrl,
@@ -241,15 +240,11 @@ test.describe('photo screens', () => {
 				'group album': groupUrl + 'albums/' + groupAlbum + '/',
 				'forum topic': aForum.topic.url,
 			};
-			// The page of all photos is a setting of the plugin that runs Photos:
-			// only Buddy Extras' own can be set here.
-			if (extrasHas('photos')) {
-				savedSettings = getOption('bc_extras_settings');
-				photosPage = php("$id = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'E2E a11y photos ' . $args, 'post_content' => '<p>E2E photos page.</p>' ) ); return array( 'id' => (int) $id, 'url' => wp_make_link_relative( get_permalink( $id ) ) );", ptag);
-				setExtrasModules({ photos_page: photosPage.id });
-				screens['photos page'] = photosPage.url;
-				screens['all albums'] = photosPage.url + 'albums/';
-			}
+			photosPage = php("$id = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'E2E a11y photos ' . $args, 'post_content' => '<p>E2E photos page.</p>' ) ); return array( 'id' => (int) $id, 'url' => wp_make_link_relative( get_permalink( $id ) ) );", ptag);
+			savedSettings = getOption('mediakit_bp_settings') || {};
+			setPhotosPage(photosPage.id);
+			screens['photos page'] = photosPage.url;
+			screens['all albums'] = photosPage.url + 'albums/';
 			// A visitor sees the public screens, the owner every screen (at the
 			// same time: they only read).
 			const visitor = await open(browser, guard, testInfo, width, phone, 0);
@@ -263,23 +258,23 @@ test.describe('photo screens', () => {
 			// Then the owner's album form, a queued upload, the viewer and the
 			// tag dialog.
 			await page.goto(albumsUrl + '?album=new');
-			await expect(page.locator('form.buddy-extras-album-form, #buddy-extras-album-form').first()).toBeVisible();
+			await expect(page.locator('form.mediakit-bp-album-form, #mediakit-bp-album-form').first()).toBeVisible();
 			await scan(page, 'owner album form', found);
 
 			await page.goto(photosUrl);
-			const uploader = page.locator('#whats-new-form .buddy-extras-uploader').first();
+			const uploader = page.locator('#whats-new-form .mediakit-bp-uploader').first();
 			await uploader.locator('input[type=file]').first().setInputFiles([photoFile('e2e-a11y-queued.jpg')]);
-			await expect(uploader.locator('.buddy-extras-uploader__item.is-done')).toHaveCount(1);
+			await expect(uploader.locator('.mediakit-bp-uploader__item.is-done')).toHaveCount(1);
 			await scan(page, 'owner queued upload', found);
 			await uploader.getByRole('button', { name: /Remove e2e-a11y-queued/ }).click();
-			await expect(uploader.locator('.buddy-extras-uploader__item')).toHaveCount(0);
+			await expect(uploader.locator('.mediakit-bp-uploader__item')).toHaveCount(0);
 
 			await page.goto(php('return wp_make_link_relative( bp_activity_get_permalink( (int) $args ) );', post));
 			const item = page.locator('#activity-' + post);
-			await item.locator('a[data-buddy-extras-photo]').first().click();
+			await item.locator('a[data-mediakit-bp-photo]').first().click();
 			const viewer = page.getByRole('dialog', { name: 'Photo viewer' });
 			await expect(viewer).toBeVisible();
-			await expect(page.locator('.pswp')).toHaveClass(/buddy-extras-pswp--open/);
+			await expect(page.locator('.pswp')).toHaveClass(/mediakit-bp-pswp--open/);
 			await scan(page, 'owner viewer', found);
 			await page.keyboard.press('Escape');
 			await expect(viewer).toHaveCount(0);
@@ -293,7 +288,7 @@ test.describe('photo screens', () => {
 			await ctx.close();
 		} finally {
 			if (savedSettings) {
-				setOptions({ bc_extras_settings: savedSettings });
+				setOptions({ mediakit_bp_settings: savedSettings });
 			}
 			if (photosPage) {
 				deletePosts([photosPage.id]);
@@ -304,18 +299,18 @@ test.describe('photo screens', () => {
 		report(found, style, width, testInfo);
 	});
 
-	test('axe: the settings pages of Buddy Extras', { tag: ['@slow', '@phone'] }, async ({ browser, guard, bcStyle: style }, testInfo) => {
+	test('axe: the settings pages of CommunityKit', { tag: ['@slow', '@phone'] }, async ({ browser, guard, bcStyle: style }, testInfo) => {
 		const { width, phone } = scanSize(testInfo);
 		const found = [];
 		const { ctx, page } = await open(browser, guard, testInfo, width, phone, 1);
-		const settingsUrl = (tab) => '/wp-admin/options-general.php?page=buddy-extras' + (tab ? '&tab=' + tab : '');
+		const settingsUrl = (tab) => '/wp-admin/options-general.php?page=communitykit' + (tab ? '&tab=' + tab : '');
 		await page.goto(settingsUrl());
 		await scan(page, 'admin settings', found);
 		// The pages the installed version has, of those that go with this theme.
-		const tabs = php('return method_exists( "Buddy_Extras_Settings", "tabs" ) ? array_keys( Buddy_Extras_Settings::tabs() ) : array();');
+		const tabs = php('return method_exists( "CommunityKit_Settings", "tabs" ) ? array_keys( CommunityKit_Settings::tabs() ) : array();');
 		for (const tab of ['wall', 'photos', 'slides', 'tabs', 'edit-activity', 'tools'].filter((t) => tabs.includes(t))) {
 			await page.goto(settingsUrl(tab));
-			await expect(page.locator('#buddy-extras-tab-' + tab)).toHaveAttribute('aria-current', 'page');
+			await expect(page.locator('#communitykit-tab-' + tab)).toHaveAttribute('aria-current', 'page');
 			await scan(page, 'admin settings: ' + tab, found);
 		}
 		await ctx.close();

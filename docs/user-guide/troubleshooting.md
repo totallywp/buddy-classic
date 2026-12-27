@@ -24,13 +24,13 @@ See [Requirements for Buddy Classic](requirements.md#choose-the-bp-legacy-templa
 
 **Cause.** No slide is published, or the slideshow is switched off.
 
-**What to do.** Open **Slides** in the admin menu and publish a slide. If there is no **Slides** menu, go to **Appearance > Customize > Buddy Classic > Slideshow**, tick **Use slides** and select **Publish**. If the Customizer has no **Slideshow** section, your Buddy Extras runs the slides: switch **Slides** on under **Settings > Buddy Extras**. See [Slides and the homepage slideshow](slides.md).
+**What to do.** Open **Slides** in the admin menu and publish a slide. If there is no **Slides** menu, go to **Appearance > Customize > Buddy Classic > Slideshow**, tick **Use slides** and select **Publish**. See [Slides and the homepage slideshow](slides.md).
 
 ## Walls or likes are missing
 
-**Cause.** These features are in the Buddy Extras plugin, not in the theme. The plugin is missing, inactive, older than 1.3.0, or the older "Buddy Classic Extras" is installed instead. Or the plugin is active but the feature is switched off in its settings. You may also see no notice about the plugin, because the notice is hidden for users who cannot install or activate plugins, or who selected **Dismiss**.
+**Cause.** These features are in the CommunityKit plugin, not in the theme. The plugin is missing or inactive. Or the plugin is active but the feature is switched off in its settings. You may also see no notice about the plugin, because the notice is hidden for users who cannot install or activate plugins, or who selected **Dismiss**.
 
-**What to do.** Install and activate Buddy Extras 1.3.0 or newer. See [Installing Buddy Classic](installation.md#the-buddy-extras-notice). Then switch the feature on under **Settings > Buddy Extras**: see [The settings page and switching features on](https://github.com/totallywp/buddy-extras/blob/main/docs/user-guide/settings-overview.md#switch-features-on-and-off).
+**What to do.** Install and activate CommunityKit. See [Installing Buddy Classic](installation.md#the-communitykit-notice). Then switch the feature on under **Settings > CommunityKit**: see [The settings page and switching features on](https://github.com/totallywp/communitykit-for-buddypress/blob/main/docs/user-guide/settings-overview.md#switch-features-on-and-off).
 
 ## The slide title colour or font is missing in the Customizer
 
@@ -40,7 +40,7 @@ See [Requirements for Buddy Classic](requirements.md#choose-the-bp-legacy-templa
 
 ## Messages about posting on a Wall
 
-These messages show on member profiles while the Buddy Extras Wall is on.
+These messages show on member profiles while the CommunityKit Wall is on.
 
 - "You and *name* are not friends. Request friendship to post to their Wall." You can only post on the Wall of a friend. Administrators are exempt.
 - "You need to log in to post to this user's Wall." Visitors who are not logged in must log in first. While registration is open, the message also offers to create an account.

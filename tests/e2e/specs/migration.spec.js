@@ -1,7 +1,7 @@
 // Moving from BuddyBoss 3.x and 4.x to Buddy Classic.
 //
 // 1. The theme's WP-CLI migration and back-compat tests (composer test).
-//    Buddy Extras runs its own before its own releases.
+//    CommunityKit runs its own before its own releases.
 // 2. Real switches: with BuddyBoss 3.1.3 or 4.3.4 active and its settings and
 //    content seeded the way it stored them, the administrator activates
 //    Buddy Classic on the Themes screen, and the site shows the old settings
@@ -36,7 +36,7 @@ test('theme migration and back-compat tests (composer test)', async () => {
 	expect(out).not.toMatch(/FAIL/);
 });
 
-test('switch from BuddyBoss 3.1.3 to Buddy Classic on the Themes screen, with Buddy Extras already active', async ({ page, context, guard }) => {
+test('switch from BuddyBoss 3.1.3 to Buddy Classic on the Themes screen, with CommunityKit already active', async ({ page, context, guard }) => {
 	const OLD = 'buddyboss-3.1.3';
 	test.skip(!php('return wp_get_theme( $args )->exists();', OLD), OLD + ' is not installed');
 
@@ -50,7 +50,7 @@ test('switch from BuddyBoss 3.1.3 to Buddy Classic on the Themes screen, with Bu
 	guard.allow(/Scripts and styles should not be registered or enqueued until|<code>admin-bar<\/code>|"bp-admin-bar" was enqueued with dependencies|deregister the <code>jquery<\/code>|<code>buddypress<\/code> domain was triggered too early/);
 
 	const LOGO = php('return get_template_directory_uri() . "/images/avatar-group.png";');
-	const KEYS = ['boss_header_bg_color', 'buddy_classic_header_bg_color', 'boss_links_color', 'buddy_classic_links_color', `theme_mods_${OLD}`, 'buddy_classic_migration_log', 'bc_extras_migration_log', 'buddy_classic_db_version', 'bc_extras_db_version', 'buddy_classic_migrated_avatar_default', 'buddy_classic_migrated_slide_ids', 'buddy_classic_slides_owned'];
+	const KEYS = ['boss_header_bg_color', 'buddy_classic_header_bg_color', 'boss_links_color', 'buddy_classic_links_color', `theme_mods_${OLD}`, 'buddy_classic_migration_log', 'buddy_classic_db_version', 'buddy_classic_migrated_avatar_default', 'buddy_classic_migrated_slide_ids'];
 	const backup = php('$o = array(); foreach ( $args as $k ) { $m = new stdClass(); $v = get_option( $k, $m ); $o[ $k ] = $v === $m ? null : $v; } return $o;', KEYS);
 	let seeded = {};
 
@@ -95,7 +95,7 @@ test('switch from BuddyBoss 3.1.3 to Buddy Classic on the Themes screen, with Bu
 
 		// Content carried over: the slide (by whoever runs Slides) and the Wall post's meta.
 		expect(php('return get_post_type( (int) $args );', seeded.slide)).toBe('buddy_classic_slides');
-		expect(php('return bp_activity_get_meta( (int) $args, "buddy_classic_wall_action" );', seeded.activity)).toBe('aronprins wrote on the Wall (old)');
+		expect(php('return bp_activity_get_meta( (int) $args, "communitykit_wall_action" );', seeded.activity)).toBe('aronprins wrote on the Wall (old)');
 
 		// And the site shows them.
 		await page.goto('/');
@@ -141,7 +141,7 @@ const putCustomCss = (slug, css) =>
 		{ slug, css }
 	);
 
-test('switch from BuddyBoss 4.3.4 to Buddy Classic on the Themes screen, with Buddy Extras already active', async ({ page, context, guard }) => {
+test('switch from BuddyBoss 4.3.4 to Buddy Classic on the Themes screen, with CommunityKit already active', async ({ page, context, guard }) => {
 	const OLD = 'buddyboss-4.3.4';
 	test.skip(!php('return wp_get_theme( $args )->exists();', OLD), OLD + ' is not installed');
 
@@ -151,7 +151,7 @@ test('switch from BuddyBoss 4.3.4 to Buddy Classic on the Themes screen, with Bu
 	guard.allow(/Scripts and styles should not be registered or enqueued until|<code>admin-bar<\/code>|"bp-admin-bar" was enqueued with dependencies|deregister the <code>jquery<\/code>|<code>(buddypress|buddyboss)<\/code> domain was triggered too early/);
 
 	const LOGO = php('return get_template_directory_uri() . "/images/avatar-group.png";');
-	const KEYS = ['boss_header_bg_color', 'buddy_classic_header_bg_color', `theme_mods_${OLD}`, 'buddy_classic_migration_log', 'bc_extras_migration_log', 'buddy_classic_db_version', 'bc_extras_db_version', 'buddy_classic_migrated_avatar_default', 'buddy_classic_migrated_slide_ids', 'buddy_classic_slides_owned'];
+	const KEYS = ['boss_header_bg_color', 'buddy_classic_header_bg_color', `theme_mods_${OLD}`, 'buddy_classic_migration_log', 'buddy_classic_db_version', 'buddy_classic_migrated_avatar_default', 'buddy_classic_migrated_slide_ids'];
 	const backup = php('$o = array(); foreach ( $args as $k ) { $m = new stdClass(); $v = get_option( $k, $m ); $o[ $k ] = $v === $m ? null : $v; } return $o;', KEYS);
 	const cssBefore = customCss('buddy-classic');
 
@@ -279,12 +279,8 @@ add_filter( 'buddyboss_js_vars', function ( $vars ) {
 		);
 		expect(php('$t = wp_get_theme( $args ); return array( $t->exists(), $t->get_template(), $t->errors() ? $t->errors()->get_error_message() : "" );', CHILD)).toEqual([true, 'buddy-classic', '']);
 
-		// An owner who switched the slideshow off, while the plugin's old switch
-		// says on: it must not come back with the child theme.
-		const themeRunsSlides = php('return "theme" === buddy_classic_slides_owner();');
-		if (themeRunsSlides) {
-			php('$s = (array) get_option( "bc_extras_settings", array() ); $s["slides"] = true; update_option( "bc_extras_settings", $s ); update_option( "buddy_classic_slides", "" ); return true;');
-		}
+		// An owner who switched the slideshow off: it must not come back with the child theme.
+		php('update_option( "buddy_classic_slides", "" ); return true;');
 
 		await context.addCookies(cookiesFor(1));
 		await page.goto('/wp-admin/themes.php');
@@ -299,7 +295,7 @@ add_filter( 'buddyboss_js_vars', function ( $vars ) {
 		expect(php('return array( get_theme_mod( "buddy_classic_logo" ), get_theme_mod( "buddy_classic_body_font_family" ) );')).toEqual([LOGO, 'georgia']);
 		expect(customCss(CHILD)).toContain(CSS);
 		if (themeRunsSlides) {
-			expect(php('return array( buddy_classic_slides_active(), array_key_exists( "buddy_classic_slides", (array) get_theme_mods() ) );'), 'the slideshow stays off, and the child theme has no switch of its own').toEqual([false, false]);
+			expect(php('return array( buddy_classic_slides_enabled(), array_key_exists( "buddy_classic_slides", (array) get_theme_mods() ) );'), 'the slideshow stays off, and the child theme has no switch of its own').toEqual([false, false]);
 			await page.goto('/');
 			await expect(page.locator('#fwslider')).toHaveCount(0);
 		}
@@ -322,7 +318,7 @@ add_filter( 'buddyboss_js_vars', function ( $vars ) {
 		if (photosRun()) {
 			await page.goto('/activity/');
 			await expect(page.locator('#whats-new-form #whats-new-icons')).toHaveCount(0);
-			await expect(page.locator('#whats-new-form .buddy-extras-photo-tools #whats-new-pic')).toHaveCount(1);
+			await expect(page.locator('#whats-new-form .communitykit-photo-tools #whats-new-pic')).toHaveCount(1);
 		}
 		await context.clearCookies();
 		await page.goto('/');

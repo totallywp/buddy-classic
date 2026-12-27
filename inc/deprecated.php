@@ -17,16 +17,12 @@
  *   (e.g. buddyboss_entry_meta()) still overrides the theme's version;
  * - the old constants and globals stay available as aliases.
  *
- * The Wall is in the Buddy Extras plugin, and Photos are in a plugin of their
- * own (in Buddy Extras up to 1.6.0). The plugins kept the old names (hooks, template
- * helpers, BUDDYBOSS_WALL_ENABLED and the other module constants,
- * $buddyboss_wall, $buddyboss_pics); newer versions drop them. Whatever the
- * plugins no longer define, this file does, from what the plugins say under
- * their own names: the module constants (false while a module is off, so old
- * templates that test them still run), the globals and
- * wall_add_likes_comments(). Slides
- * came back from Buddy Extras in 1.4.0: while the theme runs them,
- * buddy_classic_slides_declare_old_names() offers the plugin's names.
+ * The Wall is in the CommunityKit plugin, and Photos are in a plugin of their
+ * own. Neither has the names of BuddyBoss 3.x, so this file defines them from
+ * what the plugins say under their own names: the module constants
+ * (BUDDYBOSS_WALL_ENABLED and the others; false while a module is off, so old
+ * templates that test them still run), the globals ($buddyboss_wall,
+ * $buddyboss_pics) and wall_add_likes_comments().
  *
  * This file is loaded before the rest of the theme code, so the pluggable
  * overrides below are in place before the theme defines its defaults.
@@ -318,10 +314,7 @@ function buddy_classic_define_legacy_aliases() {
 		define( 'BUDDYBOSS_DEBUG', BUDDY_CLASSIC_DEBUG );
 	}
 
-	// Buddy Extras and the plugin that runs Photos defined these (on
-	// plugins_loaded, so before the theme loads) up to Buddy Extras 3.0.0
-	// and the photos plugin's 0.3.0. What they did not define is defined here, from
-	// what they say under their own names.
+	// The Wall and Photos: from what the plugins say under their own names.
 	foreach ( buddy_classic_legacy_module_constants() as $constant => $value ) {
 		if ( ! defined( $constant ) ) {
 			define( $constant, $value );
@@ -378,7 +371,7 @@ function buddy_classic_legacy_module_constants() {
 function buddy_classic_legacy_module_globals() {
 	$globals = array();
 
-	$wall = function_exists( 'buddy_extras_wall' ) ? buddy_extras_wall() : null;
+	$wall = function_exists( 'communitykit_wall' ) ? communitykit_wall() : null;
 	if ( is_object( $wall ) ) {
 		$globals['buddyboss_wall']     = $wall;
 		$globals['buddy_classic_wall'] = $wall;
@@ -552,13 +545,10 @@ function buddy_classic_legacy_handles() {
 			'buddyboss-bp-frontend'      => 'buddy_classic_bp_frontend',
 			'buddyboss-bbpress-frontend' => 'buddy_classic_bbpress_frontend',
 			'buddyboss-wp-plugins'       => 'buddy_classic_wp_plugins',
-			// Buddy Extras' handles of the slideshow, while the theme runs it.
-			'buddy_extras_slides'        => 'buddy_classic_slides',
 		),
 		'scripts' => array(
 			'buddyboss-main'          => 'buddy_classic_main',
 			'buddyboss-buddypress-js' => 'buddy_classic_buddypress_js',
-			'buddy_extras_slider'     => 'buddy_classic_slider',
 		),
 	);
 }
@@ -604,36 +594,7 @@ function buddy_classic_register_legacy_handles() {
 add_action( 'wp_enqueue_scripts', 'buddy_classic_register_legacy_handles', 11 );
 
 /*
- * Slides: the names of Buddy Extras, which ran them until 1.4.0.
- */
-
-/**
- * Offers the names of Buddy Extras' slideshow that a child theme's templates
- * may use (a copy of content-slides.php calls buddy_extras_slides(), a copy of
- * the plugin's slides.php names its image size), while the theme runs Slides.
- *
- * On template_redirect, right before a page of the front end is printed, and
- * nowhere else. An older Buddy Extras declares these names without asking
- * whether they exist, and WordPress loads a plugin in the request that
- * activates it, after the theme: a name declared in wp-admin, WP-CLI, REST,
- * AJAX or cron would stop the site there with "Cannot redeclare". None of
- * those gets to template_redirect. Never declare a buddy_extras_ or
- * bc_extras_ name anywhere else.
- *
- * @since 1.4.0
- */
-function buddy_classic_slides_declare_old_names() {
-	if ( is_admin() || ( defined( 'WP_CLI' ) && WP_CLI ) || 'theme' !== buddy_classic_slides_owner() ) {
-		return;
-	}
-
-	require_once __DIR__ . '/slides/slides-old-names.php';
-}
-add_action( 'template_redirect', 'buddy_classic_slides_declare_old_names', 0 );
-
-/*
- * The Wall: the template helper of BuddyBoss 3.x, which Buddy Extras kept up
- * to 3.0.0.
+ * The Wall: the template helper of BuddyBoss 3.x.
  */
 
 /**
@@ -690,24 +651,6 @@ function buddy_classic_ajax_may_print_templates() {
 	}
 
 	return ! function_exists( 'wp_ajax_' . str_replace( '-', '_', $action ) );
-}
-
-/**
- * Says that an old name of the slideshow was used, when the active theme
- * called it: a plugin that calls it has Buddy Extras in mind and is right to.
- *
- * @since 1.4.0
- *
- * @param string $name The old function.
- */
-function buddy_classic_slides_old_name_used( $name ) {
-	// The caller of the old function: two frames up.
-	$trace = debug_backtrace( DEBUG_BACKTRACE_IGNORE_ARGS, 2 ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_debug_backtrace -- Only to tell whose code called the old name.
-	$file  = isset( $trace[1]['file'] ) ? wp_normalize_path( (string) $trace[1]['file'] ) : '';
-
-	if ( 0 === strpos( $file, trailingslashit( wp_normalize_path( get_stylesheet_directory() ) ) ) ) {
-		_deprecated_function( esc_html( $name ), 'Buddy Classic 1.4.0', 'buddy_classic_slides' );
-	}
 }
 
 // A BUDDYBOSS_DEBUG defined in wp-config.php still turns on debugging.

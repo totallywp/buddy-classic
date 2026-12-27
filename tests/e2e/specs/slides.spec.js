@@ -1,20 +1,15 @@
-// The slideshow while the theme runs Slides itself: no active Buddy Extras
-// that still has them (up to 1.6.0). So Buddy Extras is deactivated for this
-// file and activated again at the end, on the Plugins screen and with
-// WP-CLI: the theme and an older plugin must never stop the site over a name
-// both declare. The slideshow of the plugin is tested in extras.spec.js.
+// The homepage slideshow (inc/slides/).
 //
 // @style and @phone as in the other specs (playwright.config.js): the looks
 // in each style and at phone width, the admin screens and the switch once.
 
 import { test, expect } from '../lib/fixtures.js';
-import { PHOTO, cookiesFor, php, uniq, wp } from '../lib/wp.js';
+import { PHOTO, php, uniq } from '../lib/wp.js';
 import { createSlide, deletePosts, deleteSlide } from '../lib/data.js';
 import { expectNoSideScroll } from '../lib/layout.js';
 
 const ADMIN = 1;
 const tag = uniq('s');
-const pluginActive = () => php('return in_array( "buddy-extras/buddy-extras.php", (array) get_option( "active_plugins" ), true );');
 const slideshowFiles = (page) => page.evaluate(() => [...document.querySelectorAll('link[rel=stylesheet], script[src]')].map((e) => e.href || e.src).filter((u) => /slides\.css|slider\.js/.test(u)).map((u) => new URL(u).pathname.replace(/^.*\/(themes|plugins)\//, '$1/')));
 const THEME_FILES = ['themes/buddy-classic/css/slides.css', 'themes/buddy-classic/js/slider.js'];
 
@@ -23,7 +18,6 @@ let newer;
 let shortcodePage;
 
 test.beforeAll(() => {
-	wp('plugin', 'deactivate', 'buddy-extras');
 	// Whatever the owner chose; global teardown puts it back.
 	php('update_option( "buddy_classic_slides", "1" ); return true;');
 	older = createSlide(tag + 'older', PHOTO);
@@ -31,16 +25,13 @@ test.beforeAll(() => {
 	// Not in the same second.
 	php('wp_update_post( array( "ID" => (int) $args, "post_date" => wp_date( "Y-m-d H:i:s", time() - 1 ), "post_date_gmt" => gmdate( "Y-m-d H:i:s", time() - 1 ), "edit_date" => true ) ); return true;', older.id);
 	shortcodePage = php(
-		`$id = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'E2E slideshow page ' . $args, 'post_content' => "<p>E2E before the slideshow.</p>\\n\\n[buddy_extras_slides]" ) );
+		`$id = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'E2E slideshow page ' . $args, 'post_content' => "<p>E2E before the slideshow.</p>\\n\\n[buddy_classic_slides]" ) );
 		return array( 'id' => (int) $id, 'url' => wp_make_link_relative( get_permalink( $id ) ) );`,
 		tag
 	);
 });
 
 test.afterAll(() => {
-	if (!pluginActive()) {
-		wp('plugin', 'activate', 'buddy-extras');
-	}
 	[older, newer].filter(Boolean).forEach(deleteSlide);
 	if (shortcodePage) {
 		deletePosts([shortcodePage.id]);
@@ -50,8 +41,7 @@ test.afterAll(() => {
 /** The titles, in the order of the slideshow. */
 const titles = (page) => page.locator('#fwslider .slide .title').allTextContents();
 
-test('homepage: the theme\'s own slideshow, newest first, with working arrows', { tag: ['@style', '@phone'] }, async ({ page }) => {
-	expect(php('return buddy_classic_slides_owner();')).toBe('theme');
+test('homepage: the slideshow, newest first, with working arrows', { tag: ['@style', '@phone'] }, async ({ page }) => {
 	await page.goto('/');
 	const slider = page.locator('.slides-container #fwslider');
 	await expect(slider).toHaveCount(1);
@@ -88,11 +78,11 @@ test('homepage: the theme\'s own slideshow, newest first, with working arrows', 
 	await expect(slides.nth(0)).toBeVisible();
 });
 
-test('a page with the old shortcode shows the slideshow; a page without one loads none of it', { tag: ['@style', '@phone'] }, async ({ page }) => {
+test('a page with the shortcode shows the slideshow; a page without one loads none of it', { tag: ['@style', '@phone'] }, async ({ page }) => {
 	await page.goto(shortcodePage.url);
 	await expect(page.locator('.slides-container #fwslider')).toHaveCount(1);
 	await expect(page.locator('#fwslider .slide').first().locator('.title')).toHaveText('E2E slide ' + tag + 'newer');
-	await expect(page.locator('body')).not.toContainText('[buddy_extras_slides]');
+	await expect(page.locator('body')).not.toContainText('[buddy_classic_slides]');
 	expect(await slideshowFiles(page)).toEqual(THEME_FILES);
 	await expectNoSideScroll(page, 'page with the slideshow');
 
@@ -188,33 +178,4 @@ test('Customizer: "Use slides" off and on again, in the preview and published', 
 	await expect(page.locator('#fwslider')).toHaveCount(1);
 	await admin.goto('/wp-admin/');
 	await expect(slidesMenu).toBeVisible();
-});
-
-// Last: it ends the state the tests above need.
-test('activating Buddy Extras, on the Plugins screen and with WP-CLI, beside the theme\'s slideshow', async ({ context, page }) => {
-	await context.addCookies(cookiesFor(ADMIN));
-	// Straight after a page of the theme's own slideshow, as an owner would.
-	await page.goto('/');
-	await expect(page.locator('#fwslider')).toHaveCount(1);
-	await page.goto('/wp-admin/plugins.php');
-	await page.locator('#activate-buddy-extras').click();
-	await expect(page.locator('#message')).toContainText('Plugin activated.');
-	expect(pluginActive()).toBe(true);
-
-	const owner = php('return array( buddy_classic_slides_owner(), function_exists( "buddy_extras_slides_init" ) );');
-	expect(owner[0], 'one owner: the plugin while it has Slides').toBe(owner[1] ? 'plugin' : 'theme');
-	await page.goto('/');
-	await expect(page.locator('#fwslider')).toHaveCount(1);
-	await expect(page.locator('#fwslider')).toContainText('E2E slide ' + tag + 'newer');
-	await page.goto('/wp-admin/');
-	await expect(page.locator('#adminmenu a[href="edit.php?post_type=buddy_classic_slides"]').first()).toBeVisible();
-
-	wp('plugin', 'deactivate', 'buddy-extras');
-	await page.goto('/');
-	await expect(page.locator('#fwslider')).toHaveCount(1);
-	expect(await slideshowFiles(page)).toEqual(THEME_FILES);
-	// With WP-CLI (the test bridge does not activate plugins, see lib/bridge.php).
-	expect(wp('plugin', 'activate', 'buddy-extras')).toContain('Success');
-	await page.goto('/');
-	await expect(page.locator('#fwslider')).toHaveCount(1);
 });

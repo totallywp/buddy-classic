@@ -17,16 +17,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 if ( ! function_exists( 'wall_add_likes_comments' ) ) {
 	/**
-	 * Deprecated, use buddy_extras_wall_likes(). Prints who likes the current
+	 * Deprecated, use communitykit_wall_likes(). Prints who likes the current
 	 * activity item; nothing while the Wall is off.
 	 *
 	 * @since 1.4.2
 	 * @deprecated 1.0.0
 	 */
 	function wall_add_likes_comments() {
-		_deprecated_function( __FUNCTION__, '1.0.0', 'buddy_extras_wall_likes' );
-		if ( function_exists( 'buddy_extras_wall_likes' ) ) {
-			buddy_extras_wall_likes();
+		_deprecated_function( __FUNCTION__, '1.0.0', 'communitykit_wall_likes' );
+		if ( function_exists( 'communitykit_wall_likes' ) ) {
+			communitykit_wall_likes();
 		}
 	}
 }

@@ -4,8 +4,6 @@ This page is for site owners. It shows how to make slides, where the slideshow a
 
 A slide is a title, a line of text, a button and a picture. The slideshow plays the published slides one after another. Slides are part of Buddy Classic and are on from the start. You need no plugin for them.
 
-> **Note:** Until Buddy Classic 1.4.0 the slides came from the plugin Buddy Extras. If your site has a Buddy Extras that still has Slides, the plugin keeps running them, with its own switch. See [With an older Buddy Extras](#with-an-older-buddy-extras).
-
 ## Add a slide
 
 1. In the admin menu, open **Slides** and select **Add New Slide**.
@@ -42,7 +40,7 @@ The slideshow appears at the top of the front page, above the content and the Ho
 
 ![The homepage slideshow with a slide title over a picture](images/slideshow.png)
 
-To show it on another page, add the shortcode `[buddy_classic_slides]`, for example in a Shortcode block. The shortcode has no options. Pages made with the shortcodes of Buddy Extras, `[buddy_extras_slides]` and `[bc_extras_slides]`, keep their slideshow.
+To show it on another page, add the shortcode `[buddy_classic_slides]`, for example in a Shortcode block. The shortcode has no options.
 
 A page shows one slideshow. A second shortcode on the same page, or the shortcode on the front page, prints nothing.
 
@@ -71,17 +69,6 @@ Both **Slide titles** settings appear in the Customizer only while the slideshow
 3. Select **Publish**.
 
 There is then no slideshow and no **Slides** menu. Your slides are kept and show again when you switch it on. The switch is for the whole site: it stays as you set it when you change to a child theme or back. To remove a slide for good, delete it under **Slides**. The theme never deletes slides, also not when you switch to another theme or delete Buddy Classic.
-
-## With an older Buddy Extras
-
-Buddy Extras had the slides before Buddy Classic 1.4.0. While a version that has them is active, the plugin runs them and the theme only shows them:
-
-- The switch is **Slides** under **Settings > Buddy Extras > Features**, and the Customizer has no **Slideshow** section.
-- The shortcode is `[buddy_extras_slides]`.
-
-When you update Buddy Extras to a version without Slides, or switch the plugin off, Buddy Classic takes over by itself. You see the same slides in the same place, and the slideshow stays off if you had switched it off in the plugin.
-
-> **Warning:** Before you delete a Buddy Extras that has Slides, open **Settings > Buddy Extras** and make sure **Delete the slides and these settings when the plugin is deleted** is not ticked. With it ticked, deleting the plugin also deletes your slides. The setting is off unless you ticked it, and switching the plugin off deletes nothing.
 
 ## Related
 

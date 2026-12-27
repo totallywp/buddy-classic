@@ -12,7 +12,7 @@
     "test:release": "E2E_TIER=release playwright test -c tests/e2e/playwright.config.js",
     "test:patch": "node tests/e2e/changed.mjs --base last-release",
     "test:e2e": "npm run test:release",
-    "test:e2e:all": "npm run test:release && npm --prefix ../../plugins/buddy-extras run test:release"
+    "test:e2e:all": "npm run test:release && npm --prefix ../../plugins/communitykit-for-buddypress run test:release"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",

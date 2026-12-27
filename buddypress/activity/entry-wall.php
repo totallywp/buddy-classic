@@ -7,7 +7,7 @@
  *
  * Based on bp-legacy activity/entry.php (BuddyPress 12.0.0), plus the
  * Wall's "in reply to" line, Like/Unlike buttons and likes list. Loaded
- * only when the Wall of the Buddy Extras plugin is on (entry.php).
+ * only when the Wall of the CommunityKit plugin is on (entry.php).
  *
  * @package BuddyPress
  * @subpackage Buddy_Classic
@@ -108,15 +108,15 @@ do_action( 'bp_before_activity_entry' ); ?>
 	do_action( 'bp_before_activity_entry_comments' );
 	?>
 
-	<?php if ( ( is_user_logged_in() && bp_activity_can_comment() ) || bp_activity_get_comment_count() || bp_is_single_activity() || ( function_exists( 'buddy_extras_wall_has_likes' ) && buddy_extras_wall_has_likes( bp_get_activity_id() ) ) ) : ?>
+	<?php if ( ( is_user_logged_in() && bp_activity_can_comment() ) || bp_activity_get_comment_count() || bp_is_single_activity() || ( function_exists( 'communitykit_wall_has_likes' ) && communitykit_wall_has_likes( bp_get_activity_id() ) ) ) : ?>
 
 		<div class="activity-comments">
 
 			<?php if ( ! ( bp_activity_can_comment() ) || ! bp_activity_get_comment_count() ) : ?>
 
 				<?php
-				if ( function_exists( 'buddy_extras_wall_likes' ) ) {
-					buddy_extras_wall_likes();
+				if ( function_exists( 'communitykit_wall_likes' ) ) {
+					communitykit_wall_likes();
 				}
 				?>
 
