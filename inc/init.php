@@ -15,10 +15,10 @@ require_once __DIR__ . '/deprecated.php';
  */
 define( 'BUDDY_CLASSIC_VERSION', '1.4.2' );
 
-// Buddy Extras, Photos and who runs Slides: read by the theme options.
+// CommunityKit and Photos: read by the theme options.
 require_once __DIR__ . '/extras.php';
 
-// Slides, the homepage slideshow, unless Buddy Extras runs them.
+// Slides, the homepage slideshow.
 require_once __DIR__ . '/slides/slides-functions.php';
 
 // Updates from GitHub releases.

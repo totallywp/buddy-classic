@@ -1,9 +1,9 @@
 #!/bin/sh
 # HTTP tests for the login redirect (also from the activation page), the theme
-# settings page and the notice that recommends Buddy Extras.
+# settings page and the notice that recommends CommunityKit.
 #
 # Runs against the local site over HTTP (curl) and WP-CLI: Buddy Classic must be
-# active, with BuddyPress. The Wall and likes are tested in Buddy Extras. This
+# active, with BuddyPress. The Wall and likes are tested in CommunityKit. This
 # creates one member (bc-sec-a) and deletes it at the end.
 #
 # Usage: WP_CLI_BIN=/path/to/wp tests/http/run.sh
@@ -66,17 +66,17 @@ fi
 echo "== Settings page"
 CK=$(cookie 1)
 S=$(get "$CK" "$URL/wp-admin/themes.php?page=buddy_classic_settings_menu")
-has "$S" | grep -q 'Buddy Extras and Slideshow'; check $? "the settings page points to Buddy Extras"
+has "$S" | grep -q 'CommunityKit and Slideshow'; check $? "the settings page points to CommunityKit"
 CS=$(cookie "$A")
-get "$CS" "$URL/wp-admin/themes.php?page=buddy_classic_settings_menu" | grep -q 'Buddy Extras and Slideshow'; [ $? = 1 ]; check $? "a subscriber cannot open the settings page"
+get "$CS" "$URL/wp-admin/themes.php?page=buddy_classic_settings_menu" | grep -q 'CommunityKit and Slideshow'; [ $? = 1 ]; check $? "a subscriber cannot open the settings page"
 
-echo "== Buddy Extras notice"
+echo "== CommunityKit notice"
 META=buddy_classic_extras_notice_dismissed
 BEFORE=$(wpq user meta get 1 "$META")
 wpq user meta delete 1 "$META" > /dev/null
 curl -s -m 30 -o /dev/null -b "$CK" "$URL/wp-admin/index.php?buddy-classic-dismiss-extras=1&_wpnonce=bad"
 [ -z "$(wpq user meta get 1 "$META")" ]; check $? "the notice is not dismissed with a bad nonce"
-if wpq plugin is-active buddy-extras; then
+if wpq plugin is-active communitykit-for-buddypress; then
 	get "$CK" "$URL/wp-admin/index.php" | grep -q 'buddy-classic-extras-notice'; [ $? = 1 ]; check $? "no notice while the plugin is active"
 else
 	D=$(get "$CK" "$URL/wp-admin/index.php")

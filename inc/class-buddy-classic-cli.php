@@ -29,9 +29,7 @@ class Buddy_Classic_CLI {
 	 * is activated; Buddy Classic (or a child of it) must be the active theme.
 	 *
 	 * The slides of BuddyBoss 3.x get their current post type and image size
-	 * name, unless Buddy Extras runs Slides on this site. The Wall's data is
-	 * migrated by that plugin, and so are the slides where it runs them:
-	 * `wp buddy-extras migrate`.
+	 * name.
 	 *
 	 * ## OPTIONS
 	 *
@@ -81,13 +79,6 @@ class Buddy_Classic_CLI {
 		$migration = new Buddy_Classic_Migration( $dry_run );
 
 		if ( $revert ) {
-			$owner = buddy_classic_slides_owner();
-			if ( 'plugin' === $owner ) {
-				WP_CLI::error( 'Nothing was changed: Buddy Extras runs Slides on this site. Use wp buddy-extras migrate --revert-slides.' );
-			}
-			if ( 'theme' !== $owner ) {
-				WP_CLI::error( 'Nothing was changed: Buddy Extras is active on this site but was not loaded, so it is not known who runs Slides. Run this again without --skip-plugins.' );
-			}
 			$rows = $migration->revert_slides();
 		} else {
 			$rows = $migration->run();

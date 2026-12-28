@@ -1,6 +1,6 @@
 # End-to-end tests
 
-Playwright tests of Buddy Classic with Buddy Extras against the local
+Playwright tests of Buddy Classic with CommunityKit against the local
 site. They are not run in CI (they need the site). Three tiers (see
 `AGENTS.md`, "Checks" and "Releases"):
 
@@ -69,15 +69,15 @@ How they work:
   test says what changed and every remaining test fails at once with the
   same message. Code that switches the theme on purpose records it with
   `expectSite()`; `activateTheme()` and `restoreState()` already do.
-  The same file is in Buddy Extras; keep the two in step.
+  The same file is in CommunityKit; keep the two in step.
 - The site must have Buddy Classic active with BuddyPress and its legacy
-  template pack, bbPress and Buddy Extras; any content and settings
+  template pack, bbPress and CommunityKit; any content and settings
   may be there. Global setup checks that and saves the options the tests
   change (`test-results/e2e-state.json`: theme, plugins, theme mods with the
   style and menu locations, Extras settings, registration, BuddyPress pages,
   front page, widgets, group creation, bbPress's flood time); then it sets
   what the tests need (members may create groups, no flood delay, and of the
-  modules of Buddy Extras only the Wall, Photos, Slides, Edit Activity and
+  modules of CommunityKit only the Wall, Edit Activity and
   Tabs on, as far as the installed version has them) and creates shared fixtures for `layout.spec.js`
   (`test-results/e2e-fixtures.json`: a member, a page with a block Search
   widget in its sidebar, a primary menu item with children, a slide).
@@ -118,33 +118,26 @@ How they work:
   (`lib/fixtures.js`). Turn on `WP_DEBUG_LOG`.
 - `a11y.spec.js` runs axe (WCAG 2.1 A and AA) and fails on serious or critical
   findings that are not in its `KNOWN` list; each run writes `axe.json`. Its
-  "photo screens" tests scan every screen of Photos (tabs, albums, a forum
-  topic, the album form, a queued upload, the viewer, the tag dialog; the
-  photos page only beside a Buddy Extras with its own Photos) in every page
+  "photo screens" tests scan every screen of Photos (tabs, albums, the
+  photos page, a forum topic, the album form, a queued upload, the viewer, the
+  tag dialog) in every page
   project of the release tier (both styles, both widths), and the settings
-  pages of Buddy Extras once per width.
+  pages of CommunityKit once per width.
   Read-only page scans run in parallel tabs inside a test (axe, the layout
   widths, the resilience pages, the privacy matrix); never in parallel
   workers, because tests change the shared site.
 - `extras.spec.js` "Photos 2.0 with Buddy Classic" checks albums, the viewer
   by keyboard, the tag dialog and (`@slow`, once) who sees which album's photos; the screens whose looks depend on
   the style or width (`@style`, `@phone`) also in the other projects.
-- Photos and Slides can each be run by more than one plugin, or by none, and
-  the suite passes in every case. The photo tests ask the theme whether
-  anything runs Photos (`photosRun()` in `lib/photos.js`), make their photos
-  and albums through the pages and skip themselves when nothing does; they
-  use no function, option or settings page of the plugin that runs it. A
-  test of something only an older Buddy Extras has (its own slideshow, its
-  Photos and Slides switches, its setting for the photos page) asks
-  `extrasHas()` and skips itself, with the reason in the report.
-- `slides.spec.js` tests the slideshow the theme runs: it deactivates Buddy
-  Extras for its duration and activates it again, on the Plugins screen and
-  with WP-CLI, which must never stop the site. The plugin's slideshow is
-  tested in `extras.spec.js`.
+- The photo tests ask the theme whether a plugin runs Photos (`photosRun()` in
+  `lib/photos.js`), make their photos and albums through the pages and skip
+  themselves when nothing does; of that plugin's settings they set only the
+  page that shows everyone's photos.
+- `slides.spec.js` tests the slideshow, which is the theme's.
 - `admin.spec.js` runs `tests/visual/customizer.mjs`, `migration.spec.js`
   runs the theme's `composer test` and `updates.spec.js` the theme's
   `composer test-update` (port 8080 must be free). The plugin's own are run
-  by Buddy Extras before its releases.
+  by CommunityKit before its releases.
 
-`lib/` is copied in Buddy Extras' `tests/e2e/lib`; keep the two in step
+`lib/` is copied in CommunityKit's `tests/e2e/lib`; keep the two in step
 (`lib/layout.js` and `prepareSite` in `lib/data.js` are the theme's own).

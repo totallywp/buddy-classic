@@ -1,19 +1,11 @@
 <?php
 /**
- * Integration test: the theme finds Photos through the names of the plugin
- * that runs them, its own buddy_media_ names first (buddy_media_photos() and the
- * others), else Buddy Extras' old ones (buddy_extras_photos() and the others),
- * and gives child themes the old constants and globals from that.
+ * Integration test: the theme finds Photos through the functions of the plugin
+ * that runs them (mediakit_bp_photos() and the others), and gives child themes
+ * the old constants and globals from that.
  *
- * Run through tests/integration/run.sh three times:
- *
- * - as the site is (the photos plugin and Buddy Extras, which still has the
- *   old names): the buddy_media_ names are asked first;
- * - with --skip-plugins=buddy-extras: the buddy_media_ names alone, as with
- *   the photos plugin's 0.4.0, which drops the old ones (it declares none in WP-CLI
- *   anyway);
- * - with --skip-plugins=buddy-extras,buddy-media and old-photos-names-stub.php,
- *   which declares the old names the way Buddy Extras up to 1.6.0 did.
+ * Run through tests/integration/run.sh twice: as the site is, and with
+ * --skip-plugins=communitykit-for-buddypress.
  *
  * Changes nothing stored but a page it creates for the photos page
  * and deletes again.
@@ -38,34 +30,13 @@ $p_check  = static function ( $condition, $message ) use ( &$p_failed, &$p_passe
 	}
 };
 
-$p_media = function_exists( 'buddy_media_photos' ) && null !== buddy_media_photos();
-$p_stub  = function_exists( 'bc_test_old_photos' );
-$p_old   = function_exists( 'buddy_extras_photos' );
+$p_component = function_exists( 'mediakit_bp_photos' ) ? mediakit_bp_photos() : null;
+$p_slug      = function_exists( 'mediakit_bp_photos_slug' ) ? mediakit_bp_photos_slug() : '';
 
-if ( ! $p_media && ! $p_stub ) {
-	WP_CLI::error( 'Photos are off: activate the plugin that runs Photos, with Photos on (or load old-photos-names-stub.php).' );
+if ( null === $p_component ) {
+	WP_CLI::error( 'Photos are off: activate the plugin that runs Photos, with Photos on.' );
 }
 
-WP_CLI::log( $p_media ? 'The photos plugin runs Photos; the old names are ' . ( $p_old ? 'there too.' : 'not there.' ) : 'Only the old names are there (stub).' );
-
-if ( $p_media && function_exists( 'buddy_media_photos_slug' ) ) {
-	$p_names     = 'buddy_media';
-	$p_component = buddy_media_photos();
-	$p_slug      = buddy_media_photos_slug();
-} else {
-	$p_names     = 'buddy_extras';
-	$p_component = buddy_extras_photos();
-	$p_slug      = buddy_extras_photos_slug();
-}
-
-if ( ! defined( 'BUDDY_EXTRAS_VERSION' ) && $p_media ) {
-	// What the photos plugin's 0.4.0 leaves: none of the old names in this process.
-	foreach ( array( 'buddy_extras_photos', 'buddy_extras_photos_slug', 'buddy_extras_photos_is_global_page', 'bc_extras_photos' ) as $p_function ) {
-		$p_check( ! function_exists( $p_function ), $p_function . '() is not declared in this process' );
-	}
-}
-
-$p_check( buddy_classic_extras_photos_names() === $p_names, 'Photos are found through the ' . $p_names . '_ names' );
 $p_check( true === buddy_classic_extras_active( 'photos' ), 'buddy_classic_extras_active( \'photos\' ) says Photos are on' );
 $p_check( buddy_classic_extras_photos_component() === $p_component, 'the component is the plugin\'s' );
 $p_check( '' !== $p_slug && buddy_classic_extras_photos_slug() === $p_slug, 'the Photos tab slug is the plugin\'s (' . $p_slug . ')' );
@@ -79,8 +50,8 @@ $p_check( defined( 'BUDDYBOSS_PICS_ENABLED' ) && true === constant( 'BUDDYBOSS_P
 $p_globals = buddy_classic_legacy_module_globals();
 $p_check( isset( $p_globals['buddyboss_pics'], $p_globals['buddy_classic_pics'] ) && $p_component === $p_globals['buddyboss_pics'] && $p_component === $p_globals['buddy_classic_pics'], 'the theme\'s $buddyboss_pics would be the component' );
 $p_check( isset( $GLOBALS['buddyboss_pics'] ) && $p_component === $GLOBALS['buddyboss_pics'], '$buddyboss_pics is the component in this process' );
-if ( function_exists( 'buddy_extras_wall' ) && null !== buddy_extras_wall() ) {
-	$p_check( isset( $GLOBALS['buddyboss_wall'], $GLOBALS['buddy_classic_wall'] ) && buddy_extras_wall() === $GLOBALS['buddyboss_wall'] && buddy_extras_wall() === $GLOBALS['buddy_classic_wall'], '$buddyboss_wall is the Wall' );
+if ( function_exists( 'communitykit_wall' ) && null !== communitykit_wall() ) {
+	$p_check( isset( $GLOBALS['buddyboss_wall'], $GLOBALS['buddy_classic_wall'] ) && communitykit_wall() === $GLOBALS['buddyboss_wall'] && communitykit_wall() === $GLOBALS['buddy_classic_wall'], '$buddyboss_wall is the Wall' );
 } else {
 	$p_check( ! isset( $p_globals['buddyboss_wall'] ) && false === $p_constants['BUDDYBOSS_WALL_ENABLED'], 'no Wall: no $buddyboss_wall, BUDDYBOSS_WALL_ENABLED false' );
 }
@@ -93,18 +64,14 @@ $p_page = wp_insert_post(
 		'post_title'  => 'bc-test photos page',
 	)
 );
-if ( $p_media ) {
-	add_filter(
-		'option_buddy_media_settings',
-		static function ( $value ) use ( $p_page ) {
-			$value                = is_array( $value ) ? $value : array();
-			$value['photos_page'] = $p_page;
-			return $value;
-		}
-	);
-} else {
-	$GLOBALS['bc_test_photos_page'] = $p_page;
-}
+add_filter(
+	'option_mediakit_bp_settings',
+	static function ( $value ) use ( $p_page ) {
+		$value                = is_array( $value ) ? $value : array();
+		$value['photos_page'] = $p_page;
+		return $value;
+	}
+);
 
 // A query of the front end: BuddyPress reads the requested address, which a
 // WP-CLI process does not have.
@@ -137,7 +104,7 @@ $p_bp->displayed_user    = $p_displayed;
 $p_bp->current_component = $p_current;
 
 // Never declared in WP-CLI (see buddy_classic_wall_declare_old_names()).
-if ( ! defined( 'BUDDY_EXTRAS_VERSION' ) ) {
+if ( ! defined( 'COMMUNITYKIT_VERSION' ) ) {
 	buddy_classic_wall_declare_old_names();
 	$p_check( ! function_exists( 'wall_add_likes_comments' ), 'wall_add_likes_comments() is not declared in WP-CLI' );
 }

@@ -6,14 +6,7 @@
  * optional button. content-slides.php shows the slideshow on the front page,
  * and the [buddy_classic_slides] shortcode on any other page.
  *
- * From BuddyBoss 3.x. Slides were in the Buddy Extras plugin from 1.0.0 until
- * 1.4.0. A copy of the plugin that still has them keeps running them, and then
- * nothing here does anything but pass the front page's call on
- * (buddy_classic_slides_owner() in inc/extras.php).
- *
- * The stored names (the post type, the meta keys, the image size) are the
- * same in both, so the slides of a site are the same slides whoever runs them.
- * The theme never deletes a slide.
+ * From BuddyBoss 3.x. The theme never deletes a slide.
  *
  * @package Buddy_Classic
  * @since 1.4.0
@@ -36,8 +29,7 @@ const BUDDY_CLASSIC_SLIDES_POST_TYPE = 'buddy_classic_slides';
 const BUDDY_CLASSIC_SLIDES_IMAGE_SIZE = 'buddy_classic_slides';
 
 /**
- * What the theme's own switch says: the setting, or, while it was never set,
- * what Buddy Extras' switch said on this site, or on.
+ * Whether the slideshow is on: the setting, or on while it was never set.
  *
  * An option, not a theme mod: the slides are the site's, and theme mods belong
  * to one stylesheet. A site that switched the slideshow off would get it back
@@ -48,21 +40,7 @@ const BUDDY_CLASSIC_SLIDES_IMAGE_SIZE = 'buddy_classic_slides';
  * @return bool
  */
 function buddy_classic_slides_enabled() {
-	return buddy_classic_sanitize_checkbox( get_option( 'buddy_classic_slides', buddy_classic_slides_default() ) );
-}
-
-/**
- * The switch while the theme's setting was never set: what the site chose in
- * Buddy Extras, or on. Read only; the migration copies it to the setting.
- *
- * @since 1.4.0
- *
- * @return bool
- */
-function buddy_classic_slides_default() {
-	$plugin = get_option( 'bc_extras_settings' );
-
-	return is_array( $plugin ) && isset( $plugin['slides'] ) ? (bool) $plugin['slides'] : true;
+	return buddy_classic_sanitize_checkbox( get_option( 'buddy_classic_slides', '1' ) );
 }
 
 /**
@@ -79,26 +57,8 @@ function buddy_classic_slides_sanitize_switch( $input ) {
 }
 
 /**
- * Whether the slideshow is on, whoever runs it.
- *
- * @since 1.4.0
- *
- * @return bool
- */
-function buddy_classic_slides_active() {
-	switch ( buddy_classic_slides_owner() ) {
-		case 'plugin':
-			return buddy_classic_extras_active( 'slides' );
-		case 'theme':
-			return buddy_classic_slides_enabled();
-		default:
-			return false;
-	}
-}
-
-/**
- * Registers the post type, image size, meta boxes, shortcodes and assets while
- * the theme runs Slides and they are on.
+ * Registers the post type, image size, meta boxes, shortcode and assets while
+ * Slides are on.
  *
  * In the Customizer's preview also while they are off: the setting being
  * previewed is only known later, and buddy_classic_slides() asks it.
@@ -106,7 +66,7 @@ function buddy_classic_slides_active() {
  * @since 1.4.0
  */
 function buddy_classic_slides_init() {
-	if ( 'theme' !== buddy_classic_slides_owner() || ( ! buddy_classic_slides_enabled() && ! is_customize_preview() ) ) {
+	if ( ! buddy_classic_slides_enabled() && ! is_customize_preview() ) {
 		return;
 	}
 
@@ -144,23 +104,9 @@ function buddy_classic_slides_init() {
 	add_filter( 'post_updated_messages', 'buddy_classic_slides_updated_messages' );
 	add_action( 'wp_enqueue_scripts', 'buddy_classic_slides_register_assets', 5 );
 
-	foreach ( buddy_classic_slides_shortcodes() as $shortcode ) {
-		add_shortcode( $shortcode, 'buddy_classic_slides_shortcode' );
-	}
+	add_shortcode( 'buddy_classic_slides', 'buddy_classic_slides_shortcode' );
 }
 add_action( 'init', 'buddy_classic_slides_init' );
-
-/**
- * The shortcodes of the slideshow: the one to use, and those of Buddy Extras
- * and Buddy Classic Extras, which pages made with them still hold.
- *
- * @since 1.4.0
- *
- * @return string[]
- */
-function buddy_classic_slides_shortcodes() {
-	return array( 'buddy_classic_slides', 'buddy_extras_slides', 'bc_extras_slides' );
-}
 
 /**
  * Adds the slide meta boxes.
@@ -320,7 +266,7 @@ function buddy_classic_slides_register_assets() {
  * @return bool
  */
 function buddy_classic_slides_on_this_page() {
-	if ( 'theme' !== buddy_classic_slides_owner() || ! buddy_classic_slides_enabled() || ! post_type_exists( BUDDY_CLASSIC_SLIDES_POST_TYPE ) ) {
+	if ( ! buddy_classic_slides_enabled() || ! post_type_exists( BUDDY_CLASSIC_SLIDES_POST_TYPE ) ) {
 		return false;
 	}
 
@@ -329,10 +275,7 @@ function buddy_classic_slides_on_this_page() {
 	$shown       = ! $plugin_page && ( is_front_page() || is_page_template( 'front-page.php' ) );
 
 	if ( ! $shown && is_singular() ) {
-		$content = (string) get_post_field( 'post_content', get_queried_object_id() );
-		foreach ( buddy_classic_slides_shortcodes() as $shortcode ) {
-			$shown = $shown || has_shortcode( $content, $shortcode );
-		}
+		$shown = has_shortcode( (string) get_post_field( 'post_content', get_queried_object_id() ), 'buddy_classic_slides' );
 	}
 
 	return $shown && buddy_classic_slides_query()->have_posts();
@@ -361,9 +304,6 @@ function buddy_classic_slides_options() {
 		)
 	);
 
-	// The filter's name in Buddy Extras.
-	$options = (array) apply_filters_deprecated( 'buddy_extras_slides_options', array( $options ), '1.4.0', 'buddy_classic_slides_options' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Old name, kept for child themes.
-
 	return array(
 		'duration' => isset( $options['duration'] ) ? absint( $options['duration'] ) : 1000,
 		'pause'    => isset( $options['pause'] ) ? absint( $options['pause'] ) : 6000,
@@ -391,9 +331,8 @@ function buddy_classic_slides_query() {
 /**
  * Prints the slideshow, if Slides is on and there are slides.
  *
- * While Buddy Extras runs Slides it prints its own. The theme's markup comes
- * from template-parts/slides.php, which a child theme can override; one made
- * for the plugin (buddy-extras/slides.php) keeps working.
+ * The markup comes from template-parts/slides.php, which a child theme can
+ * override.
  *
  * A page shows one slideshow: its markup has the fixed id #fwslider, which
  * the script and the styles use, so a second copy (a second shortcode, or the
@@ -405,14 +344,7 @@ function buddy_classic_slides_query() {
 function buddy_classic_slides() {
 	static $printed = false;
 
-	$owner = buddy_classic_slides_owner();
-
-	if ( 'plugin' === $owner && function_exists( 'buddy_extras_slides' ) ) {
-		buddy_extras_slides();
-		return;
-	}
-
-	if ( 'theme' !== $owner || ! buddy_classic_slides_enabled() || ! post_type_exists( BUDDY_CLASSIC_SLIDES_POST_TYPE ) ) {
+	if ( ! buddy_classic_slides_enabled() || ! post_type_exists( BUDDY_CLASSIC_SLIDES_POST_TYPE ) ) {
 		return;
 	}
 
@@ -433,10 +365,7 @@ function buddy_classic_slides() {
 	buddy_classic_extras_enqueue_style();
 	wp_enqueue_script( 'buddy_classic_slider' );
 
-	// The name a child theme's copy of the plugin's template uses.
-	$buddy_extras_slides_query = $buddy_classic_slides_query;
-
-	include locate_template( array( 'buddy-extras/slides.php', 'template-parts/slides.php' ) );
+	include locate_template( 'template-parts/slides.php' );
 
 	wp_reset_postdata();
 }

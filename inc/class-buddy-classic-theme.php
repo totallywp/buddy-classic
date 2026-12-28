@@ -148,7 +148,7 @@ class Buddy_Classic_Theme {
 	/**
 	 * Load options
 	 *
-	 * The Wall is in the Buddy Extras plugin, Photos in the plugin that runs
+	 * The Wall is in the CommunityKit plugin, Photos in the plugin that runs
 	 * them (see inc/extras.php); mod_wall and mod_pics say whether they are
 	 * active, for is_active().
 	 */

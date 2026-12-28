@@ -2577,7 +2577,7 @@ div#register-page #signup_form.standard-form div.submit input {
 			content: "\f0e5";
 		}
 
-		/* Photos (the group tab's id follows the Photos slug of Buddy Extras) */
+		/* Photos (the group tab's id follows the slug of the Photos tab) */
 		#mobile-item-nav ul li#pictures-personal-li:before,
 		#mobile-item-nav ul li#nav-photos-groups-li:before,
 		#mobile-item-nav ul li#nav-pictures-groups-li:before {

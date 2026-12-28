@@ -3,7 +3,7 @@
  * BuddyPress - Activity Post Form
  *
  * Based on bp-legacy activity/post-form.php (BuddyPress 12.0.0), plus the
- * Wall rules (who may post on a profile, from the Buddy Extras plugin) and a
+ * Wall rules (who may post on a profile, from the CommunityKit plugin) and a
  * place for the photo uploader (from the plugin that runs Photos), each when
  * the plugin is active. Also shown on the Photos tab of that plugin.
  *
@@ -31,7 +31,7 @@ $buddy_classic_mention = isset( $_GET['r'] ) ? sanitize_user( wp_unslash( $_GET[
 			</p>
 		</div>
 
-	<?php elseif ( ! bp_is_my_profile() && ( ! is_super_admin() && ! buddy_classic_is_admin() ) && ( bp_is_user() && ( buddy_classic_extras_active( 'wall' ) && function_exists( 'buddy_extras_wall_is_friend' ) && ! buddy_extras_wall_is_friend( bp_displayed_user_id() ) ) ) ) : ?>
+	<?php elseif ( ! bp_is_my_profile() && ( ! is_super_admin() && ! buddy_classic_is_admin() ) && ( bp_is_user() && ( buddy_classic_extras_active( 'wall' ) && function_exists( 'communitykit_wall_is_friend' ) && ! communitykit_wall_is_friend( bp_displayed_user_id() ) ) ) ) : ?>
 
 		<div id="message" class="info">
 			<p>
@@ -106,7 +106,7 @@ $buddy_classic_mention = isset( $_GET['r'] ) ? sanitize_user( wp_unslash( $_GET[
 					<?php
 					/**
 					 * Fires in the icon area of the post form. The plugin that runs
-					 * Photos prints its "Add Photos" button here, and Buddy Extras
+					 * Photos prints its "Add Photos" button here, and CommunityKit
 					 * the other tools.
 					 *
 					 * @since 1.0.0

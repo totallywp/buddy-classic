@@ -6,7 +6,7 @@ This page describes what Buddy Classic gives each BuddyPress screen, for the sit
 
 Buddy Classic is built for BuddyPress's **BP Legacy** template pack. Choose it under **Settings > BuddyPress > Options**, in the **Template Pack** list. If the list shows another pack, such as **BP Nouveau**, BuddyPress pages look wrong. Administrators then see a warning on the Dashboard, on **Appearance > Themes** and on **Appearance > Buddy Classic**, with a button that opens the BuddyPress options. See [Requirements for Buddy Classic](requirements.md) for the full list.
 
-The theme does not add Member Walls, likes or photo uploads. Walls and likes come from the plugin Buddy Extras, and photos from a plugin of their own. The sections below say where a screen changes when the plugin is active and its feature is switched on. Without the plugins, BuddyPress behaves as it normally does.
+The theme does not add Member Walls, likes or photo uploads. Walls and likes come from the plugin CommunityKit, and photos from a plugin of their own. The sections below say where a screen changes when the plugin is active and its feature is switched on. Without the plugins, BuddyPress behaves as it normally does.
 
 ## What every BuddyPress page has
 
@@ -25,7 +25,7 @@ The activity page shows the post form to logged-in members, then one row of tabs
 | **All Members** | All activity. The number beside it is the count of members. | Always |
 | **My Friends** | Friends' activity | You are logged in, **Friend Connections** is on and you have friends |
 | **My Groups** | Your groups' activity | You are logged in, **User Groups** is on and you belong to a group |
-| **My Favorites** | Posts you marked as favourites | You are logged in and have favourites. With the Buddy Extras Wall on, this tab is called **My Likes** and lists the posts you liked. |
+| **My Favorites** | Posts you marked as favourites | You are logged in and have favourites. With the CommunityKit Wall on, this tab is called **My Likes** and lists the posts you liked. |
 | **Mentions** | Posts that mention you, with "*n* new" when there are new mentions | You are logged in |
 | **RSS** | The sitewide feed | The sitewide feed is available (it is by default) |
 
@@ -65,7 +65,7 @@ The header depends on BuddyPress's cover image setting.
 - **Cover images on:** on large screens, a cover image the member uploaded appears as a banner above the header, and the title and tabs move down under it. Without an uploaded cover image, no banner shows. On phones there is no cover, only a compact header.
 - **Cover images off:** the header shows the avatar, the @name, when the member was last active and the action buttons.
 
-The tabs are BuddyPress's own, followed by any items you put in the **Profile: Extra Links** menu. See [Toolbar and menus](toolbar-and-menus.md). With the Buddy Extras Wall on, the Activity tab is called **Wall**. With the plugin that runs Photos, a **Photos** tab is added. On the activity sub-tabs, the **Show:** filter appears only with the Wall on.
+The tabs are BuddyPress's own, followed by any items you put in the **Profile: Extra Links** menu. See [Toolbar and menus](toolbar-and-menus.md). With the CommunityKit Wall on, the Activity tab is called **Wall**. With the plugin that runs Photos, a **Photos** tab is added. On the activity sub-tabs, the **Show:** filter appears only with the Wall on.
 
 ## Groups
 

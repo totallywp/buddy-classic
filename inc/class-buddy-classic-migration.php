@@ -12,17 +12,11 @@
  * relative logo URL is made absolute, and the settings Buddy Classic has no
  * equivalent for are reported, not copied.
  *
- * The Wall's data (module switch, activity meta) is copied by the Buddy Extras
- * plugin (Buddy_Extras_Migration), and that of Photos by the plugin that runs
- * them. Theme and plugins never touch each other's keys.
+ * The data of the Wall and Photos belongs to the plugins that run them. Theme
+ * and plugins never touch each other's keys.
  *
- * Slides belong to whoever runs them (buddy_classic_slides_owner()). While a
- * Buddy Extras does, its migration copies them and this one leaves them alone.
- * While the theme does, migrate_slides() copies the plugin's switch to the
- * theme's setting (one option for the site, not a theme mod), renames
- * BuddyBoss 3.x's slides and gives their pictures the current size name: once
- * each time the theme takes Slides over (SLIDES_OWNED_OPTION), and on every
- * full run.
+ * Slides are the theme's: migrate_slides() renames BuddyBoss 3.x's slides and
+ * gives their pictures the current size name.
  *
  * Rules:
  * - Copy, never delete. Old keys stay, so switching back to BuddyBoss still works.
@@ -55,7 +49,7 @@ class Buddy_Classic_Migration {
 	/**
 	 * Version of the data layout. Bump it when a new migration step is added.
 	 */
-	const DB_VERSION = 4;
+	const DB_VERSION = 5;
 
 	/**
 	 * Option that stores the migrated data version (the done-flag).
@@ -73,27 +67,9 @@ class Buddy_Classic_Migration {
 	const AVATAR_BACKUP_OPTION = 'buddy_classic_migrated_avatar_default';
 
 	/**
-	 * Option with the ids of the slides this migration renamed. The theme's
-	 * from before Slides moved to Buddy Extras; the name stays.
+	 * Option with the ids of the slides this migration renamed.
 	 */
 	const SLIDES_OPTION = 'buddy_classic_migrated_slide_ids';
-
-	/**
-	 * Where Buddy Extras recorded the slides it renamed. Read only.
-	 */
-	const PLUGIN_SLIDES_OPTION = 'bc_extras_migrated_slide_ids';
-
-	/**
-	 * Option that exists while the theme runs Slides and has taken them over:
-	 * the setting it copied then ('switch', null when it copied none).
-	 */
-	const SLIDES_OWNED_OPTION = 'buddy_classic_slides_owned';
-
-	/**
-	 * Option with the theme's own switch of the slideshow, '1' or ''. One for
-	 * the site, not a theme mod: see buddy_classic_slides_enabled().
-	 */
-	const SLIDES_SWITCH_OPTION = 'buddy_classic_slides';
 
 	/**
 	 * Old and new slides post type; their image sizes have the same names.
@@ -137,18 +113,10 @@ class Buddy_Classic_Migration {
 	}
 
 	/**
-	 * Runs the migration if the stored data version is older than this code,
-	 * or if the theme runs Slides now and did not before.
+	 * Runs the migration if the stored data version is older than this code.
 	 */
 	public static function maybe_run() {
-		$owner = buddy_classic_slides_owner();
-		$owned = false !== get_option( self::SLIDES_OWNED_OPTION );
-
-		if ( 'plugin' === $owner && $owned ) {
-			self::hand_slides_back();
-		}
-
-		if ( (int) get_option( self::VERSION_OPTION, 0 ) >= self::DB_VERSION && ( 'theme' !== $owner || $owned ) ) {
+		if ( (int) get_option( self::VERSION_OPTION, 0 ) >= self::DB_VERSION ) {
 			return;
 		}
 
@@ -157,31 +125,7 @@ class Buddy_Classic_Migration {
 			return;
 		}
 
-		// A preview of this theme while another one is active: that one may
-		// still use the old slides.
-		if ( ! self::is_really_active() && (int) get_option( self::VERSION_OPTION, 0 ) >= self::DB_VERSION ) {
-			return;
-		}
-
 		self::run_locked();
-	}
-
-	/**
-	 * Buddy Extras has Slides again (it was only switched off for a while, or
-	 * an older copy was put back): forgets that the theme took them over, and
-	 * the copy of the plugin's switch if it is still as it was copied. So the
-	 * next time the theme copies what the plugin says then.
-	 *
-	 * @since 1.4.0
-	 */
-	protected static function hand_slides_back() {
-		$owned = get_option( self::SLIDES_OWNED_OPTION );
-
-		if ( is_array( $owned ) && isset( $owned['switch'] ) && (bool) get_option( self::SLIDES_SWITCH_OPTION ) === $owned['switch'] ) {
-			delete_option( self::SLIDES_SWITCH_OPTION );
-		}
-
-		delete_option( self::SLIDES_OWNED_OPTION );
 	}
 
 	/**
@@ -860,60 +804,20 @@ class Buddy_Classic_Migration {
 	}
 
 	/**
-	 * Takes Slides over while the theme runs them: the switch, the slides of
-	 * BuddyBoss 3.x and the size name of their pictures. Does nothing while
-	 * Buddy Extras runs them, or may (it was not loaded in this request), or
-	 * while this theme is only previewed.
+	 * The slides of BuddyBoss 3.x and the size name of their pictures. Does
+	 * nothing while this theme is only previewed: the active one may still use
+	 * the old slides.
 	 *
 	 * @since 1.4.0
 	 */
 	protected function migrate_slides() {
-		$owner = buddy_classic_slides_owner();
-
-		if ( 'theme' !== $owner ) {
-			$this->add_log( 'slides', self::OLD_SLIDES_TYPE, self::NEW_SLIDES_TYPE, 'plugin' === $owner ? 'left to Buddy Extras' : 'skipped (Buddy Extras is active but was not loaded)', 0 );
-			return;
-		}
 		if ( ! self::is_really_active() ) {
 			$this->add_log( 'slides', self::OLD_SLIDES_TYPE, self::NEW_SLIDES_TYPE, 'skipped (this theme is not the active theme)', 0 );
 			return;
 		}
 
-		$switch = $this->migrate_slides_switch();
 		$this->migrate_slides_post_type();
 		$this->migrate_slides_image_size();
-
-		if ( ! $this->dry_run ) {
-			add_option( self::SLIDES_OWNED_OPTION, array( 'switch' => $switch ) );
-		}
-	}
-
-	/**
-	 * Copies Buddy Extras' Slides switch to the theme's setting, unless that
-	 * was set. The plugin's option is only read.
-	 *
-	 * @return bool|null The copied value, null when nothing was copied.
-	 */
-	protected function migrate_slides_switch() {
-		$from   = 'bc_extras_settings[slides]';
-		$plugin = get_option( 'bc_extras_settings' );
-
-		if ( ! is_array( $plugin ) || ! isset( $plugin['slides'] ) ) {
-			$this->add_log( 'option', $from, self::SLIDES_SWITCH_OPTION, 'missing' );
-			return null;
-		}
-		if ( null !== $this->get_existing_option( self::SLIDES_SWITCH_OPTION ) ) {
-			$this->add_log( 'option', $from, self::SLIDES_SWITCH_OPTION, 'exists' );
-			return null;
-		}
-
-		$value = (bool) $plugin['slides'];
-		if ( ! $this->dry_run ) {
-			update_option( self::SLIDES_SWITCH_OPTION, buddy_classic_slides_sanitize_switch( $value ) );
-		}
-		$this->add_log( 'option', $from, self::SLIDES_SWITCH_OPTION, $this->dry_run ? 'would copy' : 'copied' );
-
-		return $value;
 	}
 
 	/**
@@ -932,7 +836,7 @@ class Buddy_Classic_Migration {
 		}
 
 		if ( ! $this->dry_run ) {
-			update_option( self::SLIDES_OPTION, array_values( array_unique( array_merge( $this->recorded_slide_ids( array( self::SLIDES_OPTION ) ), $ids ) ) ), false );
+			update_option( self::SLIDES_OPTION, array_values( array_unique( array_merge( $this->recorded_slide_ids(), $ids ) ) ), false );
 
 			foreach ( $ids as $id ) {
 				// @phpstan-ignore argument.type (the WordPress stubs narrow $post_type to 'page'|'post'; any post type is valid.)
@@ -973,8 +877,7 @@ class Buddy_Classic_Migration {
 	/**
 	 * Gives the slides that were renamed their old post type back, for a site
 	 * that switches back to BuddyBoss 3.x. Only slides recorded when they were
-	 * renamed, by this theme or by Buddy Extras: slides made later stay. The
-	 * plugin's record is read and left as it is.
+	 * renamed: slides made later stay.
 	 *
 	 * @since 1.4.0
 	 *
@@ -984,7 +887,7 @@ class Buddy_Classic_Migration {
 		$this->log = array();
 		$reverted  = 0;
 
-		foreach ( $this->recorded_slide_ids( array( self::SLIDES_OPTION, self::PLUGIN_SLIDES_OPTION ) ) as $id ) {
+		foreach ( $this->recorded_slide_ids() as $id ) {
 			if ( self::NEW_SLIDES_TYPE !== get_post_type( $id ) ) {
 				continue;
 			}
@@ -1010,22 +913,12 @@ class Buddy_Classic_Migration {
 	 */
 
 	/**
-	 * Ids of renamed slides recorded in these options.
+	 * Ids of the slides recorded when they were renamed.
 	 *
-	 * @param string[] $options Option names.
 	 * @return int[]
 	 */
-	protected function recorded_slide_ids( $options ) {
-		$ids = array();
-
-		foreach ( $options as $option ) {
-			$recorded = get_option( $option, array() );
-			if ( is_array( $recorded ) ) {
-				$ids = array_merge( $ids, array_map( 'intval', $recorded ) );
-			}
-		}
-
-		return array_values( array_unique( $ids ) );
+	protected function recorded_slide_ids() {
+		return array_map( 'intval', (array) get_option( self::SLIDES_OPTION, array() ) );
 	}
 
 	/**

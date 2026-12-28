@@ -1,7 +1,7 @@
 // The theme's update path from one release to the next: tests/update/run.sh
 // (composer test-update) builds two releases, serves them like GitHub on
 // 127.0.0.1:8080 and updates a scratch copy through WordPress. Port 8080 must
-// be free. Buddy Extras runs its own before its own releases.
+// be free. CommunityKit runs its own before its own releases.
 
 import { spawnSync } from 'node:child_process';
 import { test, expect } from '../lib/fixtures.js';

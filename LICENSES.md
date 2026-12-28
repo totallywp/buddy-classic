@@ -11,7 +11,7 @@ This file lists every third-party file in the theme and every remote resource it
 | All PHP, CSS and JavaScript not listed below | BuddyBoss 3.x theme (Copyright BuddyBoss.com), modified by Buddy Classic contributors | GPLv3 or later | Yes |
 | `buddypress/**`, `css/buddypress.css`, most of `js/buddypress.js` | Based on the BuddyPress legacy template pack and the old bp-default theme (Copyright BuddyPress contributors) | GPLv2 or later | Yes |
 | `bbpress/**`, `css/bbpress.css` | Based on the bbPress default templates (Copyright bbPress contributors) | GPLv2 or later | Yes |
-| `js/slider.js`, `css/slides.css` | The homepage slideshow, written for Buddy Classic (the script replaced an earlier third-party slider whose licence could not be established; see "Removed during the licence audit"). In Buddy Extras from 1.0.0 until Buddy Classic 1.4.0 | Script GPLv2 or later, stylesheet GPLv3 or later | Yes |
+| `js/slider.js`, `css/slides.css` | The homepage slideshow, written for Buddy Classic (the script replaced an earlier third-party slider whose licence could not be established; see "Removed during the licence audit"). In the plugin Buddy Extras (now CommunityKit) from 1.0.0 until Buddy Classic 1.4.0 | Script GPLv2 or later, stylesheet GPLv3 or later | Yes |
 | `screenshot.png` | A screenshot of Buddy Classic itself (a member profile on a test site, taken with Playwright at 1200×900; the avatars are BuddyPress's bundled `bp-core/images/mystery-man.jpg`, GPLv2 or later, served in place of Gravatar while taking it; no photos) | GPLv3 or later, with the theme | Yes |
 
 ## Bundled JavaScript libraries
@@ -53,7 +53,7 @@ The BuddyBoss logos and `favicon.ico` were never copied.
 
 ## Moved to Buddy Extras
 
-The Wall and Photos moved to the plugin Buddy Extras in phase 05, with their bundled files. Photos left it with Buddy Extras 2.0.0 for a plugin of their own. The `LICENSES.md` of Buddy Extras lists the files it has. Slides moved with them and came back in 1.4.0 (see "Theme code").
+The Wall and Photos moved to the plugin Buddy Extras, now called CommunityKit, in phase 05, with their bundled files. Photos left it with Buddy Extras 2.0.0 for a plugin of their own. The `LICENSES.md` of CommunityKit lists the files it has. Slides moved with them and came back in 1.4.0 (see "Theme code").
 
 | File in the theme before | In the plugin |
 | --- | --- |

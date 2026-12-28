@@ -23,31 +23,31 @@ Activation writes no default settings and creates no pages, menus or widgets. Ev
 
 If your site was running a BuddyBoss 3.x or 4.x theme, activation copies its settings across. See [Switching from BuddyBoss 3.x or 4.x](switching-from-buddyboss.md).
 
-## The Buddy Extras notice
+## The CommunityKit notice
 
-If BuddyPress is active and Buddy Extras is not, users who may install or activate plugins (normally administrators) see a notice on the **Dashboard**, **Appearance > Themes** and **Plugins** screens. An active copy of the older plugin "Buddy Classic Extras" does not count, so the notice still shows. The notice says "The plugin Buddy Extras adds social features to your community, such as member Walls with likes. Buddy Classic works without it."
+If BuddyPress is active and CommunityKit is not, users who may install or activate plugins (normally administrators) see a notice on the **Dashboard**, **Appearance > Themes** and **Plugins** screens. The notice says "The plugin CommunityKit adds social features to your community, such as member Walls with likes. Buddy Classic works without it."
 
 The notice has one of two buttons:
 
-- **Activate Buddy Extras**, when the plugin is installed but not active and you may activate plugins.
-- **Download Buddy Extras**, when the plugin is not installed and you may install plugins. It opens the plugin's GitHub releases page in a new tab.
+- **Activate CommunityKit**, when the plugin is installed but not active and you may activate plugins.
+- **Download CommunityKit**, when the plugin is not installed and you may install plugins. It opens the plugin's GitHub releases page in a new tab.
 
 If you may do neither, you see no notice at all.
 
 Select **Dismiss** to hide the notice. This hides it for you only. Other administrators still see it, and there is no screen to bring it back.
 
-To install the plugin, follow the [Buddy Extras installation guide](https://github.com/totallywp/buddy-extras/blob/main/docs/user-guide/installation.md). The theme works without the plugin.
+To install the plugin, follow the [CommunityKit installation guide](https://github.com/totallywp/communitykit-for-buddypress/blob/main/docs/user-guide/installation.md). The theme works without the plugin.
 
 ## The overview page
 
 Go to **Appearance > Buddy Classic** for an overview with links. Users who may change the theme's options (normally administrators) see this page. It stores no settings. At the top you see the theme's version, links to **Documentation**, **Report a problem** and **Releases**, and a one-line description of the theme.
 
-![The Buddy Classic overview page with its heading, the Customize card with its tiles, and the card about Buddy Extras](images/overview-page.png)
+![The Buddy Classic overview page with its heading, the Customize card with its tiles, and the card about CommunityKit](images/overview-page.png)
 
 The page has these cards:
 
 - **Customize.** A short text and an **Open the Customizer** button, which opens the **Buddy Classic** panel. Below it, tiles open each Customizer section: **Style**, **Logo**, **Header**, **Colors**, **Typography**, **Default avatars**, **Footer**, **Social links**, **Toolbar**, **Site icon** and **Additional CSS**. The **Style** tile shows the style in use, for example "Current: Default".
-- **Buddy Extras and Slideshow.** Shows whether Buddy Extras is active. With the plugin active, it lists the plugin's features, each marked **On** or **Off**, and administrators see an **Open Buddy Extras settings** button. With the plugin installed but not active, it offers **Activate Buddy Extras** and a **Go to Plugins** link. Without the plugin, it offers **Download Buddy Extras**. Each button shows only to users who may take that action. While the theme runs the slideshow, the card also says whether it is on, with a **Manage the slides** button and a **Slideshow settings** link.
+- **CommunityKit and Slideshow.** Shows whether CommunityKit is active. With the plugin active, it lists the plugin's features, each marked **On** or **Off**, and administrators see an **Open CommunityKit settings** button. With the plugin installed but not active, it offers **Activate CommunityKit** and a **Go to Plugins** link. Without the plugin, it offers **Download CommunityKit**. Each button shows only to users who may take that action. The card also says whether the slideshow is on, with a **Manage the slides** button and a **Slideshow settings** link.
 - **Updates.** Shows the installed version and whether a newer one exists. Only users who may update themes see it. See [Updating Buddy Classic](updates.md).
 - **Help.** Links to **Documentation**, which opens this guide on totallywp.com, and to **Report a problem**, **Releases and release notes** and **Child themes** on GitHub.
 
@@ -58,7 +58,7 @@ The page has these cards:
 3. Choose a look under **Style**. See [Choosing a style](styles.md).
 4. Add your logo. See [Logo and header](logo-and-header.md).
 5. Add your first slides for the front page. See [Slides and the homepage slideshow](slides.md).
-6. Install Buddy Extras if you want Walls and likes.
+6. Install CommunityKit if you want Walls and likes.
 
 ## Related
 

@@ -9,9 +9,8 @@
  * the result, idempotency and that values set in Buddy Classic are never
  * overwritten. Everything it seeds or changes is restored afterwards.
  *
- * Wall, Photos and Slides data belongs to the Buddy Extras plugin,
- * which has its own migration and tests; this test checks that the theme
- * leaves it alone.
+ * The data of the Wall and Photos belongs to the plugins that run them; this
+ * test checks that the theme leaves it alone.
  *
  * Seeded value shapes follow wp-content/themes/buddyboss-3.1.3: colours are
  * Customizer options holding hex strings, fonts/links/logo/toolbar layout are
@@ -111,8 +110,6 @@ $touched = array_merge(
 		'theme_switched',
 		'avatar_default',
 		Buddy_Classic_Migration::AVATAR_BACKUP_OPTION,
-		Buddy_Classic_Migration::SLIDES_SWITCH_OPTION,
-		Buddy_Classic_Migration::SLIDES_OWNED_OPTION,
 		Buddy_Classic_Migration::SLIDES_OPTION,
 		Buddy_Classic_Migration::VERSION_OPTION,
 		Buddy_Classic_Migration::LOG_OPTION,
@@ -439,15 +436,10 @@ try {
 	t_equals( null, t_option( 'buddy_classic_wall_on' ), 'wall switch left to the plugin' );
 	t_equals( null, t_option( 'buddy_classic_pics_on' ), 'photos switch left to the plugin' );
 	t_equals( null, t_option( 'buddy_classic_theme_options' ), 'module options left to the plugin' );
-	t_equals( '', (string) t_ameta( $act, 'buddy_classic_wall_action' ), 'wall activity meta left to the plugin' );
-	t_equals( '', (string) t_ameta( $act, 'buddy_classic_pics_aid' ), 'photo activity meta left to the plugin' );
+	t_equals( '', (string) t_ameta( $act, 'communitykit_wall_action' ), 'wall activity meta left to the plugin' );
+	t_equals( '', (string) t_ameta( $act, 'mediakit_bp_photo_id' ), 'photo activity meta left to the plugin' );
 	t_equals( $meta_rows_seeded, t_meta_rows(), 'no activity meta added' );
-	// Slides are the theme's own, unless Buddy Extras runs them (or is only kept from loading).
-	if ( 'theme' === buddy_classic_slides_owner() ) {
-		t_equals( 'buddy_classic_slides', get_post_type( $slide ), 'slide taken over by the theme' );
-	} else {
-		t_equals( 'buddyboss_slides', get_post_type( $slide ), 'slide post type left to the plugin' );
-	}
+	t_equals( 'buddy_classic_slides', get_post_type( $slide ), 'slide has the current post type' );
 	$rows_after_first = t_meta_rows();
 
 	/*

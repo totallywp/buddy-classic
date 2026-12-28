@@ -35,4 +35,4 @@ This guide is for site owners who install and set up Buddy Classic, and for the 
 
 ## See also
 
-- [Buddy Extras user guide](https://github.com/totallywp/buddy-extras/blob/main/docs/user-guide/README.md)
+- [CommunityKit user guide](https://github.com/totallywp/communitykit-for-buddypress/blob/main/docs/user-guide/README.md)

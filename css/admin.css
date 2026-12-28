@@ -1,8 +1,8 @@
 /**
  * Appearance > Buddy Classic.
  *
- * Loaded on that screen only. Buddy Extras has a near-identical
- * stylesheet (assets/css/admin.css, prefix buddy-extras-admin-) for its settings
+ * Loaded on that screen only. CommunityKit has a near-identical
+ * stylesheet (assets/css/admin.css, prefix communitykit-admin-) for its settings
  * page, so the two pages look like one product; keep them in step.
  * Logical properties throughout, so the page also works in RTL.
  *
@@ -338,7 +338,7 @@
 	height: 18px;
 }
 
-/* Feature rows (Buddy Extras and Slideshow card) */
+/* Feature rows (CommunityKit and Slideshow card) */
 
 .buddy-classic-admin-features {
 	margin: 12px 0 0;

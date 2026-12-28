@@ -166,8 +166,8 @@ test('Appearance > Buddy Classic: header, tiles into the Customizer, Extras stat
 	await expect(tiles.first()).toContainText('Current: ' + styles[style]);
 	await expect(tiles.first()).toHaveAttribute('href', /buddy_classic_style_section/);
 	// The plugin is active in the site's normal state.
-	await expect(page.locator('.buddy-classic-admin-features li')).toHaveCount(Object.keys(php('return buddy_extras_modules();')).length);
-	await expect(page.getByRole('link', { name: 'Open Buddy Extras settings' })).toHaveAttribute('href', /page=buddy-extras/);
+	await expect(page.locator('.buddy-classic-admin-features li')).toHaveCount(Object.keys(php('return communitykit_modules();')).length);
+	await expect(page.getByRole('link', { name: 'Open CommunityKit settings' })).toHaveAttribute('href', /page=communitykit/);
 	await expect(page.locator('#buddy-classic-updates .buddy-classic-admin-status').first()).toBeVisible();
 	await expect(page.locator('#buddy-classic-updates a.button', { hasText: 'Check for updates now' })).toHaveAttribute('href', /action=buddy_classic_check_updates.*_wpnonce=/);
 	// Documentation opens the user guide on totallywp.com; problems and releases stay on GitHub.
@@ -209,7 +209,7 @@ test('Updates: once the cached answer is gone, the card shows the last release f
 	}
 });
 
-test('the Buddy Extras notice shows only while the plugin is missing', async ({ page }) => {
+test('the CommunityKit notice shows only while the plugin is missing', async ({ page }) => {
 	const notice = page.locator('.buddy-classic-extras-notice');
 	php('delete_user_meta( 1, "buddy_classic_extras_notice_dismissed" ); return true;');
 	for (const screen of ['/wp-admin/', '/wp-admin/themes.php', '/wp-admin/plugins.php']) {
@@ -217,7 +217,7 @@ test('the Buddy Extras notice shows only while the plugin is missing', async ({ 
 		await expect(notice, screen + ' with the plugin active').toHaveCount(0);
 	}
 
-	wp('plugin', 'deactivate', 'buddy-extras');
+	wp('plugin', 'deactivate', 'communitykit-for-buddypress');
 	try {
 		for (const screen of ['/wp-admin/', '/wp-admin/themes.php', '/wp-admin/plugins.php']) {
 			await page.goto(screen);
@@ -228,7 +228,7 @@ test('the Buddy Extras notice shows only while the plugin is missing', async ({ 
 
 		// The overview page says the plugin is installed but not active.
 		await page.goto('/wp-admin/themes.php?page=buddy_classic_settings_menu');
-		const card = page.locator('.buddy-classic-admin-card', { hasText: 'Buddy Extras and Slideshow' });
+		const card = page.locator('.buddy-classic-admin-card', { hasText: 'CommunityKit and Slideshow' });
 		await expect(card).toContainText('installed but not active');
 		await expect(card.locator('a.button-primary[href*="action=activate"]')).toBeVisible();
 		await expect(card.getByRole('link', { name: 'Go to Plugins' })).toBeVisible();
@@ -245,13 +245,13 @@ test('the Buddy Extras notice shows only while the plugin is missing', async ({ 
 		await page.goto('/wp-admin/plugins.php');
 		await notice.locator('a[href*="action=activate"]').click();
 		await expect(page.locator('#message, .notice-success, .updated').first()).toBeVisible();
-		expect(php('return in_array( "buddy-extras/buddy-extras.php", (array) get_option( "active_plugins" ), true );')).toBe(true);
+		expect(php('return in_array( "communitykit-for-buddypress/communitykit-for-buddypress.php", (array) get_option( "active_plugins" ), true );')).toBe(true);
 		await page.goto('/wp-admin/');
 		await expect(notice).toHaveCount(0);
 	} finally {
 		php('delete_user_meta( 1, "buddy_classic_extras_notice_dismissed" ); return true;');
-		if (!php('return in_array( "buddy-extras/buddy-extras.php", (array) get_option( "active_plugins" ), true );')) {
-			wp('plugin', 'activate', 'buddy-extras');
+		if (!php('return in_array( "communitykit-for-buddypress/communitykit-for-buddypress.php", (array) get_option( "active_plugins" ), true );')) {
+			wp('plugin', 'activate', 'communitykit-for-buddypress');
 		}
 	}
 });
