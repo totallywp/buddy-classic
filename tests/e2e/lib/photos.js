@@ -82,8 +82,10 @@ export async function createAlbum(page, albumsUrl, title, { privacy, description
 	if (description) {
 		await page.getByLabel('Description').fill(description);
 	}
-	if (privacy) {
-		await page.getByLabel('Who can see this album').selectOption(privacy);
+	// Without MediaKit Pro an album is for everyone and there is nothing to choose.
+	const choice = page.getByRole('combobox', { name: 'Who can see this album' });
+	if (privacy && (privacy !== 'public' || (await choice.count()))) {
+		await choice.selectOption(privacy);
 	}
 	await page.getByRole('button', { name: 'Create album' }).click();
 	await expect(page.getByRole('heading', { name: title })).toBeVisible();
